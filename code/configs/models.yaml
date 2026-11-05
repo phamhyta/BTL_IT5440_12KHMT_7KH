@@ -1,0 +1,31 @@
+# Model registry -- all models are called through OpenRouter with one key.
+# litellm reads OPENROUTER_API_KEY from code/.env (copy code/.env.example). The
+# "openrouter/" prefix routes via https://openrouter.ai/api/v1 automatically.
+
+# Reconstruction backbone: a code-capable model with reliable JSON output.
+backbone:
+  id: openrouter/deepseek/deepseek-chat
+  lineage: deepseek
+  temperature: 0.0
+
+# Second reconstruction backbone: a DISTINCT family (OpenAI via OpenRouter), used to test
+# that the reconstruction -- hence SpecMirror's verdict -- is not specific to one backbone.
+backbone2:
+  id: openrouter/openai/gpt-4o-mini
+  lineage: gpt4o-mini
+  temperature: 0.0
+
+# K=3 regenerators from DISTINCT pretraining lineages (designed independence).
+regenerators:
+  - id: openrouter/meta-llama/llama-3.1-8b-instruct
+    lineage: llama
+  - id: openrouter/qwen/qwen-2.5-7b-instruct
+    lineage: qwen
+  - id: openrouter/mistralai/ministral-8b-2512
+    lineage: mistral
+
+# Audited code is the benchmark canonical solution (held out of the regenerators trivially).
+# The LLM-judge baselines (essay B1-B4) reuse the reconstruction backbone.
+generators:
+  - id: canonical
+    lineage: benchmark

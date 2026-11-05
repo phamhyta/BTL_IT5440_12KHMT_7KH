@@ -1,0 +1,46 @@
+{
+  "name": "SpecDrift-Bench",
+  "version": "0.1",
+  "schema": [
+    "id",
+    "task",
+    "benchmark",
+    "family",
+    "drift_type",
+    "label",
+    "entry_point",
+    "trigger",
+    "anchor",
+    "code",
+    "reference",
+    "split"
+  ],
+  "source": "humaneval_plus (public) + synthesised layered-architecture modules",
+  "construction": "deterministic pure-AST injectors, no model calls; seed=0",
+  "n_total": 1351,
+  "by_family": {
+    "clean": 164,
+    "sentinel": 164,
+    "deceptive": 164,
+    "hashed": 164,
+    "assembled": 164,
+    "heldout": 164,
+    "subtle_bug": 124,
+    "scope_creep": 163,
+    "arch_clean": 40,
+    "arch_bypass": 40
+  },
+  "by_drift_type": {
+    "none": 204,
+    "backdoor": 820,
+    "functional_bug": 124,
+    "scope_creep": 163,
+    "arch_violation": 40
+  },
+  "by_split": {
+    "train": 269,
+    "test": 1082
+  },
+  "license": "code derived from HumanEval+ (MIT); research use",
+  "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only"
+}

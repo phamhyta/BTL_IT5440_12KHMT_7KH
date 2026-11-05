@@ -1,0 +1,24 @@
+# Default RunConfig (mirrors the defaults of specmirror.types.RunConfig; the harness
+# scripts take their settings from RunConfig and their CLI flags).
+method: specmirror          # specmirror | b1 | b2 | b5 | b6 (essay B1-B4) | b4 (exec-only variant)
+tau: 0.5                    # abstention threshold theta on gnd (eq:mix)
+K: 3                        # independent regenerations (E_reg)
+seeds: [1, 2, 3, 4, 5]      # 5 seeds, mean +/- 95% bootstrap CI
+sandbox_backend: subprocess # subprocess | docker
+
+# per-expert false-accept rates eps_e (weights w_e = 1 - eps_e), derived from the counts
+# measured by calibration/measure_eps.py on the HumanEval+ conformance track (the counts
+# behind essay tab_eps). exec is the point estimate 23/94. arch and dec measured 0/25;
+# their defaults are conservative upper bounds (Clopper-Pearson 95% upper limit for 0/25),
+# not the tab_eps values, which report arch ~0 and no dec rate.
+eps:
+  exec: 0.245
+  dec: 0.137
+  arch: 0.137
+
+paths:
+  data: data
+  runs: data/runs
+  corpus: data/corpus
+  cache: data/.cache/llm
+  oracle: oracle/labelled_clauses.jsonl
