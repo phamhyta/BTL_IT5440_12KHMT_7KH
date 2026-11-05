@@ -1,0 +1,60 @@
+# OS / editor
+.DS_Store
+~$*
+.idea/
+.vscode/
+
+# Secrets and local configuration
+.env
+*.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets*
+**/configs/*.local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.cache/
+
+# Experiment outputs (raw run logs and result files are not distributed)
+code/data/runs*/
+code/data/MANIFEST*
+*.jsonl
+!code/oracle/*.jsonl
+!code/data/benchmark/**/*.jsonl
+!code/data/corpus/**/*.jsonl
+code/data/labels/
+code/data/corpus/llm_generated/
+code/data/realrepos/
+code/data/.cache/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+*.bbl
+*.bcf
+*.run.xml
+*.spl
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+paper/tex/*.pdf
+bao-cao/*.pdf
+
+# Tài liệu tham khảo không phân phối lại (tải từ arXiv / tài liệu môn học)
+references/papers/*.pdf
+references/*.pdf

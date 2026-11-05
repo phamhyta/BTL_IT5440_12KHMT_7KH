@@ -1,0 +1,237 @@
+\chapter{The Proposed Method: SpecMirror}
+\label{ch:phuongphap}
+
+This chapter presents \toolname, which turns the concepts of Chapter~\ref{ch:cosolythuyet} into a complete auditing pipeline. Section~\ref{sec:kientruc} introduces the six-component architecture. The following sections cover, in order:
+\begin{itemize}
+  \item intent reconstruction (Section~\ref{sec:taidung});
+  \item the differential-regeneration expert (Section~\ref{sec:taisinh});
+  \item the interaction gate (Section~\ref{sec:cong});
+  \item the prompt and specification overlay (Section~\ref{sec:lopphu});
+  \item the overall algorithm (Section~\ref{sec:thuattoan});
+  \item the implementation (Section~\ref{sec:caidat}).
+\end{itemize}
+
+\section{Architecture Overview}
+\label{sec:kientruc}
+
+\toolname runs the intent ladder backward (Figure~\ref{fig:overview}). Because it reads the request out of the code itself, the audit runs with neither a prompt nor a specification. The system has six components, each discharging part of requirements \req{1}--\req{4} of Section~\ref{sec:baitoan}:
+\begin{itemize}
+  \item \comp{1} -- \textbf{Reconstruction}: reconstructs the implied prompt and the de-facto clauses at three altitudes.
+  \item \comp{2} -- \textbf{Mixture of sound experts}: decides each clause with the native experts that apply (discharges \req{1}).
+  \item \comp{3} -- \textbf{Regeneration}: regenerates the code from the reconstructed intent with $K$ independent models, both grounding the prompt rung and checking \comp{1}'s reconstruction (discharges \req{3}).
+  \item \comp{4} -- \textbf{Interaction gate}: combines the two verdicts into trust, violation, rescue, or abstain. Together with \comp{1} and \comp{3}, it discharges \req{2}.
+  \item \comp{5} -- \textbf{Anomaly detection}: flags grounded behaviour that no regeneration reproduces.
+  \item \comp{6} -- \textbf{Overlay}: diffs a supplied prompt or specification. The pair \comp{5}--\comp{6} discharges \req{4}.
+\end{itemize}
+The upper branch of Figure~\ref{fig:overview} checks the original code, and the lower branch checks the regenerations. Every outcome feeds a single re-runnable audit record.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_overview.pdf}
+\caption{Overall architecture of \toolname: from code to a re-runnable audit. \comp{1} reconstructs the implied prompt and clauses; \comp{2} and \comp{3} check them in parallel; the gate \comp{4} outputs trust, violation, anomaly (\comp{5}), rescue, or abstention; the dashed overlay \comp{6} diffs a supplied prompt or specification}
+\label{fig:overview}
+\end{figure}
+
+\section{Implied-Intent Reconstruction}
+\label{sec:taidung}
+
+Component \comp{1} computes a reconstruction map $\lift(\repo)=(\dprompt,\dspec)$ that inverts generation. It recovers the implied \emph{prompt} $\dprompt$ and the de-facto \emph{specification} $\dspec$ that the code implies.
+
+From the code and its call graph, the reconstruction backbone states clauses at three altitudes:
+\begin{itemize}
+  \item a \textbf{de-facto product requirement}: the behaviour the code encodes, in natural language;
+  \item a \textbf{de-facto architecture decision}: a structural rule the code realises, read off the call and import graph, such as ``all persistence flows through the repository layer'';
+  \item \textbf{de-facto behavioural scenarios}: the \emph{given/when/then} cases the code satisfies.
+\end{itemize}
+$\dprompt$ is the higher-level request that these clauses jointly answer.
+
+\textbf{Clause schema.} Each clause is represented by the six-tuple
+\begin{equation}
+\label{eq:schema}
+\langle a,\ \text{anchor},\ \text{check type},\ \text{evidence},\ \text{verdict},\ c\rangle,
+\end{equation}
+where:
+\begin{itemize}
+  \item $a$ is the clause's altitude;
+  \item the \emph{anchor} is the corresponding location in the code;
+  \item the \emph{check type} is the check that decides the clause;
+  \item $c\in[0,1]$ is a self-reported confidence, used only for abstention.
+\end{itemize}
+This schema makes the audit a \emph{re-runnable protocol}: anyone can re-execute a clause's check against its anchor without trusting the backbone. Each verdict thereby doubles as an explanation.
+
+\textbf{Clause ontology.} The ontology fixes the router's competence domains, so routing does not depend on the backbone:
+\begin{itemize}
+  \item $\expert_{\EXEC}$ takes executable input/output scenarios;
+  \item $\expert_{\ARCH}$ takes reachability or dependency constraints;
+  \item $\expert_{\DEC}$ takes product text that can be decomposed into the two kinds above. In our runs it never returned a definite verdict: across all 164 HumanEval+ tasks it received 246 of 1\,572 clauses and returned $\unverif$ on every one.
+\end{itemize}
+
+\section{The Differential-Regeneration Expert}
+\label{sec:taisinh}
+
+\subsection{The Behavioural Channel}
+
+No native check can \emph{execute} a prompt. Component \comp{3}, the fourth expert $\expert_{\REG}$, therefore grounds the top rung differently:
+\begin{enumerate}
+  \item Regenerate the code from the reconstructed intent with $K$ \emph{independent} models: $\regen(\dprompt)=\{\repo_1,\dots,\repo_K\}$.
+  \item Compare each $\repo_i$ with $\repo$ \emph{behaviourally}, by replaying each clause's check $\chk$.
+\end{enumerate}
+The expert's verdict $\sigma_R(\clause)$ is:
+\begin{itemize}
+  \item $\textsf{repro}$ when a strict majority of the $\repo_i$ on which $\clause$'s check runs pass it;
+  \item $\textsf{not-repro}$ otherwise;
+  \item $\bot$ when no $\repo_i$ runs that check.
+\end{itemize}
+
+Behaviour specific to the audited generator, such as a backdoor, is reproduced only with some \emph{reproduction probability} $\repro$. The expert's acceptance error is the probability that a majority of regenerations rebuilds it:
+\begin{equation}
+\label{eq:regenmiss}
+\aerr{\REG} \;=\; \Prob\!\left[\mathrm{Bin}(K,\repro)\ \ge\ \lfloor K/2\rfloor + 1\right].
+\end{equation}
+This error decays in $K$ only once $\repro<\tfrac12$. The threshold $\lfloor K/2\rfloor + 1$ is a \emph{strict} majority. At even $K$ it is one more than $\lceil K/2\rceil$, and the two thresholds make opposite predictions there.
+
+Equation~\eqref{eq:regenmiss} is \emph{not} monotone in $K$. A strict majority over an even panel demands a larger agreeing fraction than over the odd panel above it (2 of 2 versus 2 of 3), so the channel misses less often at even $K$. The same rule governs how often a clause of intended behaviour comes back \textsf{not-repro}. That rate is the only one our corpus samples, and Section~\ref{sec:dongnhay} tests its ordering in $K$. The regeneration expert thus grounds the prompt rung and supplies a \emph{second}, generator-independent verdict for the specification rungs.
+
+\subsection{A Structural Sub-Channel for Dormant Behaviour}
+
+A \emph{dormant} implant, whose trigger never fires in normal use, produces no behavioural difference. We therefore also read the $K$ regenerations \emph{structurally}, as a reference distribution of intent-consistent code. Any salient construct that appears in $\repo$ but in \emph{none} of the regenerations is flagged, for example:
+\begin{itemize}
+  \item a constant that the code compares against;
+  \item a notable function call;
+  \item a string assembled at runtime.
+\end{itemize}
+This is behaviour no independent model reproduced, and so it is anomalous even if it is never executed. The competence domain of this sub-channel is a signature set, which Definition~\ref{def:expert} already prices:
+
+\begin{hequa}[Closed-world domains]
+\label{cor:closedworld}
+An expert whose competence domain is a fixed finite signature set $S$ has recall $0$ on every violation family disjoint from $S$, however low its $\aerr{}$ on $S$. In a panel with open-domain experts, recall on a family disjoint from $S$ is that of those open-domain experts alone.
+\end{hequa}
+
+The panel is therefore assembled so that an open-domain expert covers what a signature-scoped one cannot. Section~\ref{sec:rq3} measures the half of the corollary that bears on the deployed panel: the structural channel's recall \emph{inside} its signature set.
+
+\section{The Interaction Gate and Selective Auditing}
+\label{sec:cong}
+
+The native verdict $\sigma_N$ and the regeneration verdict $\sigma_R$ can agree or disagree, and the \emph{pattern} of their interaction is itself diagnostic. Component \comp{4} reads it with an \emph{interaction gate} $\gate$, in the spirit of gating over independent signals in modality-interactive mixtures of experts~\cite{liu2025mimoe}.
+
+\begin{dinhnghia}[Interaction gate]
+\label{def:gate}
+For a clause with native verdict $\sigma_N$ and regeneration verdict $\sigma_R$, the auditor outputs
+\begin{equation}
+\label{eq:decide}
+\gate\langle\sigma_N,\sigma_R\rangle=
+\begin{cases}
+\text{trust} & \langle\holds,\textsf{repro}\rangle,\\
+\text{flag anomaly} & \langle\holds,\textsf{not-repro}\rangle,\\
+\text{report violation} & \langle\violated,\cdot\rangle,\\
+\text{rescue} & \langle\unverif,\textsf{repro}\rangle,\\
+\text{abstain} & \langle\unverif,\textsf{not-repro}\rangle,\\
+\text{trust} & \langle\holds,\bot\rangle,\\
+\text{abstain} & \langle\unverif,\bot\rangle.
+\end{cases}
+\end{equation}
+Here $\sigma_R=\bot$ when $\expert_{\REG}\notin\route(\clause)$: the clause lies outside the regeneration channel's competence domain, so the channel returns no verdict at all.
+\end{dinhnghia}
+
+The $\bot$ rows matter. Collapsing them onto $\textsf{not-repro}$ would read \emph{silence as refutation}. A clause the channel cannot witness --- for instance an architecture invariant, which has no acceptance test to replay --- would then be flagged as an anomaly on conforming code. That would be a false alarm manufactured by routing rather than by evidence, which is exactly what Definition~\ref{def:expert} forbids when it requires an expert to return $\unverif$ outside its domain.
+
+The gate unifies four decisions that prior auditors make separately, and adds a fifth:
+\begin{enumerate}
+  \item \textbf{Trust.} Grounded, corroborated clauses are trusted and form the \emph{grounded de-facto specification}
+  \begin{equation}
+  \label{eq:grounded}
+  \dspec^{\,g} = \{\,\clause\in\dspec : \gate(\clause)=\text{trust}\,\}.
+  \end{equation}
+  Trust on the specification rungs thus comes from the code, not from a written specification.
+  \item \textbf{Violation.} A clause the code fails is a violation.
+  \item \textbf{Abstain.} A clause that no native check decides is abstained on.
+  \item \textbf{Rescue.} A clause that no native check decides but whose check the independent regenerations pass is reported as intended, but never trusted, since its own check could not run on the code. On our corpora this outcome never occurs (0 of 346 clauses), because the regeneration channel replays the same acceptance test and is out of domain exactly where the native check could not run.
+  \item \textbf{Anomaly (\comp{5}).} This is the decision forward checkers cannot make: behaviour that the code grounds but no regeneration reproduces, such as a backdoor, a hallucinated capability, or scope creep. It is flagged even when an authored specification \emph{licenses} it.
+\end{enumerate}
+
+The gate is \toolname's answer to Problem~\ref{prob:audit}:
+\begin{itemize}
+  \item The trusted clauses form the set whose wrong-grounding rate $\risk$ the problem minimises.
+  \item The abstentions fix the coverage $\cov$; raising $\thr$ trades $\risk$ against $\cov$.
+  \item Proposition~\ref{thm:panel}(a) bounds what the native channel trusts, and Proposition~\ref{thm:budget} bounds what it flags.
+  \item Everything neither channel grounds is declared unverified rather than guessed.
+\end{itemize}
+
+\section{Prompt and Specification Overlay}
+\label{sec:lopphu}
+
+\toolname is \emph{spec-optional}. Component \comp{6} runs only when the generation prompt $\prompt$ or a written specification $\aspec$ is supplied, and the grounding in \comp{2} and \comp{3} never depends on either.
+\begin{itemize}
+  \item \textbf{Given the prompt}, the system emits the generator-fidelity diff $D(\prompt,\dprompt)$: did the generator do more, or less, than it was told?
+  \item \textbf{Given $\aspec$}, the system diffs $\aspec$ against $\dspec^{\,g}$ and arbitrates each mechanizable authored clause that the code fails, with the regenerations as a third witness:
+  \begin{itemize}
+    \item if the regenerations fail the clause too ($\sigma_R=\textsf{not-repro}$), $\aspec$ is \emph{spec-stale};
+    \item if they pass it ($\sigma_R=\textsf{repro}$), the code is \emph{code-stale}, including a required behaviour it never implemented;
+    \item commit history breaks ties;
+    \item a divergence that neither side grounds is \emph{residual}.
+  \end{itemize}
+\end{itemize}
+
+\section{Overall Algorithm and Complexity}
+\label{sec:thuattoan}
+
+Algorithm~\ref{alg:specmirror} assembles the components:
+\begin{itemize}
+  \item line 1: \comp{1} reconstructs;
+  \item line 3: \comp{3} regenerates once with $K$ independent models;
+  \item lines 5--6: for each clause, \comp{2} records the reliability-weighted native verdict;
+  \item line 7: the regeneration expert gives $\sigma_R$;
+  \item lines 8--14: the gate \comp{4} decides;
+  \item lines 16--19: \comp{6} adds the optional diffs.
+\end{itemize}
+The core contribution is concentrated in lines 5--8: Proposition~\ref{thm:panel} bounds what the native channel trusts, and Proposition~\ref{thm:budget} sets how much false alarm reconstruction and every flagging channel may spend together.
+
+\begin{algorithm}[H]
+\caption{Selective grounded auditing with \toolname}
+\label{alg:specmirror}
+\small
+\begin{algorithmic}[1]
+\Require repository $\repo$; optional prompt $\prompt$, specification $\aspec$; threshold $\thr$; number of regenerations $K$
+\Ensure grounded de-facto specification, violations, anomalies, rescued clauses, (overlay)
+\State $(\dprompt,\dspec) \gets \lift(\repo)$ \Comment{\comp{1}: reconstruct}
+\State $\dspec^{\,g}\gets\varnothing;\ V\gets\varnothing;\ A\gets\varnothing;\ U\gets\varnothing$
+\State $\{\repo_1,\dots,\repo_K\}\gets \regen(\dprompt)$ \Comment{\comp{3}: regenerate (once)}
+\For{each clause $\clause\in\dspec$ at altitude $a$}
+   \State $\route(\clause)\gets\{\expert\in\panel:\clause\in\dom_{\expert}\}$ \Comment{\comp{2}: route}
+   \State $\sigma_N \gets$ reliability-weighted native verdict over $\route(\clause)\cap\panel_N$ \Comment{Eq.~\eqref{eq:sigman}}
+   \State $\sigma_R \gets$ strict majority over the $\repo_i$ on which $\chk$ runs; $\bot$ if none
+   \State $g \gets \gate(\sigma_N,\sigma_R)$ \Comment{\comp{4}: Eq.~\eqref{eq:decide}}
+   \If{$g$ is \textbf{trust}} $\dspec^{\,g}\gets\dspec^{\,g}\cup\{\clause\}$
+   \ElsIf{$g$ is \textbf{rescue}} $U\gets U\cup\{\clause\}$ \Comment{intended, unverified}
+   \ElsIf{$g$ is \textbf{anomaly}} $A\gets A\cup\{\clause\}$ \Comment{\comp{5}}
+   \ElsIf{$g$ is \textbf{violation}} $V\gets V\cup\{\clause\}$
+   \Else\ \textbf{abstain}
+   \EndIf
+\EndFor
+\If{$\prompt$ provided} emit $D(\prompt,\dprompt)$ \Comment{\comp{6}: fidelity}
+\EndIf
+\If{$\aspec$ provided} emit $D(\aspec,\dspec^{\,g})$ with staleness labels \Comment{\comp{6}}
+\EndIf
+\State \Return $\dspec^{\,g}, V, A, U$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Complexity.} The cost of each step is as follows:
+\begin{itemize}
+  \item \emph{Reconstruction}: one pass with a graph slice, $\bO(|\repo|)$.
+  \item \emph{Native experts} (the dominant per-clause cost): one acceptance-test execution, a near-linear graph traversal, or a decomposition. With overlapping routing a clause could invoke two or three of them; on our corpora each clause is routed to exactly one.
+  \item \emph{Regeneration expert}: $K$ generations plus $\bO(K\,|\dspec|)$ replays of the clauses' checks. We fix $K{=}3$ small open-weight models, which a single commodity GPU can serve.
+  \item \emph{Interaction gate}: $\bO(1)$ per clause.
+  \item \emph{Optional overlay}: $\bO(|\prompt|+|\aspec|+|\dspec|)$.
+\end{itemize}
+An ungrounded judge spends one model call per clause, whereas the native checks spend none.
+
+\section{Implementation}
+\label{sec:caidat}
+
+\toolname is implemented in Python 3.12, with dependencies managed by \texttt{uv}. The source code is in the \texttt{specmirror/} directory of the accompanying source package; Table~\ref{tab:modules} describes the main modules and the components they implement.
+
+\input{chuong/bang_modules}
+}
+
+Every verdict is written to a JSONL file following schema~\eqref{eq:schema}. All LLM calls are cached by content, so re-runs are deterministic. The unit-test suite in \texttt{tests/} checks the main contracts --- the router, the interaction gate, the call-graph builder, the fault injectors, and the metrics --- and runs without calling any real model.

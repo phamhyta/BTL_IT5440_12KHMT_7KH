@@ -1,0 +1,28 @@
+{\setstretch{1.15}
+\ifguide\begin{table}[H]\else\begin{table}[htbp]\fi
+\centering
+\caption{Main modules of the \toolname source code}
+\label{tab:modules}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}X c@{}}
+\toprule
+\normalfont Module & Purpose & Component \\
+\midrule
+types.py & Clause schema, verdicts, run configuration & -- \\
+reconstruction/ & Reconstruct the implied prompt and clauses from code & \comp{1} \\
+cpg/ & Build the containment--import--call graph (AST + networkx), invariant DSL & \comp{2} \\
+experts/ & Execution, architecture, decomposition, regeneration, structural experts & \comp{2}, \comp{3} \\
+sandbox/ & Isolated, hardened execution of acceptance tests & \comp{2} \\
+router.py & Overlapping weighted routing\ifguide\else, Equations~\eqref{eq:route}--\eqref{eq:sigman}\fi & \comp{2} \\
+gate.py & Interaction gate\ifguide\else, Equation~\eqref{eq:decide}\fi & \comp{4}, \comp{5} \\
+pipeline.py & End-to-end pipeline\ifguide\else\ (Algorithm~\ref{alg:specmirror})\fi & \comp{1}--\comp{6} \\
+llm/ & Backbone and regenerator calls via \texttt{litellm}, with caching & \comp{1}, \comp{3} \\
+corpus/ & HumanEval+/MBPP+ loaders, fault and backdoor injectors & -- \\
+baselines/ & Baselines B1--B4 and backdoor defences & -- \\
+calibration/ & Measure $\aerr{\expert}$, $\rerr{\expert}$ against labelled oracles & -- \\
+metrics/ & TF, VC, P, R, F1, AURC, function-level false alarm\ifguide\ (defined in the full report, Section 5.1.3)\else\ (see Section~\ref{sec:metrics})\fi & -- \\
+harness/ & Experiment scripts for RQ1--RQ4 and table generation & -- \\
+jsonl.py & Re-runnable verdict log & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
