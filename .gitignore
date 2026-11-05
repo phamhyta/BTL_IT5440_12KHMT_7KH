@@ -55,6 +55,5 @@ code/data/.cache/
 paper/tex/*.pdf
 bao-cao/*.pdf
 
-# Tài liệu tham khảo không phân phối lại (tải từ arXiv / tài liệu môn học)
-references/papers/*.pdf
+# Tài liệu môn học không phân phối lại
 references/*.pdf
