@@ -1,0 +1,37 @@
+[project]
+name = "specmirror"
+version = "0.1.0"
+description = "SpecMirror — specification-free auditing of LLM-generated code (IT5440 course essay, RQ1–RQ4)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+]
+
+# Heavy deps are optional so the core (contracts + router + gate + tests) installs and
+# runs with no LLM, no GPU, no benchmark downloads.
+[project.optional-dependencies]
+llm = ["litellm>=1.40", "tenacity"]  # backbone + regeneration (tenacity: litellm num_retries)
+cpg = ["networkx>=3.2"]          # code-property-graph + invariant DSL (ast + networkx)
+corpus = ["evalplus>=0.3.1", "datasets>=2.18"]  # HumanEval+/MBPP+ loaders
+harden = ["mutmut>=2.4", "hypothesis>=6.100"]   # property-based testing (E_pbt) + mutation
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["specmirror"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# import the package directly from source (rootdir) so tests never depend on the
+# editable-install finder being effective under the pytest console script.
+pythonpath = ["."]
+markers = [
+    "corpus: needs the `corpus` extra and a downloaded EvalPlus dataset",
+]

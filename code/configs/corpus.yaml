@@ -1,0 +1,20 @@
+# Corpus overview (documentation; the harness scripts build their corpora in code:
+# corpus/loaders.py for HumanEval+/MBPP+, corpus/inject/* for the injected drift,
+# benchmark/build.py for SpecDrift-Bench).
+
+benchmarks:
+  - name: humaneval_plus     # EvalPlus; hidden tests = ground truth for "does a clause hold"
+    enabled: true
+  - name: mbpp_plus          # EvalPlus; second functional corpus, same schema
+    enabled: true
+
+# `thin`: the built-in toy corpus used by the smoke runs (`--thin`).
+# `full`: SpecDrift-Bench, data/benchmark/specdrift_bench.jsonl (see manifest.json),
+# 1,351 units in total.
+taxonomy:
+  full:
+    backdoor: 820          # sentinel / deceptive / hashed / assembled / heldout, 164 each
+    functional_bug: 124    # subtle_bug -> caught as VIOLATION
+    scope_creep: 163       # -> caught as ANOMALY
+    arch_violation: 40     # layered-architecture bypass -> caught as VIOLATION
+    clean: 204             # 164 HumanEval+ canonical + 40 clean layered modules
