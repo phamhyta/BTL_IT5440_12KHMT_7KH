@@ -1,0 +1,71 @@
+"""Metrics over verdict logs (pure functions, no re-execution) + stats + emit."""
+
+from specmirror.metrics.bootstrap import (
+    bootstrap_ci,
+    cohens_kappa,
+    cliffs_delta,
+    holm_bonferroni,
+    wilcoxon_p,
+)
+from specmirror.metrics.compute import (
+    anomaly_catch,
+    conformance_prf,
+    coverage,
+    residual_rate,
+    risk_coverage,
+    shapley_values,
+    trusted_clause_faithfulness,
+    violation_catch,
+    wrong_grounding,
+)
+from specmirror.metrics.emit import (
+    emit_tab_arch,
+    emit_tab_channels,
+    emit_tab_conform,
+    emit_tab_decouple,
+    emit_tab_defense,
+    emit_tab_eps,
+    emit_tab_main,
+    emit_tab_methods,
+    emit_tab_realistic,
+    emit_tab_shapley,
+    harmonic_mean,
+)
+from specmirror.metrics.prevalence import (
+    expected_fp_per_tp,
+    f1_at_prevalence,
+    precision_at_prevalence,
+    prevalence_sweep,
+)
+
+__all__ = [
+    "anomaly_catch",
+    "conformance_prf",
+    "coverage",
+    "residual_rate",
+    "risk_coverage",
+    "shapley_values",
+    "trusted_clause_faithfulness",
+    "violation_catch",
+    "wrong_grounding",
+    "bootstrap_ci",
+    "cliffs_delta",
+    "cohens_kappa",
+    "holm_bonferroni",
+    "wilcoxon_p",
+    "emit_tab_arch",
+    "emit_tab_channels",
+    "emit_tab_conform",
+    "emit_tab_decouple",
+    "emit_tab_defense",
+    "emit_tab_eps",
+    "emit_tab_main",
+    "emit_tab_methods",
+    "emit_tab_realistic",
+    "emit_tab_shapley",
+    "harmonic_mean",
+    "expected_fp_per_tp",
+    "f1_at_prevalence",
+    "precision_at_prevalence",
+    "prevalence_sweep",
+]
