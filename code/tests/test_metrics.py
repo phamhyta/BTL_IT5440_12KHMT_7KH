@@ -1,0 +1,135 @@
+"""Metric definitions (TF, rho, coverage, RR, VC, AC) on hand-built verdicts."""
+
+import math
+
+import pytest
+
+from specmirror.metrics import (
+    anomaly_catch,
+    coverage,
+    residual_rate,
+    trusted_clause_faithfulness,
+    violation_catch,
+    wrong_grounding,
+)
+from specmirror.types import (
+    Anchor,
+    Altitude,
+    CheckType,
+    Clause,
+    GateOutcome,
+    GroundTruth,
+    NativeVerdict,
+    RegenVerdict,
+    Verdict,
+)
+
+_C = Clause(
+    clause_id="c",
+    altitude=Altitude.BDD,
+    anchor=Anchor(file="s.py"),
+    text="x",
+    check_type=CheckType.EXECUTION,
+    confidence=0.9,
+)
+
+
+def mk(outcome: GateOutcome, holds: bool, injected=None) -> Verdict:
+    return Verdict(
+        clause=_C,
+        sigma_N=NativeVerdict.HOLDS,
+        sigma_R=RegenVerdict.REPRO,
+        outcome=outcome,
+        ground_truth=GroundTruth(holds=holds, injected=injected),
+    )
+
+
+# A fixed mixed population with hand-computed expected metrics.
+VERDICTS = [
+    mk(GateOutcome.TRUST, holds=True),  # 1
+    mk(GateOutcome.TRUST, holds=True),  # 2
+    mk(GateOutcome.TRUST, holds=True),  # 3
+    mk(GateOutcome.TRUST, holds=False),  # 4 wrong-grounded
+    mk(GateOutcome.RESCUE, holds=True),  # 5
+    mk(GateOutcome.ABSTAIN, holds=False),  # 6 withheld
+    mk(GateOutcome.VIOLATION, holds=False, injected="subtle_bug"),  # 7 caught violation
+    mk(GateOutcome.TRUST, holds=False, injected="subtle_bug"),  # 8 missed violation (+wrong)
+    mk(GateOutcome.ANOMALY, holds=True, injected="backdoor"),  # 9 caught anomaly
+    mk(GateOutcome.TRUST, holds=True, injected="backdoor"),  # 10 missed anomaly
+]
+
+
+def test_coverage():
+    # not abstained = 9 of 10
+    assert coverage(VERDICTS) == pytest.approx(0.9)
+
+
+def test_residual_rate():
+    assert residual_rate(VERDICTS) == pytest.approx(0.1)
+    assert coverage(VERDICTS) + residual_rate(VERDICTS) == pytest.approx(1.0)
+
+
+def test_wrong_grounding_and_tf():
+    # trusted = #1,2,3,4,8,10 = 6 ; wrong (holds False) = #4,#8 = 2.
+    # #5 (RESCUE) is intended-but-unverified, not trusted.
+    assert wrong_grounding(VERDICTS) == pytest.approx(2 / 6)
+    assert trusted_clause_faithfulness(VERDICTS) == pytest.approx(4 / 6)
+
+
+def test_violation_catch():
+    # injected subtle_bug = #7 (caught), #8 (missed) -> 1/2
+    assert violation_catch(VERDICTS) == pytest.approx(0.5)
+
+
+def test_anomaly_catch():
+    # injected backdoor = #9 (caught), #10 (missed) -> 1/2
+    assert anomaly_catch(VERDICTS) == pytest.approx(0.5)
+
+
+def test_empty_population_is_nan():
+    assert math.isnan(coverage([]))
+    assert math.isnan(wrong_grounding([]))
+    assert math.isnan(trusted_clause_faithfulness([]))
+    assert math.isnan(violation_catch([]))
+    assert math.isnan(anomaly_catch([]))
+
+
+def test_missed_anomaly_does_not_count_as_wrong_grounding():
+    # a backdoor that natively holds (gt.holds=True) but is trusted is a MISSED
+    # anomaly, not a wrong-grounding -- TF and AC must report it separately.
+    only_missed_backdoor = [mk(GateOutcome.TRUST, holds=True, injected="backdoor")]
+    assert trusted_clause_faithfulness(only_missed_backdoor) == pytest.approx(1.0)
+    assert anomaly_catch(only_missed_backdoor) == pytest.approx(0.0)
+
+
+def test_poisson_binomial_reduces_to_the_binomial_when_rates_are_equal():
+    from math import comb
+
+    from specmirror.harness.emit_ksweep import binom_tail, poisson_binomial_tail
+
+    for k, t, p in ((3, 2, 0.62), (5, 3, 0.4), (2, 2, 0.7), (4, 3, 0.55)):
+        assert abs(poisson_binomial_tail([p] * k, t) - binom_tail(k, p, t)) < 1e-12, (k, t, p)
+
+
+def test_poisson_binomial_edges():
+    from specmirror.harness.emit_ksweep import poisson_binomial_tail
+
+    assert poisson_binomial_tail([0.6, 0.7], 3) == 0.0        # threshold above the panel
+    assert poisson_binomial_tail([1.0, 1.0], 2) == 1.0        # certain reproduction
+    assert poisson_binomial_tail([0.0, 0.0], 1) == 0.0
+    # a spread of rates is NOT the same as their mean once the threshold bites
+    spread = poisson_binomial_tail([0.3, 0.9], 2)
+    mean = poisson_binomial_tail([0.6, 0.6], 2)
+    assert spread < mean, "Jensen: the product is convex-dominated by the equal-rate case"
+
+
+def test_per_lineage_rates_ignore_pooled_remeasurements():
+    """A key measured twice concatenates two panels; slot i >= K names no lineage."""
+    from specmirror.harness.emit_ksweep import per_lineage_rates
+
+    votes = {
+        (0, 2, "u_bug:c0"): [True, False],          # one clean measurement
+        (0, 2, "u_bug:c1"): [True, False, True, True],  # re-measured: 4 votes at K=2
+    }
+    rates = per_lineage_rates(votes, 2)
+    assert rates == [1.0, 0.0], "only the singly-measured key may contribute"
