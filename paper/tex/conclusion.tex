@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Auditing generated code has been treated as a resemblance problem: one language model asks whether
+another's output looks like the intended code. \toolname{} treats it as a grounding problem. It
+separates what a checker certifies from what it flags, and composes procedures that are exact on one
+verdict, by union over refutations and quorum over acceptances, on top of specification
+lifting~\cite{tian2025specine}, without assuming the written specification that specification--code
+checks such as fidelity probes~\cite{erata2026fidelity} require. Two findings reach beyond the headline comparison. Much of an LLM judge's apparent clause-level advantage comes from giving
+every clause its function's label. And under the deceptive-comment attack we measured, what
+weakens one channel strengthens the other.
+
+Several future directions follow. A novelty model learned over the regenerations would give the structural detector an open competence domain. Measuring how a shared teacher erodes the independence of
+regenerators would test the channel's premise. Exporting grounded clauses as ACSL or JML contracts would let a deductive verifier discharge them~\cite{wang2026nl2verifiedc}, with regeneration guarding against the implementation-misled specifications that verification alone accepts~\cite{wang2026faithfulspecs}. Structural checks for dynamically dispatched code, evaluated on multi-file real-fault corpora, would widen the programs the panel decides.
