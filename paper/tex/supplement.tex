@@ -1,0 +1,38 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\let\today\relax
+\journal{IT5440 Course Essay}
+
+\usepackage{xr-hyper}%
+\input{preamble}
+\externaldocument{main_specmirror}[main_specmirror.pdf]
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+\input{docsetup}
+
+\begin{frontmatter}
+
+\title{Supplementary Material for ``Specification-Free, Explainable Auditing of LLM-Generated
+Code: A Mixture of Sound Experts over Reconstructed Intent''}
+
+\input{authors}
+
+\end{frontmatter}
+
+\noindent This supplement accompanies the main paper and assumes its notation. Section, proposition,
+definition, equation, table, figure and algorithm numbers without the prefix~S refer to the main
+paper; those with it refer to this document.
+
+\input{supp_proofs}
+\input{discussion}
+\input{supp_results}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{ref}
+
+\end{document}
