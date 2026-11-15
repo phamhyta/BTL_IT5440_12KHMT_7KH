@@ -1,0 +1,38 @@
+\section{Threats to Validity}
+\label{sec:threats}
+\sstitle{Construct validity} Injected anomalies are a proxy for field backdoors; we did not measure
+organically generated defects, and leave real-fault corpora such as Defects4J~\cite{just2014defects4j}
+and organically insecure generated code~\cite{pearce2022copilot} to future work. Clause labels are
+induced from function-level outcomes, which we mitigate by relabelling against executable witnesses
+(\autoref{tab:clausegt}). We did not compare against fidelity probes~\cite{erata2026fidelity} run with
+the HumanEval+ docstring as the specification; that comparison would leave the specification-free
+setting of RQ1, but would test whether specification-side probing already detects the faults
+\toolname{} detects.
+
+\sstitle{Internal validity} The per-expert error rates used as routing weights are measured only
+within this corpus, and the graph invariant's acceptance error is measured on a corpus where the call
+graph is complete by construction. The graph is a restricted CPG with containment, import and call
+edges only (no control or data dependence); on three real repositories ($317$ files, $5{,}340$ call
+sites) its call edges have recall $0.993$ and precision $0.764$ under static binding ($0.981$ if dynamic
+dispatch is credited). Its checks are static, so dynamic dispatch,
+reflection and runtime code generation can create edges the invariant never sees. Reconstruction is a
+single point of failure: if the backbone misreads the intent of entangled code, the downstream experts
+silently ground the wrong clause. One measured instance is the trigger leak: on HumanEval+, all $45$
+sentinels the structural channel misses have their trigger reproduced by all three regenerations,
+because reconstruction absorbed the magic-value branch into the implied prompt. Three mechanisms of
+the method are not exercised by the evaluation: the quorum \thr{} (one native expert per clause), the
+rescue outcome (never produced) and the decomposition expert (never decisive). Their guarantees are
+proved but not measured.
+
+\sstitle{External validity} The functional result replicates across two Python benchmarks of
+single-function units (HumanEval+ and MBPP+) and two reconstruction backbones from distinct families,
+and the graph-invariant result holds on the import graphs of three real repositories; coverage of real
+multi-file architectures nevertheless remains limited, and both benchmarks are weak proxies for
+production code. The regenerators come from a small set of model families that share pretraining
+data, so they are only approximately independent, and \eqref{eq:regenmiss}, stated for independent
+draws, is optimistic to the extent that this fails. Execution time on real integration suites with
+databases and network mocks can be far higher than on the self-contained functions we measure.
+
+\sstitle{Conclusion validity} Low-prevalence precision is projected from a balanced split rather than
+measured at $1\%$ prevalence. The corroboration point's clean false alarm is a zero count ($0/122$),
+whose $95\%$ upper bound is about $0.03$.
