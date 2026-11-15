@@ -1,0 +1,21 @@
+\begin{table}[tp]
+\centering
+\caption{\textbf{Positioning against the closest systems.} The first four columns are the capabilities \limit{1}--\limit{4} require; the fifth is explanation. P1--P3 are the three papers this work starts from; -- marks a column that does not apply to an empirical study.}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & Grounds & No prompt & Generator & Backdoor & \\
+Method & match & or spec & indep. & catch & Explains \\
+\midrule
+P1 incident study~\cite{hasan2026whatbreaks} & -- & -- & -- & \OCIR & -- \\
+P2 VeriGen-C~\cite{wang2026nl2verifiedc} & \CIRC & \OCIR & \OCIR & \OCIR & \HCIR \\
+P3 bimodal spec.~\cite{wang2026faithfulspecs} & \HCIR & \OCIR & \OCIR & \OCIR & \HCIR \\
+Req-conformance~\cite{jin2025verify} & \OCIR & \OCIR & \OCIR & \OCIR & \OCIR \\
+Specine-lift~\cite{tian2025specine} & \OCIR & \HCIR & \OCIR & \OCIR & \HCIR \\
+CodeT agreement~\cite{chen2023codet} & \HCIR & \CIRC & \HCIR & \OCIR & \OCIR \\
+\textbf{\toolname{}}                        & \CIRC & \CIRC & \CIRC & \CIRC & \CIRC \\
+\bottomrule
+\end{tabular*}
+\end{table}
