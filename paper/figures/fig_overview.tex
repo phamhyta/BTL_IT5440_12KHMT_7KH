@@ -1,0 +1,14 @@
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig_overview.pdf}
+\caption{\textbf{\toolname{}: from code to a re-runnable audit.}
+\comp{1} reconstructs an implied prompt and product, architecture, and behavioural clauses from the
+code. Two channels check them in parallel: \comp{2} routes each clause to the native checks that
+apply, pooling refutations and requiring a weighted quorum to accept, and \comp{3} regenerates the
+code with independent models and replays each clause's check, staying silent where no check
+can run. The interaction gate \comp{4} turns the two verdicts into trust, violation, anomaly
+(\comp{5}), rescue (intended but unverified, never trusted), or abstention, each written to the audit
+record with its code anchor, check, and evidence. The dashed \comp{6} overlay diffs a supplied prompt
+or specification.}
+\label{fig:overview}
+\end{figure*}
