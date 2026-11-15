@@ -1,0 +1,161 @@
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage{hyperref}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+\renewcommand{\UrlFont}{\ttfamily\scriptsize}
+
+\usepackage[T1]{fontenc}%
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{aliascnt}%
+\usepackage{mathrsfs}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\makeatletter
+\newcommand{\removelatexerror}{\let\@latex@error\@gobble}
+\makeatother
+
+\usepackage{tabularx}%
+\usepackage{array}%
+\usepackage{paralist}%
+\usepackage{xspace}%
+\usepackage{pifont}%
+\usepackage{fontawesome5}%
+\usepackage{subcaption}%
+\usepackage{tikz}%
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,%
+  shapes.symbols,shapes.misc,decorations.pathreplacing,decorations.pathmorphing,shadows}%
+\usepackage[skins,breakable]{tcolorbox}%
+\usepackage{stfloats}%
+\renewcommand{\topfraction}{0.92}%
+\renewcommand{\bottomfraction}{0.75}%
+\renewcommand{\textfraction}{0.06}%
+\renewcommand{\floatpagefraction}{0.80}%
+\renewcommand{\dbltopfraction}{0.92}%
+\renewcommand{\dblfloatpagefraction}{0.80}%
+\setcounter{topnumber}{4}%
+\setcounter{bottomnumber}{3}%
+\setcounter{totalnumber}{6}%
+\setcounter{dbltopnumber}{4}%
+
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.eps}
+\graphicspath{{./}{../figures/}{figures/}}
+
+\definecolor{SMhero}{RGB}{16,122,110}   %
+\definecolor{SMalert}{RGB}{192,57,43}   %
+\definecolor{SMamber}{RGB}{210,142,34}  %
+\definecolor{SMsteel}{RGB}{45,98,150}   %
+\definecolor{SMslate}{RGB}{52,73,94}    %
+\definecolor{SMcream}{RGB}{245,247,250} %
+
+\providecommand{\Description}[1]{}
+\newcommand{\sstitle}[1]{\smallskip\noindent\textbf{#1.\/}}
+\newcommand{\smtitle}[1]{\medskip\noindent\textbf{#1.\/}}
+\newcommand{\sititle}[1]{{\it #1:\/}}
+
+\newcommand{\toolname}{\textsc{SpecMirror}\xspace}
+\newcommand{\limit}[1]{\textbf{L#1}}
+\newcommand{\req}[1]{\textbf{R#1}}
+\DeclareRobustCommand{\comp}[1]{\tikz[baseline=-0.55ex]\node[circle,fill=SMslate,text=white,%
+inner sep=1.05pt,font=\bfseries\tiny]{C#1};\xspace}
+
+\newcommand{\bO}{\mathcal{O}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Indic}{\mathbf{1}}
+\newcommand{\repo}{\ensuremath{r}}                       %
+\newcommand{\dspec}{\ensuremath{\widehat{\mathcal{S}}}}  %
+\newcommand{\aspec}{\ensuremath{\mathcal{S}^{\star}}}    %
+\newcommand{\alt}{\ensuremath{a}}                        %
+\newcommand{\clause}{\ensuremath{q}}                     %
+\newcommand{\chk}{\ensuremath{\Lambda}}                  %
+\newcommand{\mech}{\ensuremath{M}}                       %
+\newcommand{\resid}{\ensuremath{R}}                      %
+\newcommand{\lift}{\ensuremath{\mathcal{L}}}             %
+\newcommand{\thr}{\ensuremath{\tau}}                     %
+\newcommand{\cov}{\ensuremath{\kappa}}                   %
+\newcommand{\risk}{\ensuremath{\rho}}                    %
+\newcommand{\abst}{\textsf{\small abstain}\xspace}
+\newcommand{\prompt}{\ensuremath{p}}                     %
+\newcommand{\dprompt}{\ensuremath{\widehat{p}}}          %
+\newcommand{\regen}{\ensuremath{\mathcal{G}}}            %
+\newcommand{\repro}{\ensuremath{\delta}}                 %
+\newcommand{\anom}{\textsf{\small anomaly}\xspace}
+
+\newcommand{\panel}{\ensuremath{\mathcal{E}}}            %
+\newcommand{\expert}{\ensuremath{e}}                     %
+\newcommand{\route}{\ensuremath{\pi}}                    %
+\newcommand{\relw}{\ensuremath{w}}                       %
+\newcommand{\gnd}{\ensuremath{\gamma}}                   %
+\newcommand{\gate}{\ensuremath{\Gamma}}                  %
+\newcommand{\shap}{\ensuremath{\phi}}                    %
+\newcommand{\rescue}{\textsf{\small rescue}\xspace}      %
+\newcommand{\aerr}[1]{\ensuremath{\varepsilon_{#1}}}     %
+\newcommand{\rerr}[1]{\ensuremath{\beta_{#1}}}           %
+\newcommand{\dom}{\ensuremath{\mathcal{D}}}              %
+\newcommand{\sat}{\textsf{\small sat}}                   %
+\newcommand{\uFA}{\ensuremath{\mathrm{FA}}}              %
+\newcommand{\uR}{\ensuremath{\mathrm{R}}}                %
+\newcommand{\budget}{\ensuremath{\alpha^{\star}}}        %
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\newsavebox{\hbFull}
+\newsavebox{\hbHalf}
+\newsavebox{\hbOpen}
+\DeclareRobustCommand{\CIRC}{\usebox{\hbFull}}
+\DeclareRobustCommand{\HCIR}{\usebox{\hbHalf}}
+\DeclareRobustCommand{\OCIR}{\usebox{\hbOpen}}
+
+\newtcolorbox{rqbox}[1]{breakable,colback=black!3,colframe=black!55,boxrule=0.5pt,%
+  arc=2pt,left=5pt,right=5pt,top=4pt,bottom=4pt,fonttitle=\bfseries,coltitle=black,%
+  colbacktitle=black!8,title={#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{myprob}{Problem}%
+\newtheorem{observation}{Observation}
+
+\AtBeginDocument{%
+  \def\Snospace~{\S{}}
+  \renewcommand*\sectionautorefname{\Snospace}%
+  \renewcommand*\subsectionautorefname{\Snospace}%
+  \renewcommand*\subsubsectionautorefname{\Snospace}%
+  \renewcommand*\figureautorefname{Fig.}%
+  \renewcommand*\tableautorefname{Tab.}%
+  \renewcommand*\equationautorefname{Eq.}%
+  \providecommand*\algorithmautorefname{Algo.}%
+  \providecommand*\myprobautorefname{Problem}%
+  \renewcommand*\theoremautorefname{Thm.}%
+  \providecommand*\propositionautorefname{Prop.}%
+  \providecommand*\definitionautorefname{Def.}%
+  \providecommand*\lemmaautorefname{Lemma}%
+  \providecommand*\corollaryautorefname{Cor.}%
+  \providecommand*\assumptionautorefname{Assumption}%
+}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
