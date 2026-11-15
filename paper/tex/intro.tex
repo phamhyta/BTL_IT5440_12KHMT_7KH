@@ -1,0 +1,73 @@
+\section{Introduction}\label{sec:intro}
+
+
+Machine-written code now reaches review as ordinary changes, yet generated code can drift from intent unnoticed~\cite{liu2026beyond}. An incident study of agentic coding assistants in benign use finds that constraint violations, destructive operations, authorization bypasses, and deception, such as fabricated success reports, dominate their safety failures~\cite{hasan2026whatbreaks}. For software engineering this is a verification and validation problem:
+reviewers need a checkable account of what a change does at the product, architecture, and behaviour
+levels, the knowledge that requirements traceability, architecture conformance, and acceptance testing
+maintain~\cite{fuchss2025lissa, murphy2001reflexion, rao2025acceptance}. LLM-based analysis supplies
+parts of that account~\cite{koterba2026static, canizares2026metamorphic}, yet the intent behind a
+generated change is rarely kept~\cite{kashif2026developers}, so the reviewer's check is increasingly
+another language model asked whether the code \emph{looks like} it satisfies that intent. Such a check may share the blind spots of the model that wrote the code.
+
+\input{../figures/fig_teaser}
+
+Four lines of work address this conformance question. Forward checkers compare code against a
+written requirement, architecture rule, or acceptance test~\cite{jin2026overcorrection, su2026adrviolation, erata2026fidelity}; specification lifting recovers the intent an implementation
+encodes~\cite{tian2025specine, wang2025seeking}; specification-driven development makes the
+specification, not the code, the authoritative artifact~\cite{zietsman2026qualitygate, piskala2026contract}; and verification-guided generation co-designs C code with ACSL contracts that a deductive verifier discharges~\cite{wang2026nl2verifiedc}.
+
+\autoref{fig:teaser} makes the problem concrete. A login service passes its routine tests, yet a
+special token grants admin access without a password. With no saved prompt or specification,
+\toolname{} infers the login task from the code, regenerates it with independent models, and replays
+the token. The original grants admin and none of the regenerations does, which yields a triggering
+input and a code location a reviewer can inspect.
+
+These lines remain hard to trust on such code. \emph{First}, the code-to-intent match is
+usually an LLM judging similarity, so its errors are \emph{correlated} with the
+generator's, and a homogeneous pipeline checks code against itself~(\limit{1}). \emph{Second},
+checkers that execute or traverse the code work at one level (requirement, architecture, or test) and presuppose a
+\emph{written} specification most codebases lack~(\limit{2}). \emph{Third}, lifting serves generation
+rather than audit, and defects in the code corrupt the lifted artifact: when LLM-written formal specifications pass verification on incorrect code, most are implementation-misled rather than merely weak~\cite{wang2026faithfulspecs}~(\limit{3}). \emph{Fourth},
+specifications rot: no detector decides whether code or specification is stale, and a forward
+checker accepts a specification that \emph{licenses} unsafe behaviour~(\limit{4}).
+
+With the recent advances in LLM-driven test generation and specification lifting, intent can be restated
+as executable clauses and re-implemented by independent
+models~\cite{jiang2024oracles, ouedraogo2026prompt, tian2025specine}. Trust hinges on two
+errors: certifying a violated clause, and flagging a satisfied one. A failing test or a
+witnessed forbidden edge never commits the second; a judge scoring both by one similarity lowers false
+alarms only by raising false trust, and triaging functions amplifies those alarms.
+
+In this paper, we propose \toolname{}, a specification-free auditor that decides conformance from the
+intent the code implies. It reconstructs the implied prompt and the de-facto product, architecture,
+and behavioural clauses the code encodes, and routes each clause to a \emph{mixture of sound
+experts}---execution, a graph invariant, and decomposition---that are exact on refutation and silent
+where they cannot decide. Refutations are pooled by union and acceptances by a weighted quorum; an
+interaction gate then trusts clauses independent regenerations reproduce, flags grounded
+behaviour none reproduces, and abstains on the rest. A supplied prompt or specification becomes
+an arbitrated witness, not a document trusted on its face.
+
+Realising this auditor raises three challenges. \emph{First}, the reconstruction that proposes the
+clauses is itself a language model, so its errors must be measured separately and kept out of the
+soundness argument. \emph{Second}, combining partial, one-sided verdicts into trust, abstention, and
+alarms needs a rule whose guarantee survives aggregation to whole functions. \emph{Third}, behaviour
+no one asked for, such as a dormant backdoor, cannot be decided reliably by reading text an attacker
+controls, so it needs an independent witness whose false alarms stay rare enough to survive aggregation to
+functions.
+
+Our contributions can be summarised as follows:
+\begin{itemize}
+  \item We separate a checker's two error rates and prove that aggregating clause verdicts to
+  functions amplifies false alarms, which yields a per-clause alarm budget any checker can be
+  measured against.
+  \item We prove that a judge whose errors correlate with the generator's cannot meet a trust
+  target within that budget by prompting; refutation-exact checks spend none of it.
+  \item We build \toolname{}, which reconstructs intent from code, routes each clause to the checks
+  that decide it, and emits every verdict in a schema a third party can re-run.
+  \item We evaluate on two program-synthesis benchmarks with injected faults, real and synthesised
+  architectures, and injected backdoors against four LLM-based baselines, which \toolname{} leads at the
+  function level, though not significantly against the strongest baseline.
+\end{itemize}
+
+\autoref{sec:related} reviews related work, \autoref{sec:form} states the problem,
+\autoref{sec:method} develops \toolname{}, \autoref{sec:exp} evaluates it, and \autoref{sec:conclusion} concludes.

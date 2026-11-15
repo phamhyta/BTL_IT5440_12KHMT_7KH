@@ -1,0 +1,59 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\let\today\relax
+\journal{IT5440 Course Essay}
+
+\input{preamble}
+
+\begin{document}
+\input{docsetup}
+
+\begin{frontmatter}
+
+\title{Specification-Free, Explainable Auditing of LLM-Generated Code:
+A Mixture of Sound Experts over Reconstructed Intent}
+
+\input{authors}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{keyword}
+LLM-generated code \sep Code review \sep Software verification
+\sep Specification inference \sep Conformance checking
+\end{keyword}
+
+\end{frontmatter}
+
+\input{intro}
+\input{related}
+\input{formulation}
+\input{method}
+\input{experiments}
+\input{threats}
+\input{conclusion}
+
+
+\section*{Member contributions}
+Xuan Huong Tran: problem formulation, propositions, research questions, integration and editing.
+Thi Hoang Lan Bui: analysis of the assigned papers, related work, formatting checks.
+Viet Dung Pham: architecture and implementation.
+Van Duc Le: RQ1 experiments.
+Thanh Dat Nguyen: RQ2 experiments, judge frontier, sensitivity analysis.
+Manh Cuong Bui: RQ3 experiments, case studies.
+Duy Cuong Le: RQ4 experiments, efficiency, discussion, slides and user guide.
+
+\section*{Use of AI assistants}
+As required by the course, the group used AI assistants (Claude) for reading the assigned papers, literature search, coding support, AI-assisted clause labelling with executable witnesses, review, and editing. Every output was checked by the group; all reported numbers come from the experiment scripts. The process is described in Appendix~C of the full report.
+
+\section*{Code and data availability}
+Source code, configuration, the benchmark, and the experiment scripts are provided in the accompanying source package. Re-running the harness, which requires model API access, regenerates the run logs and the tables, except the tables that read the witness-backed clause labels: these labels are not distributed and cannot be rebuilt from the package. Raw run logs are not distributed. Public data were used and cited in the experiment section.
+
+\section*{Acknowledgements}
+This work was carried out as the course essay for IT5440 (Principles and Techniques of Program Analysis), Hanoi University of Science and Technology, semester 2026.1.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{ref}
+
+\end{document}
