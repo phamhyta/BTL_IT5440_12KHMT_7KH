@@ -1,0 +1,21 @@
+\section{Empirical Evaluation}
+\label{sec:exp}
+
+We evaluate \toolname with four research questions:
+\begin{compactitem}
+  \item[(\textbf{RQ1})] \emph{When each reconstructed clause is decided by running a check (its acceptance test or a graph query) rather than by asking an LLM for a verdict, are non-conforming functions detected more reliably than by LLM-based checkers, without the prompt or a specification?} (\autoref{sec:exp-main})
+  \item[(\textbf{RQ2})] \emph{Does abstaining on clauses that no native check can decide lower conformance risk?} (\autoref{sec:exp-sel})
+  \item[(\textbf{RQ3})] \emph{Does regeneration catch injected backdoors that a forward checker misses?} (\autoref{sec:exp-regen})
+  \item[(\textbf{RQ4})] \emph{How much does each expert contribute?} (\autoref{sec:exp-abl})
+\end{compactitem}
+The clauses and their acceptance tests are written by the same LLM backbone the judges use; only the verdict is taken out of the model's hands. Between RQ2 and RQ3, we also locate LLM judges on the trade-off of \autoref{thm:dilemma} (\autoref{sec:exp-frontier}). We then report efficiency (\autoref{sec:exp-eff}), sensitivity to the regeneration count and the abstention threshold (\autoref{sec:exp-sensitivity}), and three case studies (\autoref{sec:exp-qual}).
+
+\input{exp_setup}
+\input{exp_conformance_detection}
+\input{exp_risk_coverage_trade_off}
+\input{exp_the_judges_frontier}
+\input{exp_regeneration_based_anomaly_detection}
+\input{exp_grounding_expert_attribution}
+\input{exp_efficiency}
+\input{exp_sensitivity_analysis}
+\input{exp_qualitative_study}

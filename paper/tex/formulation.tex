@@ -1,0 +1,62 @@
+\section{Problem Formulation}
+\label{sec:form}
+
+\subsection{Preliminaries: the intent ladder}
+\label{sec:form-prelim}
+We audit a repository \repo{} of \emph{LLM-generated} code. Its intent is expressed along an
+\emph{intent ladder}: a natural-language generation \emph{prompt} \prompt{} at the top, a
+specification of \emph{clauses} \clause{} at three \emph{altitudes}
+$\alt\in\{\textsc{prd},\textsc{adr},\textsc{bdd}\}$ in the middle---product requirements (PRD),
+architecture decisions (ADR), and behavioural scenarios (BDD)---and the code \repo{} at the
+bottom. Generation runs top-down, $\prompt{}\!\rightarrow\!\text{spec}\!\rightarrow\!\repo{}$;
+\emph{auditing inverts it}, recovering from the code the specification and prompt it implies. The
+notation is summarised in \autoref{tab:notation}.
+\input{../tables/tab_notation}
+
+Write $\sat(\clause,\repo)\in\{\top,\bot\}$ for whether the code satisfies the clause.
+An auditor never observes \sat{}; it observes verdicts from procedures that approximate it, and the
+question is which procedures to trust with which half of that approximation.
+
+\subsection{The prevailing formulation}
+\label{sec:form-prior}
+The prevailing formulation, given a written specification \aspec{}, scores each clause by an LLM
+judgement $j(\clause,\repo)\in[0,1]$ of whether the code \emph{looks like} it satisfies the clause,
+and optimises agreement with a human label~\cite{jin2026overcorrection, su2026adrviolation}. On generated code this admits four failure modes. The judgement $j$ is an LLM comparing to an LLM, so its errors can be correlated with the generator's~(\limit{1}); grounded checkers cover one altitude and require \aspec{} or the prompt, which generated code usually lacks~(\limit{2}); a lifted \dspec{} steers generation, not audit, and can inherit the code's defects~(\limit{3}); and a backdoor, or a stale \aspec{} that \emph{licenses} it, passes a forward-only checker~(\limit{4}).
+
+\subsection{Problem statement}
+\label{sec:form-problem}
+An auditor that may abstain is judged on two errors at once: the clauses it wrongly trusts, and the false alarms it raises on whole functions. The problem states its objective with both.
+
+\begin{myprob}[Selective grounded auditing]
+\label{prob:audit}
+Given LLM-generated code \repo{}, with optional prompt \prompt{} or specification \aspec{},
+reconstruct \dprompt{} and \dspec{} and label each clause \emph{trust}, \emph{report violation},
+\emph{flag anomaly}, or \emph{abstain}. Minimise the rate \risk{} of trusted clauses that fail at
+coverage \cov{}, subject to a unit false alarm of at most \budget{} over
+functions of $\bar k$ clauses, and report staleness when \prompt{} or \aspec{} is supplied.
+\end{myprob}
+
+\subsection{Requirements}
+\label{sec:form-req}
+The four failure modes of \autoref{sec:form-prior} induce four requirements, each mirroring one limitation and each stating
+what an auditor must do rather than how.
+\begin{itemize}
+  \item[(\req{1})] Decide the code-against-intent match with evidence whose errors are independent of the generator's, rather than by semantic similarity (answers \limit{1}).
+  \item[(\req{2})] Work at all three altitudes \emph{and} the prompt rung, needing neither a prompt
+  nor a written specification (answers \limit{2}).
+  \item[(\req{3})] Ground the reconstruction itself, so a defect in the code cannot quietly corrupt
+  the lifted intent the audit then checks against (answers \limit{3}).
+  \item[(\req{4})] Surface backdoors and behaviour no independent regeneration reproduces and, where
+  a prompt or specification exists, arbitrate fidelity and staleness rather than trusting the
+  artifact on its face (answers \limit{4}).
+\end{itemize}
+
+\subsection{Framework overview}
+\label{sec:form-overview}
+\toolname{} discharges these requirements with six components (\autoref{fig:overview}). \comp{1}
+reconstructs the implied prompt and de-facto clauses. \comp{2} decides each clause with the sound
+experts that apply, discharging \req{1}. \comp{3} regenerates from the reconstructed
+intent with $K$ independent models, grounding the prompt rung and checking \comp{1}'s reconstruction
+(\req{3}). \comp{4} gates the two verdicts into trust, violation, rescue, or abstain; with \comp{1} and
+\comp{3} it discharges \req{2}. \comp{5} flags grounded behaviour no regeneration reproduces, and
+\comp{6} diffs a supplied prompt or specification; the pair discharges \req{4}.
