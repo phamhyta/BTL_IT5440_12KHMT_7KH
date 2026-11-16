@@ -1,0 +1,23 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Evaluation corpora (as run).} Benchmark code with injected drift and three open-source repositories; every clause is LLM-reconstructed. The RQ1 HumanEval+ split is the first $40$ tasks. Reconstruction: DeepSeek-V3 (GPT-4o-mini for the backbone swap); regeneration: three $7$--$8$B open-weight models of distinct lineages, audited generator held out.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Corpus & Used in & Units & Injected \\
+\midrule
+HumanEval+~\cite{liu2023evalplus} (clean, bug) & RQ1 & $69$ ($346$ cl.) & --- \\
+\;+ sentinel backdoor                          & RQ3 sentinel       & $158$ & $158$ \\
+\;+ hashed trigger~\cite{yan2024codebreaker}   & RQ3 stealth        & $36$  & $36$ \\
+\;+ assembled trigger~\cite{aghakhani2024trojanpuzzle} & RQ3 stealth & $36$ & $36$ \\
+\;+ pooled, three families                     & RQ3 panel          & $484$ & $362$ \\
+MBPP+ (clean, bug)                             & RQ1 replication    & $592$ & --- \\
+\;+ stealth backdoors                          & RQ3 replication    & $199$ & $149$ \\
+Layered modules (synth.)                       & RQ1 arch.          & $2{\times}15$--$60$ & bypass \\
+Real repositories ($3$)                        & RQ1 arch.          & $76$ inst. & edge \\
+Hard-clean constructs                          & false-alarm stress & $16$  & --- \\
+\bottomrule
+\end{tabular*}
+\end{table}

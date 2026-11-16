@@ -1,0 +1,20 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Clause-level comparison under induced and real labels.} Induced labels broadcast one unit label to every clause, so a flag on a clause the bug never touches still counts as a true positive. Relabelling the 144 buggy-unit clauses against executable divergence witnesses finds 57 (40\%) hold under a \emph{narrow} rule and 32 (22\%) under a \emph{broad} one; the strongest baseline's F1 lead falls from $+0.199$ to $+0.022$ (broad) and reverses to $-0.147$ (narrow). Two independent AI-assisted narrow passes, each label citing its witness, agree on $140$ of 144 clauses (Cohen's $\kappa_{\mathrm{C}}{=}0.94$); disputes keep the induced label, which only shrinks the effect. Clean units hold by construction.}
+\label{tab:clausegt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Induced (unit label)} & \multicolumn{3}{c}{Real, narrow rule} & \multicolumn{3}{c}{Real, broad rule} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & P & R & F1 & P & R & F1 & P & R & F1 \\
+\midrule
+\textbf{SpecMirror} & 0.89 & 0.49 & 0.63 & 0.85 & 0.78 & \textbf{0.81} & 0.89 & 0.63 & 0.74 \\
+B1 (LLM judge) & 0.73 & 0.88 & 0.80 & 0.46 & 0.91 & \textbf{0.61} & 0.59 & 0.91 & 0.72 \\
+B2 (generate-then-review) & 0.73 & 0.83 & 0.78 & 0.48 & 0.91 & \textbf{0.63} & 0.60 & 0.88 & 0.71 \\
+B3 (Specine-lift) & 0.80 & 0.87 & 0.83 & 0.52 & 0.93 & \textbf{0.67} & 0.65 & 0.91 & 0.76 \\
+B4 (Req-conformance) & 0.76 & 0.83 & 0.79 & 0.49 & 0.89 & \textbf{0.63} & 0.61 & 0.86 & 0.71 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
