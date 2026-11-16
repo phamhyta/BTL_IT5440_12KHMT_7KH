@@ -1,0 +1,72 @@
+\section{Related Work}
+\label{sec:related}
+
+\sstitle{LLM-generated code}
+Large language models write code at scale, and benchmarks measure its functional
+correctness~\cite{chen2021humaneval, austin2021mbpp, liu2023evalplus, chen2023codet}. Shipped code
+tends to be plausibly wrong: deviation from the requester's intent is a primary category of code
+hallucination~\cite{liu2026beyond}, provenance is rarely recorded~\cite{kashif2026developers}, and
+code-suggestion models can be \emph{poisoned} to emit backdoors that evade static
+analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}. \toolname{}
+instead audits generated code against the intent it encodes (\autoref{sec:form}) and flags behaviour
+no independent regeneration reproduces (\autoref{sec:regen}).
+
+\sstitle{Specifications and verification for LLM-generated code}
+Three recent studies frame the audit problem this paper addresses. An incident study of agentic coding
+assistants derives a taxonomy of operational safety failures in everyday use and finds constraint
+violations, destructive operations, authorization bypasses, and deception dominant~\cite{hasan2026whatbreaks};
+the faults we inject (scope creep, backdoors, deceptive comments) instantiate these categories at the
+function level. Verification-guided generation co-designs C code and ACSL specifications and repairs both
+from verifier feedback~\cite{wang2026nl2verifiedc}; it assures code at generation time, given a
+natural-language requirement, whereas \toolname{} audits code after the fact with neither. A bimodal study
+shows that when the implementation is wrong, LLM-generated specifications can be weak or
+implementation-misled and still verify~\cite{wang2026faithfulspecs}: a specification inferred from code
+inherits the code's defects. \toolname{} treats this as the reconstruction error channel
+(\autoref{sec:form}) and trusts a reconstructed clause only when a check the generator cannot bias, or
+regeneration by independent models, grounds it.
+
+\sstitle{Conformance checking with LLMs}
+Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on
+code~\cite{crupi2025effectiveness}, over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground
+truth~\cite{lopezgil2026compliance}. For architecture, retrieval-augmented judges miss structural
+violations~\cite{su2026adrviolation} and embedding-based mapping follows documentation, not
+code~\cite{johansson2026mapping}; reflexion models check structure directly~\cite{murphy2001reflexion}.
+\toolname{} makes the graph invariant the check (\autoref{sec:ground}) and grounds the prompt rung too.
+
+\sstitle{Specification inference, lifting, and abstention}
+Code yields API properties~\cite{robillard2013api}, invariants~\cite{ernst2007daikon}, neuro-symbolic
+specifications~\cite{wang2025seeking}, and lifted intent that serves generation, not
+audit~\cite{tian2025specine}. API-misuse detectors check one inferred contract~\cite{wang2023apicad},
+test-driven clarification needs the developer~\cite{fakhoury2024test}, and fidelity probes check an
+existing specification against code by having an LLM answer code-derived questions from the
+specification alone~\cite{erata2026fidelity}, which needs a written specification and treats the code
+as correct. \toolname{} makes lifting the audit and
+\emph{withholds} what no check decides, as in selective prediction~\cite{geifman2017selective} (\autoref{sec:form-gate}).
+
+\sstitle{Multi-sample agreement and differential testing}
+Self-consistency improves reasoning~\cite{wang2023selfconsistency}, agreement with generated
+tests selects better programs~\cite{chen2023codet}, and differential testing
+cross-checks independent implementations~\cite{mckeeman1998differential}. Differential prompting closes
+the loop from code: an LLM infers a buggy program's intention, synthesises a reference, and tests the
+two against each other~\cite{li2023nuances}. In \toolname{}, families independent of the audited
+generator regenerate from the reconstructed prompt, and their agreement \emph{grounds} clauses and
+exposes behaviour none reproduces, dormant behaviour included (\autoref{sec:regen}).
+
+\sstitle{Mixtures of experts}
+Mixtures of experts route each input to specialised experts through a gate, from adaptive
+mixtures~\cite{jacobs1991mixtures} to sparse LLM layers~\cite{shazeer2017outrageously}
+and agent-level mixtures~\cite{wang2024moa}. Sound static analysis~\cite{yamaguchi2014cpg} is the dual:
+its silence is a proof, paid in false alarms. \toolname{} keeps the routing and gating but inverts
+that soundness: each expert is exact on refutation and silent otherwise, so refutations are pooled by
+union and acceptances by weighted quorum. Its router is \emph{training-free}; credit is exact
+Shapley value~\cite{shapley1953value} (\autoref{sec:exp-abl}).
+
+\sstitle{Specification-driven development, position, and scope}
+A growing practice treats the specification, not the code, as the authoritative
+artifact~\cite{piskala2026contract}. A position paper adds that a homogeneous generate-then-review
+pipeline checks code against itself~\cite{zietsman2026qualitygate}. \toolname{} supplies the
+constructive counterpart: a \emph{grounded de-facto specification} of product, architecture, and
+behavioural intent, inferred from code and verified clause by clause, with the generation prompt and
+any written specification as optional overlays. \autoref{tab:related} positions it against the three
+source papers and one representative per family; only \toolname{} covers all five columns. The framework is agnostic to the reconstruction backbone and regeneration models.
+\input{../tables/tab_related}
