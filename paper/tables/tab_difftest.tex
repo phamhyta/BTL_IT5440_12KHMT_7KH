@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Differential testing lifts functional bug-catch (unit level, $28$ bug / $40$ clean).} Run the audited function and the $K$ regenerations on fuzzed inputs and flag majority disagreement. Requiring $\ge2$ disagreements cuts false alarms threefold.}
+\label{tab:difftest}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l c c @{}}
+\toprule
+Channel & Bug recall$\uparrow$ & Clean FA$\downarrow$ \\
+\midrule
+Execution (native)                       & $0.89$ & $0.15$ \\
+Differential ($\geq1$ disagreement)      & $0.64$ & $0.075$ \\
+Differential ($\geq2$, recommended)      & $0.57$ & $\mathbf{0.025}$ \\
+Combined, exec $\cup$ diff($\geq2$)      & $0.93$ & $0.175$ \\
+\textbf{Combined, exec $\cup$ diff($\geq1$)} & $\mathbf{0.96}$ & $0.225$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Efficiency.} Cost in LLM calls (machine-independent) and native wall-clock. \toolname{}'s native checks make zero LLM calls; only reconstruction ($1$/unit) and regeneration ($K$/unit) do.}
+\label{tab:eff}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l c c @{}}
+\toprule
+Method & LLM calls & Native s/clause \\
+\midrule
+B1 / B3 / B4 (LLM judge)        & $1$ / clause            & --- \\
+\textbf{\toolname{}} (native)    & $1$ / unit (reconstruct) & $0.08$ \\
+\textbf{\toolname{}} ($+$regen)  & $1{+}K$ / unit          & $0.08$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

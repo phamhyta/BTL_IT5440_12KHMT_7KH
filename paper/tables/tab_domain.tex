@@ -1,0 +1,17 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Predictive taxonomy: when grounding beats a judge.} Two properties of the target decide it---whether the property is decidable by reading, and whether verdicts aggregate to a coarser grain.}
+\label{tab:domain}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l l @{}}
+\toprule
+Property class & Best checker & Measured evidence \\
+\midrule
+Functional, single clause          & label-dependent  & induced $.80{>}.63$; narrow $.81{>}.61$--$.67$ (\autoref{tab:clausegt}) \\
+Functional, per function ($k$ clauses) & \textbf{grounding} & unit F1 $.83{>}.66$ (\autoref{tab:unit}) \\
+Non-local architecture (reachability) & \textbf{grounding} & $1.00$ vs $0.67$ (\autoref{tab:arch}) \\
+Anomaly (behaviour $\notin$ intent)   & \textbf{regeneration + inspection} & inspection $1.00\to.75$ under cover; structural $.89$ (\autoref{tab:adaptive}) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
