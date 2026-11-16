@@ -1,0 +1,11 @@
+{
+ "holds|bot": "trust",
+ "holds|not-repro": "anomaly",
+ "holds|repro": "trust",
+ "unverifiable|bot": "abstain",
+ "unverifiable|not-repro": "abstain",
+ "unverifiable|repro": "rescue",
+ "violated|bot": "violation",
+ "violated|not-repro": "violation",
+ "violated|repro": "violation"
+}
