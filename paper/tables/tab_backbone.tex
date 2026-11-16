@@ -1,0 +1,20 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Robustness to the reconstruction backbone (matched units, both corpora).} Swapping only the reconstruction model between two distinct families moves precision and unit false-alarm by $\le0.03$ and F1 by $\le0.04$.}
+\label{tab:backbone}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c c @{}}
+\toprule
+Corpus & Reconstruction backbone & Recall$\uparrow$ & Prec.$\uparrow$ & F1$\uparrow$ & Unit FA$\downarrow$ \\
+\midrule
+\multirow{2}{*}{HumanEval+ {\scriptsize($n{=}63$)}}
+ & DeepSeek-V3 \emph{(default)}  & $0.88$ & $0.79$ & $0.83$ & $0.16$ \\
+ & GPT-4o-mini \emph{(distinct)} & $0.96$ & $0.80$ & $0.87$ & $0.16$ \\
+\midrule
+\multirow{2}{*}{MBPP+ {\scriptsize($n{=}563$)}}
+ & DeepSeek-V3 \emph{(default)}  & $0.87$ & $0.69$ & $0.77$ & $0.21$ \\
+ & GPT-4o-mini \emph{(distinct)} & $0.88$ & $0.67$ & $0.76$ & $0.23$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

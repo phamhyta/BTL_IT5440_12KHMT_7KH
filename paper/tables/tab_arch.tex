@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Graph grounding vs.\ a steelman LLM judge (balanced accuracy).} Deciding
+that no handler-to-database path bypasses the repository is non-local. $N{=}30$ per size.}
+\label{tab:arch}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Call graph & E\textsubscript{arch} & LLM judge \\
+\midrule
+Single chain & 1.00 & 1.00 \\
+Dense, 20 fns & \textbf{1.00} & 0.90 \\
+Dense, 60 fns & \textbf{1.00} & 0.83 \\
+Dense, 120 fns & \textbf{1.00} & 0.67 \\
+\bottomrule
+\end{tabular}
+\end{table}

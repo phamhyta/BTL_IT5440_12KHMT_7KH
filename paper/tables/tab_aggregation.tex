@@ -1,0 +1,18 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Grain law validated (\autoref{thm:grain}).} Measured clause false-positive rate $f$ and mean clauses per unit $\bar k{=}4.9$ against the predicted unit false-alarm. The prediction is an upper bound; $k^\star$ is the half-life. $f$ is the induced-label clause rate; \autoref{sec:exp-clausegt} reports what the per-clause labels do to it, which is to loosen the bound without breaking it.}
+\label{tab:aggregation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c @{}}
+\toprule
+Method & clause-FP $f$ & meas.\ unit-FA & pred.\ $1{-}(1{-}f)^{\bar k}$ & $k^\star$ \\
+\midrule
+\textbf{\toolname{}} & $0.045$ & $0.171$ & $0.200$ & $\mathbf{15}$ \\
+B3 \emph{Specine-lift}  & $0.153$  & $0.390$ & $0.558$ & $4$ \\
+B4 \emph{Req-conformance}   & $0.188$  & $0.537$ & $0.640$ & $3$ \\
+B2 \emph{generate-then-review} & $0.218$  & $0.610$ & $0.700$ & $3$ \\
+B1 \emph{LLM match}  & $0.228$  & $0.659$ & $0.718$ & $3$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
