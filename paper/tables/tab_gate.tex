@@ -1,0 +1,18 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{The interaction gate (\autoref{def:gate}).} The auditor's five outcomes as a function of the native verdict $\sigma_N$ and the regeneration verdict $\sigma_R$, over the three states $\sigma_R$ can take. The third column is the one \autoref{def:expert} requires: a clause outside the regeneration channel's competence domain --- an architecture invariant, which carries no acceptance test to replay --- yields \emph{no} verdict, and collapsing that silence onto \textsf{not-repro} turns conforming code into a flagged anomaly.}
+\label{tab:gate}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+& \multicolumn{3}{c}{regeneration verdict $\sigma_R$} \\
+\cmidrule(l){2-4}
+native $\sigma_N$ & \textsf{repro} (independent models agree) & \textsf{not-repro} (none reproduce) & $\bot$ (outside the channel's domain) \\
+\midrule
+\textsf{holds}        & \textbf{trust} (grounded $+$ corroborated) & \textbf{\color{SMalert}anomaly} (backdoor / hallucination / scope-creep) & \textbf{trust} (native channel alone) \\
+\textsf{violated}     & \textbf{violation} (code is the outlier: \textsf{code-stale}) & \textbf{violation}; \textsf{spec-stale} candidate & \textbf{violation} (refutation needs no corroboration) \\
+\textsf{unverifiable} & \textbf{rescue} (intended, unverified on the code; not trusted) & \textbf{abstain} (true residual) & \textbf{abstain} (nothing decided it) \\
+\bottomrule
+\end{tabularx}
+\end{table*}

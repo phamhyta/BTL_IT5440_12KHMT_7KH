@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Per-expert error rates (\autoref{def:expert}).} \aerr{\expert}: certifying a violated clause; \rerr{\expert}: a false alarm; weights $\relw_{\expert}=1-\aerr{\expert}$. $^{\dagger}$Derived (\autoref{eq:fdecomp}). $\expert_{\textsc{reg}}$ (same $346$ clauses, $95\%$ bootstrap CIs, silent on $38\%$) has a high \aerr{} by construction: regenerations from buggy code reproduce the bug.}
+\label{tab:eps}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Expert & Check & $\aerr{\expert}\downarrow$ & $\rerr{\expert}\downarrow$ \\
+\midrule
+$\expert_{\textsc{arch}}$ & ADR: graph reachability & $\approx.00$ & $0^{\dagger}$ \\
+$\expert_{\textsc{exec}}$ & BDD: acceptance test    & $\le .25$ & $0^{\dagger}$ \\
+$\expert_{\textsc{dec}}$  & PRD: decomposition      & --- & $0^{\dagger}$ \\
+$\expert_{\textsc{reg}}$  & regeneration            & $.86$ {\scriptsize[.79,.93]} & $.09$ {\scriptsize[.04,.14]} \\
+\midrule
+panel & reconstruction $+$ native & --- & $.045$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
