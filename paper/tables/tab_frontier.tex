@@ -1,0 +1,20 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{The judge's $(\varepsilon,\beta)$ frontier (measured).} Per-clause $\varepsilon=\Pr[\text{holds}\mid\neg\text{sat}]$ and $\beta=\Pr[\text{violated}\mid\text{sat}]$, with $95\%$ bootstrap intervals on $\beta$. A point is \emph{admissible} iff $\beta\le0.0213$, the budget of \autoref{thm:budget}(ii) at $\alpha^\star{=}0.10$, $\bar k{=}4.9$. The corpus is the $292$ HumanEval+ conformance units ($158$ clean, $134$ injected). Unit-level labels make $\varepsilon$ an upper bound on the true acceptance error, and mean these rates are not comparable clause-for-clause with the per-clause label regimes of \autoref{tab:clausegt}.}
+\label{tab:frontier}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrcc@{}}
+\toprule
+Judge & Regime & $n_{\text{sat}}$ & $n_{\neg\text{sat}}$ & $\varepsilon$ & $\beta$ [95\% CI] & Admissible? \\
+\midrule
+DeepSeek-V3 & one-word & 905 & 621 & $0.179$ & $0.206$ $[0.180,0.232]$ & no \\
+ & explain-then-verdict & 905 & 621 & $0.356$ & $0.125$ $[0.104,0.146]$ & no \\
+ & self-consistency ($K{=}3$) & 905 & 621 & $0.184$ & $0.208$ $[0.182,0.234]$ & no \\
+\midrule
+GPT-4o-mini & one-word & 919 & 626 & $0.319$ & $0.268$ $[0.240,0.297]$ & no \\
+ & explain-then-verdict & 919 & 626 & $0.387$ & $0.209$ $[0.183,0.235]$ & no \\
+ & self-consistency ($K{=}3$) & 919 & 626 & $0.312$ & $0.270$ $[0.243,0.299]$ & no \\
+\bottomrule
+\end{tabular*}
+\end{table*}
