@@ -1,0 +1,16 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{The per-clause emission schema.} Every verdict is emitted as this tuple, so a third party can re-execute any clause's check against its anchor.}
+\label{tab:schema}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllcc@{}}
+\toprule
+Alt. & Code anchor & Check & Evidence & Verdict & Conf. \\
+\midrule
+BDD & \texttt{auth\_test::login} & execution & acceptance test passes & \textsf{holds} & .98 \\
+ADR & edge \texttt{handler\,$\to$\,db} & graph inv. & forbidden edge present & \textsf{violated} & .95 \\
+PRD & ``rate-limit logins'' & decompose & partial; NL remainder & \abst{} & .41 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

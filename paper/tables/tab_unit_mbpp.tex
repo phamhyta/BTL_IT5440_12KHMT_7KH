@@ -1,0 +1,18 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Cross-corpus replication on MBPP+ ($199$ bug / $393$ clean; $95\%$ CIs).} The protocol of \autoref{tab:unit} on a second benchmark. A unit counts as buggy when the injector recorded a bug the \texttt{plus} oracle can see, not when its name ends in \texttt{\_bug}: $20$ mutants left behaviour the oracle checks unchanged and are scored clean. \toolname{}'s F1 interval separates from every judge at this larger $N$.}
+\label{tab:unit_mbpp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c @{}}
+\toprule
+Method & Recall$\uparrow$ & Prec.$\uparrow$ & F1$\uparrow$ & Unit FA$\downarrow$ \\
+\midrule
+\textbf{\toolname{}} (native $\equiv$ exec-only) & $0.87$ {\scriptsize[.82,.91]} & $\mathbf{0.67}$ & $\mathbf{0.76}$ {\scriptsize[.71,.80]} & $\mathbf{0.22}$ \\
+B1 \emph{LLM match} & $0.99$ {\scriptsize[.97,1.00]} & $0.40$ & $0.57$ {\scriptsize[.53,.62]} & $0.75$ \\
+B2 \emph{generate-then-review} & $0.99$ {\scriptsize[.98,1.00]} & $0.40$ & $0.57$ {\scriptsize[.53,.62]} & $0.75$ \\
+B3 \emph{Specine-lift} & $0.93$ {\scriptsize[.90,.96]} & $0.48$ & $0.64$ {\scriptsize[.59,.68]} & $0.51$ \\
+B4 \emph{Req-conformance} & $0.98$ {\scriptsize[.96,.99]} & $0.44$ & $0.61$ {\scriptsize[.56,.65]} & $0.63$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

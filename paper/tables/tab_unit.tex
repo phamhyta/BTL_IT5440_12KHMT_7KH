@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Unit-level conformance (HumanEval+, $28$ bug / $41$ clean; $95\%$ bootstrap CIs).} Clause verdicts of \autoref{tab:methods} aggregated per function. The $+$ rows skip \texttt{decode\_cyclic} ($40$ clean), whose mutant passes the \texttt{plus} oracle.}
+\label{tab:unit}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l c c c c @{}}
+\toprule
+Method & Recall$\uparrow$ & Prec.$\uparrow$ & F1$\uparrow$ & Unit FA$\downarrow$ \\
+\midrule
+\textbf{\toolname{}} (native $\equiv$ exec-only) & $0.89$ {\scriptsize[.76,1.0]} & $\mathbf{0.78}$ & $0.83$ {\scriptsize[.71,.93]} & $\mathbf{0.17}$ \\
+\quad $+$ differential testing            & $0.96$ & $0.75$ & $\mathbf{0.84}$ & $0.23$ \\
+B1 \emph{LLM match}                        & $0.96$ {\scriptsize[.88,1.0]} & $0.50$ & $0.66$ {\scriptsize[.53,.77]} & $0.66$ \\
+\quad $+$ self-consistency ($K{=}3$ vote)  & $0.93$ {\scriptsize[.81,1.0]} & $0.55$ & $0.69$ {\scriptsize[.56,.80]} & $0.53$ \\
+B2 \emph{gen.-then-review}                 & $0.96$ {\scriptsize[.88,1.0]} & $0.52$ & $0.67$ {\scriptsize[.55,.78]} & $0.61$ \\
+B3 \emph{Specine-lift}                     & $0.96$ {\scriptsize[.88,1.0]} & $0.63$ & $0.76$ {\scriptsize[.64,.86]} & $0.39$ \\
+B4 \emph{Req-conformance}                  & $0.93$ {\scriptsize[.82,1.0]} & $0.54$ & $0.68$ {\scriptsize[.55,.79]} & $0.54$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
