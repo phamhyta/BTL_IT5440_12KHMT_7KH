@@ -1,0 +1,16 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Paired significance of the RQ1 unit-level comparison.} Each baseline is compared with SpecMirror on the same $n{=}69$ units; a unit counts as correct when its flag (any clause ending in \textsc{anomaly} or \textsc{violation}) matches the unit's own label. That label is the unit's injection status, so accuracies here run $1/69$ above those implied by \autoref{tab:unit}, which uses the measured behavioural label: the two disagree on exactly one unit, an injected mutant whose fault does not change behaviour and which every method flags. ``wins'' counts units where exactly one method is correct, which is what the signed-rank test ranks; $p$ is the two-sided Wilcoxon signed-rank on the paired per-unit outcomes and $p_{\mathrm{adj}}$ its Holm--Bonferroni adjustment across this family of comparisons. Cliff's $\delta$ is reported with its conventional magnitude label. Paired tests are given here because overlapping bootstrap intervals on two accuracies do not settle whether the paired difference is real: the same units are scored twice, so the pairing carries information the marginal intervals discard. A dash marks a comparison where every paired difference is zero, for which the signed-rank statistic is undefined rather than non-significant.}
+\label{tab:rq1sig}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Baseline & acc. & wins (ref/base) & $p$ & $p_{\mathrm{adj}}$ & Cliff's $\delta$ \\
+\midrule
+B1 (judge) & $0.609$ & 22/4 & $<0.001$ & $0.002$ & $+0.261$ (small) \\
+B2 & $0.638$ & 22/6 & $0.002$ & $0.007$ & $+0.232$ (small) \\
+B3 & $0.768$ & 14/7 & $0.127$ & $0.127$ & $+0.101$ (negligible) \\
+B4 & $0.667$ & 20/6 & $0.006$ & $0.012$ & $+0.203$ (small) \\
+\bottomrule
+\end{tabular*}
+\end{table*}

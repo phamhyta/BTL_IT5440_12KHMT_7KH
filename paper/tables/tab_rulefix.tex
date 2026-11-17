@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Two rules for errored regenerations.} Under \textsf{vote}, a regeneration whose test errors, times out or collects no test votes \emph{not reproduced}; under \textsf{abstain} (used throughout) it casts no vote, and the channel falls silent ($\sigma_R$ undefined) when no regeneration evaluated the clause. $\aerr{\textsc{reg}}$ and $\rerr{\textsc{reg}}$ are conditioned on the clauses where the channel speaks, so the two columns are comparable.}
+\label{tab:rulefix}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Quantity & \textsf{vote} & \textsf{abstain} & $\Delta$ \\
+\midrule
+$\aerr{\textsc{reg}}$ & $0.862$ & $0.862$ & $+0.000$ \\
+$\rerr{\textsc{reg}}$ & $0.105$ & $0.090$ & $-0.015$ \\
+silent fraction & $0.370$ & $0.376$ & $+0.006$ \\
+recall, $K{=}1$ & $0.649$ & $0.634$ & $-0.015$ \\
+false alarm, $K{=}1$ & $0.330$ & $0.287$ & $-0.043$ \\
+recall, $K{=}2$ & $0.691$ & $0.667$ & $-0.024$ \\
+false alarm, $K{=}2$ & $0.451$ & $0.332$ & $-0.119$ \\
+recall, $K{=}3$ & $0.563$ & $0.562$ & $-0.001$ \\
+false alarm, $K{=}3$ & $0.180$ & $0.172$ & $-0.008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
