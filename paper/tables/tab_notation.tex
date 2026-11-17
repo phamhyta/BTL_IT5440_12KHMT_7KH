@@ -1,0 +1,34 @@
+\begin{table}[tp]
+\centering
+\caption{\textbf{Notation} used throughout the paper.}
+\label{tab:notation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\repo$ & repository (LLM-generated source code) under audit \\
+$\prompt,\ \dprompt$ & generation prompt; implied (reconstructed) prompt \\
+$\alt$ & altitude $\in\{\textsc{prd},\textsc{adr},\textsc{bdd}\}$ (product / architecture / behaviour) \\
+$\clause$ & a specification clause, at some altitude \\
+$\chk_{\expert}(\clause,\repo)$ & expert verdict $\in\{\textsf{holds},\textsf{violated},\textsf{unverifiable}\}$ \\
+$\mech,\ \resid$ & mechanizable clauses; irreducibly natural-language residual \\
+$\lift(\repo)=(\dprompt,\dspec)$ & reconstruction map; implied prompt and de-facto spec \\
+$\dspec^{\,g}$ & grounded de-facto specification, \autoref{eq:grounded} \\
+$\panel$ & panel of complementary verifiers $\{\expert_{\textsc{exec}},\expert_{\textsc{arch}},\expert_{\textsc{dec}},\expert_{\textsc{reg}}\}$ \\
+$\route(\clause)\subseteq\panel$ & router: overlapping subset of experts a clause is sent to \\
+$\aerr{\expert},\ \rerr{\expert}$ & acceptance error; refutation error (false alarm) of expert $\expert$ \\
+$\relw_{\expert}=1-\aerr{\expert}$ & reliability weight of expert $\expert$ \\
+$\gnd(\clause)$ & combined reliability-weighted groundedness, \autoref{eq:mix} \\
+$\gate(\sigma_N,\sigma_R)$ & interaction gate over native ($\sigma_N$) and regen ($\sigma_R$) verdicts \\
+$\regen(\dprompt)$ & regeneration expert: $K$ independent regenerations \\
+$\repro$ & per-generator reproduction probability of an injected behaviour \\
+$\shap_{\expert}$ & Shapley credit of expert $\expert$ to a catch metric \\
+$\aspec$ & authored (written) specification (optional) \\
+$D(\cdot,\cdot)$ & fidelity / divergence diff (prompt or spec overlay) \\
+$\thr,\ \cov,\ \risk$ & abstention threshold; coverage; wrong-grounding rate \\
+$f,\ \bar k,\ \budget$ & per-clause false-alarm rate; mean clauses per function; tolerated unit false alarm \\
+\bottomrule
+\end{tabularx}
+\end{table}

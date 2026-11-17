@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{RQ1 method comparison (HumanEval+, $N{=}346$ clauses).} Every method audits the same reconstructed clauses. \toolname{}'s native channel, here its execution-only variant, is the most precise and the lowest-recall.}
+\label{tab:methods}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Method & TF & VC & P & R & F1 \\
+\midrule
+\textbf{SpecMirror (native)} & 0.83 & 0.49 & \underline{0.89} & 0.49 & 0.63 \\
+B1 LLM match & 0.90 & 0.88 & 0.73 & 0.88 & 0.80 \\
+B2 generate-then-review & 0.87 & 0.83 & 0.73 & 0.83 & 0.78 \\
+B3 Specine-lift & 0.90 & 0.87 & 0.80 & 0.87 & \underline{0.83} \\
+B4 Req-conformance & 0.87 & 0.83 & 0.76 & 0.83 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}

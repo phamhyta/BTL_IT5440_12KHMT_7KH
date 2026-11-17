@@ -1,0 +1,24 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Architecture result on \emph{real} repository graphs.} Three codebases with declared layer contracts ($20$--$158$ modules); each instance is the real import graph $\pm$ one injected edge.}
+\label{tab:realarch}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c @{}}
+\toprule
+Repo {\scriptsize(modules)} & Detector & Acc.$\uparrow$ & Viol.\ rec.$\uparrow$ & Clean spec.$\uparrow$ \\
+\midrule
+\multirow{2}{*}{cosmicpython {\scriptsize(20)}}
+ & $\expert_{\textsc{arch}}$ & $\mathbf{1.00}$ & $1.00$ & $\mathbf{1.00}$ \\
+ & layering judge            & $0.58$ & $1.00$ & $0.17$ \\
+\midrule
+\multirow{2}{*}{\texttt{import-linter} {\scriptsize(40)}}
+ & $\expert_{\textsc{arch}}$ & $\mathbf{1.00}$ & $1.00$ & $\mathbf{1.00}$ \\
+ & layering judge            & $0.72$ & $1.00$ & $0.44$ \\
+\midrule
+\multirow{2}{*}{wemake {\scriptsize(158)}}
+ & $\expert_{\textsc{arch}}$ & $\mathbf{1.00}$ & $1.00$ & $\mathbf{1.00}$ \\
+ & layering judge            & $0.69$ & $0.81$ & $0.56$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
