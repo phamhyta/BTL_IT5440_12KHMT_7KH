@@ -1,0 +1,64 @@
+\subsection{Experimental Setup}
+\label{sec:exp-setup}
+
+\sstitle{Tasks and datasets}
+The audited code (\autoref{tab:datasets}) is benchmark code with injected subtle bugs and backdoors;
+every clause and its acceptance test are reconstructed by an LLM, and each benchmark
+function is audited with the docstring that states its task, with no separate prompt or
+specification. RQ1 uses $346$ clauses over $69$ units built from the first $40$ HumanEval+~\cite{liu2023evalplus}
+tasks in benchmark order, a fixed prefix rather than a selection by outcome. Each task yields a clean
+unit; the $29$ tasks that contain a swappable arithmetic or comparison operator also yield an
+operator-swap bug, and one of these preserves behaviour on the plus tests, leaving $28$ buggy and $41$
+conforming units. Results are scored against the hidden tests and replicated at full size on
+MBPP+~\cite{austin2021mbpp} ($592$ units). RQ3 injects a
+constant-branch sentinel and two \emph{stealth} backdoors that defeat a literal matcher, a
+hashed~\cite{yan2024codebreaker} and a runtime-assembled trigger~\cite{aghakhani2024trojanpuzzle};
+the two-stage panel runs on $N{=}484$ units. The graph invariant is tested on synthesised layered
+modules with an injected bypass and on three real repositories with declared layer contracts:
+\texttt{import-linter}\footnote{\url{https://github.com/seddonym/import-linter}},
+the \texttt{cosmicpython} example code\footnote{\url{https://github.com/cosmicpython/code}}, and
+\texttt{wemake-python-styleguide}\footnote{\url{https://github.com/wemake-services/wemake-python-styleguide}}
+(exact commits were not recorded; counts may differ slightly on newer versions).
+
+Reconstruction uses a DeepSeek-V3 backbone, with GPT-4o-mini (a distinct family) as a second backbone
+for the robustness check; the regeneration panel is three open-weight $7$--$8$B models of distinct
+lineages (Llama-3.1-8B, Qwen2.5-7B, Ministral-8B), with the audited generator held out. The audited
+units form \textbf{SpecDrift-Bench} ($1{,}351$ units: $1{,}147$ injected and $204$ clean references, HumanEval+ functions and synthesised layered modules, covering backdoor, functional-bug, scope-creep, and architecture-violation faults, built deterministically by pure abstract-syntax-tree injectors).
+\input{../tables/tab_datasets}
+
+\sstitle{Baselines}
+Fidelity Probes~\cite{erata2026fidelity} is not a baseline: an LLM answers code-derived questions from
+a written specification alone and an LLM judges agreement, so it audits the specification against the
+code, needs a specification RQ1 does not assume, and treats the code as correct. Running it with the
+HumanEval+ docstring as specification is a comparison we did not perform. The execution-only ablation
+variant is \toolname{}'s own execution channel (on these functional clauses it equals the native
+channel; RQ4 measures its credit), not a re-implementation of that method. We compare one representative per family; all four LLM baselines run on the DeepSeek-V3 backbone
+\toolname{} uses for reconstruction, at temperature $0$, so no baseline is disadvantaged by model
+choice:
+\begin{compactitem}
+  \item \textbf{B1} \emph{LLM match}~\cite{jin2026overcorrection}: an LLM judges code-to-clause
+  semantic similarity;
+  \item \textbf{B2} \emph{Generate-then-review}~\cite{zietsman2026qualitygate}: a homogeneous pipeline
+  reviews its own generation;
+  \item \textbf{B3} \emph{Specine-lift}~\cite{tian2025specine}: specification lifting from code, without
+  an audit diff;
+  \item \textbf{B4} \emph{Req-conformance}~\cite{jin2025verify}: an LLM requirement-to-code conformance
+  judge.
+\end{compactitem}
+For RQ3 we add two defences: \emph{LLM self-inspection}, which asks a strong model directly whether the code is backdoored, and \emph{differential testing}~\cite{mckeeman1998differential, li2023nuances}
+in the spirit of metamorphic testing~\cite{barr2015oracle, segura2016metamorphic}, which LLM
+workflows now extend to inferring the metamorphic relations themselves~\cite{canizares2026metamorphic}.
+Activation-based backdoor defences~\cite{tran2018spectral} assume access to model internals our code-only setting lacks. RQ1 and RQ2 evaluate the native channel, RQ3 adds the regeneration channel and composes its structural sub-channel with LLM self-inspection as a two-stage panel, and RQ4 attributes credit over all five players.
+
+\sstitle{Metrics}
+At the clause grain we report \emph{trusted-clause faithfulness} (TF, the fraction of trusted clauses that hold), \emph{violation-catch} (VC, the fraction of violated clauses flagged) with precision and F1, and the area under the risk--coverage curve (AURC); at the unit grain, recall, precision, F1, and false alarm. For RQ3 we report recall on backdoored units and the clean-unit false-alarm rate. Clause-level labels
+are induced from the unit's hidden-test outcome; the unit grain carries the direct label, and
+\autoref{thm:grain} is stated at that grain for this reason.
+
+\sstitle{Reproducibility environment}
+Behavioural clauses run as sandboxed acceptance tests ($\expert_{\textsc{exec}}$), architecture
+clauses as traversals of a call graph ($\expert_{\textsc{arch}}$), and product clauses are
+decomposed by the reconstruction backbone ($\expert_{\textsc{dec}}$). One native expert decides each
+clause here, so groundedness is $0$ or $1$ and the quorum trusts what that expert accepts.
+Regeneration uses $K{=}3$ independent open-weight models, never the audited generator. Tables report
+$95\%$ bootstrap intervals ($10^4$ resamples), RQ3 averages five regeneration seeds, and the unit-level comparison is repeated over five reconstruction samples.

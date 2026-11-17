@@ -1,0 +1,68 @@
+\subsection{Conformance Detection}
+\label{sec:exp-main}
+This experiment answers RQ1 by comparing \toolname{}'s native channel against the LLM-based baselines, with no separate prompt or specification supplied. The comparison is reported at two grains, because they disagree: per clause, where the judges decide more
+and score higher on raw catch, and per function, the grain a reviewer acts on, where their per-clause
+false positives compound. We then test the grain law and rebuild the clause labels the comparison rests on.
+
+\sstitle{Clause-level precision} \toolname{}'s native channel is the most \emph{precise} checker we
+test ($P{=}0.89$, \autoref{tab:methods}): a flagged violation is almost always real. It is also the most conservative, catching half of the violated clauses, since a reconstructed test catches only the bugs it exercises (the oracle problem~\cite{barr2015oracle}); under induced labels its trusted clauses hold $0.83$ of the time against the judges' $0.87$--$0.90$. The judges decide every clause and so score higher on raw catch and TF. A refutation-sound check keeps false alarms low (\autoref{thm:panel}(b)) and pays in coverage; \autoref{thm:grain} prices that trade per function.
+\input{../tables/tab_methods}
+
+\sstitle{Clause labels rebuilt from executable witnesses}
+\label{sec:exp-clausegt}
+Clause labels are \emph{induced}: one hidden-test outcome per unit, broadcast to its clauses, so
+every clause of a buggy function is marked violated even where it holds, which rewards a checker that
+flags indiscriminately. For each of the $28$ buggy units, running the mutant and the canonical
+solution over the $\approx\!900$ \texttt{plus} inputs exposes where the mutant misbehaves. Each of the
+$144$ clauses is then labelled against those witnesses under a \emph{narrow} rule (violated only where
+the evidence breaks what the clause names) or a \emph{broad} one (wherever the bug touches it).
+
+\autoref{tab:clausegt} reports both rules, since picking one after seeing its answer would settle
+the question by fiat. The rule flips the \emph{direction} of the comparison but not the collapse: the
+strongest baseline's F1 lead over \toolname{} falls from $+0.20$ under induced labels to $+0.02$ under
+the broad rule and reverses under the narrow one. The judges' surplus ``true positives'' were flags on
+clauses that hold, so their precision falls by about a third while \toolname{}'s barely moves. For
+instance, \texttt{is\_prime} with the guard \texttt{n < 1} for \texttt{n < 2} diverges on one of $154$
+inputs, yet all five of its clauses are induced \emph{violated}, though three hold.
+\input{../tables/tab_clausegt}
+
+\sstitle{Unit-level comparison} Aggregating the
+\emph{same} clause verdicts per function inverts the ranking (\autoref{tab:unit}): the judges' per-clause
+false positives compound over a unit's $\approx\!5$ clauses into a unit false alarm of
+$0.39$--$0.66$ and an F1 of $0.66$--$0.76$, while \toolname{} holds the unit false alarm
+at $0.17$ for an F1 of $0.83$. Differential testing against the regenerations recovers its low unit recall ($0.93$--$0.96$ unioned with execution, at a $0.18$--$0.23$ false alarm).
+Across five reconstruction samples, \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means, with $1.4$--$2.8\times$ fewer false alarms. All five samples audit the code as written. Re-printing it through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, past \toolname{}'s $0.877$ (supplement).
+\input{../tables/tab_unit}
+
+\sstitle{Test of the grain law}
+\autoref{thm:grain} is evaluated, not fitted. With each method's measured clause false-positive rate
+$f$ and $\bar k{=}4.9$, the predicted unit false alarm $1-(1-f)^{\bar k}$ exceeds the measured value
+for every method, by $9\%$ (B1) to $43\%$ (B3) of it at unrounded rates (\autoref{fig:aggregation}), the over-estimate part (a)
+derives; regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at
+or below $1-(1-f)^{k}$ in all $24$ cells. The half-life makes the rule concrete: a judge
+($f\approx0.23$, $k^{\star}\approx3$) is already past it, \toolname{} ($f{=}0.045$,
+$k^{\star}\approx15$) is not. These are induced-label figures; the labels of \autoref{tab:clausegt} tighten the rule.
+\input{../figures/fig_aggregation}
+
+\autoref{thm:grain}(b) predicts unit recall from clause-level rates. Evaluated per unit at each unit's own clause count and witness-measured $m$, it tracks the measured unit recall within $0.032$ for all six methods, with no free parameter. How much of a judge's unit recall comes from its own false alarms depends on $m$: with $m{=}1$, B1's measured $f{=}0.23$ and $r{=}0.88$ predict $0.957$ against a measured $0.964$, mostly through false alarms, whereas at the measured mean $\bar m{=}3.35$ genuine detection alone accounts for nearly all of it.
+
+\sstitle{Replication across corpora and backbones} Re-running the unit-level protocol on MBPP+ with
+no retuning ($199$ bug / $393$ clean units) reproduces the inversion more sharply: \toolname{} again has the highest F1 ($0.76$, $[0.71,0.80]$) and the lowest unit false-alarm, and at this larger $N$ its interval separates from every judge's, the best reaching $[0.59,0.68]$. The ranking also survives a change of reconstructor: swapping DeepSeek-V3 for GPT-4o-mini on the same units of both corpora moves precision and unit false-alarm by at most $0.03$ and F1 by at most $0.04$.
+
+\sstitle{Non-local architecture properties} Both checkers get the layer rule, so the comparison isolates checking. A steelman judge (a modern model reasoning step by step) ties native grounding on a single-chain architecture, but deciding that no
+handler-to-database path bypasses the repository in a dense call graph is a global reachability
+question: the judge degrades to $0.67$ balanced accuracy at $120$ functions,
+while $\expert_{\textsc{arch}}$ stays exact (\autoref{fig:archscaling}, left). On three real repositories with declared layer orders (real import graph $\pm$ one injected edge), reachability stays exact while the judge reaches $0.58$--$0.72$.
+\input{../figures/fig_scalepair}
+
+\sstitle{Per-expert error rates} \autoref{tab:eps} reports both error rates of \autoref{def:expert}
+for each expert. The graph invariant is exact on the synthesised corpus; the execution check's
+per-clause acceptance error is an upper bound under unit-level labels, and its unit-level rate is
+$0.11$, falling to $0.04$ with differential testing. Both native experts have $\rerr{}{=}0$ by
+construction, so the panel's per-clause false alarm of $0.045$ is, by \autoref{eq:fdecomp}, the cost of
+reconstruction and harness faults rather than of the checks.
+\input{../tables/tab_eps}
+
+\begin{rqbox}{Summary of RQ1}
+Partly: execution grounding has the highest per-function F1 in every reconstruction sample ($+11$--$18\%$, $1.4$--$2.8\times$ fewer false alarms), but the paired gap to B3 is not significant ($p_{\mathrm{adj}}{=}0.13$) and the significant advantage disappears when docstrings are stripped (supplement); graph invariants stay exact.
+\end{rqbox}
