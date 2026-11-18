@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Regeneration count $K$} (RQ3 free-form arm, $N{=}158/158$, five seeds). Unit recall
+and false alarm (mean $\pm$ s.d.\ across seeds), with the per-clause probability of a \textsf{not-repro}
+verdict predicted by the strict-majority rule at the pooled intended-behaviour rate $\hat\repro{=}0.662$
+and measured over all regeneration votes. Both order $K{=}2>K{=}1>K{=}3$, as do recall and false alarm.
+The implant-specific \repro{} of \autoref{eq:regenmiss} has no sample on this corpus.}
+\label{tab:sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} c c c c c c @{}}
+\toprule
+& & & & \multicolumn{2}{c}{\textsf{not-repro}} \\
+\cmidrule(l){5-6}
+$K$ & Recall & False-alarm$\downarrow$ & Prec. & pred. & meas. \\
+\midrule
+$1$              & $0.634 \pm 0.009$ & $0.287 \pm 0.026$ & $0.69$ & $0.338$ & $0.389$ \\
+$2$              & $\mathbf{0.667} \pm 0.009$ & $0.332 \pm 0.019$ & $0.67$ & $\mathbf{0.562}$ & $\mathbf{0.419}$ \\
+$3$ (operating)  & $0.562 \pm 0.016$ & $\mathbf{0.172} \pm 0.012$ & $\mathbf{0.77}$ & $0.266$ & $0.316$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
