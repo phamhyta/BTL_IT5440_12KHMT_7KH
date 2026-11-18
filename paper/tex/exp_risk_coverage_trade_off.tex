@@ -1,0 +1,22 @@
+\subsection{Risk--Coverage Trade-off}
+\label{sec:exp-sel}
+This experiment answers RQ2: does withholding the clauses no native check decides lower the risk of
+the verdicts that remain? Only if it does is abstention a soundness lever rather than a coverage tax.
+
+With one native expert per clause, groundedness is binary here, so ordering the $346$ functional
+clauses by it admits accepted clauses first rather than tracing a graded curve. Against the
+unit-induced labels, selective risk (AURC) is $0.206$ against an unselective $0.237$, about $13\%$
+lower (\autoref{fig:archscaling}, right). That curve breaks the ties of a binary score in stored
+order. Averaged over every ordering within the two ties, AURC is $0.194$ ($18\%$ lower); $95\%$ of
+random tie-breaks fall in $[0.169,0.222]$, $0.2\%$ reach the unselective risk, and a unit-level
+bootstrap puts the gap at $[0.015,0.066]$. The reduction thus survives tie-breaking, though its size
+is resolved only to $13$--$18\%$. Those labels count every correctly accepted clause of a
+buggy unit as an error; against the per-clause labels of \autoref{tab:clausegt} the reduction is
+$57\%$ (narrow) and $44\%$ (broad), or $51\%$ and $39\%$ averaged over tie-breaks, and no random
+tie-break reaches the unselective risk. The withheld $0.37$ are clauses whose reconstructed test failed
+to build or run (\textsf{unverifiable}, \autoref{def:partition}); they go to a build-and-run repair,
+not to a verdict.
+
+\begin{rqbox}{Summary of RQ2}
+Yes: admitting accepted clauses first cuts selective risk by $13$--$18\%$ under unit labels and $39$--$57\%$ under per-clause labels, depending on how ties in the binary groundedness are broken; whether a check ran decides what is withheld.
+\end{rqbox}
