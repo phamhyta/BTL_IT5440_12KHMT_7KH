@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Generator $\times$ judge acceptance error on generator-emitted violations
+(explain-then-verdict).} \aerr{} is the fraction of a generator's violated clauses a judge accepts;
+rows are the generator, columns the judge, and same-family cells are bold. The contrast is the
+diagonal minus the mean of the row's other cells. Violated clauses per row: $31$, $23$--$25$, $13$--$17$.}
+\label{tab:genjudge}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Generator & DeepSeek-V3 & GPT-4o-mini & Llama-3.1-8B & Contrast \\
+\midrule
+DeepSeek-V3   & $\mathbf{0.484}$ & $0.387$ & $0.129$ & $+0.226$ \\
+GPT-4o-mini   & $0.870$ & $\mathbf{0.720}$ & $0.400$ & $+0.085$ \\
+Llama-3.1-8B  & $0.231$ & $0.353$ & $\mathbf{0.412}$ & $+0.120$ \\
+\midrule
+\multicolumn{4}{@{}l}{Pooled contrast, \aerr{} (\rerr{}: $+0.021$)} & $+0.144$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
