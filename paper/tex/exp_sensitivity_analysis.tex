@@ -1,0 +1,20 @@
+\subsection{Sensitivity Analysis}
+\label{sec:exp-sensitivity}
+\sstitle{Number of regenerations $K$} \autoref{eq:regenmiss} is stated for the implant-specific
+reproduction probability \repro{} (\autoref{sec:regen}), and that quantity has no sample on this
+corpus: no reconstructed test exercises an implant's trigger. The sweep can still test the
+strict-majority rule behind the equation, applied to the behaviour the regenerations do reproduce. At
+the pooled rate $\hat\repro{=}0.662$ $[0.613,0.710]$ over every clause of the injected units,
+$1-\Prob[\mathrm{Bin}(K,\hat\repro)\ge\lfloor K/2\rfloor+1]$ is the chance that a clause comes back
+\textsf{not-repro}, and so is flagged whether or not its unit carries an implant. The rule orders this
+rate $K{=}2>K{=}1>K{=}3$ ($0.562$, $0.338$, $0.266$). The measured per-clause rate follows the same
+order ($0.419$, $0.389$, $0.316$), and so do unit recall ($0.667$, $0.634$, $0.562$) and clean false
+alarm ($0.332$, $0.287$, $0.172$). The sweep therefore confirms the ordering the rule predicts for
+disagreement on intended behaviour. It does not measure how often an implant is missed, and the
+magnitudes differ, because reproduction is close to a fixed property of each clause ($355$ of $572$
+clauses reproduce always or never) rather than an independent draw. $K{=}3$, our operating point, has
+the lowest false alarm and the best precision (\autoref{tab:sensitivity}).
+\input{../tables/tab_sensitivity}
+
+\sstitle{Abstention threshold $\thr$} The threshold has no effect on these corpora: one native expert
+decides each clause, so groundedness is $0$ or $1$ and every $\thr\in(0,1]$ gives the same operating point, the one reported in \autoref{sec:exp-sel}.
