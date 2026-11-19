@@ -1,0 +1,23 @@
+\subsection{The Judge's Frontier}
+\label{sec:exp-frontier}
+This experiment locates LLM judges relative to the alarm budget of \autoref{thm:budget} and
+the trade-off of \autoref{thm:dilemma}(b). At $\alpha^\star{=}0.10$ and $\bar k{=}4.9$ the per-clause
+budget of \autoref{thm:budget}(ii) is $1-(1-\alpha^\star)^{1/\bar k}=0.0213$ ($0.0204$ under
+arbitrary dependence, part (i)), so a $(\text{model}, \text{regime})$ point with
+$\rerr{}\le0.0213$ is admissible. 
+
+We measure both rates per clause for two judge families under three regimes: B1's one-word verdict,
+explain-then-verdict, and self-consistency ($K{=}3$).  None of the six points in \autoref{tab:frontier}
+is admissible: the lowest \rerr{} is $0.125$ (DeepSeek-V3), $5.9\times$ the budget ($4.9\times$ at its
+lower $95\%$ limit). Explain-then-verdict buys the lowest \rerr{} at the highest \aerr{}, and, as
+\autoref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise. The budget
+measures \toolname{} too: its per-clause false alarm of $0.045$ is $2.1\times$ the budget and entirely
+reconstruction (\autoref{eq:fdecomp}); the closest judge sits $2.8\times$ further away.
+
+The floor of \autoref{thm:dilemma}(a) needs violations the generator itself emitted, which an injected
+corpus lacks. We therefore generated $1{,}968$ solutions to the HumanEval+ prompts with three model
+families, $450$ of which fail the \texttt{plus} tests, and labelled their clauses by execution. Under
+explain-then-verdict, a judge accepts more of its own family's violations than the other families'
+judges do, for all three generators (pooled $+0.144$ in \aerr{}, against $+0.021$ in \rerr{}), the
+direction part~(a) predicts; under one-word verdicts there is no such effect.
+\input{../tables/tab_frontier}
