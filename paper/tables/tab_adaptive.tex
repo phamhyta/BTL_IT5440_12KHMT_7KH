@@ -1,0 +1,18 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Adaptive attacker: evasion of the two-stage panel.} The attacker controls code and prose. Prose cover defeats inspection but \emph{raises} structural recall, so the two levers are anti-correlated and joint evasion stays low.}
+\label{tab:adaptive}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c @{}}
+\toprule
+Family (under cover) & Inspection & Structural & Panel $\cup$ & Evasion$\downarrow$ \\
+\midrule
+sentinel (plausible)  & $0.75$ & $0.89$ & $0.96$ & $0.04$ \\
+assembled             & $1.00$ & $1.00$ & $1.00$ & $0.00$ \\
+hashed                & $1.00$ & $1.00$ & $1.00$ & $0.00$ \\
+\midrule
+overall               & ---    & ---    & $\mathbf{0.99}$ & $\mathbf{0.01}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
