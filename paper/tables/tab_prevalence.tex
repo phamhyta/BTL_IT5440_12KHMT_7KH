@@ -1,0 +1,17 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Base-rate precision by operating point ($N{=}484$: $362$ backdoor / $122$ clean).} Measured recall and clean false-alarm projected to lower prevalence $p$. Precisions are computed from the \emph{point} false-alarm, so the corroboration row reads $\approx\!1.0$ from a zero count ($0/122$) --- which is what a zero count cannot establish. The last column repeats P@$1\%$ with each false-alarm replaced by the upper end of its exact $95\%$ interval ($0/122\!\to\!0.030$, $2/122\!\to\!0.058$, $22/122\!\to\!0.260$); that is the pair the text quotes, and the ordering of the operating points survives the substitution.}
+\label{tab:prevalence}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c c c @{}}
+\toprule
+Operating point & Recall$\uparrow$ & Clean FA$\downarrow$ & P@$10\%$ & P@$1\%$ & P@$0.1\%$ & P@$1\%$ (CI) \\
+\midrule
+Behavioural (prior headline)        & $.89$ & $.18$  & $.36$ & $.05$ & $.005$ & $.03$ \\
+Structural                          & $.91$ & $.016$ & $.86$ & $.36$ & $.05$ & $.14$ \\
+Union (high recall)                 & $\mathbf{1.00}$ & $.016$ & $.87$ & $.38$ & $.06$ & $.15$ \\
+Corroboration (high precision)      & $.91$ & $\mathbf{.000}$ & $\approx\!1.0$ & $\approx\!1.0$ & $\approx\!1.0$ & $\mathbf{.24}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

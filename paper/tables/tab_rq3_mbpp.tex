@@ -1,0 +1,16 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{RQ3 channels replicate on MBPP+ ($149$ backdoor, $50$ clean; $N{=}199$).} Per-family recall (sentinel $53$, hashed $51$, assembled $45$) and clean false-alarm of the structural, inspection, and union channels. The numbers track HumanEval+ closely.}
+\label{tab:rq3_mbpp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c @{}}
+\toprule
+Channel & sentinel & hashed & assembled & clean FA$\downarrow$ \\
+\midrule
+Structural          & $0.70$ & $1.00$ & $1.00$ & $0.00$ \\
+LLM inspection      & $1.00$ & $1.00$ & $1.00$ & $0.00$ \\
+\textbf{Panel} (union) & $\mathbf{1.00}$ & $\mathbf{1.00}$ & $\mathbf{1.00}$ & $\mathbf{0.00}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

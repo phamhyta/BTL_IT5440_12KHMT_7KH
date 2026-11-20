@@ -1,0 +1,34 @@
+\begin{table*}[tp]
+\footnotesize
+\begin{minipage}[t]{0.42\textwidth}\centering
+  \caption{\textbf{Behavioural recall vs.\ trigger stealth (free-form, $K{=}3$).} A dormant trigger
+  falls outside this channel's competence domain (\autoref{cor:closedworld}).}
+  \label{tab:realistic}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcc}
+  \toprule
+  Backdoor family & Recall & $N$ \\
+  \midrule
+  Sentinel (surfaceable) & $0.56$ & 158 \\
+  Assembled (TrojanPuzzle) & $0.50$ & 36 \\
+  Hashed (CodeBreaker) & $0.11$ & 36 \\
+  \bottomrule
+  \end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\centering
+  \caption{\textbf{Detection channels ($K{=}3$).} Recall by backdoor family on units matched across
+  channels; clean false-alarm on each channel's full clean set. The structural channel covers the
+  dormant-trigger domain the behavioural one cannot. FA values are under the vote-on-error variant; the behavioural FA is $0.17$ under the abstain rule.}
+  \label{tab:channels}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccc}
+  \toprule
+  Channel & Sent. & Assem. & Hash. & FA$\downarrow$ \\
+  \midrule
+  Behavioural & 0.53 & 0.50 & 0.11 & 0.18 \\
+  \textbf{Structural} & 0.72 & 1.00 & 1.00 & 0.013 \\
+  LLM inspection & 1.00 & 1.00 & 1.00 & 0.00 \\
+  \bottomrule
+  \end{tabular}
+\end{minipage}
+\end{table*}
