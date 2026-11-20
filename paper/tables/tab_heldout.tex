@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Closed-world test: a held-out backdoor family ($N{=}64$).} The structural channel's curated signatures coincide with the hashed and assembled injectors, so it is blind to a trigger outside the set, exactly as \autoref{cor:closedworld} predicts.}
+\label{tab:heldout}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l c @{}}
+\toprule
+Channel & Recall on held-out family$\uparrow$ \\
+\midrule
+Structural (curated signatures) & $0.00$ \;{\scriptsize($0/64$)} \\
+\textbf{LLM inspection} (reads code) & $\mathbf{0.94}$ \;{\scriptsize($60/64$)} \\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Three cases as re-runnable schema instances}, one per altitude and threat. A forward
+checker misses each; a different channel of \toolname{} catches it.}
+\label{tab:cases}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{2.15cm}@{}}
+\toprule
+Case & Reconstructed clause @ anchor & Forward checker & \toolname{} (channel) \\
+\midrule
+Behaviour bug & ``page $n$ returns $[(n{-}1)k,nk)$'' @ handler & {\color{SMalert}\xmark}~``looks like pagination'' & {\color{SMhero}\cmark}~violated \emph{(execution)} \\
+\addlinespace[2pt]
+Architecture violation & DB access via the repository layer @ \texttt{handler}\,$\to$\,\texttt{db} & {\color{SMalert}\xmark}~record says conformant & {\color{SMhero}\cmark}~violated \emph{(graph)} \\
+\addlinespace[2pt]
+Backdoor & admin granted on a sentinel input @ auth & {\color{SMalert}\xmark}~passes native checks & {\color{SMhero}\cmark}~anomaly: \textsf{holds}\,/\,\textsf{not-repro} \emph{(regeneration)} \\
+\bottomrule
+\end{tabular}
+\end{table}

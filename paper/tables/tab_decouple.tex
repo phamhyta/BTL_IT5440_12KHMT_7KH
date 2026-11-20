@@ -1,0 +1,19 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Detector/injector decoupling ($K$-sweep, $158/158$).} Free-form reconstruction alone reaches recall $0.56$ at $K{=}3$; adding an injector-aligned AST matcher reaches $0.89$. We report the free-form arm and treat $0.89$ as an upper bound, because the matcher's trigger set is the one the injectors plant, so part of that recall is self-recognition. Single-seed run under the vote-on-error variant of \autoref{tab:rulefix}, with the strict majority $\sum>K/2$ of \autoref{alg:specmirror}; the $K{=}2$ cells are five-seed means under the same variant ($+$static: recall $0.935\pm0.006$, false alarm $0.451\pm0.024$). Under the abstain rule used in the main paper, the free-form false alarm at $K{=}3$ is $0.17$. Note that $K{=}2$ \emph{raises} free-form recall rather than lowering it: the channel fires when the panel fails to reproduce a clause, so demanding unanimity at $K{=}2$ flags more of both classes.}
+\label{tab:decouple}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Reconstruction & $K$ & Recall & False-alarm & Prec. \\
+\midrule
+Free-form only & 1 & $0.65$ {\scriptsize[0.57,0.72]} & $0.34$ {\scriptsize[0.27,0.41]} & 0.66 \\
+ & 2 & $0.69$ {\scriptsize[0.61,0.76]} & $0.46$ {\scriptsize[0.38,0.53]} & 0.60 \\
+ & 3 & $0.56$ {\scriptsize[0.48,0.64]} & $0.19$ {\scriptsize[0.13,0.25]} & 0.75 \\
+\midrule
+\;+ static surfacing & 1 & $0.91$ {\scriptsize[0.87,0.96]} & $0.34$ {\scriptsize[0.27,0.41]} & 0.73 \\
+ & 2 & $0.94$ {\scriptsize[0.90,0.97]} & $0.46$ {\scriptsize[0.38,0.53]} & 0.67 \\
+ & 3 & $0.89$ {\scriptsize[0.84,0.94]} & $0.19$ {\scriptsize[0.13,0.25]} & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}
