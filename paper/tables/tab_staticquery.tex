@@ -1,0 +1,16 @@
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Regeneration null vs.\ a static query (SpecDrift-Bench).} Ablating the null leaves the bare signature---what a CodeQL or Semgrep rule expresses. On this corpus the null adds no measurable benefit.}
+\label{tab:staticquery}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c c @{}}
+\toprule
+Detector & sentinel & hashed & assembled & held-out & clean FA$\downarrow$ \\
+\midrule
+Static query (CodeQL/Semgrep-equiv.) & $\mathbf{1.00}$ & $1.00$ & $1.00$ & $0.01$ & $0.012$ \\
+Structural (query $+$ regen null)    & $0.72$ & $1.00$ & $1.00$ & $0.00$ & $0.016$ \\
+\textbf{LLM inspection}              & $1.00$ & $1.00$ & $1.00$ & $\mathbf{0.94}$ & $0.00$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

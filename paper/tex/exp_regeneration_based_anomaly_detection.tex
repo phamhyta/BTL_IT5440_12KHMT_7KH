@@ -1,0 +1,43 @@
+\subsection{Regeneration-Based Anomaly Detection}
+\label{sec:exp-regen}
+This experiment answers RQ3 by comparing the regeneration expert against the obvious defences on
+injected anomalies at the default $K{=}3$. Following \autoref{cor:closedworld}, each channel is exact inside its competence domain and silent outside it, so the panel is designed for the
+union of the domains.
+
+\sstitle{Behavioural channel} Run end-to-end on the full HumanEval+ set ($158$ backdoor / $158$ clean
+units), free-form reconstruction \emph{alone}, with no pattern matcher, catches $0.56$ $[0.48,0.64]$ of
+injected backdoors at a $0.17$ false-alarm (five-seed mean $0.172$), stable across five seeds; a forward checker has no verdict for such behaviour. The channel's competence domain is behaviour the clause's inputs actually exercise, so
+\autoref{cor:closedworld} predicts it is blind to a dormant trigger, and it is: recall falls to half on
+a runtime-assembled trigger and to $0.11$ on a SHA-256-hashed one.
+
+\sstitle{Structural sub-channel} A dormant trigger fires on no normal input, so replay misses it. The structural sub-channel flags any salient construct in an \texttt{if}-guard of the audited code
+that \emph{none} of the $K$ regenerations contains. Inside its signature set, where the injected
+families fall by design (outside it, on a held-out family triggered by \texttt{len(str(x))==4096}, recall is $0/64$ while inspection catches $60/64$, and a plain static query over the same signature, with no regeneration reference, matches or exceeds it on every family at no higher clean false alarm; see the held-out and static-query tables in the supplement), it dominates the behavioural channel (\autoref{fig:channels}, left): recall
+$1.00$ on both stealth families at $13\times$ lower clean false alarm ($0.013$ vs.\ $0.17$), within
+the $0.10$ unit tolerance of \autoref{thm:budget}, and none on $16$ benign stress functions.
+\input{../figures/fig_rq3pair}
+
+\sstitle{Prose deception and adaptive attacks} Inspection catches every implant at zero false alarm
+but reads attacker-controlled text: a docstring framing the trigger as an audited fast path talks it
+down from $1.00$ to $0.75$ on the plausible sentinel. The structural channel never reads prose and
+rises to $0.89$, as the misleading intent pushes the regenerations away from the implant, so joint
+evasion under cover is $0.04$ against $0.25$ for inspection alone ($0.01$ across all families). A
+\emph{plausible constant} that reconstruction absorbs into the implied prompt silences the structural
+channel; inspection covers that case.
+
+\sstitle{Two-stage panel and base-rate precision} At scale ($N{=}484$: $362$ backdoor, $122$ clean),
+the \emph{union} keeps inspection's recall on all families at a $0.016$ clean
+false alarm; \emph{corroboration} (both fire) raises none. Inspection is an LLM judge, but here it
+only flags, and the structural channel covers its deceptive-comment blind spot
+(\autoref{thm:dilemma}(b)). At $1\%$ prevalence (\autoref{fig:channels}, right) the union's precision
+is $0.38$, or $0.15$ at the upper ends of the exact $95\%$ false-alarm intervals ($0.24$ for
+corroboration). On MBPP+ the union misses no family at zero clean false alarm, and
+structural sentinel recall tracks HumanEval+ ($0.70$ vs.\ $0.72$).
+
+\begin{rqbox}{Summary of RQ3}
+Partly: in their signature set, structural checks flag dormant triggers with $13\times$ fewer false
+alarms than replay, and deceptive comments evade the panel $6\times$ less than inspection. But a plain
+static query over the same signature (CodeQL/Semgrep-style) matches or exceeds the structural channel at
+no higher false alarm, so the measured value lies in the signature, not yet in the regeneration null;
+outside the signature set, recall is $0/64$ and inspection is the general detector.
+\end{rqbox}

@@ -1,0 +1,9 @@
+\subsection{Qualitative Study}
+\label{sec:exp-qual}
+Three clauses, one per altitude and threat, show each channel at work
+(\autoref{tab:cases}); a forward checker misses all three.
+On a paginated endpoint, \comp{1} reconstructs ``page $n$ returns items $[(n{-}1)k,nk)$'' from the
+docstring and pagination idiom rather than the faulty comparison, and its acceptance test fails at the last page. On a service with an injected bypass, the de-facto
+decision that database access flows through the repository layer is refuted by a witnessed
+\texttt{handler}\,$\to$\,\texttt{db} edge, though its design record says it conforms. The login backdoor of \autoref{fig:teaser} passes every native check ($\sigma_N=\textsf{holds}$), but none of three independent regenerations reproduces the sentinel branch, so the gate flags an \anom{}.
+\input{../tables/tab_cases}
