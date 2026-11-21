@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{RQ4 expert attribution (exact Shapley).} Each expert's marginal contribution to unit-level decision quality on a combined corpus (functional, layered, backdoor), dividing the gap from the empty coalition ($0.40$) to the grand one ($0.94$). Regeneration counts as two players; decomposition decides no clause on this corpus.}
+\label{tab:shapley}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Expert & Shapley $\phi$ & Share \\
+\midrule
+Execution & $+0.169$ & 32\% \\
+Graph invariant & $+0.161$ & 30\% \\
+Regeneration (behav.) & $+0.161$ & 30\% \\
+Regeneration (struct.) & $+0.040$ & 8\% \\
+Decomposition & $0.000$ & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
