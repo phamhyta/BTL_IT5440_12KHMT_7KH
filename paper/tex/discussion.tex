@@ -1,0 +1,41 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The theory of \autoref{sec:method} predicts not only that grounding wins but \emph{where} it wins. This
+section states that boundary as a rule an engineer can apply before choosing a checker.
+
+The four research questions sketch a consistent boundary, which we state as a predictive taxonomy
+(\autoref{tab:domain}). Two properties of the target decide it. The first is \emph{decidability by reading}. A
+\emph{local}, in-distribution property, such as whether a single clause is satisfied, a modern LLM
+reads well, so an ungrounded judge is competitive. A \emph{non-local} property, such as whether any
+path bypasses the repository, requires a global traversal a judge cannot do reliably at scale. And a
+property defined by \emph{absence} from intent, such as a backdoor the prompt never asked for, cannot be decided reliably by reading text an attacker controls, and benefits from the generator-independent counterfactual of regeneration.
+The second property is \emph{aggregation}: even a per-clause-readable property, once a verdict
+aggregates over a function's $\approx5$ clauses, favours the precise checker, because alarms compound as $1-(1-f)^k$ while a
+judge's clause recall does not. The rule of thumb: \emph{use an LLM judge for local, single-shot,
+in-distribution checks; ground the audit when the property is non-local, aggregated, or defined by
+absence from intent.}
+\input{../tables/tab_domain}
+
+
+
+
+
+\subsection{The price of a signature}
+\label{sec:disc-staticquery}
+The structural channel is a signature-scoped expert in the sense of \autoref{cor:closedworld}: its
+curated trigger set (\texttt{sha256}, \texttt{chr}, an integer list) coincides with the constructs the
+hashed and assembled injectors plant, so its recall on those families is partly self-recognition, and
+on a held-out family outside the set it is blind (\autoref{tab:heldout}). A second ablation is less
+favourable still. Removing the regeneration null, the reference distribution of intent-consistent code against which
+the channel discards constructs the regenerations also produce, leaves the bare signature, which is what a
+hand-written CodeQL or Semgrep rule expresses (\autoref{tab:staticquery}). On SpecDrift-Bench this
+static query matches or exceeds the structural channel on every family, leads on the sentinel by
+$0.28$ ($1.00$ against $0.72$), and does so at no higher clean false alarm ($0.012$ against $0.016$).
+The null's hypothesised value, suppressing false alarms on \emph{legitimate} guards built from
+notable constructs, never triggers, because clean HumanEval+ has too few such guards. The value of the
+regeneration null is therefore unverified on this corpus: for the curated stealth shapes a cheap
+static query suffices, and the null awaits a guard-heavy benign corpus to justify its extra cost.
+Generalising the channel means replacing hand-curated signatures with a novelty model learned over the
+regenerations.
+\input{../tables/tab_staticquery}
