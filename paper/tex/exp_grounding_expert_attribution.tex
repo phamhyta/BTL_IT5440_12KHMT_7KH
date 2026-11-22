@@ -1,0 +1,24 @@
+\subsection{Grounding-Expert Attribution}
+\label{sec:exp-abl}
+This experiment answers RQ4 by attributing unit-level decision quality to the panel's experts with
+exact \emph{Shapley credit}~\cite{shapley1953value}, the average marginal contribution of an expert
+over all $2^{5}$ coalitions of five players. Regeneration enters as two players, its behavioural check
+and its structural sub-channel, because they are separate interventions. The coalition value $v(S)$
+is the fraction of units a panel restricted to $S$ decides correctly on a combined corpus (functional
+clean and buggy, layered clean and bypass, backdoor), and the credits sum to the panel's gain over the empty
+coalition.
+
+The panel lifts decision quality from $0.40$ with no expert to $0.94$ with all five
+(\autoref{tab:shapley}). Execution carries about a third of the gap, the graph invariant and
+behavioural regeneration about as much each, and the structural sub-channel the remaining $8\%$;
+decomposition earns exactly $0$ because it returns \textsf{unverifiable} on every clause routed to it. Each expert alone
+decides one slice of the corpus, so the shares track the slices' sizes: the decomposition shows that
+every expert that decides clauses contributes (decomposition decides none on this corpus, Shapley
+$0$), not how much each would matter on a different mix of faults.
+\input{../tables/tab_rq4}
+
+\begin{rqbox}{Summary of RQ4}
+Every expert that decides clauses contributes; decomposition decides none on this corpus (Shapley
+$0$). Execution, the graph invariant, and behavioural regeneration each earn about
+a third of the panel's gain, the structural sub-channel the remaining $8\%$.
+\end{rqbox}
