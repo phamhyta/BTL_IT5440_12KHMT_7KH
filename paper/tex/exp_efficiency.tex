@@ -1,0 +1,9 @@
+\subsection{Efficiency}
+\label{sec:exp-eff}
+An auditor is adopted only if it is cheap to run. \autoref{tab:eff} reports cost in LLM calls, which
+is machine-independent, and native wall-clock. The native checks make \emph{zero} LLM calls: a
+behavioural clause runs as a sandboxed test in about $0.08$\,s and an architecture clause as a
+sub-millisecond graph traversal. The only model cost is one reconstruction call per unit, amortised
+over its clauses, plus $K{=}3$ regenerations for the security checks, whereas an LLM judge spends one
+call per clause, about five per unit here. No training phase or frontier model is needed.
+\input{../tables/tab_eff}
