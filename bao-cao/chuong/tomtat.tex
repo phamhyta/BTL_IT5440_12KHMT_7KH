@@ -1,0 +1,16 @@
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+{\setstretch{1.17}\setlength{\parskip}{3pt}
+
+\textbf{Context.} Large language models (LLMs) increasingly write the code that reaches review, making resemblance to a prompt no evidence that the code does what was intended. LLM judges and specification-based checkers address parts of this task, but they leave judgement ungrounded and make grounding depend on specifications that are rarely kept.
+
+\textbf{Objectives.} This essay proposes \toolname, a specification-free auditor that decides conformance from the \emph{intent the code implies}, and bounds in advance what it may trust and what it may flag.
+
+\textbf{Methods.} A failing test or a witnessed dependency edge cannot come from conforming code. Building on this observation, \toolname reconstructs the implied prompt and specification clauses from the code and routes each clause to a \emph{mixture of sound experts} --- execution, graph invariants, and decomposition --- that are exact on refutation and silent outside their competence domains. Their verdicts are cross-checked by regeneration with independent models, and every verdict is emitted in a re-runnable, explainable form. Separating each expert's two error rates, we prove that aggregating verdicts from clauses to functions amplifies false alarms, which yields a per-clause alarm budget. We also prove that a judge whose errors are correlated with the generator's cannot meet a trust target within that budget by prompting alone. We evaluate on HumanEval+ and MBPP+ with injected faults and on three open-source repositories.
+
+\textbf{Results.} At the function level, execution-grounded verdicts attain the highest F1 against four LLM-based baselines in every one of five reconstruction samples, 11--18\% higher on average, with 1.4--2.8$\times$ fewer false alarms, although the paired gap to the strongest baseline is not statistically significant and the significant advantage disappears when docstrings are stripped. None of the six measured judge configurations meets the alarm budget; the closest exceeds it 5.9-fold, against 2.1-fold for \toolname. Graph invariants stay exact where a step-by-step judge falls to 67\% balanced accuracy, and the prose-free structural checks resist deceptive comments that talk an LLM inspector out of flagging a backdoor.
+
+\textbf{Conclusion.} Grounding verdicts in modalities the generator cannot bias, and budgeting false alarms per function, reduces function-level false alarms relative to LLM judges and makes every verdict re-checkable.
+
+{\sloppy\textbf{Keywords:} LLM-generated code; code auditing; conformance checking; specification-free; sound experts; differential regeneration; backdoor detection; LLM-as-a-judge; false alarms.\par}
+}
