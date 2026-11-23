@@ -1,0 +1,358 @@
+\chapter{Theoretical Background and Problem Formulation}
+\label{ch:cosolythuyet}
+
+This chapter lays the formal foundation of \toolname. Section~\ref{sec:nenphantich} recalls the program-analysis techniques the method builds on and relates them to the course. Section~\ref{sec:thangydinh} introduces the intent ladder. Sections~\ref{sec:phatbieucu} and~\ref{sec:baitoan} show the limits of the prevailing formulation and state the selective auditing problem. Section~\ref{sec:chuyengia} defines sound experts and the expert panel. Section~\ref{sec:baodam} presents four propositions on what an auditor can and cannot guarantee.
+
+\section{Program-Analysis Foundations}
+\label{sec:nenphantich}
+
+\toolname is a program-analysis tool: every verdict it trusts comes from analysing the audited program, not from an opinion about it. This section summarises the four analysis techniques it combines and the guarantee each one offers. Table~\ref{tab:kythuat} maps them to the experts of Chapter~\ref{ch:phuongphap}.
+
+\subsection{Static Analysis over Program Graphs}
+
+Static analysis reasons about all executions of a program without running it. A \emph{code property graph} (CPG) merges the abstract syntax tree, the control-flow graph, and the program-dependence graph into one structure that can be queried~\cite{yamaguchi2014cpg}. \toolname implements only a restricted subset of this schema: a \emph{containment--import--call graph} whose nodes are modules, classes, functions, methods, imports and unresolved external callees, and whose only edges are \texttt{CONTAINS}, \texttt{IMPORTS} and \texttt{CALLS}, built from the top-level syntax tree with name-based call resolution. It has no control-flow or data-dependence edges. Architecture rules such as ``the service layer must not call the database layer directly'' become reachability queries over the call edges of this graph. A witnessed forbidden edge is a proof of violation; the absence of an edge is a proof of conformance only when the graph is complete, which dynamic dispatch and reflection can break. The graph-invariant expert uses this technique.
+
+\subsection{Dynamic Analysis and Testing}
+
+Dynamic analysis observes concrete executions. A test is a pair of an input and an oracle; a failing test is an executable counterexample that cannot come from a correct program, while a passing test confirms the property only on the inputs tried~\cite{barr2015oracle}. Property-based testing widens the inputs by sampling from a declared input domain. The execution expert turns each behavioural clause into such tests and runs them in a sandbox, so it is exact when it refutes and silent when the clause cannot be made executable.
+
+\subsection{Differential Testing}
+
+Differential testing compares independent implementations of the same intent on the same inputs and treats disagreement as a symptom of a defect~\cite{mckeeman1998differential, yang2011csmith}. It needs no oracle, only independence between the implementations. The regeneration expert applies it to LLM-generated code: models from different families re-implement the reconstructed intent, and behaviour of the audited code that none of them reproduces is flagged. This addresses the observation of P3 that a specification read off the code inherits the code's defects~\cite{wang2026faithfulspecs}, because the regenerations never see the audited code.
+
+\subsection{Hybrid Analysis and the Role of the LLM}
+
+Hybrid analysis combines static tools, dynamic evidence, and language models, the subject of Chapter~14 of the course. In \toolname the language model only \emph{proposes}: it reconstructs the intent and the candidate clauses. The decision is taken by the static and dynamic checks above, which the generator of the code cannot bias. The same split underlies verification-guided generation in P2, where an LLM proposes code and ACSL contracts and a deductive verifier decides~\cite{wang2026nl2verifiedc}; \toolname replaces the verifier, which needs a formal specification, with checks that need none.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Program-analysis techniques used by the experts of \toolname}
+\label{tab:kythuat}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Technique & Expert & Guarantee \\
+\midrule
+Static analysis (call graph) & Graph invariant & Exact on a witnessed forbidden edge \\
+Dynamic analysis, testing & Execution & Exact on a failing test; silent outside executable clauses \\
+Differential testing & Regeneration & Flags behaviour no independent implementation reproduces \\
+LLM reasoning & Reconstruction, decomposition & Proposes clauses; never trusted alone \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+\section{The Intent Ladder and Notation}
+\label{sec:thangydinh}
+
+We audit a repository $\repo$ of LLM-generated code. Its intent is expressed along an \emph{intent ladder} with three rungs:
+\begin{itemize}
+  \item \textbf{The top rung} is the natural-language generation \emph{prompt} $\prompt$.
+  \item \textbf{The middle rung} is a specification made of \emph{clauses} $\clause$ at three \emph{altitudes} $a\in\{\textup{PRD},\textup{ADR},\textup{BDD}\}$:
+  \begin{itemize}
+    \item product requirements (PRD);
+    \item architecture decisions (ADR);
+    \item behavioural scenarios (BDD).
+  \end{itemize}
+  \item \textbf{The bottom rung} is the code $\repo$ itself.
+\end{itemize}
+Generation runs top-down: $\prompt\rightarrow\text{spec}\rightarrow\repo$. \emph{Auditing inverts it}, recovering from the code the specification and prompt it implies. The notation used throughout the report is summarised in Table~\ref{tab:kyhieu}.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Notation}
+\label{tab:kyhieu}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\repo$ & repository (LLM-generated source code) under audit \\
+$\prompt,\ \dprompt$ & generation prompt; implied (reconstructed) prompt \\
+$a$ & altitude $\in\{\textup{PRD},\textup{ADR},\textup{BDD}\}$ (product / architecture / behaviour) \\
+$\clause$ & a specification clause at some altitude \\
+$\chk_{\expert}(\clause,\repo)$ & expert verdict $\in\{\holds,\violated,\unverif\}$ \\
+$\lift(\repo)=(\dprompt,\dspec)$ & reconstruction map; implied prompt and de-facto specification \\
+$\dspec^{\,g}$ & grounded de-facto specification, Equation~\eqref{eq:grounded} \\
+$\panel$ & expert panel $\{\expert_{\EXEC},\expert_{\ARCH},\expert_{\DEC},\expert_{\REG}\}$ \\
+$\route(\clause)\subseteq\panel$ & router: (overlapping) subset of experts a clause is sent to \\
+$\aerr{\expert},\ \rerr{\expert}$ & acceptance error; refutation error (false alarm) of expert $\expert$ \\
+$\relw_{\expert}=1-\aerr{\expert}$ & reliability weight of expert $\expert$ \\
+$\gnd(\clause)$ & reliability-weighted groundedness, Equation~\eqref{eq:mix} \\
+$\gate(\sigma_N,\sigma_R)$ & interaction gate over the native ($\sigma_N$) and regeneration ($\sigma_R$) verdicts \\
+$\regen(\dprompt)$ & regeneration expert: $K$ independent regenerations \\
+$\repro$ & probability that a model reproduces an injected behaviour \\
+$\aspec$ & authored (written) specification (optional) \\
+$\thr,\ \cov,\ \risk$ & abstention threshold; coverage; wrong-grounding rate \\
+$f,\ \bar k,\ \budget$ & per-clause false-alarm rate; mean clauses per function; tolerated function-level false alarm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+Write $\sat(\clause,\repo)\in\{\top,\bot\}$ for whether the code satisfies the clause. An auditor never observes $\sat$ directly; it only observes verdicts from procedures that approximate it. The key question is therefore which procedures to trust, and with which half of that approximation.
+
+\section{The Prevailing Formulation and Its Limits}
+\label{sec:phatbieucu}
+
+The prevailing formulation assumes a written specification $\aspec$. It scores each clause by an LLM judgement $j(\clause,\repo)\in[0,1]$ of whether the code \emph{looks like} it satisfies the clause, and optimises agreement with a human label~\cite{jin2026overcorrection, su2026adrviolation}. On generated code this admits four failure modes, matching the four limitations in Section~\ref{sec:hanche}:
+\begin{itemize}
+  \item $j$ is an LLM comparing against an LLM's output, so its errors can be correlated with the generator's (\limit{1}).
+  \item Grounded checkers cover one altitude and require $\aspec$ or the prompt, which generated code usually lacks (\limit{2}).
+  \item A lifted $\dspec$ steers generation, not audit, and can inherit the code's defects (\limit{3}).
+  \item A backdoor, or a stale $\aspec$ that \emph{licenses} it, passes a forward-only checker (\limit{4}).
+\end{itemize}
+
+\section{Problem Statement and Requirements}
+\label{sec:baitoan}
+
+An auditor that may abstain must be judged on two errors at once: the clauses it wrongly trusts, and the false alarms it raises on whole functions. The problem therefore states its objective in terms of both.
+
+\begin{baitoan}[Selective grounded auditing]
+\label{prob:audit}
+\textbf{Given:} LLM-generated code $\repo$, optionally with a prompt $\prompt$ or a specification $\aspec$.
+
+\textbf{Required:}
+\begin{itemize}
+  \item Reconstruct $\dprompt$ and $\dspec$.
+  \item Label each clause \emph{trust}, \emph{report violation}, \emph{flag anomaly}, or \emph{abstain}.
+  \item Minimise the rate $\risk$ of trusted clauses that fail, at coverage $\cov$, subject to a function-level false alarm of at most $\budget$ over functions of $\bar k$ clauses on average.
+  \item Report staleness when $\prompt$ or $\aspec$ is supplied.
+\end{itemize}
+\end{baitoan}
+
+The four failure modes of Section~\ref{sec:phatbieucu} induce four requirements. Each mirrors one limitation and states \emph{what} an auditor must do rather than \emph{how}:
+\begin{itemize}
+  \item[(\req{1})] Decide the code-against-intent match with evidence whose errors are independent of the generator's, rather than by semantic similarity (answers \limit{1}).
+  \item[(\req{2})] Work at all three altitudes \emph{and} at the prompt rung, needing neither a prompt nor a written specification (answers \limit{2}).
+  \item[(\req{3})] Ground the reconstruction itself, so that a defect in the code cannot quietly corrupt the lifted intent the audit then checks against (answers \limit{3}).
+  \item[(\req{4})] Surface backdoors and behaviour that no independent regeneration reproduces; where a prompt or specification exists, arbitrate fidelity and staleness rather than trusting the artifact on its face (answers \limit{4}).
+\end{itemize}
+
+\section{Sound Experts and the Expert Panel}
+\label{sec:chuyengia}
+
+Rather than decide a clause with one model's opinion of another model's output, \toolname uses a \emph{mixture of sound experts}: procedures that are exact on one verdict and silent where they cannot decide. The asymmetry recorded in the definition below is what every later result relies on.
+
+\subsection{Sound Experts and Their Two Error Rates}
+
+\begin{dinhnghia}[Sound expert]
+\label{def:expert}
+An \emph{expert} $\expert$ is a partial decision procedure with a \emph{competence domain} $\dom_{\expert}$. It returns $\chk_{\expert}(\clause,\repo)\in\{\holds,\violated,\unverif\}$, and always returns $\unverif$ for every $\clause\notin\dom_{\expert}$. On its domain it has two distinct error rates:
+\begin{align}
+\aerr{\expert}&=\Prob\!\left[\chk_{\expert}=\holds\ \middle|\ \neg\sat\right], \label{eq:errors}\\
+\rerr{\expert}&=\Prob\!\left[\chk_{\expert}=\violated\ \middle|\ \sat\right]. \nonumber
+\end{align}
+Here:
+\begin{itemize}
+  \item $\aerr{\expert}$ is the \emph{acceptance error}: the expert certifies a clause that the code violates.
+  \item $\rerr{\expert}$ is the \emph{refutation error}: the expert raises a false alarm.
+\end{itemize}
+The expert is called:
+\begin{itemize}
+  \item \emph{refutation-sound} if $\rerr{\expert}=0$, i.e., it never contradicts code that satisfies the clause;
+  \item \emph{acceptance-sound} if $\aerr{\expert}=0$;
+  \item a \emph{sound expert} if it has at least one of the two properties.
+\end{itemize}
+Its \emph{reliability weight} is $\relw_{\expert}=1-\aerr{\expert}$.
+\end{dinhnghia}
+
+\textbf{The two rates behave differently.} Collapsing them into a single ``accuracy'' makes conformance checking look solved. In fact, the two rates respond differently to what an auditor does:
+\begin{itemize}
+  \item Under a full quorum, adding an expert can only lower the bound on false trust, but it raises the bound on false alarms unless the new expert is refutation-sound (Proposition~\ref{thm:panel}).
+  \item Aggregating clauses to the function level amplifies $\rerr{}$ (Proposition~\ref{thm:grain}).
+  \item For a judge whose errors are correlated with the generator's, prompting only moves the two rates against each other (Proposition~\ref{thm:dilemma}).
+\end{itemize}
+
+\subsection{Native Checks and the Mechanizable Partition}
+
+\begin{dinhnghia}[Native check]
+\label{def:check}
+The \emph{native check} of a clause is a sound expert whose verdict does not depend on an LLM. Per altitude:
+\begin{itemize}
+  \item For $a=\textup{BDD}$: the clause is compiled to a runnable acceptance test and \emph{executed}.
+  \item For $a=\textup{ADR}$: the clause is compiled to a dependency or reachability \emph{invariant} over the containment--import--call graph of $\repo$ and checked by traversal.
+  \item For $a=\textup{PRD}$: the clause is decomposed into behavioural clauses where possible, and is otherwise $\unverif$.
+\end{itemize}
+\end{dinhnghia}
+
+Definition~\ref{def:check} yields three native experts:
+\begin{itemize}
+  \item \textbf{Execution} ($\expert_{\EXEC}$) compiles a behavioural clause to an acceptance test and runs it~\cite{rao2025acceptance, jiang2024oracles}. The check is hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test generation~\cite{ouedraogo2026prompt}.
+  \item \textbf{The graph invariant} ($\expert_{\ARCH}$) checks a forbidden edge or a required layering by traversing the call edges of a restricted CPG schema~\cite{yamaguchi2014cpg}, as reflexion models do~\cite{murphy2001reflexion}. It is exact where the graph is complete, and approximate under dynamic dispatch.
+  \item \textbf{Decomposition} ($\expert_{\DEC}$) reduces a product clause to sub-clauses for $\expert_{\EXEC}$, leaving the rest $\unverif$.
+\end{itemize}
+
+The native experts are refutation-sound \emph{by construction}. A failing test or a witnessed forbidden edge exhibits the violation in the code itself, so neither can come from satisfying code; hence $\rerr{}=0$, up to harness fidelity. Neither certifies satisfaction, however: a test exercises only its inputs, and a graph is only as complete as the analysis that built it. An LLM judge, in contrast, is sound in \emph{neither} direction, since it emits both verdicts from one resemblance judgement.
+
+\begin{dinhnghia}[Mechanizable partition]
+\label{def:partition}
+A clause is:
+\begin{itemize}
+  \item \emph{mechanizable} if some routed expert returns a definite verdict;
+  \item \emph{residual} if every routed expert returns $\unverif$.
+\end{itemize}
+The residual is intent that no executed test or graph query decides, either because it is irreducibly natural language or because its check could not be built or run.
+\end{dinhnghia}
+
+\subsection{Panel, Router, and the Native-Channel Verdict}
+
+\begin{dinhnghia}[Panel and router]
+\label{def:panel}
+\toolname deploys the panel
+\begin{equation}
+\panel=\{\expert_{\EXEC},\ \expert_{\ARCH},\ \expert_{\DEC},\ \expert_{\REG}\},
+\end{equation}
+made of two channels:
+\begin{itemize}
+  \item the \emph{native channel} $\panel_N$: the execution, graph-invariant, and decomposition experts of Definition~\ref{def:check};
+  \item the \emph{generator-independent channel}: the differential-regeneration expert $\expert_{\REG}$ (Section~\ref{sec:taisinh}).
+\end{itemize}
+The \emph{router} sends each clause to every expert whose competence domain contains it:
+\begin{equation}
+\label{eq:route}
+\route(\clause)=\{\expert\in\panel:\clause\in\dom_{\expert}\}\subseteq\panel .
+\end{equation}
+Domain membership is fixed by the clause ontology (Section~\ref{sec:taidung}) and the weights by the measured $\aerr{\expert}$, so the router is \emph{training-free}.
+\end{dinhnghia}
+
+Routing is \emph{overlapping}: an executable behaviour that also constrains structure is decided by both $\expert_{\EXEC}$ and $\expert_{\ARCH}$. (On the evaluated corpora this case does not arise; see Section~\ref{sec:dongnhay}.) Let $\route_N(\clause)=\route(\clause)\cap\panel_N$ be the routed native experts. Their verdicts form a \emph{reliability-weighted groundedness}
+\begin{equation}
+\label{eq:mix}
+\gnd(\clause)=\frac{\sum_{\expert\in\route_N(\clause)}\relw_{\expert}\,\Indic\!\left[\chk_{\expert}(\clause,\repo)=\holds\right]}{\sum_{\expert\in\route_N(\clause)}\relw_{\expert}},
+\end{equation}
+taken to be $0$ when the denominator is empty. For a quorum $\thr\in(0,1]$, the native-channel verdict is
+\begin{equation}
+\label{eq:sigman}
+\sigma_N(\clause)=
+\begin{cases}
+\violated & \text{if some } \expert\in\route_N(\clause) \text{ refutes } \clause,\\
+\holds & \text{if none does and } \gnd(\clause)\ge\thr,\\
+\unverif & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+The rule is deliberately asymmetric, mirroring Definition~\ref{def:expert}:
+\begin{itemize}
+  \item Refutations are pooled by \emph{union}, because each one is individually sound.
+  \item Acceptances must clear a weighted \emph{quorum} $\thr$, because none of them is sound.
+\end{itemize}
+Where two routed experts disagree, the weaker one therefore cannot carry the clause alone.
+
+\section{Theoretical Guarantees}
+\label{sec:baodam}
+
+\subsection{Panel Bounds}
+
+A panel inherits two guarantees from its members, and they do not move together. The quorum $\thr$ trades one against the other: raising it tightens what the panel may trust, while adding an expert loosens what the panel may flag.
+
+\begin{menhde}[Panel bounds]
+\label{thm:panel}
+Consider the clauses routed to a native panel $\route_N(\clause)$, with each expert's rates measured on these clauses. Call $H\subseteq\route_N(\clause)$ \emph{admissible} if
+\begin{equation}
+\label{eq:admissible}
+\textstyle\sum_{\expert\in H}\relw_{\expert}\ge\thr\sum_{\expert\in\route_N(\clause)}\relw_{\expert}.
+\end{equation}
+Under Equation~\eqref{eq:sigman}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Trust)} $\Prob[\sigma_N=\holds\mid\neg\sat]\le\sum_{H}\min_{\expert\in H}\aerr{\expert}$, summed over the minimal admissible sets $H$. This probability is non-increasing in $\thr$; at $\thr=1$ the bound is $\min_{\expert\in\route_N(\clause)}\aerr{\expert}$.
+\item \emph{(Alarm)} $\max_{\expert}\rerr{\expert}\le\Prob[\sigma_N=\violated\mid\sat]\le\sum_{\expert}\rerr{\expert}$, over $\expert\in\route_N(\clause)$.
+\end{enumerate}
+\end{menhde}
+
+\begin{proof}[Proof sketch]
+(a) Trusting a violated clause requires some minimal admissible set to accept it; a union bound over these sets gives the bound, and raising $\thr$ shrinks the family. (b) A false alarm needs only one routed expert to refute a satisfied clause; use monotonicity and the union bound. The full proof is in Appendix~\ref{pl:chungminh}.
+\end{proof}
+
+\textbf{Trust, alarms, and coverage.} At a full quorum, a second routed expert tightens (a) only if its $\aerr{}$ is below the incumbent's, and it adds its $\rerr{}$ to (b). A refutation-sound expert adds nothing to (b). For the native experts, the price of another expert is therefore coverage: every routed expert must accept before the clause is trusted, and $\thr$ sets that price.
+
+\textbf{What the panel guarantees, and over what.} Proposition~\ref{thm:panel} applies to the \emph{check} step, not to the pipeline around it. Reconstruction is the panel's one shared dependency, and a sound refutation of a badly reconstructed clause is still a false alarm to the person reading the report. The panel's per-clause false alarm $f$ --- the probability that a clause of a conforming function is flagged --- therefore decomposes as
+\begin{equation}
+\label{eq:fdecomp}
+f \;\le\; \underbrace{\Prob[\text{clause misreconstructed}]}_{\text{reconstruction fidelity}} \;+\; \sum_{\expert}\rerr{\expert}.
+\end{equation}
+With refutation-sound native experts, the second term vanishes. In other words, the native channel's false alarms measure \emph{reconstruction}, not \emph{checking}.
+
+\subsection{The Grain Law: Aggregating to Functions}
+
+A deployed auditor does not act on individual clauses; it triages \emph{functions}. A function is sent for review if \emph{any} of its clauses is flagged. That single aggregation step is where clause-level quality turns into deployed quality.
+
+\begin{menhde}[Grain law]
+\label{thm:grain}
+Let a function carry $k$ clauses with $\E[k]=\bar k$, let $f$ be the per-clause false alarm of~\eqref{eq:fdecomp}, and let a function be flagged if any of its clauses is (OR-aggregation). Then:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(False alarm.)} If clause errors within a function are independent, $\uFA(k)=1-(1-f)^{k}$. If they are instead \emph{positively associated}, $\uFA(k)\le 1-(1-f)^{k}$. Because $k\mapsto 1-(1-f)^{k}$ is concave, $\E_k[\uFA(k)]\le 1-(1-f)^{\bar k}$. Hence the independent, mean-$k$ expression is an \emph{upper bound}, for two separate reasons.
+\item \emph{(Recall.)} If a violating function carries $m\ge 1$ genuinely violated clauses, each caught independently with probability $r$, then $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$. Function-level recall compounds through \emph{two} channels: genuine detection, and the checker's own false alarms on the function's satisfied clauses.
+\item \emph{(Half-life and precision.)} Under independence, $\uFA=\tfrac12$ at the half-life $k^{\star}=\ln 2/(-\ln(1-f))$, which is approximately $(\ln 2)/f$. At function-level prevalence $\eta$, function-level precision is $\eta\uR/(\eta\uR+(1-\eta)\uFA)$.
+\end{enumerate}
+\end{menhde}
+
+\begin{proof}[Proof sketch]
+(a) Independence gives the product form; positive association and Jensen's inequality give the two upper bounds. (b) A violating function escapes iff every violated clause is missed and no satisfied clause is flagged. (c) Solve for the half-life; Bayes' rule gives the precision.
+\end{proof}
+
+Part (b) shows that function-level recall is inflated by the checker's own false alarms. When few of a buggy function's clauses are genuinely violated, a spurious flag on a satisfied clause still flags the whole function. For an imprecise checker, function-level recall therefore overstates real detection. Part (a) is the one that constrains design, and leads to the next proposition.
+
+\subsection{The Alarm Budget}
+
+\begin{menhde}[Alarm budget]
+\label{thm:budget}
+Let $\budget$ be the tolerated function-level false-alarm rate at mean grain $\bar k$, and let every clause satisfy
+\begin{equation}
+\label{eq:budget}
+\Prob[\text{clause misreconstructed}]+\sum_{\expert\in\route(\clause)}\rerr{\expert}\ \le\ b .
+\end{equation}
+Then $\E[\uFA]\le\budget$ in two cases:
+\begin{enumerate}[label=(\roman*)]
+  \item for $b=\budget/\bar k$, however clause alarms depend on each other;
+  \item for $b=1-(1-\budget)^{1/\bar k}$, when they are independent or positively associated.
+\end{enumerate}
+Conversely, a channel with independent false alarms on a function's $k$ satisfied clauses keeps its own function-level false alarm within $\budget$ only if $\rerr{}\le1-(1-\budget)^{1/k}$.
+\end{menhde}
+
+\begin{proof}[Proof sketch]
+Each clause is flagged with probability at most $b$ (by~\eqref{eq:fdecomp} and Proposition~\ref{thm:panel}(b)). Part (i) follows from the union bound over a function's clauses, part (ii) from Proposition~\ref{thm:grain}(a). The converse follows from the exact function-level false alarm under independence.
+\end{proof}
+
+Equation~\eqref{eq:budget} is the core design rule of this essay: \emph{the false-alarm budget shared by reconstruction and every flagging expert shrinks in inverse proportion to the grain ($b\approx\budget/\bar k$)}.
+
+Applying it to the experimental numbers: take $\bar k\approx5$ and a 10\% tolerance at the function level, which is the effective false-positive ceiling that production code-review analysers are held to~\cite{sadowski2015tricorder}. The budget then leaves about $0.02$ per clause under either form (i) or (ii); the two differ by under 5\%. A refutation-sound expert spends none of this budget. A channel with $\rerr{}\approx0.2$, on the other hand, pushes the function-level false alarm far past the tolerance on its own.
+
+\subsection{The Judge's Dilemma}
+
+Proposition~\ref{thm:budget} constrains any conformance checker. The natural follow-up question is whether a sufficiently well-prompted LLM judge can satisfy it. It cannot, and the reason is structural rather than a matter of prompt quality.
+
+\begin{giathiet}[Shared representation, single score]
+\label{asm:shared}
+A generator emits $\repo$ from a representation $\phi(\repo)$. A judge $J$ flags a clause iff a resemblance score $s(\psi(\repo),\clause)$ falls below a threshold $t$; each prompting regime is a threshold on the same score. $J$ is \emph{homogeneous} with the generator when $\psi=\phi$, as for LLMs sharing pretraining~\cite{kim2025correlated}. On a violation that $\phi$ made look conforming (\emph{$\phi$-invisible}), $s$ is distributed as on a satisfied clause.
+\end{giathiet}
+
+\begin{menhde}[Judge's dilemma]
+\label{thm:dilemma}
+Let $\pi_{\phi}=\Prob[\text{a violation is } \phi\text{-invisible}]$. For a homogeneous judge under Assumption~\ref{asm:shared}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Correlated-error floor.)} $\aerr{J}\ge\pi_{\phi}\,(1-\rerr{J})$ in every regime. So a regime that suppresses false alarms accepts at least a $\pi_{\phi}$ fraction of violations.
+\item \emph{(Frontier.)} Every regime lies on one trade-off curve: raising $t$ lowers $\aerr{J}$ and raises $\rerr{J}$, lowering it does the reverse, so no regime has lower values of both rates than another.
+\item \emph{(No admissible point.)} If $\pi_{\phi}(1-b)$ exceeds the acceptance error $\varepsilon^{\star}$ the auditor tolerates, where $b=1-(1-\budget)^{1/\bar k}$ is the budget of~\eqref{eq:budget}, then no regime has both $\rerr{J}\le b$ and $\aerr{J}\le\varepsilon^{\star}$.
+\end{enumerate}
+A refutation-sound expert escapes (c), because it sets $\rerr{}=0$ independently of $\aerr{}$.
+\end{menhde}
+
+\begin{proof}[Proof sketch]
+(a) Condition on $\phi$-invisibility and apply the distributional clause of Assumption~\ref{asm:shared}. (b) Both rates are tails of the same score at the same threshold. (c) Combine (a) with $\rerr{J}\le b$.
+\end{proof}
+
+The two measurable parts of the proposition differ in nature:
+\begin{itemize}
+  \item Part (a) cannot be tested on a judge alone: any measured pair $(\aerr{J},\rerr{J})$ is consistent with every $\pi_{\phi}\le\aerr{J}/(1-\rerr{J})$. A lower bound on $\pi_{\phi}$ needs a contrast the judge cannot supply, such as the same violations judged by a model family the generator does not share.
+  \item Part (b) is testable directly: no regime may lower both rates of the same judge (Section~\ref{sec:frontier}).
+\end{itemize}
+
+A permissive judge thus has a small $\aerr{}$ and a large $\rerr{}$, which Proposition~\ref{thm:budget} cannot certify at the function level; a judge required to justify its verdict has the reverse. The same pattern is visible elsewhere:
+\begin{itemize}
+  \item Prompt-level repair of perturbed code-generation inputs recovers only marginal ground, and can make semantic cases worse~\cite{rabbi2026multilanguage}.
+  \item Sweeping prompting strategies for security-relevant code generation moves the operating point along a curve rather than off it~\cite{deluca2026prompting}.
+\end{itemize}
+This is why \toolname routes the decision to procedures whose $\rerr{}$ is zero by construction, and whose $\aerr{}$ is set by a modality the generator's prior cannot reach.
