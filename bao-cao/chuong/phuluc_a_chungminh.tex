@@ -1,0 +1,85 @@
+\chapter{Proofs of the Propositions}
+\label{pl:chungminh}
+
+Chapter~\ref{ch:cosolythuyet} gives only proof sketches. This appendix gives the full proofs, in the same notation.
+
+\section{Proof of Proposition~\ref{thm:panel} (Panel Bounds)}
+
+\textbf{(a)} Let $A=\{\expert\in\route_N(\clause):\chk_{\expert}(\clause,\repo)=\holds\}$. If $\sigma_N=\holds$, no routed native expert refuted and $\gnd(\clause)\ge\thr$, that is,
+\begin{equation}
+\textstyle\sum_{\expert\in A}\relw_{\expert}\ge\thr\sum_{\expert\in\route_N(\clause)}\relw_{\expert},
+\end{equation}
+so $A$ is admissible. Admissibility is upward closed, so $A$ contains a minimal admissible set $H$, all of whose members accepted.
+
+On a clause with $\neg\sat$, every acceptance is an acceptance error. Hence
+\begin{equation}
+\{\sigma_N=\holds\}\subseteq\bigcup_{H}\bigcap_{\expert\in H}\{\chk_{\expert}=\holds\},
+\end{equation}
+with the union over the minimal admissible sets $H$. An intersection is no likelier than any of its members, so
+\begin{equation}
+\Prob\Big[\bigcap_{\expert\in H}\{\chk_{\expert}=\holds\}\,\Big|\,\neg\sat\Big]\le\min_{\expert\in H}\aerr{\expert}.
+\end{equation}
+The union bound over the $H$ gives (a). The rates here are those measured on the clauses routed to this panel, which is exactly the population the event is conditioned on.
+
+Raising $\thr$ removes sets from the admissible family, so the event shrinks and its probability cannot grow. At $\thr=1$, a set is admissible only if it carries the whole weight. The only minimal admissible set is then the whole routed panel (the experts with $\relw_{\expert}>0$), and the bound becomes $\min_{\expert}\aerr{\expert}$.
+
+\textbf{(b)} $\sigma_N=\violated$ iff some routed native expert returns $\violated$. On a satisfied clause, this event is $\bigcup_{\expert}\{\chk_{\expert}=\violated\}$:
+\begin{itemize}
+  \item it contains each member of the union, which gives the lower bound $\max_{\expert}\rerr{\expert}$;
+  \item the union bound gives the upper bound $\sum_{\expert}\rerr{\expert}$. \hfill$\square$
+\end{itemize}
+
+\section{Proof of Proposition~\ref{thm:grain} (Grain Law)}
+
+\textbf{(a)} Fix a conforming function with $k$ clauses, and let $X_i$ indicate that clause $i$ is flagged, with $\Prob[X_i=1]=f$. The function is flagged iff some $X_i=1$, so
+\begin{equation}
+\uFA(k)=1-\Prob\Big[\bigcap_i\{X_i=0\}\Big].
+\end{equation}
+\begin{itemize}
+  \item Under independence, $\Prob[\bigcap_i\{X_i=0\}]=(1-f)^{k}$.
+  \item If the $X_i$ are positively associated, the $1-X_i$ are non-negative, non-increasing functions of associated variables. For such functions, the expectation of the product is at least the product of the expectations. Hence $\Prob[\bigcap_i\{X_i=0\}]\ge(1-f)^{k}$ and $\uFA(k)\le1-(1-f)^{k}$.
+  \item The map $k\mapsto1-(1-f)^{k}$ is concave for $f\in[0,1]$, so Jensen's inequality over the distribution of $k$ gives $\E_k[1-(1-f)^{k}]\le1-(1-f)^{\bar k}$.
+\end{itemize}
+
+\textbf{(b)} A violating function has $m$ violated and $k-m$ satisfied clauses. It escapes detection iff both of the following hold:
+\begin{itemize}
+  \item every violated clause is missed, with probability $(1-r)^{m}$ under independence;
+  \item no satisfied clause is flagged, with probability $(1-f)^{k-m}$.
+\end{itemize}
+Independence of the two groups gives $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$.
+
+\textbf{(c)} Solving $1-(1-f)^{k^{\star}}=\tfrac12$ gives $k^{\star}=\ln2/(-\ln(1-f))$; since $-\ln(1-f)=f+O(f^{2})$, we get the approximation $k^{\star}\approx(\ln 2)/f$. Function-level precision is the probability that a flagged function actually violates; Bayes' rule gives it from the prevalence $\eta$, the recall $\uR$, and the false alarm $\uFA$. \hfill$\square$
+
+\section{Proof of Proposition~\ref{thm:budget} (Alarm Budget)}
+
+A clause of a conforming function is flagged only in one of two cases:
+\begin{itemize}
+  \item the clause was misreconstructed;
+  \item some routed expert refuted a correctly reconstructed, and hence satisfied, clause.
+\end{itemize}
+By~\eqref{eq:fdecomp} and Proposition~\ref{thm:panel}(b), its flag probability is at most the left-hand side of~\eqref{eq:budget}, hence at most $b$.
+
+\textbf{(i)} For a function with $k$ clauses, the union bound gives $\uFA(k)\le\sum_{i\le k}\Prob[X_i=1]\le kb$, whatever the dependence between clauses. Taking the expectation over $k$ gives $\E[\uFA]\le\bar kb=\budget$ for $b=\budget/\bar k$.
+
+\textbf{(ii)} If the flags are independent or positively associated, the argument of Proposition~\ref{thm:grain}(a) with per-clause rates at most $b$ gives $\Prob[\bigcap_i\{X_i=0\}]\ge(1-b)^{k}$. Jensen's inequality then gives $\E[\uFA]\le1-(1-b)^{\bar k}=\budget$ for $b=1-(1-\budget)^{1/\bar k}$.
+
+\textbf{Converse.} Consider a channel whose false alarms on a function's $k$ satisfied clauses are independent with rate $\rerr{}$. It flags the function with probability exactly $1-(1-\rerr{})^{k}$, which exceeds $\budget$ iff $\rerr{}>1-(1-\budget)^{1/k}$. The pipeline flags the function whenever this channel does, so its function-level false alarm exceeds $\budget$ too.
+
+\textbf{Counterexample without the hypothesis of (ii).} Without the hypothesis of (ii), the sharper budget can fail. Take $k=2$ and two disjoint flag events, each with probability $f=0.0513$:
+\begin{itemize}
+  \item $(1-f)^{2}\ge0.9$, so $f$ meets the budget of (ii) at $\budget=0.10$;
+  \item yet the function-level false alarm is $2f=0.1026>0.10$.
+\end{itemize}
+The budget of (i), $b=0.05$, survives the same construction. \hfill$\square$
+
+\section{Proof of Proposition~\ref{thm:dilemma} (Judge's Dilemma)}
+
+\textbf{(a)} Let $I$ be the event that a violation is $\phi$-invisible. By the law of total probability,
+\begin{equation}
+\aerr{J}=\Prob[s\ge t\mid\neg\sat]\ge\Prob[I\mid\neg\sat]\,\Prob[s\ge t\mid I,\neg\sat].
+\end{equation}
+By Assumption~\ref{asm:shared}, the score on a $\phi$-invisible violation is distributed as on a satisfied clause, so $\Prob[s\ge t\mid I,\neg\sat]=\Prob[s\ge t\mid\sat]=1-\rerr{J}$. Also $\Prob[I\mid\neg\sat]=\pi_{\phi}$, which gives (a).
+
+\textbf{(b)} Every regime is a threshold $t$ on the same score. The function $\aerr{J}(t)=\Prob[s\ge t\mid\neg\sat]$ is non-increasing, and $\rerr{J}(t)=\Prob[s<t\mid\sat]$ is non-decreasing in $t$. Moving $t$ therefore trades one rate for the other, and no regime lowers both relative to another.
+
+\textbf{(c)} If $\rerr{J}\le b$, then by (a), $\aerr{J}\ge\pi_{\phi}(1-\rerr{J})\ge\pi_{\phi}(1-b)>\varepsilon^{\star}$. \hfill$\square$

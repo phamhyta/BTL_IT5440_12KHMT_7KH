@@ -1,0 +1,24 @@
+\chapter{AI-Assisted Research Process}
+\label{app:ai}
+
+The course asks groups to use AI tools throughout the essay. This appendix describes how we used them and how their output was checked. The group used Claude (Anthropic) as the AI assistant. The prompt templates, the checking rules, the iteration log, and the decisions taken at each step are recorded in the folder \texttt{docs/} of the submitted repository.
+
+\section{Stages and Use of AI}
+
+\begin{enumerate}
+  \item \textbf{Reading the source papers.} For each of P1--P3 an assistant extracted the problem, method, results, limitations, and open questions using a fixed template. Every number was checked against the tables of the original paper before it entered the notes.
+  \item \textbf{Literature expansion and key terms.} The assistant proposed search keywords from the three papers; candidate references were kept only after their title, authors, and venue were checked against the publisher or arXiv.
+  \item \textbf{Idea generation.} From the gaps G1--G4 (Section~\ref{sec:khoangtrong}) the assistant generated candidate directions. The group scored them on novelty, feasibility in the time available, and fit with the course chapter, and selected the specification-free, evidence-grounded audit.
+  \item \textbf{Research questions and design.} The assistant drafted research questions and falsifiable predictions. The alarm budget was derived after the first exploratory rounds of measurement; from then on, the predictions and refutation conditions of each later batch of experiments were recorded before that batch was run (Section~\ref{sec:triethoc}).
+  \item \textbf{Implementation and experiments.} Coding assistants helped write the tool and its unit tests, and audited the code against the method description. All reported numbers come from the experiment scripts, not from the assistant.
+  \item \textbf{Clause labelling.} The two narrow labelling passes of Section~5.2 were carried out with AI assistance: each label had to cite an executable witness obtained by running the faulty and the reference implementation, and disagreements kept the induced label.
+  \item \textbf{Writing and review.} The assistant played a panel of critical reviewers and checked consistency between text, tables, and figures. Panel scores were used only to choose what to fix; the group decided every change.
+\end{enumerate}
+
+\section{Rules We Followed}
+
+\begin{itemize}
+  \item An AI output is a proposal, never evidence: claims about papers are checked against the papers, and numbers against the result files.
+  \item No reference enters the bibliography unless it has been located and checked.
+  \item API keys and raw run logs are kept out of the repository.
+\end{itemize}
