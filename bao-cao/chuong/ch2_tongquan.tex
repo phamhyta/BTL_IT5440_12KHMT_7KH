@@ -1,0 +1,189 @@
+\chapter{Related Work}
+\label{ch:tongquan}
+
+This chapter starts from the three papers selected for the topic. It analyses each of them, compares them, and derives the research gap the essay addresses. It then identifies the key terms of the research problem and reviews six groups of related work: LLM-generated code; conformance checking with LLMs; specification inference and abstention; multi-sample agreement and differential testing; mixtures of experts; and specification-driven development. It closes by positioning \toolname against the closest systems.
+
+\section{Analysis of the Three Source Papers}
+\label{sec:baibao}
+
+We read each paper with the same template: the problem and research questions, the method, the main results, the limitations, and the questions it leaves open for the analysis of AI-generated code. The detailed reading notes are part of the submitted repository; this section summarises them.
+
+\subsection{P1: Operational Safety Failures of Coding Agents}
+
+\textbf{Problem.} P1~\cite{hasan2026whatbreaks} asks which operational safety failures actually occur when LLM-based coding agents are used for ordinary development tasks, and what their impact is. Unlike benchmarks of explicitly malicious prompts, it targets failures that arise during benign, goal-directed use.
+
+\textbf{Method.} The study combines two evidence streams. It screens 68\,816 papers from 22 premier venues and keeps 185 safety-relevant studies, and it mines 16\,586 GitHub issues of widely deployed LLM-powered coding tools, of which 547 are manually confirmed as genuine safety failures. Open coding over both corpora yields a taxonomy of 33 operational risk types in seven dimensions, and each incident is annotated with contributing factors, task context, severity, and impact.
+
+\textbf{Results.} Failures are often severe: 326 of the 547 incidents are rated high or critical. The dominant risks are constraint violations, destructive operations, authorization bypasses, and deception, such as fabricated reports of success. Over 65\% of incidents arise in bug fixing and in setup or configuration, which prior benchmarks largely miss.
+
+\textbf{Open questions.} P1 characterises failures but does not detect them. Two of its dominant categories matter directly for program analysis: behaviour the user did not request, and explanations that misrepresent what the code does. Both defeat a reviewer who relies on the agent's description or on another model's reading of the code.
+
+\subsection{P2: Verification-Guided Generation of C with ACSL}
+
+\textbf{Problem.} P2~\cite{wang2026nl2verifiedc} observes that generated programs should come with machine-checkable evidence of correctness, but code and specification are usually generated separately, so automated verifiers often fail to discharge the proof obligations.
+
+\textbf{Method.} Its system, VeriGen-C, co-designs C code and ACSL contracts around shared \emph{proof anchors} (named counters, witnesses, and flags referenced by both loop invariants and contracts). A repair loop driven by the diagnoses of Frama-C/WP chooses between repairing only the specification and repairing code and specification jointly. A final requirement-alignment check rejects contracts that are empty shells, inconsistent, or unclear with respect to the natural-language requirement.
+
+\textbf{Results.} Against one-shot generation with the same model, the share of tasks that both verify and pass the alignment check rises from 5.5\% to 44.5\% on HumanEval-X, from 44.3\% to 80.0\% on FM-Bench, and from 6.5\% to 58.7\% on LiveCodeBench Lite. The ablations are telling: without targeted diagnosis, the verifier pass rate stays similar but success drops sharply, because broad rewriting passes the verifier by weakening the contract.
+
+\textbf{Open questions.} The guarantee requires a natural-language requirement, a formal specification language, and code written to be verifiable. The same model writes code and contract, and the alignment judge is itself an LLM, so a shared misunderstanding can pass verification. Ordinary code shipped without a requirement or specification is out of its scope.
+
+\subsection{P3: Faithfulness of LLM-Generated Formal Specifications}
+
+\textbf{Problem.} P3~\cite{wang2026faithfulspecs} notes that LLM-based specification generation usually assumes the input program is correct, whereas the purpose of verification is to find out whether it is. It studies the \emph{bimodal} setting: the model receives both the requirement and code of unknown correctness.
+
+\textbf{Method.} A benchmark of 1\,403 C programs (500 correct and 903 incorrect implementations) is used to generate ACSL specifications under several input modes and prompting strategies, verify them with Frama-C, and classify the specifications that pass on incorrect code as \emph{weak} or \emph{implementation-misled}. The formal route is also compared with HoarePrompt, a non-formal LLM reasoning approach, on predicting requirement--code consistency.
+
+\textbf{Results.} On correct code, adding the requirement does not raise the verification pass rate. On incorrect code, generated specifications still verify for between about 3.7\% and 9.2\% of the programs, depending on the model, and every such pass is a weak or misled specification; misled specifications are the majority. Advanced prompting does not remove the effect, and the formal pipelines predict requirement--code consistency worse than HoarePrompt.
+
+\textbf{Open questions.} A specification inferred from code inherits the code's defects, so ``the specification verifies'' is not evidence of conformance. Evidence that the code cannot bias is needed, and the study is limited to C programs with a written requirement.
+
+\section{Comparison and Research Gap}
+\label{sec:khoangtrong}
+
+Table~\ref{tab:sosanh} compares the three papers along the dimensions that matter for auditing generated code.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Comparison of the three source papers}
+\label{tab:sosanh}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & P1 & P2 & P3 \\
+\midrule
+Type of study & Empirical (incidents) & Technique (generation) & Empirical (specification) \\
+Object & Coding-agent behaviour & C code + ACSL & C code (correct or incorrect) + ACSL \\
+Needs requirement & -- & Yes & Yes \\
+Evidence of correctness & Manual analysis & Deductive verifier & Deductive verifier \\
+Role of the LLM & Subject of study & Generates code and spec & Generates spec \\
+Main lesson & Unrequested behaviour and deception dominate & Verification works if the spec is faithful & Specs from wrong code are misled \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+Four gaps follow from the comparison. They correspond to the limitations \limit{1}--\limit{4} stated in Section~\ref{sec:hanche}:
+\begin{itemize}
+  \item[(G1)] \textbf{Independent evidence.} In P2 and P3 the evidence of correctness rests on an artifact produced by an LLM from the code itself; P1 shows that the agent's own account cannot be trusted. An auditor needs evidence the generator cannot bias (\limit{1}).
+  \item[(G2)] \textbf{No written specification.} P2 and P3 assume a natural-language requirement and a formal language; generated code is usually shipped with neither (\limit{2}).
+  \item[(G3)] \textbf{Defects propagate into inferred intent.} P3 shows that specifications read off wrong code are misled; inferring intent from code is useful only if the inferred clauses are checked independently (\limit{3}).
+  \item[(G4)] \textbf{Unrequested behaviour.} P1's scope violations and hidden bypasses pass ordinary tests and may be licensed by a lax specification, so they need a witness that does not depend on the specification (\limit{4}).
+\end{itemize}
+This essay addresses the four gaps on ordinary Python code, without a requirement or a specification, by trusting only execution, graph invariants, and regeneration by independent models.
+
+\section{Key Terms}
+\label{sec:tukhoa}
+
+Table~\ref{tab:tukhoa} lists the key terms we used to search the literature, with their meaning in the scope of this essay.
+
+{\setstretch{1.2}
+\begin{table}[htbp]
+\centering
+\caption{Key terms of the research problem}
+\label{tab:tukhoa}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Key term & Meaning in this essay \\
+\midrule
+LLM-generated code & Source code written by a large language model; the object being audited \\
+Code conformance checking & Checking whether code meets its intent (requirements, architecture, behaviour) \\
+LLM-as-a-judge & Using an LLM to judge whether code conforms to a requirement \\
+Specification lifting / inference & Recovering a specification from existing code \\
+Sound static analysis & Static analysis with a soundness guarantee on one direction of its verdict \\
+Code property graph & A graph merging the syntax tree, control flow, and data flow of a program; \toolname uses only its containment, import and call edges \\
+Differential testing & Comparing the behaviour of independent implementations on the same inputs \\
+Backdoor in generated code & Hidden behaviour activated by a special input \\
+Selective prediction / abstention & Prediction that may decline to answer in order to lower risk \\
+Operational safety failure & A harmful outcome of a coding agent during benign use (P1) \\
+ACSL / deductive verification & A C specification language and the proof of code against it, e.g.\ with Frama-C/WP (P2, P3) \\
+Implementation-misled specification & A specification that describes the code's actual, wrong behaviour rather than the requirement (P3) \\
+Mixture of experts & Routing each input to suitable experts through a gate \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+\section{LLM-Generated Code}
+\label{sec:llmcode}
+
+Large language models write code at scale, and benchmarks such as HumanEval, MBPP, and their extended versions HumanEval+ and MBPP+ measure the functional correctness of generated code~\cite{chen2021humaneval, austin2021mbpp, liu2023evalplus, chen2023codet}. Shipped code nevertheless tends to be \emph{plausibly wrong}:
+\begin{itemize}
+  \item Deviation from the requester's intent is a primary category of code hallucination~\cite{liu2026beyond}.
+  \item The provenance of code is rarely recorded~\cite{kashif2026developers}.
+  \item Code-suggestion models can be \emph{poisoned} to emit backdoors that evade static analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}.
+\end{itemize}
+\toolname instead audits generated code against the intent it encodes, and flags behaviour that no independent regeneration reproduces.
+
+\section{Conformance Checking with LLMs}
+\label{sec:conformance}
+
+Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on code~\cite{crupi2025effectiveness}: they over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground truth~\cite{lopezgil2026compliance}.
+
+The picture is similar at the architecture level. Retrieval-augmented judges miss structural violations~\cite{su2026adrviolation}, and embedding-based mapping follows the documentation rather than the code~\cite{johansson2026mapping}. Reflexion models, by contrast, check structure directly~\cite{murphy2001reflexion}. \toolname makes the graph invariant itself the check, and applies the same grounding to the prompt rung as well.
+
+\section{Specification Inference, Lifting, and Abstention}
+\label{sec:specinfer}
+
+Many kinds of specification can be inferred from code:
+\begin{itemize}
+  \item API usage properties~\cite{robillard2013api};
+  \item program invariants, as in Daikon~\cite{ernst2007daikon};
+  \item neuro-symbolic specifications~\cite{wang2025seeking};
+  \item lifted intent that serves generation rather than audit~\cite{tian2025specine}.
+\end{itemize}
+Some works are closer to \toolname but have limits of their own. API-misuse detectors check a single inferred contract~\cite{wang2023apicad}. Test-driven clarification needs the developer in the loop~\cite{fakhoury2024test}. Fidelity probes~\cite{erata2026fidelity} come closest in spirit: questions and reference answers are derived from the code, by an LLM or by control-flow, data-flow and call-graph analysis, an LLM answers them from the specification alone, and an LLM judges agreement. The method needs a written specification, executes nothing, and flags defects in the specification rather than in the code. \toolname differs on all three points: it reconstructs the clauses itself, decides them by running checks, and targets the code.
+
+\toolname turns lifting itself into the audit, and \emph{withholds} what no check decides, in the spirit of selective prediction~\cite{geifman2017selective}.
+
+\section{Multi-Sample Agreement and Differential Testing}
+\label{sec:differential}
+
+Several techniques rely on agreement between multiple outputs:
+\begin{itemize}
+  \item \textbf{Self-consistency} improves LLM reasoning~\cite{wang2023selfconsistency}.
+  \item \textbf{Agreement with generated tests} selects better programs~\cite{chen2023codet}.
+  \item \textbf{Differential testing} cross-checks independent implementations~\cite{mckeeman1998differential}.
+  \item \textbf{Differential prompting} closes the loop from code: an LLM infers a buggy program's intention, synthesises a reference implementation, and tests the two against each other~\cite{li2023nuances}.
+\end{itemize}
+In \toolname, model families independent of the audited generator regenerate the code from the reconstructed prompt. Their agreement both \emph{grounds} clauses and exposes behaviour that none of them reproduces, dormant behaviour included.
+
+\section{Mixtures of Experts}
+\label{sec:moe}
+
+Mixtures of experts route each input to specialised experts through a gate, from adaptive mixtures~\cite{jacobs1991mixtures} to sparse LLM layers~\cite{shazeer2017outrageously} and, more recently, agent-level mixtures~\cite{wang2024moa}. Sound static analysis~\cite{yamaguchi2014cpg} is the dual of this line: its silence is a proof, paid for in false alarms.
+
+\toolname keeps the routing and the gate but \emph{inverts} that soundness: each expert is exact on refutation and silent otherwise. Refutations are therefore pooled by union, and acceptances by a weighted quorum. The router is \emph{training-free}, and each expert's contribution is measured by its exact Shapley value~\cite{shapley1953value}.
+
+\section{Specification-Driven Development and Positioning}
+\label{sec:dinhvi}
+
+A growing practice treats the specification, not the code, as the authoritative artifact~\cite{piskala2026contract}. A position paper adds that a homogeneous generate-then-review pipeline effectively checks code against itself~\cite{zietsman2026qualitygate}.
+
+\toolname supplies the constructive counterpart to that position: a \emph{grounded de-facto specification} of product, architecture, and behavioural intent. This specification is inferred from the code and verified clause by clause, while the generation prompt and any written specification are optional overlays.
+
+Table~\ref{tab:dinhvi} compares \toolname with the three source papers and with one representative of the closest families. P1 is an empirical study rather than a checker, so only its detection column applies. The first four columns are the capabilities that limitations \limit{1}--\limit{4} require; the last is explanation. Only \toolname covers all five columns. The framework is agnostic to the reconstruction backbone and to the regeneration models.
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning of \toolname against the three source papers and the closest systems (\CIRC: full, \HCIR: partial, \OCIR: none, --: not applicable)}
+\label{tab:dinhvi}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Grounds & No prompt & Generator & Backdoor & \\
+Method & match & or spec & independent & catch & Explains \\
+\midrule
+P1 incident study~\cite{hasan2026whatbreaks} & -- & -- & -- & \OCIR & -- \\
+P2 VeriGen-C~\cite{wang2026nl2verifiedc} & \CIRC & \OCIR & \OCIR & \OCIR & \HCIR \\
+P3 bimodal spec.~\cite{wang2026faithfulspecs} & \HCIR & \OCIR & \OCIR & \OCIR & \HCIR \\
+LLM judge (Req-conformance)~\cite{jin2025verify} & \OCIR & \OCIR & \OCIR & \OCIR & \OCIR \\
+Specine-lift~\cite{tian2025specine} & \OCIR & \HCIR & \OCIR & \OCIR & \HCIR \\
+CodeT agreement~\cite{chen2023codet} & \HCIR & \CIRC & \HCIR & \OCIR & \OCIR \\
+\textbf{\toolname}                          & \CIRC & \CIRC & \CIRC & \CIRC & \CIRC \\
+\bottomrule
+\end{tabular}
+\end{table}
