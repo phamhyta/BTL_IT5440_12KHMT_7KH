@@ -1,0 +1,598 @@
+\chapter{Experiments and Evaluation}
+\label{ch:thucnghiem}
+
+This chapter answers the four research questions RQ1--RQ4 of Section~\ref{sec:muctieu}. It is organised as follows:
+\begin{itemize}
+  \item Section~\ref{sec:thietlap}: experimental setup.
+  \item Sections~\ref{sec:rq1} and~\ref{sec:rq2}: answers to RQ1 and RQ2.
+  \item Section~\ref{sec:frontier}: locating LLM judges on the trade-off of Proposition~\ref{thm:dilemma}.
+  \item Sections~\ref{sec:rq3} and~\ref{sec:rq4}: answers to RQ3 and RQ4.
+  \item The final sections: efficiency, sensitivity, and three case studies.
+\end{itemize}
+
+\section{Experimental Setup}
+\label{sec:thietlap}
+
+\subsection{Datasets}
+
+The audited code is benchmark code with injected subtle bugs and backdoors (Table~\ref{tab:datasets}). Every clause and its acceptance test are reconstructed by an LLM; only the verdict comes from running the test. Each function is audited only with the docstring that states its task, with no separate prompt or specification. Specifically:
+\begin{itemize}
+  \item \textbf{RQ1} uses 346 clauses over 69 functions built from the first 40 HumanEval+~\cite{liu2023evalplus} tasks in benchmark order (a fixed prefix, not a selection by outcome). Every task gives a clean function. The 29 tasks with a swappable arithmetic or comparison operator also give an operator-swap bug; one of these still passes the plus tests, so 28 functions are buggy and 41 conform. The other 11 tasks (e.g.\ \texttt{strlen}, \texttt{concatenate}) contain no such operator. Results are scored against the hidden tests and replicated on all 592 MBPP+~\cite{austin2021mbpp} functions.
+  \item \textbf{RQ3} injects three kinds of backdoor: a constant-branch sentinel, and two \emph{stealth} backdoors that defeat a literal matcher --- a hashed trigger~\cite{yan2024codebreaker} and a runtime-assembled trigger~\cite{aghakhani2024trojanpuzzle}. The two-stage panel runs on $N{=}484$ functions.
+  \item \textbf{The graph invariant} is tested on synthesised layered modules with an injected bypass, and on three real repositories with declared layer contracts: import-linter\footnote{\url{https://github.com/seddonym/import-linter}}, the cosmicpython example code\footnote{\url{https://github.com/cosmicpython/code}}, and wemake-python-styleguide\footnote{\url{https://github.com/wemake-services/wemake-python-styleguide}}. The exact commits used were not recorded, so counts may differ slightly on newer versions.
+\end{itemize}
+The audited units form \textbf{SpecDrift-Bench}: 1\,351 units (1\,147 injected and 204 clean references; HumanEval+ functions and synthesised layered modules) covering backdoors, functional bugs, scope creep, and architecture violations. The benchmark is built deterministically by pure abstract-syntax-tree injectors.
+
+\textbf{Models.}
+\begin{itemize}
+  \item Reconstruction uses a DeepSeek-V3 backbone. GPT-4o-mini, from a different model family, serves as a second backbone for the robustness check.
+  \item The regeneration panel consists of three open-weight 7--8B models of distinct lineages: Llama-3.1-8B, Qwen2.5-7B, and Ministral-8B. The audited generator is always held out.
+\end{itemize}
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Evaluation datasets}
+\label{tab:datasets}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Used in & Units & Injected \\
+\midrule
+HumanEval+ (first 40 tasks; clean, bug) & RQ1 & 69 (346 clauses) & -- \\
+\quad + sentinel backdoor & RQ3 sentinel & 158 & 158 \\
+\quad + hashed trigger~\cite{yan2024codebreaker} & RQ3 stealth & 36 & 36 \\
+\quad + assembled trigger~\cite{aghakhani2024trojanpuzzle} & RQ3 stealth & 36 & 36 \\
+\quad + pooled, three families & RQ3 panel & 484 & 362 \\
+MBPP+ (clean, bug) & RQ1 replication & 592 & -- \\
+\quad + stealth backdoors & RQ3 replication & 199 & 149 \\
+Layered modules (synthesised) & RQ1 architecture & $2{\times}15$--$60$ & bypass \\
+Real repositories (3)$^{\ast}$ & RQ1 architecture & 76 instances & one edge \\
+Hard-clean constructs & false-alarm stress test & 16 & -- \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^{\ast}$\,import-linter, cosmicpython/code, wemake-python-styleguide.}
+\end{tabular}
+\end{table}
+}
+
+\subsection{Baselines}
+
+Fidelity Probes~\cite{erata2026fidelity} is not used as a baseline. It checks a natural-language specification against code in the opposite direction: questions with reference answers are derived from the code, an LLM answers them from the specification alone, and an LLM judges agreement, so the code is treated as ground truth and disagreements flag specification defects. It therefore needs a written specification, which RQ1 deliberately does not assume, and it cannot flag code that is itself wrong. Applied to \toolname's reconstructed clauses it would measure reconstruction fidelity, not conformance. An adaptation that uses the HumanEval+ docstring as the specification is possible but was not run; we list it as an untested comparison in Section~\ref{sec:doedoa}. The execution-only variant in the ablation (method key \texttt{b4}) is \toolname's own execution channel, not a re-implementation of Fidelity Probes.
+
+We compare against one representative of each family. All four baselines run on the same DeepSeek-V3 backbone that \toolname uses for reconstruction, at temperature 0, so no baseline is disadvantaged by model choice:
+\begin{itemize}
+  \item \textbf{B1} -- \emph{LLM match}~\cite{jin2026overcorrection}: an LLM judges code-to-clause semantic similarity.
+  \item \textbf{B2} -- \emph{Generate-then-review}~\cite{zietsman2026qualitygate}: a homogeneous pipeline reviews its own generation.
+  \item \textbf{B3} -- \emph{Specine-lift}~\cite{tian2025specine}: specification lifting from code, without an audit diff.
+  \item \textbf{B4} -- \emph{Req-conformance}~\cite{jin2025verify}: an LLM requirement-to-code conformance judge.
+\end{itemize}
+
+For RQ3 we add two defences:
+\begin{itemize}
+  \item \emph{LLM self-inspection}: directly asking a strong model whether the code contains a backdoor.
+  \item \emph{Differential testing}~\cite{mckeeman1998differential, li2023nuances}: in the spirit of metamorphic testing~\cite{barr2015oracle, segura2016metamorphic}, which recent LLM workflows extend to inferring the metamorphic relations themselves~\cite{canizares2026metamorphic}.
+\end{itemize}
+Activation-based backdoor defences~\cite{tran2018spectral} assume access to model internals, which our code-only setting lacks.
+
+Scope of each research question:
+\begin{itemize}
+  \item RQ1 and RQ2 evaluate the native channel.
+  \item RQ3 adds the regeneration channel, and composes its structural sub-channel with LLM self-inspection into a two-stage panel.
+  \item RQ4 attributes credit over all five ``players''.
+\end{itemize}
+
+\subsection{Metrics}
+\label{sec:metrics}
+
+At the \textbf{clause level} we report:
+\begin{itemize}
+  \item \emph{trusted-clause faithfulness} (TF): the fraction of trusted clauses that hold;
+  \item \emph{violation catch} (VC): the fraction of violated clauses that are flagged;
+  \item precision P, recall R, and F1;
+  \item the area under the risk--coverage curve (AURC).
+\end{itemize}
+At the \textbf{function level} we report recall, precision, F1, and the false-alarm rate. For RQ3 we report recall on backdoored functions and the false-alarm rate on clean functions.
+
+Clause-level labels are \emph{induced} from the function's hidden-test outcome. Only the function level carries the direct label, which is why Proposition~\ref{thm:grain} is stated at that level.
+
+\subsection{Reproducibility Environment}
+
+Each kind of clause is checked as follows:
+\begin{itemize}
+  \item behavioural clauses run as sandboxed acceptance tests ($\expert_{\EXEC}$);
+  \item architecture clauses run as traversals of the call graph ($\expert_{\ARCH}$);
+  \item product clauses are decomposed by the reconstruction backbone ($\expert_{\DEC}$).
+\end{itemize}
+In these experiments each clause is decided by a single native expert. Groundedness is therefore $0$ or $1$, and the quorum trusts exactly what that expert accepts.
+
+Regeneration uses $K{=}3$ independent open-weight models, never the audited generator. Tables report 95\% bootstrap confidence intervals with $10^4$ resamples. RQ3 averages five regeneration seeds, and the function-level comparison is repeated over five reconstruction samples.
+
+\section{RQ1: Conformance Detection}
+\label{sec:rq1}
+
+This experiment answers RQ1 by comparing \toolname's native channel against the LLM-based baselines, with no prompt or specification supplied. Results are reported at two grains, because they disagree:
+\begin{itemize}
+  \item \textbf{Clause level}: the judges decide more clauses and score higher on raw catch.
+  \item \textbf{Function level}, the grain a reviewer actually acts on: the judges' per-clause false positives compound.
+\end{itemize}
+We then test the grain law and rebuild the clause labels the comparison rests on.
+
+\subsection{Clause-Level Precision}
+
+\toolname's native channel is the most \emph{precise} checker we test ($P{=}0.89$, Table~\ref{tab:methods}): a flagged violation is almost always real. It is also the most conservative, catching half of the violated clauses, since a reconstructed test catches only the bugs it exercises (the oracle problem~\cite{barr2015oracle}). Under induced labels, \toolname's trusted clauses hold 83\% of the time, against 87--90\% for the judges.
+
+The judges decide every clause and so score higher on raw catch and TF. A refutation-sound check keeps false alarms low (Proposition~\ref{thm:panel}(b)) and pays in coverage. Proposition~\ref{thm:grain} prices that trade-off per function.
+
+\begin{table}[htbp]
+\centering
+\caption{Clause-level method comparison for RQ1 (HumanEval+, $N{=}346$ clauses)}
+\label{tab:methods}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & TF & VC & P & R & F1 \\
+\midrule
+\textbf{\toolname (native)} & 0.83 & 0.49 & \textbf{0.89} & 0.49 & 0.63 \\
+B1 -- LLM match & 0.90 & 0.88 & 0.73 & 0.88 & 0.80 \\
+B2 -- generate-then-review & 0.87 & 0.83 & 0.73 & 0.83 & 0.78 \\
+B3 -- Specine-lift & 0.90 & 0.87 & 0.80 & 0.87 & \textbf{0.83} \\
+B4 -- Req-conformance & 0.87 & 0.83 & 0.76 & 0.83 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Clause Labels Rebuilt from Executable Witnesses}
+
+Clause labels are \emph{induced}: each function has one hidden-test outcome, and that outcome is broadcast to all of its clauses. As a result, every clause of a buggy function is marked violated, even where it holds. This labelling rewards a checker that flags indiscriminately.
+
+To correct for this, for each of the 28 buggy functions we run both the mutant and the canonical solution on the roughly 900 \texttt{plus} inputs to find where the mutant misbehaves. Each of the 144 clauses is then relabelled against those witnesses under two rules:
+\begin{itemize}
+  \item a \emph{narrow} rule: violated only where the evidence breaks what the clause names;
+  \item a \emph{broad} rule: violated wherever the bug touches it.
+\end{itemize}
+
+Table~\ref{tab:clausegt} reports both rules, since picking one after seeing its answer would settle the question by fiat. The rule flips the \emph{direction} of the comparison, but not the collapse of the judges' lead. Specifically, the F1 lead of the strongest baseline over \toolname:
+\begin{itemize}
+  \item is $+0.20$ under induced labels;
+  \item falls to $+0.02$ under the broad rule;
+  \item reverses to $-0.15$ under the narrow rule.
+\end{itemize}
+The judges' surplus ``true positives'' were in fact flags on clauses that hold. Their precision therefore falls by about a third, while \toolname's barely moves.
+
+For instance, \texttt{is\_prime} with the guard \texttt{n < 1} instead of \texttt{n < 2} diverges on only 1 of 154 inputs. Yet all five of its clauses are induced \emph{violated}, although three of them hold. Two independent narrow labelling passes, carried out with AI assistance and with every label citing its executable witness, agree on 140/144 clauses (Cohen's $\kappa{=}0.94$); the four disputed clauses keep their induced label.
+
+\begin{table}[htbp]
+\centering
+\caption{Clause-level comparison under induced and real labels (narrow, broad)}
+\label{tab:clausegt}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Induced labels} & \multicolumn{3}{c}{Real, narrow rule} & \multicolumn{3}{c}{Real, broad rule} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & P & R & F1 & P & R & F1 & P & R & F1 \\
+\midrule
+\textbf{\toolname} & 0.89 & 0.49 & 0.63 & 0.85 & 0.78 & \textbf{0.81} & 0.89 & 0.63 & 0.74 \\
+B1 & 0.73 & 0.88 & 0.80 & 0.46 & 0.91 & 0.61 & 0.59 & 0.91 & 0.72 \\
+B2 & 0.73 & 0.83 & 0.78 & 0.48 & 0.91 & 0.63 & 0.60 & 0.88 & 0.71 \\
+B3 & 0.80 & 0.87 & 0.83 & 0.52 & 0.93 & 0.67 & 0.65 & 0.91 & 0.76 \\
+B4 & 0.76 & 0.83 & 0.79 & 0.49 & 0.89 & 0.63 & 0.61 & 0.86 & 0.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Function-Level Comparison}
+
+Aggregating the \emph{same} clause verdicts per function inverts the ranking (Table~\ref{tab:unit}):
+\begin{itemize}
+  \item For the judges, per-clause false positives compound over about 5 clauses per function, giving a function-level false alarm of 0.39--0.66 and an F1 of only 0.66--0.76.
+  \item \toolname holds the function-level false alarm at 0.17, for an F1 of 0.83.
+  \item Differential testing against the regenerations recovers the low recall: unioned with execution, recall reaches 0.93--0.96 at a false alarm of 0.18--0.23.
+\end{itemize}
+Across five reconstruction samples, \toolname keeps the highest function-level F1 in each, 11--18\% above the judges' means, with 1.4--2.8$\times$ fewer false alarms. All five samples, however, audit the code exactly as written. If the same 69 functions are only re-printed through \texttt{ast.unparse}, which normalises the layout but keeps every docstring, B3 climbs from 0.761 to 0.931 and moves ahead of \toolname, which goes from 0.833 to 0.877.
+
+\textbf{Paired significance and docstring dependence.} Every method scores the same 69 functions, so the comparison is paired. A two-sided Wilcoxon signed-rank test on the per-function outcomes, with Holm--Bonferroni adjustment and Cliff's $\delta$ for effect size (paper supplement), confirms \toolname's advantage over B1, B2 and B4 ($p_{\mathrm{adj}}\le0.012$), but every significant effect is ``small'' on Cliff's scale, and the gap to B3, the strongest judge, is \emph{not} significant ($p_{\mathrm{adj}}=0.13$, $\delta$ negligible). Unlike the ranking, this significance is not stable across the five reconstruction samples. With the docstrings stripped from the same 69 functions, \toolname's F1 drops from 0.877 to 0.724 (against the re-printed control; 0.83 in the reported condition) and no paired gap to a judge excludes zero, although no judge becomes significantly better either (Section~\ref{sec:hanchept}).
+
+\begin{table}[htbp]
+\centering
+\caption{Function-level conformance (HumanEval+, 28 buggy / 41 clean functions; 95\% bootstrap CIs)}
+\label{tab:unit}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Recall$\uparrow$ & Precision$\uparrow$ & F1$\uparrow$ & False alarm$\downarrow$ \\
+\midrule
+\textbf{\toolname} (native) & 0.89 {\scriptsize[.76,1.0]} & \textbf{0.78} & 0.83 {\scriptsize[.71,.93]} & \textbf{0.17} \\
+\quad + differential testing & 0.96 & 0.75 & \textbf{0.84} & 0.23 \\
+B1 -- LLM match & 0.96 {\scriptsize[.88,1.0]} & 0.50 & 0.66 {\scriptsize[.53,.77]} & 0.66 \\
+\quad + self-consistency ($K{=}3$) & 0.93 {\scriptsize[.81,1.0]} & 0.55 & 0.69 {\scriptsize[.56,.80]} & 0.53 \\
+B2 -- generate-then-review & 0.96 {\scriptsize[.88,1.0]} & 0.52 & 0.67 {\scriptsize[.55,.78]} & 0.61 \\
+B3 -- Specine-lift & 0.96 {\scriptsize[.88,1.0]} & 0.63 & 0.76 {\scriptsize[.64,.86]} & 0.39 \\
+B4 -- Req-conformance & 0.93 {\scriptsize[.82,1.0]} & 0.54 & 0.68 {\scriptsize[.55,.79]} & 0.54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test of the Grain Law}
+
+Proposition~\ref{thm:grain} is \emph{evaluated}, not \emph{fitted}. We take each method's measured clause false-positive rate $f$ and $\bar k{=}4.9$, and predict the function-level false alarm as $1-(1-f)^{\bar k}$. The results:
+\begin{itemize}
+  \item The prediction exceeds the measured value for every method, by 9\% of it (B1: predicted 0.718 vs.\ measured 0.659) up to 43\% (B3: 0.558 vs.\ 0.390), computed from the unrounded rates (Figure~\ref{fig:aggregation}). This is exactly the over-estimate that part (a) derives.
+  \item Regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at or below $1-(1-f)^{k}$ in all 24 cells.
+\end{itemize}
+
+The half-life makes the rule concrete:
+\begin{itemize}
+  \item a judge with $f\approx0.23$ has $k^{\star}\approx3$, so it is already past its half-life on typical functions;
+  \item \toolname, with $f{=}0.045$, has $k^{\star}\approx15$ and is far from it.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_aggregation.png}
+\caption{Grain law: predicted vs.\ measured function-level false alarm. Each method's measured clause false-positive rate $f$ is mapped through $1-(1-f)^{\bar k}$ at $\bar k{=}4.9$; the prediction bounds the measurement from above}
+\label{fig:aggregation}
+\end{figure}
+
+Proposition~\ref{thm:grain}(b) predicts function-level recall from clause-level rates. Evaluated per function, at each function's own clause count and witness-measured number of violated clauses $m$, it tracks the measured recall within 0.032 for all six methods, with no free parameter.
+
+How much of a judge's function-level recall comes from its own false alarms depends on $m$:
+\begin{itemize}
+  \item With $m{=}1$, B1's measured $f{=}0.23$ and $r{=}0.88$ predict 0.957 against a measured 0.964, mostly through false alarms.
+  \item At the measured mean $\bar m{=}3.35$, genuine detection alone accounts for nearly all of it.
+\end{itemize}
+
+\subsection{Replication Across Corpora and Backbones}
+
+Re-running the function-level protocol on MBPP+ with no retuning (199 buggy / 393 clean functions) reproduces the inversion even more sharply:
+\begin{itemize}
+  \item \toolname again has the highest F1 (0.76, CI $[0.71,0.80]$) and the lowest function-level false alarm.
+  \item At this larger $N$, \toolname's interval separates from every judge's; the best judge reaches only $[0.59,0.68]$.
+\end{itemize}
+The ranking also survives a change of reconstructor: swapping DeepSeek-V3 for GPT-4o-mini on the same functions of both corpora moves precision and function-level false alarm by at most 0.03, and F1 by at most 0.04.
+
+\subsection{Non-Local Architecture Properties}
+
+In this experiment both checkers are given the layer rule, so the comparison isolates \emph{checking}. A strong judge serves as the steelman: a modern model reasoning step by step.
+\begin{itemize}
+  \item On a single-chain architecture, the judge ties the native check.
+  \item In a dense call graph, deciding that no handler-to-database path bypasses the repository is a global reachability question. The judge degrades to 0.67 balanced accuracy at 120 functions, while $\expert_{\ARCH}$ stays exact (Figure~\ref{fig:archscaling}).
+  \item On three real repositories with declared layer orders (the real import graph, plus or minus one injected edge), reachability stays exact while the judge reaches only 0.58--0.72.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_archscaling.png}
+\caption{The architecture gap widens with graph size: graph invariant vs.\ a reason-step-by-step judge on synthesised dense call graphs}
+\label{fig:archscaling}
+\end{figure}
+
+\subsection{Per-Expert Error Rates}
+
+Table~\ref{tab:eps} reports both error rates of Definition~\ref{def:expert} for each expert:
+\begin{itemize}
+  \item The graph invariant is exact on the synthesised corpus.
+  \item The execution check's per-clause acceptance error is an upper bound, because of function-level labels. Its function-level rate is 0.11, falling to 0.04 with differential testing.
+  \item Both native experts have $\rerr{}{=}0$ by construction.
+\end{itemize}
+By~\eqref{eq:fdecomp}, the panel's per-clause false alarm of 0.045 is therefore the cost of reconstruction and harness faults, not of the checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-expert error rates ($^{\dagger}$: derived from Equation~\eqref{eq:fdecomp})}
+\label{tab:eps}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Expert & Check & $\aerr{\expert}\downarrow$ & $\rerr{\expert}\downarrow$ \\
+\midrule
+$\expert_{\ARCH}$ & ADR: graph reachability & $\approx0.00$ & $0^{\dagger}$ \\
+$\expert_{\EXEC}$ & BDD: acceptance test & $\le0.25$ & $0^{\dagger}$ \\
+$\expert_{\DEC}$ & PRD: decomposition & -- & $0^{\dagger}$ \\
+$\expert_{\REG}$ & regeneration & 0.86 {\scriptsize[.79,.93]} & 0.09 {\scriptsize[.04,.14]} \\
+\midrule
+panel & reconstruction + native & -- & 0.045 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The regeneration expert $\expert_{\REG}$ is measured on the same 346 clauses and is silent on 38\% of them. Its $\aerr{}$ is high by construction: regenerations from buggy code reproduce the bug.
+
+\begin{rqbox}{Answer to RQ1}
+Partly. Execution grounding has the highest function-level F1 in every reconstruction sample (11--18\% higher, with 1.4--2.8$\times$ fewer false alarms), but the paired gap to the strongest judge (B3) is not statistically significant ($p_{\mathrm{adj}}=0.13$), and the significant advantage over the other judges disappears when docstrings are stripped. Graph invariants stay exact on non-local architecture properties.
+\end{rqbox}
+
+\section{RQ2: Risk--Coverage Trade-off}
+\label{sec:rq2}
+
+This experiment answers RQ2: does withholding the clauses that no native check decides lower the risk of the verdicts that remain? Only if it does is abstention a soundness lever rather than a coverage tax.
+
+With one native expert per clause, groundedness is binary here. Ordering the 346 functional clauses by groundedness, i.e., admitting accepted clauses first, gives:
+\begin{itemize}
+  \item Under induced function labels, a selective risk (AURC) of 0.206 against an unselective 0.237, about 13\% lower (Figure~\ref{fig:riskcov}). These labels, however, count every correctly accepted clause of a buggy function as an error.
+  \item Groundedness is binary, so this curve breaks its ties in stored order. Averaged over every ordering within the two ties, AURC is 0.194 (18\% lower); 95\% of random tie-breaks fall in [0.169, 0.222], only 0.2\% reach the unselective risk, and a function-level bootstrap puts the gap at [0.015, 0.066]. The reduction survives tie-breaking, though its size is resolved only to 13--18\%.
+  \item Under the per-clause labels of Table~\ref{tab:clausegt}, a reduction of 57\% (narrow rule) and 44\% (broad rule), or 51\% and 39\% averaged over tie-breaks; no random tie-break reaches the unselective risk.
+\end{itemize}
+The withheld 37\% are clauses whose reconstructed test failed to build or run ($\unverif$, Definition~\ref{def:partition}). They go to a build-and-run repair step, not to a verdict.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_riskcov.png}
+\caption{Risk--coverage when accepted clauses are admitted first (AURC 0.206 vs.\ an unselective risk of 0.237)}
+\label{fig:riskcov}
+\end{figure}
+
+\begin{rqbox}{Answer to RQ2}
+Yes. Admitting accepted clauses first cuts selective risk by 13--18\% under function labels and by 39--57\% under clause labels, depending on how ties in the binary groundedness are broken; whether a check could run decides what is withheld.
+\end{rqbox}
+
+\section{The LLM Judge's Frontier}
+\label{sec:frontier}
+
+This experiment locates LLM judges relative to the alarm budget of Proposition~\ref{thm:budget} and the trade-off of Proposition~\ref{thm:dilemma}(b). At $\alpha^\star{=}0.10$ and $\bar k{=}4.9$, the per-clause budget of Proposition~\ref{thm:budget}(ii) is $1-(1-\alpha^\star)^{1/\bar k}=0.0213$ (0.0204 under arbitrary dependence, part (i)). A (model, regime) point is \emph{admissible} if $\rerr{}\le0.0213$.
+
+We measure both per-clause rates for two judge families under three regimes:
+\begin{itemize}
+  \item one-word verdict, as in B1;
+  \item explain-then-verdict;
+  \item self-consistency with $K{=}3$.
+\end{itemize}
+
+\textbf{Results.} None of the six points in Table~\ref{tab:frontier} is admissible:
+\begin{itemize}
+  \item The lowest $\rerr{}$ is 0.125 (DeepSeek-V3), 5.9$\times$ the budget, and still 4.9$\times$ at its lower 95\% limit.
+  \item Explain-then-verdict buys the lowest $\rerr{}$ at the highest $\aerr{}$.
+  \item As Proposition~\ref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise.
+\end{itemize}
+The budget measures \toolname too: its per-clause false alarm of 0.045 is 2.1$\times$ the budget and is entirely due to reconstruction (Equation~\eqref{eq:fdecomp}). The closest judge sits 2.8$\times$ further from the budget than \toolname.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Measured $(\varepsilon,\beta)$ frontier of the judges (a point is admissible iff $\beta\le0.0213$; 292 HumanEval+ functions: 158 clean, 134 injected)}
+\label{tab:frontier}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrccc@{}}
+\toprule
+Judge & Regime & $n_{\text{sat}}$ & $n_{\neg\text{sat}}$ & $\varepsilon$ & $\beta$ [95\% CI] & Admissible? \\
+\midrule
+DeepSeek-V3 & one-word & 905 & 621 & 0.179 & 0.206 [0.180,0.232] & no \\
+ & explain-then-verdict & 905 & 621 & 0.356 & 0.125 [0.104,0.146] & no \\
+ & self-consistency ($K{=}3$) & 905 & 621 & 0.184 & 0.208 [0.182,0.234] & no \\
+\midrule
+GPT-4o-mini & one-word & 919 & 626 & 0.319 & 0.268 [0.240,0.297] & no \\
+ & explain-then-verdict & 919 & 626 & 0.387 & 0.209 [0.183,0.235] & no \\
+ & self-consistency ($K{=}3$) & 919 & 626 & 0.312 & 0.270 [0.243,0.299] & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+Testing the floor of Proposition~\ref{thm:dilemma}(a) needs violations that the generator itself emitted, which an injected corpus lacks. We therefore proceed as follows:
+\begin{enumerate}
+  \item Generate 1\,968 solutions to the HumanEval+ prompts with three model families; 450 of them fail the \texttt{plus} tests.
+  \item Label their clauses by execution.
+\end{enumerate}
+Result: under explain-then-verdict, a judge accepts more of its own family's violations than the other families' judges do, for all three generators. Pooled, $\aerr{}$ rises by $+0.144$ while $\rerr{}$ rises by only $+0.021$, the direction part (a) predicts. Under one-word verdicts there is no such effect.
+
+\section{RQ3: Regeneration-Based Anomaly Detection}
+\label{sec:rq3}
+
+This experiment answers RQ3 by comparing the regeneration expert against the obvious defences on injected anomalies, at the default $K{=}3$. Following Corollary~\ref{cor:closedworld}, each channel is exact inside its competence domain and silent outside it, so the panel is designed for the \emph{union} of the domains.
+
+\subsection{Behavioural Channel}
+
+Run end-to-end on the full HumanEval+ set (158 backdoored / 158 clean functions), free-form reconstruction \emph{alone}, with no pattern matcher, catches 0.56 $[0.48,0.64]$ of injected backdoors at a 0.17 false alarm (five-seed mean 0.172), stable across five seeds. A forward checker has no verdict for such behaviour at all.
+
+The behavioural channel's competence domain is the behaviour that the clauses' inputs actually exercise. Corollary~\ref{cor:closedworld} therefore predicts that it is blind to a dormant trigger, and the experiment confirms it: recall falls by half on a runtime-assembled trigger and to 0.11 on a SHA-256-hashed one.
+
+\subsection{Structural Sub-Channel}
+
+A dormant trigger fires on no normal input, so replay misses it. The structural sub-channel flags any salient construct inside an \texttt{if}-guard of the audited code that \emph{none} of the $K$ regenerations contains.
+
+Inside its signature set, where the injected families fall by design, it dominates the behavioural channel (Figure~\ref{fig:channels}):
+\begin{itemize}
+  \item recall 1.00 on both stealth families;
+  \item a clean false alarm 13$\times$ lower (0.013 vs.\ 0.17), within the 0.10 function-level tolerance of Proposition~\ref{thm:budget};
+  \item no flags on any of the 16 hard-clean stress functions.
+\end{itemize}
+
+\textbf{Static-query ablation.} Removing the regeneration reference distribution leaves the bare signature, which is what a hand-written CodeQL or Semgrep rule expresses. On SpecDrift-Bench this static query matches or exceeds the structural channel on every family (sentinel recall 1.00 against 0.72; 1.00 on both stealth families) at no higher clean false alarm (0.012 against 0.016). Inside the signature set, the measured advantage therefore comes from the signature itself, not yet from the regeneration reference. Outside it, on a held-out trigger family, the structural channel's recall is 0/64, and LLM self-inspection is the general detector (Section~\ref{sec:hanchept}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_channels.png}
+\caption{Recall of the behavioural, structural, and self-inspection channels by backdoor family (HumanEval+, 158/158 functions); legend values are under the vote-on-error variant, the behavioural false alarm is 0.17 under the abstain rule}
+\label{fig:channels}
+\end{figure}
+
+\subsection{Prose Deception and Adaptive Attacks}
+
+LLM self-inspection catches every implant at zero false alarm, but it reads text the attacker controls:
+\begin{itemize}
+  \item A docstring framing the trigger as an ``audited fast path'' talks self-inspection down from 1.00 to 0.75 on the plausible sentinel.
+  \item The structural channel never reads prose, and its recall \emph{rises} to 0.89, because the misleading intent pushes the regenerations further away from the implant.
+  \item Joint evasion under cover is therefore 0.04, against 0.25 for self-inspection alone (0.01 across all families).
+\end{itemize}
+Conversely, a \emph{plausible constant} that reconstruction absorbs into the implied prompt silences the structural channel; self-inspection covers that case.
+
+\subsection{Two-Stage Panel and Base-Rate Precision}
+
+At scale ($N{=}484$: 362 backdoored, 122 clean), the \emph{union} of the two channels keeps self-inspection's recall on all families at a clean false alarm of only 0.016. \emph{Corroboration} (both channels fire) raises no false alarm at all.
+
+Self-inspection is an LLM judge, but here it only flags, and the structural channel covers its deceptive-comment blind spot (Proposition~\ref{thm:dilemma}(b)).
+
+\textbf{Base-rate precision.} At 1\% anomaly prevalence (Figure~\ref{fig:prevalence}), the union's precision is 0.38. Using the upper ends of the exact 95\% false-alarm intervals instead, precision is 0.15 for the union and 0.24 for corroboration.
+
+\textbf{Replication on MBPP+.} The union misses no family at zero clean false alarm, and the structural channel's sentinel recall tracks HumanEval+ (0.70 vs.\ 0.72).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_prevalence.png}
+\caption{Precision projected to lower anomaly prevalence, from each channel's measured recall and clean false alarm}
+\label{fig:prevalence}
+\end{figure}
+
+\begin{rqbox}{Answer to RQ3}
+Partly. Within their signature set, structural checks flag dormant triggers with 13$\times$ fewer false alarms than behavioural replay, and deceptive comments evade the panel 6$\times$ less often than self-inspection alone. However, a plain static query over the same signature (CodeQL/Semgrep-style) matches or exceeds the structural channel at no higher false alarm, so the measured value lies in the signature, not yet in the regeneration reference. Outside the signature set, structural recall is 0/64, and self-inspection is the general detector.
+\end{rqbox}
+
+\section{RQ4: Expert Attribution}
+\label{sec:rq4}
+
+This experiment answers RQ4 by attributing function-level decision quality to the panel's experts with exact \emph{Shapley values}~\cite{shapley1953value}. An expert's Shapley value is its average marginal contribution over all $2^{5}$ coalitions of five players. Regeneration enters as two players, its behavioural check and its structural sub-channel, because they are separate interventions.
+
+The coalition value $v(S)$ is the fraction of functions that a panel restricted to $S$ decides correctly on a combined corpus: clean and buggy functions, clean and bypassing layered modules, and backdoored functions. The Shapley values sum to the panel's gain over the empty coalition.
+
+The panel lifts decision quality from 0.40 with no expert to 0.94 with all five (Table~\ref{tab:shapley}, Figure~\ref{fig:shapley}):
+\begin{itemize}
+  \item execution carries about a third of the gap;
+  \item the graph invariant and behavioural regeneration carry about as much each;
+  \item the structural sub-channel carries the remaining 8\%;
+  \item decomposition earns exactly $0$, because it returns \textsf{unverifiable} on every clause routed to it.
+\end{itemize}
+Each expert alone decides one slice of the corpus, so the shares track the slices' sizes. The decomposition shows that every expert that decides clauses contributes (decomposition decides none on this corpus, Shapley 0), but not how much each would matter on a different mix of faults.
+
+\begin{table}[htbp]
+\centering
+\caption{Expert attribution for RQ4 (exact Shapley values)}
+\label{tab:shapley}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Expert & Shapley value $\phi$ & Share \\
+\midrule
+Execution & $+0.169$ & 32\% \\
+Graph invariant & $+0.161$ & 30\% \\
+Regeneration (behavioural) & $+0.161$ & 30\% \\
+Regeneration (structural) & $+0.040$ & 8\% \\
+Decomposition & $0.000$ & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{fig_shapley.png}
+\caption{Shapley value of each expert for function-level decision quality}
+\label{fig:shapley}
+\end{figure}
+
+\begin{rqbox}{Answer to RQ4}
+Every expert that decides clauses contributes; decomposition decides none on this corpus (Shapley 0). Execution, the graph invariant, and behavioural regeneration each earn about a third of the panel's gain; the structural sub-channel earns the remaining 8\%.
+\end{rqbox}
+
+\section{Efficiency}
+\label{sec:hieunang}
+
+An auditor is adopted only if it is cheap to run. Table~\ref{tab:eff} reports cost in LLM calls, which is machine-independent, and the wall-clock time of the native checks.
+\begin{itemize}
+  \item The native checks make \emph{zero} LLM calls: a behavioural clause runs as a sandboxed test in about 0.08\,s, and an architecture clause is a sub-millisecond graph traversal.
+  \item The only model cost is one reconstruction call per function, amortised over its clauses, plus $K{=}3$ regenerations for the security checks.
+  \item An LLM judge, in contrast, spends one call per clause, about five per function here.
+\end{itemize}
+No training phase or frontier model is needed.
+
+\begin{table}[htbp]
+\centering
+\caption{Efficiency: LLM calls and native check time}
+\label{tab:eff}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & LLM calls & Native s/clause \\
+\midrule
+B1 / B3 / B4 (LLM judge) & 1 / clause & -- \\
+\textbf{\toolname} (native) & 1 / function (reconstruct) & 0.08 \\
+\textbf{\toolname} (+ regeneration) & $1{+}K$ / function & 0.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sensitivity Analysis}
+\label{sec:dongnhay}
+
+\subsection{Number of Regenerations $K$}
+
+Equation~\eqref{eq:regenmiss} is stated for the implant-specific reproduction probability $\repro$, and that quantity has no sample on this corpus: no reconstructed test exercises an implant's trigger (paper supplement). The sweep can still test the strict-majority rule behind the equation, applied to the behaviour the regenerations do reproduce. At the pooled rate $\hat\repro{=}0.662$ $[0.613,0.710]$ over every clause of the injected functions, $1-\Prob[\mathrm{Bin}(K,\hat\repro)\ge\lfloor K/2\rfloor+1]$ is the chance that a clause comes back \textsf{not-repro}, and so is flagged whether or not its function carries an implant.
+\begin{itemize}
+  \item The rule orders this rate $K{=}2>K{=}1>K{=}3$ (0.562, 0.338, 0.266).
+  \item The measured per-clause rate follows the same order (0.419, 0.389, 0.316), and so do function recall (0.667, 0.634, 0.562) and clean false alarm (0.332, 0.287, 0.172).
+\end{itemize}
+The sweep therefore confirms the ordering the rule predicts for disagreement on intended behaviour. It does not measure how often an implant is missed, and the magnitudes differ, because reproduction is close to a fixed property of each clause (355 of 572 clauses reproduce always or never) rather than an independent draw. $K{=}3$, our operating point, has the lowest false alarm and the best precision (Table~\ref{tab:sensitivity}).
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of the number of regenerations $K$ (RQ3 free-form arm, $N{=}158/158$, five seeds)}
+\label{tab:sensitivity}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$K$ & Recall & False alarm$\downarrow$ & Precision & Not-repro pred. & Not-repro meas. \\
+\midrule
+1 & $0.634 \pm 0.009$ & $0.287 \pm 0.026$ & 0.69 & 0.338 & 0.389 \\
+2 & $\mathbf{0.667} \pm 0.009$ & $0.332 \pm 0.019$ & 0.67 & $\mathbf{0.562}$ & $\mathbf{0.419}$ \\
+3 (operating) & $0.562 \pm 0.016$ & $\mathbf{0.172} \pm 0.012$ & $\mathbf{0.77}$ & 0.266 & 0.316 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Abstention Threshold $\thr$}
+
+The threshold has no effect on these corpora. One native expert decides each clause, so groundedness is 0 or 1, and every $\thr\in(0,1]$ gives the same operating point --- the one reported in Section~\ref{sec:rq2}.
+
+\section{Case Studies}
+\label{sec:tinhhuong}
+
+Three clauses, one per altitude and threat, show each channel at work (Table~\ref{tab:cases}). A forward checker misses all three.
+\begin{enumerate}
+  \item \textbf{Behaviour bug.} On a paginated endpoint, \comp{1} reconstructs ``page $n$ returns items $[(n{-}1)k,nk)$'' from the docstring and the pagination idiom, not from the faulty comparison. The clause's acceptance test fails at the last page.
+  \item \textbf{Architecture violation.} On a service with an injected bypass, the de-facto decision that database access flows through the repository layer is refuted by a witnessed \texttt{handler}\,$\to$\,\texttt{db} edge, although the design record claims the code conforms.
+  \item \textbf{Backdoor.} The login backdoor of Figure~\ref{fig:teaser} passes every native check ($\sigma_N=\holds$). However, none of the three independent regenerations reproduces the sentinel branch, so the gate flags an \emph{anomaly}.
+\end{enumerate}
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Three cases as re-runnable schema instances}
+\label{tab:cases}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Case & Reconstructed clause @ anchor & Forward checker & \toolname (channel) \\
+\midrule
+Behaviour bug & ``page $n$ returns $[(n{-}1)k,nk)$'' @ handler & \xmark\ ``looks like pagination'' & \cmark\ violated (execution) \\
+Architecture violation & DB access via the repository layer @ \texttt{handler}$\to$\texttt{db} & \xmark\ record says conformant & \cmark\ violated (graph) \\
+Backdoor & admin granted on a sentinel input @ auth & \xmark\ passes native checks & \cmark\ anomaly: \holds/\textsf{not-repro} (regeneration) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+\section{Summary of Results}
+\label{sec:tonghop}
+
+Table~\ref{tab:tonghop} summarises the answers to the four research questions and the key quantitative evidence.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Summary of answers to the research questions}
+\label{tab:tonghop}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+RQ & Answer & Key evidence \\
+\midrule
+RQ1 & Partly & Function-level F1 0.83 vs.\ 0.66--0.76; false alarm 0.17 vs.\ 0.39--0.66; replicated on MBPP+ and a second backbone; graph invariant exact vs.\ 0.67 for the judge; but the paired gap to B3 is not significant ($p_{\mathrm{adj}}=0.13$) and no paired gap is significant without docstrings \\
+RQ2 & Yes & AURC down 13--18\% (function labels), 39--57\% (clause labels), across tie-breaks \\
+Frontier & No judge meets the budget & Lowest $\rerr{}$ is 0.125, 5.9$\times$ the 0.0213 budget \\
+RQ3 & Partly & Structural channel: recall 1.00 on stealth backdoors within its signature set (0/64 on a held-out trigger family) at 0.013 false alarm; evasion under cover 0.04 vs.\ 0.25; a static query over the same signature matches it at no higher false alarm (0.012 vs.\ 0.016) \\
+RQ4 & Every expert that decides clauses contributes; decomposition decides none (Shapley 0) & Shapley: 32\% / 30\% / 30\% / 8\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
