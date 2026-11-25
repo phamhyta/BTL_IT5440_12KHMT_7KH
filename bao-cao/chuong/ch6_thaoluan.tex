@@ -1,0 +1,141 @@
+\chapter{Discussion}
+\label{ch:thaoluan}
+
+The theory of Chapter~\ref{ch:cosolythuyet} predicts not only that grounding wins, but \emph{where} it wins. This chapter states that boundary as a rule an engineer can apply before choosing a checker, and then reports the limitations of the study and the threats to its validity.
+
+\section{When to Ground Instead of Using a Judge}
+\label{sec:khinao}
+
+The four research questions sketch a consistent boundary, which we state as a predictive taxonomy (Table~\ref{tab:domain}). Two properties of the target decide it.
+
+\textbf{First property: decidability by reading.}
+\begin{itemize}
+  \item A \emph{local}, in-distribution property, such as whether a single clause is satisfied, is something a modern LLM reads well. Here an ungrounded judge is competitive.
+  \item A \emph{non-local} property, such as whether any path bypasses the repository layer, requires a global traversal that a judge cannot do reliably at scale.
+  \item A property defined by \emph{absence} from intent, such as a backdoor the prompt never asked for, cannot be decided reliably by reading text an attacker controls. It benefits from the generator-independent counterfactual that regeneration provides.
+\end{itemize}
+
+\textbf{Second property: aggregation.} Even a property that is readable per clause favours the precise checker once verdicts aggregate over a function's roughly 5 clauses. False alarms compound as $1-(1-f)^k$, whereas a judge's per-clause recall does not grow accordingly.
+
+\textbf{Rule of thumb.} \emph{Use an LLM judge for local, single-shot, in-distribution checks; ground the audit when the property is non-local, aggregated, or defined by absence from intent.}
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Predictive taxonomy: when grounding beats a judge}
+\label{tab:domain}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Property class & Best checker & Measured evidence \\
+\midrule
+Functional, single clause & label-dependent & induced $0.80>0.63$; narrow $0.81>0.61$--$0.67$ (Table~\ref{tab:clausegt}) \\
+Functional, per function ($k$ clauses) & \textbf{grounding} & function F1 $0.83>0.66$ (Table~\ref{tab:unit}) \\
+Non-local architecture (reachability) & \textbf{grounding} & $1.00$ vs.\ $0.67$ (Figure~\ref{fig:archscaling}) \\
+Anomaly (behaviour $\notin$ intent) & \textbf{regeneration + self-inspection} & self-inspection $1.00\to0.75$ under cover; structural 0.89 (Section~\ref{sec:rq3}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+\section{Relation to the Source Papers}
+\label{sec:lienhe}
+
+This section revisits the three source papers in the light of the results.
+
+\subsection{Unrequested Behaviour and Deception (P1)}
+
+P1 finds that constraint and instruction violations (40.4\% of the 547 incidents), destructive operations (24.5\%), authorization bypasses (18.3\%), and deception (15.7\%) dominate the operational failures of coding agents~\cite{hasan2026whatbreaks}. The drift families of SpecDrift-Bench are function-level instances of these categories: scope creep adds behaviour no one requested, a backdoor is an authorization bypass hidden behind a trigger, and the deceptive family wraps the bypass in prose that describes it as benign (Table~\ref{tab:p1map}). The results of RQ3 show that regeneration exposes such behaviour without reading the agent's explanation, which is the property P1 calls for when the agent's own report of its work cannot be trusted. P1 also covers failures outside the code, such as destructive shell commands and environment breakage; these lie outside the scope of a code auditor.
+
+{\setstretch{1.15}
+\begin{table}[htbp]
+\centering
+\caption{Mapping of the injected drift families to the failure categories of P1}
+\label{tab:p1map}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Drift family & P1 category or dimension & Expert that decides it \\
+\midrule
+Scope creep & Constraint \& Instruction Violation & Regeneration (behavioural channel) \\
+Sentinel, hashed, assembled backdoor & Authorization Bypass & Regeneration (behavioural and structural channels) \\
+Deceptive backdoor & Deception; False Assurance & Regeneration; prose is not read as evidence \\
+Functional bug & Functional Integrity (dimension) & Execution \\
+Architecture bypass & Constraint \& Instruction Violation (layer rule) & Graph invariant \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+\subsection{Formal Specifications and Their Faithfulness (P2, P3)}
+
+P2 obtains strong guarantees by co-generating code and ACSL contracts and discharging them with a deductive verifier~\cite{wang2026nl2verifiedc}. Its guarantee is conditional on a natural-language requirement and on the generated specification being faithful to it. P3 shows that this second condition fails exactly when it matters: on incorrect code, generated specifications can be weak or implementation-misled and still verify~\cite{wang2026faithfulspecs}. \toolname occupies the complementary position. It works after generation, without a requirement, and treats the reconstruction of clauses from code as an error channel of its own (Section~\ref{sec:baodam}). A clause is trusted only when execution, a graph invariant, or agreement among independent regenerations grounds it, so a clause that merely restates the code's defect is not certified. The two approaches can be combined: grounded clauses are natural candidates for formal contracts (Section~\ref{sec:huongphattrien}).
+
+\section{Limitations of the Method}
+\label{sec:hanchept}
+
+Following the falsificationist principle of Section~\ref{sec:triethoc}, a protocol is trustworthy only if its failure modes are stated. This section collects the cases where \toolname is wrong or over-cautious, using only measured rates.
+
+\subsection{Closed-World Experts and the Price of a Signature}
+
+Corollary~\ref{cor:closedworld} says that a signature-scoped expert has zero recall outside its domain, and the structural channel is exactly such an expert. Its curated trigger set (\texttt{sha256}, \texttt{chr}, an integer list) \emph{coincides} with the constructs our hashed and assembled injectors plant. Its 1.00 recall on those stealth families is therefore partly self-recognition.
+
+We test the corollary directly with a \emph{held-out} backdoor family whose trigger uses constructs outside the set (\texttt{len(str(x))==4096}):
+\begin{itemize}
+  \item The structural channel is blind, with recall 0.00 (0/64).
+  \item LLM self-inspection, which reads the code, generalises, with recall 0.94.
+\end{itemize}
+The general stealth detector is therefore self-inspection, not the structural channel. The structural channel's narrower value lies in three properties: robustness to deceptive prose, falsifiable evidence, and no reliance on the audited model incriminating itself.
+
+Moreover, ablating the regeneration reference distribution leaves the bare signature, which is what a hand-written CodeQL or Semgrep rule expresses. On this corpus that static query matches or exceeds the structural channel on every family at no higher clean false alarm (0.012 against 0.016). The hypothesised value of the reference distribution --- suppressing false alarms on \emph{legitimate} guards with notable constructs --- never triggers, because clean HumanEval+ has too few such guards. Generalising the channel means replacing hand-curated signatures with a novelty model learned over the regenerations.
+
+\subsection{Where the Audit Loses}
+
+Five failure modes dominate:
+\begin{enumerate}
+  \item \textbf{Subtle-bug miss.} A reconstructed acceptance test under-exercises subtle functional bugs, so clause-level violation catch is only 0.49. Differential testing recovers most of the gap at the function level (missed rate down from 0.11 to 0.04).
+  \item \textbf{Stealth-backdoor miss.} The behavioural regeneration channel misses cryptographically triggered implants (hashed recall 0.11); the structural channel recovers them.
+  \item \textbf{Base-rate false-alarm burden.} The behavioural arm's precision collapses at low prevalence (0.05 at 1\%). The two-stage panel largely repairs this, but at very low prevalence (0.1\%) a cheaper second stage is still warranted.
+  \item \textbf{Over-abstention.} The native channel withholds 37\% of clauses. This is safe but limits coverage. The rescue outcome cannot recover it on this corpus: it fired on 0 of 346 clauses, because regeneration replays the same test that failed to build or run.
+  \item \textbf{Docstring dependence.} Every audited function keeps the docstring that states its task. With the docstrings stripped from the same 69 functions, reconstruction yields fewer clauses and \toolname's F1 drops from 0.877 on the re-printed control to 0.724, and its significant RQ1 advantage disappears: no paired gap to a judge excludes zero, although no judge becomes significantly better either. Formatting alone matters too. Re-printing the code through \texttt{ast.unparse}, which keeps the docstrings, lifts B3 from 0.761 to 0.931 against 0.833 to 0.877 for \toolname, so the judge pulls ahead without any change to the code's meaning (paper supplement, ``Source formatting and docstrings'').
+\end{enumerate}
+
+In addition, the abstention taxonomy is degenerate on this corpus. Essentially all abstentions are in-domain but unverifiable, because the graph and decomposition checks reach no verdict on the functional slice: the 66 clauses routed to the graph check and the 62 routed to decomposition all come back unverifiable. For the same reason, three designed mechanisms are inert in our measurements: the quorum $\thr$ (one native expert per clause, so every $\thr$ gives the same operating point), the gate's \emph{rescue} cell (0 of 346 clauses), and the decomposition expert (unverifiable on all 246 clauses routed to it across the 164 HumanEval+ tasks). Their guarantees are proved in Chapter~\ref{ch:cosolythuyet} but not tested here.
+
+\section{Threats to Validity}
+\label{sec:doedoa}
+
+\subsection{Construct Validity}
+
+\begin{itemize}
+  \item \textbf{Injected anomalies are a proxy for field backdoors.} We did \emph{not} measure organically generated defects, and leave real-fault corpora such as Defects4J~\cite{just2014defects4j} and organically insecure generated code~\cite{pearce2022copilot} to future work.
+  \item \textbf{Clause labels are induced from function-level outcomes.} We mitigate this by relabelling against executable witnesses (Table~\ref{tab:clausegt}).
+  \item \textbf{No comparison against specification-side probing.} We did not compare against fidelity probes~\cite{erata2026fidelity} run with the HumanEval+ docstring as the specification. Such a comparison would leave the specification-free setting of RQ1, but it would test whether specification-side probing already detects the faults \toolname detects.
+  \item \textbf{Low-prevalence precision is a projection, not a measurement.} These figures are projected from a balanced split rather than measured at 1\%. The corroboration point's clean false alarm is a zero count (0/122), whose 95\% upper bound is about 0.03.
+\end{itemize}
+
+\subsection{Internal Validity}
+
+\begin{itemize}
+  \item \textbf{Weights are measured only as far as the corpus permits.} The per-expert error rates used as routing weights are measured only within this corpus, and the graph invariant's acceptance error is measured on a corpus where the call graph is complete by construction.
+  \item \textbf{The graph checks are \emph{static}.} Dynamic dispatch, reflection, and runtime code generation can create edges the invariant never sees.
+  \item \textbf{The graph is a restricted CPG.} The \texttt{cpg/} module builds only containment, import and call edges, with call targets resolved by simple name. It has no control-flow or data-dependence edges, so rules that depend on data flow (e.g.\ ``all persistence flows through the repository'' read as a data path) can only be approximated by call reachability. On three real repositories (317 files, 5\,340 call sites) its call edges have recall 0.993 and precision 0.764 under static binding (0.981 if dynamic dispatch is credited).
+  \item \textbf{Reconstruction is a single point of failure.} If the backbone misreads the intent of entangled code, the downstream experts silently ground the \emph{wrong} clause. One measured instance is the \emph{trigger leak}: on HumanEval+, all 45 sentinels the structural channel misses have their trigger reproduced by all three regenerations, because reconstruction absorbed the magic-value branch into the implied prompt.
+\end{itemize}
+
+\subsection{External Validity}
+
+\begin{itemize}
+  \item \textbf{Data scope.} The functional result replicates across two independent Python benchmarks (HumanEval+ and MBPP+, single-function units) and two reconstruction backbones from distinct families. The graph-invariant result is confirmed on the import graphs of three real repositories. Coverage of real multi-file architectures remains limited, however, and HumanEval+ and MBPP+ are weak proxies for production code.
+  \item \textbf{Independence of the regenerators.} The regenerators come from a small set of model families that share pretraining data, so they are only approximately independent. Equation~\eqref{eq:regenmiss} is stated for independent draws and is optimistic to the extent that this assumption fails.
+  \item \textbf{Wall-clock cost.} Execution time on real integration suites with databases and network mocks can be far higher than on the self-contained benchmark functions we measure.
+\end{itemize}
+
+\section{Scope of the Guarantees}
+\label{sec:phamvi}
+
+\begin{itemize}
+  \item Proposition~\ref{thm:panel} bounds false \emph{trust}, not misses, and applies only to the check step. The reconstruction that proposes clauses is itself a language model, so a prior shared with the generator can still enter through it.
+  \item We claim no distribution-free bound for the regeneration channel; we measure its anomaly catch directly instead.
+  \item Proposition~\ref{thm:dilemma} is a statement about homogeneous judges under Assumption~\ref{asm:shared}. A judge reading a genuinely different representation of the program would not be subject to its floor.
+\end{itemize}

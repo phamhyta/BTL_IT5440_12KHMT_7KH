@@ -1,0 +1,31 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[fontsize=13pt]{scrextend}
+\input{preamble}
+\titleformat{\chapter}[block]{\bfseries\fontsize{16}{20}\selectfont}{\thechapter.}{0.6em}{\MakeUppercase}
+\guidetrue
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}\setstretch{1.1}
+\begin{center}
+{\textbf{\large{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY}}}\\[2.6cm]
+{\textbf{\huge{USER GUIDE}}}\\[0.8cm]
+{\textbf{\Large{SpecMirror: Specification-Free, Explainable Auditing of LLM-Generated Code}}}\\[0.6cm]
+{\large Installation, testing, and re-running the experiments}\\[1.6cm]
+\begin{tabular}{@{}p{5.2cm}l@{}}
+\textbf{Course:} & IT5440 -- Principles and Techniques of Program Analysis \\[0.3cm]
+\textbf{Supervisor:} & Assoc. Prof. Huỳnh Quyết Thắng \\[0.3cm]
+\textbf{Group members:} & Trần Xuân Hương, Bùi Thị Hoàng Lan, \\
+ & Phạm Việt Dũng, Lê Văn Đức, Nguyễn Thành Đạt, \\
+ & Bùi Mạnh Cường, Lê Duy Cương \\
+\end{tabular}
+\vfill
+{\textbf{HANOI, 12/2026}}
+\end{center}
+\end{titlepage}
+\pagenumbering{arabic}
+\input{chuong/phuluc_b_huongdan}
+\section{Module Overview}
+\label{sec:modov}
+Table~\ref{tab:modules} lists the main modules of the \toolname source code, the purpose of each, and the component of the method it implements.
+\input{chuong/bang_modules}
+\end{document}
