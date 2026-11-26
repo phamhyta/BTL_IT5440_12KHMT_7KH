@@ -8,8 +8,8 @@ Nhóm: Trần Xuân Hương, Bùi Thị Hoàng Lan, Phạm Việt Dũng, Lê Vă
 
 ## Đọc repo theo thứ tự
 
-1. [`references/`](references/): **ba bài báo được giao** (P1–P3), lấy từ arXiv: [2605.30777](https://arxiv.org/abs/2605.30777), [2610.30725](https://arxiv.org/abs/2610.30725), [2610.32053](https://arxiv.org/abs/2610.32053). Khi cần chạy lại các prompt, tải PDF và đặt vào `references/papers/`. Tài liệu hướng dẫn tiểu luận của môn không kèm trong repo công khai.
-2. [`docs/`](docs/): quá trình nghiên cứu, từ đọc ba bài báo → khoảng trống → brainstorm → RQ → kế hoạch → làm việc với AI → tự phản biện và sửa bài; nhật ký prompt kèm kết quả ở [`docs/06-nhat-ky-ai/prompts.md`](docs/06-nhat-ky-ai/prompts.md) ([JSON](docs/06-nhat-ky-ai/prompts.json)); tài liệu thực nghiệm gốc ở [`docs/05-ke-hoach/tai-lieu-thuc-nghiem/`](docs/05-ke-hoach/tai-lieu-thuc-nghiem/).
+1. [`references/`](references/): **ba bài báo được giao** (P1–P3), lấy từ arXiv: [2605.30777](https://arxiv.org/abs/2605.30777), [2610.30725](https://arxiv.org/abs/2610.30725), [2610.32053](https://arxiv.org/abs/2610.32053). Các bản PDF được lưu trong [`references/papers/`](references/papers/). Tài liệu hướng dẫn tiểu luận của môn không kèm trong repo công khai.
+2. [`docs/`](docs/): quá trình nghiên cứu, từ đọc ba bài báo → khoảng trống → brainstorm → RQ → kế hoạch → làm việc với AI → tự phản biện và sửa bài; danh sách prompt đã sử dụng ở [`docs/06-nhat-ky-ai/prompts.md`](docs/06-nhat-ky-ai/prompts.md) ([JSON](docs/06-nhat-ky-ai/prompts.json)); tài liệu thực nghiệm gốc ở [`docs/05-ke-hoach/tai-lieu-thuc-nghiem/`](docs/05-ke-hoach/tai-lieu-thuc-nghiem/).
 3. [`paper/`](paper/): báo cáo tóm tắt dạng bài báo (LaTeX) và phụ lục bổ sung.
 4. [`bao-cao/`](bao-cao/): báo cáo đầy đủ theo quy cách IT5440 (XeLaTeX).
 5. [`slides/`](slides/): slide trình bày cuối và slide báo cáo tiến độ.
