@@ -1,6 +1,6 @@
-# Bước 5 — Kế hoạch thực nghiệm, phân công, tiến độ
+# Kế hoạch thực nghiệm, phân công, tiến độ
 
-## 5.1 Thiết kế thực nghiệm theo RQ
+## Thiết kế thực nghiệm theo RQ
 
 | RQ | Dữ liệu | Baseline | Độ đo |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 
 **Bộ dữ liệu SpecDrift-Bench:** 1 351 đơn vị (1 147 đơn vị có lỗi tiêm và 204 đơn vị sạch làm tham chiếu; gồm hàm HumanEval+ và mô-đun phân tầng tổng hợp), sinh tất định bằng bộ tiêm lỗi trên cây cú pháp (không gọi mô hình), trong `code/data/benchmark/`.
 
-## 5.2 Phân công
+## Phân công
 
 | Thành viên | Phụ trách chính |
 |---|---|
@@ -25,7 +25,7 @@
 | Bùi Mạnh Cường | Thực nghiệm RQ3, nghiên cứu tình huống |
 | Lê Duy Cương | Thực nghiệm RQ4, hiệu năng; thảo luận; slide và hướng dẫn sử dụng |
 
-## 5.3 Tiến độ theo các mốc của môn học
+## Tiến độ theo các mốc của môn học
 
 | Mốc | Việc hoàn thành |
 |---|---|
@@ -34,7 +34,7 @@
 | Báo cáo lần 2 | Nội dung 3 (đóng góp, triết lý); bản nháp bài báo; slide chính |
 | Nộp cuối kỳ | Bài báo hoàn chỉnh, báo cáo đầy đủ, slide, mã nguồn |
 
-## 5.4 Quy tắc với số liệu
+## Quy tắc với số liệu
 
 - Mỗi con số trong bài báo, báo cáo và slide phải lấy từ một file kết quả do script thực nghiệm sinh ra.
 - Log chạy thô và file kết quả không đưa lên repo (chứa đầu ra của mô hình); script để sinh lại nằm trong `code/specmirror/harness/`.

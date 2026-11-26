@@ -1,4 +1,4 @@
-# Bước 2 — Tìm hiểu mở rộng
+# Tìm hiểu mở rộng
 
 ## Cách làm
 
@@ -31,6 +31,6 @@ Sáu nhóm hướng nghiên cứu (chi tiết ở Chương 2 báo cáo và mục
 | Mixture of experts | `jacobs1991mixtures`, `shazeer2017outrageously`, `wang2024moa`, `yamaguchi2014cpg` | Định tuyến đầu vào tới bộ kiểm tra chuyên biệt; phân tích tĩnh có bảo đảm một chiều |
 | Phát triển hướng đặc tả | `piskala2026contract`, `zietsman2026qualitygate` | Quy trình sinh–rồi–duyệt đồng nhất là tự kiểm tra chính mình |
 
-## Kết luận của bước 2
+## Kết luận
 
 Chưa có công trình nào vừa (i) không cần đặc tả hay lời nhắc gốc, (ii) chỉ tin vào bằng chứng mà mô hình sinh mã không làm sai lệch được, và (iii) phát hiện được hành vi không được yêu cầu như backdoor. Đây là đầu vào cho bước brainstorm.

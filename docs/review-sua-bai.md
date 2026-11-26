@@ -1,6 +1,6 @@
-# Bước 7 — Tự phản biện và sửa bài
+# Tự phản biện và sửa bài
 
-## 7.0 Các vòng phản biện trong quá trình làm
+## Các vòng phản biện trong quá trình làm
 
 Bài được phản biện nhiều lần trước bản cuối. Chi tiết từng vòng ở [`vong-lap.md`](vong-lap.md).
 
@@ -16,7 +16,7 @@ Bài được phản biện nhiều lần trước bản cuối. Chi tiết từ
 
 Điểm chung rút ra: điểm cao trên số minh họa không có giá trị. Điểm chỉ thật sự tăng khi khẳng định được thu hẹp đúng bằng phạm vi mà số đo hỗ trợ.
 
-## 7.1 Tự đánh giá theo yêu cầu của môn học
+## Tự đánh giá theo yêu cầu của môn học
 
 | Yêu cầu (hướng dẫn IT5440) | Đáp ứng ở đâu | Tự đánh giá |
 |---|---|---|
@@ -29,7 +29,7 @@ Bài được phản biện nhiều lần trước bản cuối. Chi tiết từ
 | Quy cách trình bày | `bao-cao/`; `check_format.py` | Đạt các quy tắc kiểm tra tự động được; font, lề, cỡ tiêu đề đúng hướng dẫn |
 | Sản phẩm nộp | Báo cáo đầy đủ, báo cáo tóm tắt, slide, hướng dẫn, mã nguồn + dữ liệu | Đủ |
 
-## 7.2 Những điểm còn yếu (ghi nhận, chưa khắc phục)
+## Những điểm còn yếu (ghi nhận, chưa khắc phục)
 
 - Lỗi trong bộ dữ liệu là lỗi **tiêm**, chưa thử trên lỗi tự nhiên của mã do agent sinh ra như các sự cố trong P1.
 - Lợi thế ở RQ1 không bền khi bỏ docstring khỏi mã được kiểm định (phụ lục của bài báo (supplement); báo cáo mục 6.3).

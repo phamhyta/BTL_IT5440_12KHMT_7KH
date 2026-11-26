@@ -1,6 +1,6 @@
-# Bước 3 — Brainstorm: từ khoảng trống tới ý tưởng
+# Brainstorm: từ khoảng trống tới ý tưởng
 
-## 3.1 Bốn khoảng trống rút ra từ P1–P3
+## Bốn khoảng trống rút ra từ P1–P3
 
 | Mã | Khoảng trống | Căn cứ |
 |---|---|---|
@@ -9,7 +9,7 @@
 | G3 | **Lỗi của mã lan vào ý định suy ra.** Đặc tả đọc từ mã sai mô tả lại chính cái sai đó và vẫn qua kiểm chứng. | P3 (đặc tả implementation-misled chiếm đa số các trường hợp qua kiểm chứng sai) |
 | G4 | **Hành vi không được yêu cầu.** Vượt phạm vi, cửa sau vượt quyền, lời giải thích lừa dối vẫn qua test thông thường. | P1 (Constraint & Instruction Violation, Authorization Bypass, Deception) |
 
-## 3.2 Các ý tưởng ứng viên
+## Các ý tưởng ứng viên
 
 | # | Ý tưởng | Khoảng trống nhắm tới |
 |---|---|---|
@@ -20,7 +20,7 @@
 | I5 | **Phát hiện tĩnh các "sửa lách"** (xóa assertion, comment-out mã, thêm TODO) trong diff của agent | G4 (P1) |
 | I6 | **Kiểm định không cần đặc tả, dựa trên bằng chứng:** suy ra ý định từ mã thành các mệnh đề, nhưng chỉ tin một mệnh đề khi có bằng chứng mà mô hình sinh mã không làm sai lệch được (thực thi, bất biến đồ thị, sinh lại mã bằng mô hình độc lập); từ chối kết luận khi không có | G1, G2, G3, G4 |
 
-## 3.3 Chấm điểm
+## Chấm điểm
 
 Thang 1–5 cho mỗi tiêu chí. Khả thi = làm được trong thời gian môn học với dữ liệu công khai.
 
@@ -47,14 +47,14 @@ Thang 1–5 cho mỗi tiêu chí. Khả thi = làm được trong thời gian m�
 >
 > Lợi thế của I6 gần như chỉ đến từ hai cột chủ quan (Tính mới, Phủ khoảng trống); ở ba cột còn lại I6 ngang I3, I4. Do đó lý do chọn I6 dựa vào lập luận ở mục 3.4 (I2, I3 vẫn mắc G2, còn I6 không cần đặc tả viết sẵn), chứ không dựa vào tổng điểm.
 
-## 3.4 Lý do loại
+## Lý do loại
 
 - **I1:** cần vết hành động (trace) đầy đủ của agent, mà dữ liệu công khai của P1 không có; khó có nhãn đúng/sai.
 - **I2, I3:** chỉ áp dụng được cho C/ACSL và vẫn cần yêu cầu viết sẵn, tức vẫn mắc G2; phần đóng góp mới nhỏ so với P2, P3.
 - **I4:** các LLM judge có sai số tương quan với nhau và với mô hình sinh mã, nên bỏ phiếu không giải quyết G1; các dạng LLM judge được giữ lại làm **baseline** (B1–B4).
 - **I5:** chỉ bắt được một nhóm hẹp; giữ lại như một tín hiệu cấu trúc phụ.
 
-## 3.5 Ý tưởng được chọn: SpecMirror (I6)
+## Ý tưởng được chọn: SpecMirror (I6)
 
 **Hình ảnh "tấm gương":** quá trình sinh mã đi từ trên xuống (lời nhắc → đặc tả → mã); kiểm định đi ngược từ dưới lên (mã → đặc tả hàm ý → lời nhắc hàm ý). Đặc tả hàm ý chỉ là *giả thuyết*; nó chỉ được tin khi có bằng chứng xác nhận.
 
@@ -67,7 +67,7 @@ Mỗi khoảng trống được trả lời bằng một hoặc vài thành ph�
 | G3 | C3 — sinh lại (làm căn cứ cho bước tái dựng); C4 | Tách riêng kênh sai số của bước tái dựng; mệnh đề chỉ được tin khi được kiểm tra độc lập hoặc được các bản sinh lại tái tạo |
 | G4 | C5 — phát hiện bất thường; C6 — lớp phủ | Expert sinh lại (differential testing): mô hình khác họ viết lại mã từ ý định tái dựng; hành vi của mã gốc mà không bản sinh lại nào tái tạo bị cảnh báo, kể cả backdoor ngủ. Nếu có lời nhắc hoặc đặc tả, C6 đối chiếu chúng như một nhân chứng phụ |
 
-## 3.6 Rủi ro đã thấy từ đầu và cách xử lý
+## Rủi ro đã thấy từ đầu và cách xử lý
 
 | Rủi ro | Cách xử lý |
 |---|---|

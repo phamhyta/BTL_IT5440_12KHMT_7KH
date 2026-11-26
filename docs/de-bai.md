@@ -1,4 +1,4 @@
-# Bước 0 — Đề tài và yêu cầu
+# Đề tài và yêu cầu
 
 ## Đề tài
 

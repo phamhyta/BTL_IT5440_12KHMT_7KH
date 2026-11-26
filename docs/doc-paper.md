@@ -1,4 +1,4 @@
-# Bước 1 — Đọc ba bài báo
+# Đọc ba bài báo
 
 ## Cách đọc
 

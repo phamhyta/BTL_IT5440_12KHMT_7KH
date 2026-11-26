@@ -19,7 +19,7 @@
 2. P1 cho thấy không thể dựa vào lời tự báo cáo của agent; P2 và P3 cho thấy bằng chứng hình thức mạnh nhưng phụ thuộc vào một đặc tả mà chính LLM viết, nên có thể sai cùng chiều với mã.
 3. Không bài nào xử lý trường hợp phổ biến nhất: mã Python thông thường được sinh ra **không kèm yêu cầu, không kèm đặc tả**.
 
-## Bộ từ khóa (dùng để tìm tài liệu ở bước 2)
+## Bộ từ khóa dùng để tìm tài liệu mở rộng
 
 | Nhóm | Từ khóa |
 |---|---|

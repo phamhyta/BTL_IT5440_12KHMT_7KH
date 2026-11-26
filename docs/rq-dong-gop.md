@@ -1,6 +1,6 @@
-# Bước 4 — Câu hỏi nghiên cứu, đóng góp, triết lý khoa học
+# Câu hỏi nghiên cứu, đóng góp, triết lý khoa học
 
-## 4.1 Câu hỏi nghiên cứu
+## Câu hỏi nghiên cứu
 
 | RQ | Câu hỏi | Nguồn gốc | Dự đoán có thể bị bác bỏ |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | RQ3 | Sinh lại mã bằng mô hình độc lập có bắt được backdoor mà forward checker bỏ sót không? | G4 (P1) | Recall trên backdoor tàng hình > 0 với tỷ lệ cảnh báo sai trong ngân sách |
 | RQ4 | Mỗi expert đóng góp bao nhiêu vào chất lượng quyết định, có expert nào thừa không? | G1 (P1, P2) | Mọi expert có giá trị Shapley dương. Kết quả: mọi expert nhận được mệnh đề đều có đóng góp; expert phân rã không nhận mệnh đề nào trên bộ dữ liệu này (Shapley 0) |
 
-## 4.2 Đóng góp khoa học
+## Đóng góp khoa học
 
 | # | Đóng góp | Loại |
 |---|---|---|
@@ -18,7 +18,7 @@
 | C3 | Công cụ SpecMirror: tái dựng ý định, định tuyến mệnh đề tới expert đúng đắn, cổng tương tác, mọi kết luận chạy lại được | Công cụ |
 | C4 | Đánh giá trên HumanEval+, MBPP+ có lỗi tiêm, kiến trúc tổng hợp và ba kho mã thật, so với bốn baseline dựa trên LLM; bộ dữ liệu SpecDrift-Bench | Thực nghiệm |
 
-## 4.3 Triết lý khoa học: chủ nghĩa phản chứng (Popper)
+## Triết lý khoa học: chủ nghĩa phản chứng (Popper)
 
 1. **Chỉ tin bằng chứng bác bỏ.** Không cố chứng minh mã đúng; tìm bằng chứng mã sai mà không thể đến từ mã đúng (test thất bại, cạnh bị cấm).
 2. **Bằng chứng phải độc lập với đối tượng được kiểm tra.** Không giao quyền quyết định cho mô hình có cùng "thế giới quan" với mô hình sinh mã (bài học từ P2, P3).
