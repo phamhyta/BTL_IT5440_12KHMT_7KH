@@ -2,7 +2,7 @@
 
 ## 7.0 Các vòng phản biện trong quá trình làm
 
-Bài được phản biện nhiều lần trước bản cuối. Chi tiết từng vòng ở [`docs/05-ke-hoach/vong-lap.md`](../05-ke-hoach/vong-lap.md).
+Bài được phản biện nhiều lần trước bản cuối. Chi tiết từng vòng ở [`vong-lap.md`](vong-lap.md).
 
 | Dòng phản biện | Diễn biến điểm (thang 10) | Ghi chú |
 |---|---|---|

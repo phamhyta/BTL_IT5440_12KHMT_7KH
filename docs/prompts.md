@@ -32,7 +32,7 @@
 
 > P3 có dùng mutation không? Và tóm lại 'faithfulness gap' liên quan gì tới chuyện code do AI sinh?
 
-> Cuối buổi rồi, bạn kiểm tra giúp 3 phiếu đọc trong docs/01-doc-paper và file so-sanh-va-tu-khoa.md có số nào lệch PDF không. Chọn các số quan trọng nhất mà dò thôi.
+> Cuối buổi rồi, bạn kiểm tra giúp 3 phiếu đọc trong các phiếu đọc trong docs và file so-sanh-va-tu-khoa.md có số nào lệch PDF không. Chọn các số quan trọng nhất mà dò thôi.
 
 > Mình đọc P2 thấy nói spec phải 'requirement-aligned', sang P3 lại gọi là 'requirement-faithful'. Hai cái này có phải cùng một ý không? Giải thích giúp mình chỗ giống và khác, mỗi bài đo nó bằng cách nào, để lỡ thầy hỏi thì trả lời được.
 
@@ -64,7 +64,7 @@
 
 > Còn CodeT với differential prompting thì sao, khác gì cách sinh lại K bản của mình? Tóm lại bảng định vị P1, P2, P3 và CodeT ở mấy cột.
 
-> Cuối buổi rồi, rà lại docs/02-tim-hieu-mo-rong giúp mình: các khóa BibTeX trong bản đồ 6 nhóm có đủ trong ref.bib không, và câu kết luận 'chưa công trình nào làm đủ (i)(ii)(iii)' có khớp bảng định vị không?
+> Cuối buổi rồi, rà lại docs/tim-hieu-mo-rong.md giúp mình: các khóa BibTeX trong bản đồ 6 nhóm có đủ trong ref.bib không, và câu kết luận 'chưa công trình nào làm đủ (i)(ii)(iii)' có khớp bảng định vị không?
 
 > Nếu thầy hỏi: môn mình học abstract interpretation là phân tích 'sound', vậy SpecMirror nói 'mixture of sound experts' thì sound theo nghĩa nào, có giống abstract interpretation không? Giải thích giúp mình và gợi ý cách trả lời ngắn gọn khi bảo vệ.
 
@@ -184,7 +184,7 @@
 
 > Khoan, README có chỗ ghi 261 tests mà mình chạy ra 254+1 = 255 thôi. Thiếu 6 test ở đâu, có phải test bị hỏng không?
 
-> Mở docs/05-ke-hoach/bug-va-bay.md đi, rồi soát xem các bug #2, #3, #4, #7, #8, #18 đã thật sự được sửa trong code chưa, chỉ rõ file + dòng.
+> Mở docs/bug-va-bay.md đi, rồi soát xem các bug #2, #3, #4, #7, #8, #18 đã thật sự được sửa trong code chưa, chỉ rõ file + dòng.
 
 > Viết thêm cho mình mấy unit test nhỏ để tự tay kiểm lại: hòa 1/2 ở K=2 phải ra NOT_REPRO, ô ANOMALY/RESCUE của gate, tau=0 phải báo lỗi, và differential_test có bắt được backdoor kiểu `if x == 0: return 99` không. Chạy thử luôn.
 
@@ -240,7 +240,7 @@
 
 > Deck 18 slide mà nhìn chữ đặc quá. Đếm số từ mỗi slide, chỉ ra những slide nào nên cắt và cắt gì. Nhớ giữ đủ các mục mà hướng dẫn mục IV yêu cầu slide phải có (cơ sở lý thuyết, phương pháp, cải tiến, thực nghiệm, kết quả).
 
-> Cuối cùng là Phụ lục C về dùng AI. Đọc phuluc_c_ai.tex và docs/06-nhat-ky-ai, rồi cho mình biết còn thiếu gì so với yêu cầu 'cần sự trải nghiệm và hỗ trợ từ các công cụ AI' trong mục I.1. Viết thêm 1 đoạn về khâu phản biện và soát nhất quán vừa làm, giọng trung thực, không phóng đại.
+> Cuối cùng là Phụ lục C về dùng AI. Đọc phuluc_c_ai.tex và các file prompt trong docs, rồi cho mình biết còn thiếu gì so với yêu cầu 'cần sự trải nghiệm và hỗ trợ từ các công cụ AI' trong mục I.1. Viết thêm 1 đoạn về khâu phản biện và soát nhất quán vừa làm, giọng trung thực, không phóng đại.
 
 > slide 9 grain law nhìn công thức hơi khó nói, viết giúp mình lời nói tầm 1 phút cho người không chuyên nghe hiểu, giữ đúng số trên slide nha
 

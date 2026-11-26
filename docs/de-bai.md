@@ -5,7 +5,7 @@
 - **Môn học:** IT5440 – Nguyên lý và kỹ thuật phân tích chương trình, lớp cao học kỳ 2026.1, Đại học Bách khoa Hà Nội.
 - **Đề tài 7:** Chương 15 – *Phân tích chương trình cho mã nguồn do trí tuệ nhân tạo sinh ra*.
 - **Hướng:** nghiên cứu khoa học (mã **7KH**).
-- **Đầu vào:** ba bài báo arXiv do giảng viên chọn (bản PDF trong [`references/papers/`](../../references/papers/)):
+- **Đầu vào:** ba bài báo arXiv do giảng viên chọn (bản PDF trong [`references/papers/`](../references/papers/)):
 
 | Ký hiệu | Bài báo | arXiv |
 |---|---|---|

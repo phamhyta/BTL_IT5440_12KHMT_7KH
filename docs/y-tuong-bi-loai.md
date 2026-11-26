@@ -1,6 +1,6 @@
 # Ý tưởng và hướng đi bị loại trong quá trình làm
 
-Ngoài các ý tưởng I1–I5 bị loại ở bước brainstorm (`docs/03-brainstorm`), trong lúc phát triển còn nhiều thiết kế và khẳng định bị loại hoặc bị hạ vai trò:
+Ngoài các ý tưởng I1–I5 bị loại ở bước brainstorm, trong lúc phát triển còn nhiều thiết kế và khẳng định bị loại hoặc bị hạ vai trò:
 
 | Ý tưởng / khẳng định | Vì sao bị loại hoặc hạ vai trò |
 |---|---|
