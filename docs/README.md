@@ -10,5 +10,5 @@ Thư mục này ghi lại toàn bộ quá trình đi từ đề tài và ba bài
 | 3 | [03-brainstorm](03-brainstorm/) | Khoảng trống G1–G4, các ý tưởng ứng viên, chấm điểm, chọn ý tưởng | Ý tưởng SpecMirror |
 | 4 | [04-rq-dong-gop](04-rq-dong-gop/) | Câu hỏi nghiên cứu, đóng góp, triết lý khoa học | RQ1–RQ4, C1–C4 |
 | 5 | [05-ke-hoach](05-ke-hoach/) | Kế hoạch thực nghiệm, 12 vòng lặp, các đợt thực nghiệm, bug và bẫy, ý tưởng bị loại, phân công | Thiết kế và lịch sử thực nghiệm |
-| 6 | [06-nhat-ky-ai](06-nhat-ky-ai/) | Cách dùng AI ở từng bước, nhật ký prompt rà soát trên bản hoàn chỉnh ([prompts.md](06-nhat-ky-ai/prompts.md), [prompts.json](06-nhat-ky-ai/prompts.json)), quy tắc kiểm tra | Nhật ký làm việc với AI |
+| 6 | [06-nhat-ky-ai](06-nhat-ky-ai/) | Danh sách prompt rà soát trên bản hoàn chỉnh ([prompts.md](06-nhat-ky-ai/prompts.md), [prompts.json](06-nhat-ky-ai/prompts.json)) | Nhật ký prompt làm việc với AI |
 | 7 | [07-review-sua-bai](07-review-sua-bai/) | Các vòng phản biện, tự đánh giá theo yêu cầu môn học, điểm còn yếu | Bản cuối |
