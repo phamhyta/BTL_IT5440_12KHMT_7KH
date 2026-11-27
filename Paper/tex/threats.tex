@@ -20,9 +20,12 @@ single point of failure: if the backbone misreads the intent of entangled code, 
 silently ground the wrong clause. One measured instance is the trigger leak: on HumanEval+, all $45$
 sentinels the structural channel misses have their trigger reproduced by all three regenerations,
 because reconstruction absorbed the magic-value branch into the implied prompt. Three mechanisms of
-the method are not exercised by the evaluation: the quorum \thr{} (one native expert per clause), the
-rescue outcome (never produced) and the decomposition expert (never decisive). Their guarantees are
-proved but not measured.
+the method are not exercised by the main evaluation, where one native expert decides each clause. The
+quorum \thr{} binds only once a second, property-based expert is added; there both bounds of
+\autoref{thm:panel} hold with equality on every routing set, but \thr{} is a weak dial (supplement).
+The rescue outcome is unreachable on these corpora by construction rather than merely unobserved,
+because the regeneration channel replays the clause's own acceptance test. The decomposition expert
+is never decisive, so its guarantee is proved but not measured.
 
 \sstitle{External validity} The functional result replicates across two Python benchmarks of
 single-function units (HumanEval+ and MBPP+) and two reconstruction backbones from distinct families,

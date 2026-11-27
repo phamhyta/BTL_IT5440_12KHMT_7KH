@@ -29,7 +29,7 @@ Lần 1 chấm chủ yếu dựa trên thân bài và phần Threats. Khi đối
 | Lợi thế mất khi bỏ docstring; nhạy với `ast.unparse` | **E1**: dự đoán bị bác bỏ, đã báo cáo ở phụ lục (`sec:supp-nodoc`); không có đảo chiều nào có ý nghĩa. | **Đã đo, kết quả bất lợi** và được báo cáo trung thực. Đây vẫn là giới hạn thật của phạm vi "specification-free". |
 | Chỉ dùng lỗi tiêm | **E4**: 450 lỗi thật do chính mô hình sinh mã tạo ra, dùng để kiểm định Định lý 3(a); đã có trong bài (mục judge frontier). | **Một phần**: có bộ lỗi thật, nhưng bộ này mới dùng để đánh giá các judge, chưa chạy toàn bộ SpecMirror trên đó. |
 | Kênh cấu trúc không hơn truy vấn tĩnh | Bảng held-out và static-query trong phụ lục. Thêm: corpus mã lành tính nhiều guard cho **0/16** cảnh báo nhầm. | **Đã đo, kết quả bất lợi** và báo cáo trung thực. Kết quả 0/16 chưa được đưa vào bài (mẫu nhỏ). |
-| Ba cơ chế chưa được đo (quorum, rescue, decomposition) | **E8**: quorum được kích hoạt trên 361/1.572 mệnh đề, các cận đúng (đã có ở phụ lục). **E9d**: *rescue* không thể xảy ra do cấu trúc. Decomposition: 0/246 mệnh đề có kết luận (đã có trong bài). | **Đã giải quyết.** Còn lại một lỗi nhất quán nhỏ: câu trong `threats.tex` ("Three mechanisms … are not exercised") mâu thuẫn với phụ lục, vì quorum đã được đo ở E8. |
+| Ba cơ chế chưa được đo (quorum, rescue, decomposition) | **E8**: quorum được kích hoạt trên 361/1.572 mệnh đề, các cận đúng (đã có ở phụ lục). **E9d**: *rescue* không thể xảy ra do cấu trúc. Decomposition: 0/246 mệnh đề có kết luận (đã có trong bài). | **Đã giải quyết.** Câu tương ứng trong `threats.tex` (bài báo) và mục 6 của báo cáo đã được viết lại cho khớp E8 và E9d; chỉ còn expert phân rã là chưa đo. |
 | Mẫu RQ1 nhỏ (69 đơn vị) | Nhân bản trên MBPP+ (592 đơn vị), khoảng tin cậy tách khỏi mọi judge; dùng thêm backbone thứ hai. | **Đã giải quyết.** |
 | Regenerator có thể không độc lập | Đã nêu trong Threats. | Giữ nguyên (thấp). |
 | Không so sánh với Fidelity Probes | Đã nêu trong Threats. | Giữ nguyên (thấp). |
@@ -54,10 +54,9 @@ Lần 1 chấm chủ yếu dựa trên thân bài và phần Threats. Khi đối
 
 ## L2.4 Việc còn lại để chắc 9,0+
 
-1. Sửa câu "Three mechanisms … are not exercised" trong `Paper/tex/threats.tex` cho khớp với E8 và E9d (vài dòng).
-2. Chạy SpecMirror trên 450 lỗi thật của E4. Đây là cách trực tiếp nhất để gỡ giới hạn "chỉ dùng lỗi tiêm". Cần khóa API.
-3. Nêu giới hạn T13 (kênh cấu trúc chỉ xét `ast.If`) trong Threats; thêm baseline judge có chọn lọc cho RQ2 (T11).
-4. Bổ sung slide tiến độ các tuần vào `Presentation/` nếu còn lưu.
+1. Chạy SpecMirror trên 450 lỗi thật của E4. Đây là cách trực tiếp nhất để gỡ giới hạn "chỉ dùng lỗi tiêm". Cần khóa API.
+2. Nêu giới hạn T13 (kênh cấu trúc chỉ xét `ast.If`) trong Threats; thêm baseline judge có chọn lọc cho RQ2 (T11).
+3. Bổ sung slide tiến độ các tuần vào `Presentation/` nếu còn lưu.
 
 ---
 
