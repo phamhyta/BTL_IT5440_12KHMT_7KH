@@ -9,6 +9,60 @@
 
 ---
 
+# CHẤM LẠI LẦN 2
+
+**Căn cứ bổ sung:** kết quả các thí nghiệm kiểm chứng E0–E9 ([`Code/results/`](../Code/results/)), phụ lục bài báo (`supp_results.tex`), cùng các sửa đổi sau lần 1: README, bảng trạng thái của tài liệu kiểm toán, 20 PDF tài liệu tham khảo trong `Reference/related/`, và commit của các kho mã thật được ghi cố định trong bài, báo cáo và README.
+
+## L2.1 Kết luận
+
+| | Lần 1 | Lần 2 |
+|---|---|---|
+| **Mức điểm dự kiến** | A cận dưới: 8,5 – 8,8 | **A: 8,8 – 9,0** |
+
+Lần 1 chấm chủ yếu dựa trên thân bài và phần Threats. Khi đối chiếu E0–E9 và phụ lục, nhiều điểm yếu nêu ở lần 1 thực ra **đã được đo**: một số đã được giải quyết, một số đã được đo nhưng kết quả vẫn bất lợi và được bài báo báo cáo trung thực. Chỉ còn một ít việc chưa làm.
+
+## L2.2 Đối chiếu lại từng điểm yếu của lần 1
+
+| Điểm yếu (lần 1) | Bằng chứng | Trạng thái lần 2 |
+|---|---|---|
+| RQ1 không có ý nghĩa thống kê so với B3 | **E6**: qua 5 lần tái dựng, F1 = 0,872 ± 0,011; khoảng cách với các judge lớn gấp 9,6–19,7 lần độ lệch chuẩn. Kiểm định ghép cặp và Cliff's δ có trong phụ lục. | **Đã đo, giảm mức độ**: thứ hạng bền vững, chỉ có ý nghĩa thống kê là không ổn định. Đã báo cáo trung thực. |
+| Lợi thế mất khi bỏ docstring; nhạy với `ast.unparse` | **E1**: dự đoán bị bác bỏ, đã báo cáo ở phụ lục (`sec:supp-nodoc`); không có đảo chiều nào có ý nghĩa. | **Đã đo, kết quả bất lợi** và được báo cáo trung thực. Đây vẫn là giới hạn thật của phạm vi "specification-free". |
+| Chỉ dùng lỗi tiêm | **E4**: 450 lỗi thật do chính mô hình sinh mã tạo ra, dùng để kiểm định Định lý 3(a); đã có trong bài (mục judge frontier). | **Một phần**: có bộ lỗi thật, nhưng bộ này mới dùng để đánh giá các judge, chưa chạy toàn bộ SpecMirror trên đó. |
+| Kênh cấu trúc không hơn truy vấn tĩnh | Bảng held-out và static-query trong phụ lục. Thêm: corpus mã lành tính nhiều guard cho **0/16** cảnh báo nhầm. | **Đã đo, kết quả bất lợi** và báo cáo trung thực. Kết quả 0/16 chưa được đưa vào bài (mẫu nhỏ). |
+| Ba cơ chế chưa được đo (quorum, rescue, decomposition) | **E8**: quorum được kích hoạt trên 361/1.572 mệnh đề, các cận đúng (đã có ở phụ lục). **E9d**: *rescue* không thể xảy ra do cấu trúc. Decomposition: 0/246 mệnh đề có kết luận (đã có trong bài). | **Đã giải quyết.** Còn lại một lỗi nhất quán nhỏ: câu trong `threats.tex` ("Three mechanisms … are not exercised") mâu thuẫn với phụ lục, vì quorum đã được đo ở E8. |
+| Mẫu RQ1 nhỏ (69 đơn vị) | Nhân bản trên MBPP+ (592 đơn vị), khoảng tin cậy tách khỏi mọi judge; dùng thêm backbone thứ hai. | **Đã giải quyết.** |
+| Regenerator có thể không độc lập | Đã nêu trong Threats. | Giữ nguyên (thấp). |
+| Không so sánh với Fidelity Probes | Đã nêu trong Threats. | Giữ nguyên (thấp). |
+| Commit kho thật không được ghi | Lấy được từ bản clone gốc; đã ghi cố định trong bài, báo cáo, `Code/README.md`. | **Đã sửa.** |
+| `Reference/` chỉ có 3 PDF | Thêm 20 PDF arXiv + bảng tra cứu; 35 mục còn lại là bài ACM/IEEE/Springer/sách. | **Đã sửa.** |
+| README sai hoa/thường đường dẫn; câu về tài liệu hướng dẫn | Đã sửa. Tài liệu hướng dẫn của môn không có quy định cấm đưa Thông báo lên repo, nên giữ file. | **Đã sửa.** |
+| Tài liệu kiểm toán mô tả trạng thái cũ | Đã thêm bảng trạng thái T1–T17 (15 mục đã sửa hoặc đã ghi nhận, 2 mục còn mở: T11, T13). | **Đã sửa.** |
+| E7 chưa chạy | Đã ghi rõ lý do bị chặn trong `Code/results/`. | Đã ghi nhận. |
+| Nhãn mệnh đề không phân phối | Nhóm giữ lại có chủ đích vì bài sẽ nộp đăng. | Giữ nguyên (lựa chọn của nhóm). |
+| `Presentation/` chỉ có 2 file | Không tìm thấy slide tiến độ khác. | **Còn mở.** |
+
+## L2.3 Điểm thành phần
+
+| Nội dung (mục I.1) | Lần 1 | Lần 2 | Lý do thay đổi |
+|---|---|---|---|
+| 1. Tài liệu, từ khóa | 9,0 | 9,0 | `Reference/` đã đủ theo mục I.2 |
+| 2. RQ, quy trình | 9,0 | 9,0 | — |
+| 3. Cấu trúc theo RQ, thử nghiệm | 8,5 | 8,5 | — |
+| 4. Đóng góp, triết lý, đo lường | 8,5 | **9,0** | E0–E9 ghi dự đoán trước khi chạy, báo cáo cả kết quả bị bác bỏ (E1, E5): minh chứng trực tiếp cho triết lý phản chứng |
+| 5. Bài báo arXiv | 8,0 | **8,5** | Thứ hạng RQ1 vượt nhiễu (E6), cơ chế quorum đã được đo (E8), tái lập tốt hơn nhờ ghi commit |
+| **Trung bình có trọng số** (mục 5 ×2) | ≈ 8,5 | **≈ 8,75** | |
+
+## L2.4 Việc còn lại để chắc 9,0+
+
+1. Sửa câu "Three mechanisms … are not exercised" trong `Paper/tex/threats.tex` cho khớp với E8 và E9d (vài dòng).
+2. Chạy SpecMirror trên 450 lỗi thật của E4. Đây là cách trực tiếp nhất để gỡ giới hạn "chỉ dùng lỗi tiêm". Cần khóa API.
+3. Nêu giới hạn T13 (kênh cấu trúc chỉ xét `ast.If`) trong Threats; thêm baseline judge có chọn lọc cho RQ2 (T11).
+4. Bổ sung slide tiến độ các tuần vào `Presentation/` nếu còn lưu.
+
+---
+
+# CHẤM LẦN 1 (giữ nguyên để đối chiếu)
+
 ## 1. Kết luận nhanh
 
 | | |
