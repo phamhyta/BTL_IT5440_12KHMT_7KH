@@ -25,4 +25,44 @@ Bản PDF (từ arXiv) của các tài liệu trong `Paper/tex/ref.bib` có trê
 | `pearce2022copilot` | Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions | [2108.09293](https://arxiv.org/abs/2108.09293) |
 | `kim2025correlated` | Correlated errors in large language models | [2506.07962](https://arxiv.org/abs/2506.07962) |
 
-Có 20 tài liệu được lưu; 35 tài liệu còn lại chưa tìm được bản arXiv khớp tiêu đề (chủ yếu là bài ACM, IEEE, Springer và sách).
+Có 20 tài liệu được lưu bản PDF ở trên. 35 tài liệu còn lại chưa lưu PDF (chủ yếu là bài ACM, IEEE, Springer, Elsevier và sách); đường dẫn tới bản gốc của từng tài liệu ở bảng dưới.
+
+## Các tài liệu còn lại (đường dẫn)
+
+| Khóa bib | Tiêu đề | Link |
+|---|---|---|
+| `fuchss2025lissa` | LiSSA: toward generic traceability link recovery through retrieval-augmented generation | [DOI](https://doi.org/10.1109/icse55347.2025.00186) |
+| `murphy2001reflexion` | Software reflexion models: Bridging the gap between design and implementation | [DOI](https://doi.org/10.1109/32.917525) |
+| `yamaguchi2014cpg` | Modeling and discovering vulnerabilities with code property graphs | [DOI](https://doi.org/10.1109/sp.2014.44) |
+| `ernst2007daikon` | The Daikon system for dynamic detection of likely invariants | [DOI](https://doi.org/10.1016/j.scico.2007.01.015) |
+| `wang2025seeking` | Seeking specifications: The case for neuro-symbolic specification synthesis | [DOI](https://doi.org/10.1145/3785411) |
+| `angelopoulos2023conformal` | Conformal prediction: A gentle introduction | [DOI](https://doi.org/10.1561/9781638281597) |
+| `aghakhani2024trojanpuzzle` | TrojanPuzzle: Covertly poisoning code-suggestion models | [DOI](https://doi.org/10.1109/sp54263.2024.00140) |
+| `yan2024codebreaker` | An LLM-Assisted Easy-to-Trigger backdoor attack on code completion models: Injecting disguised vulnerabilities against strong detection | [arXiv](https://arxiv.org/abs/2406.06822) |
+| `wang2023selfconsistency` | Self-consistency improves chain of thought reasoning in language models | [arXiv](https://arxiv.org/abs/2203.11171) |
+| `jacobs1991mixtures` | Adaptive mixtures of local experts | [DOI](https://doi.org/10.1162/neco.1991.3.1.79) |
+| `shazeer2017outrageously` | Outrageously large neural networks: The sparsely-gated mixture-of-experts layer | [arXiv](https://arxiv.org/abs/1701.06538) |
+| `wang2024moa` | Mixture-of-agents enhances large language model capabilities | [arXiv](https://arxiv.org/abs/2406.04692) |
+| `shapley1953value` | A value for n-person games | [DOI](https://doi.org/10.7249/p0295) |
+| `liu2025mimoe` | Modality interactive mixture-of-experts for fake news detection | [DOI](https://doi.org/10.1145/3696410.3714522) |
+| `mckeeman1998differential` | Differential testing for software | [Google Scholar](https://scholar.google.com/scholar?q=%22Differential%20testing%20for%20software%22) |
+| `yang2011csmith` | Finding and understanding bugs in C compilers | [DOI](https://doi.org/10.1145/2345156.1993532) |
+| `barr2015oracle` | The oracle problem in software testing: A survey | [DOI](https://doi.org/10.1109/tse.2014.2372785) |
+| `segura2016metamorphic` | A survey on metamorphic testing | [DOI](https://doi.org/10.1109/TSE.2016.2532875) |
+| `just2014defects4j` | Defects4J: A database of existing faults to enable controlled testing studies for Java programs | [DOI](https://doi.org/10.1145/2610384.2628055) |
+| `robillard2013api` | Automated API property inference techniques | [DOI](https://doi.org/10.1109/tse.2012.63) |
+| `percival2020architecture` | Architecture patterns with Python: enabling test-driven development, domain-driven design, and event-driven microservices | [Bản online](https://www.cosmicpython.com/) |
+| `rabbi2026multilanguage` | A multi-language perspective on the robustness of LLM code generation | [DOI](https://doi.org/10.1007/s10664-026-10882-8) |
+| `ouedraogo2026prompt` | Prompt engineering in LLMs for automated unit test generation: A large-scale study | [DOI](https://doi.org/10.1007/s10664-026-10840-4) |
+| `koterba2026static` | Leveraging Large Language Models for advanced static code analysis: Assessing the feasibility of AI superseding traditional vulnerability detection methods | [DOI](https://doi.org/10.1016/j.infsof.2026.108213) |
+| `canizares2026metamorphic` | Towards metamorphic testing with LLM-based workflows: Metamorphic relation inference and follow-up test case generation | [DOI](https://doi.org/10.1016/j.infsof.2026.108150) |
+| `deluca2026prompting` | Evaluating prompting strategies for LLM-based code generation in offensive security tasks | [DOI](https://doi.org/10.1016/j.infsof.2026.108281) |
+| `lopezgil2026compliance` | An empirical investigation of Large Language Models for automated software compliance testing: Evidence from web accessibility | [DOI](https://doi.org/10.1016/j.infsof.2026.108215) |
+| `johansson2026mapping` | Mapping source code to software architecture using embedding models: Insights from an analysis of data properties | [DOI](https://doi.org/10.2139/ssrn.5798927) |
+| `crupi2025effectiveness` | On the effectiveness of LLM-as-a-judge for code generation and summarization | [DOI](https://doi.org/10.1109/tse.2025.3586082) |
+| `liu2026beyond` | Beyond functional correctness: Exploring hallucinations in LLM-generated code | [DOI](https://doi.org/10.1109/tse.2026.3657432) |
+| `fakhoury2024test` | LLM-based test-driven interactive code generation: User study and empirical evaluation | [DOI](https://doi.org/10.1109/tse.2024.3428972) |
+| `kashif2026developers` | On developers' self-declaration of AI-generated code: An analysis of practices | [DOI](https://doi.org/10.1145/3771937) |
+| `wang2023apicad` | APICAD: Augmenting API misuse detection through specifications from code and documents | [DOI](https://doi.org/10.1109/icse48619.2023.00032) |
+| `li2023nuances` | Nuances are the key: Unlocking ChatGPT to find failure-inducing tests with differential prompting | [DOI](https://doi.org/10.1109/ase56229.2023.00089) |
+| `sadowski2015tricorder` | Tricorder: Building a program analysis ecosystem | [DOI](https://doi.org/10.1109/icse.2015.76) |
