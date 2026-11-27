@@ -6,6 +6,29 @@
 
 ---
 
+> **Trạng thái hiện tại (đối chiếu với `Paper/tex` ngày 27/11/2026).** Tài liệu dưới đây là bản kiểm toán ghi lại tại thời điểm thực hiện, giữ nguyên để lưu vết quá trình. Phần lớn vấn đề đã được sửa trong bài; bảng sau cho biết trạng thái từng mục, nên đọc bảng này trước khi đọc các mục bên dưới.
+>
+> | Mục | Trạng thái | Sửa ở đâu |
+> |---|---|---|
+> | T1 – không có nhãn mức mệnh đề | Đã sửa | Gán nhãn lại theo nhân chứng thực thi, hai quy tắc narrow/broad (`tab_clausegt`, mục RQ1) |
+> | T2 – Observation 1 giả định đồng thuận | Đã sửa | Định lý panel phát biểu cho quorum có trọng số \thr (`method.tex`) |
+> | T3 – K-sweep đổi luật quyết định | Đã sửa | Dùng luật đa số chặt ⌊K/2⌋+1, nêu rõ tính không đơn điệu theo K (`method.tex`, `exp_sensitivity_analysis.tex`) |
+> | T4 – B3 chưa cài đặt | Đã sửa | B3 thay bằng *Specine-lift*, có đủ số liệu (`tab_methods`, `tab_unit`) |
+> | T5 – judge một từ vs judge suy luận | Đã sửa | Biên judge: hai họ mô hình × ba chế độ (một từ, giải thích rồi kết luận, self-consistency) (`tab_frontier`) |
+> | T6 – δ^K sai đại lượng | Đã sửa | Công thức nhị thức `eq:regenmiss` |
+> | T7 – judge không được nêu tên | Đã sửa | Mọi baseline chạy trên DeepSeek-V3, temperature 0 (`exp_setup.tex`) |
+> | T8 – Shapley phản ánh thành phần corpus | Đã ghi nhận | Nêu rõ trong RQ4 rằng tỉ lệ đóng góp bám theo kích thước từng phần corpus |
+> | T9 – thiếu khoảng tin cậy cho precision | Đã sửa | Cột P@1% dùng cận trên khoảng 95% chính xác (`tab_prevalence`) |
+> | T10 – không dựng lại được N=484 | Đã sửa | Dòng "pooled, three families" trong `tab_datasets` |
+> | T11 – RQ2 thiếu baseline judge có chọn lọc | **Còn mở** | Chưa thêm judge từ chối theo độ tự tin/self-consistency |
+> | T12 – ε_arch đo trên đồ thị hoàn chỉnh | Đã sửa | Đo precision/recall cạnh gọi CPG trên ba kho thật (`threats.tex`) |
+> | T13 – kênh cấu trúc chỉ xét `ast.If` | **Còn mở** | Mã vẫn chỉ xét `ast.If` (`structural_regen.py`); bài chưa nêu giới hạn này |
+> | T14 – mẫu số rỗng trong eq. (2) | Đã sửa | Quy ước bằng 0 khi mẫu số rỗng (`method.tex`) |
+> | T15, T16 – cận trên và luật recall | Đã sửa | Chứng minh bằng positive association + Jensen; Định lý grain (b) dự đoán recall mức hàm (`supp_proofs.tex`) |
+> | T17 – lỗi nhất quán nhỏ | Đã sửa | Không còn "honest/candid", "bug?,", "about four per unit" |
+>
+> Mục 1.4 bên dưới ("none was applied") cũng là trạng thái cũ.
+
 ## 0. TL;DR
 
 The technical audit found **six defects that were not in `review.md`, `review2.md`, or `IMPROVEMENTS.md`**, three of them load-bearing:
