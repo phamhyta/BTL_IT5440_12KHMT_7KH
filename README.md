@@ -35,7 +35,7 @@ uv sync --extra dev --extra cpg --extra corpus
 uv run pytest
 ```
 
-Thí nghiệm có gọi mô hình cần một khóa API: chép `Code/.env.example` thành `Code/.env` rồi điền khóa. File `.env`, log chạy thô (`Code/data/runs*/`) và lời giải do LLM sinh (`Code/data/corpus/llm_generated/`) **không** nằm trong repo; script trong `Code/specmirror/harness/` sinh lại chúng (cần khóa API). Nhãn mệnh đề (`Code/data/labels/`) cũng không được phân phối và **không thể** dựng lại chỉ từ gói này, vì các lượt gán nhãn có AI hỗ trợ không được kèm theo. Ba kho mã thật cho thí nghiệm kiến trúc (import-linter, cosmicpython `code`, wemake-python-styleguide) và `returns` cho đo độ trung thực CPG cần được clone vào `Code/data/realrepos/` (URL trong `Code/README.md`; commit đã dùng không được ghi lại nên số liệu trên phiên bản mới có thể lệch nhẹ).
+Thí nghiệm có gọi mô hình cần một khóa API: chép `Code/.env.example` thành `Code/.env` rồi điền khóa. File `.env`, log chạy thô (`Code/data/runs*/`) và lời giải do LLM sinh (`Code/data/corpus/llm_generated/`) **không** nằm trong repo; script trong `Code/specmirror/harness/` sinh lại chúng (cần khóa API). Nhãn mệnh đề (`Code/data/labels/`) cũng không được phân phối và **không thể** dựng lại chỉ từ gói này, vì các lượt gán nhãn có AI hỗ trợ không được kèm theo. Ba kho mã thật cho thí nghiệm kiến trúc (import-linter, cosmicpython `code`, wemake-python-styleguide) và `returns` cho đo độ trung thực CPG cần được clone vào `Code/data/realrepos/` (URL và commit đã dùng cho số liệu trong bài ghi ở `Code/README.md`). Tóm tắt kết quả các thí nghiệm kiểm chứng bổ sung E0–E9 ở [`Code/results/`](Code/results/).
 
 ## Lưu ý
 

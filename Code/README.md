@@ -38,9 +38,14 @@ git clone https://github.com/wemake-services/wemake-python-styleguide data/realr
 git clone https://github.com/dry-python/returns                  data/realrepos/returns
 ```
 
-The exact commits used for the reported numbers were not recorded, so results on newer
-versions of these repositories may differ slightly (for example the module and edge
-counts that `run_rq1_realarch` reports for wemake-python-styleguide).
+The reported numbers were measured at these commits; check them out after cloning:
+
+```bash
+git -C data/realrepos/import-linter            checkout ad48a961231620656267ee895bbbcb525a492d47
+git -C data/realrepos/code                     checkout 14c84797ffa77255d53cf1a02fe6aafda2b68aeb
+git -C data/realrepos/wemake-python-styleguide checkout 9f10e41327cd571c24fd1c1252ced51c2ad3de49
+git -C data/realrepos/returns                  checkout 04e820c714615192baf815bcbe15eccbbd15541e
+```
 
 The test suite does not read `data/labels/`, `data/realrepos/` or
 `data/corpus/llm_generated/` and passes without them.
