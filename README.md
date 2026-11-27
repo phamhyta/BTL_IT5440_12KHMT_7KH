@@ -1,4 +1,4 @@
-# IT5440 · Đề tài 7KH · SpecMirror
+# IT5440 · Nhóm 12KHMT · Đề tài 7KH · SpecMirror
 
 **Specification-Free, Explainable Auditing of LLM-Generated Code: A Mixture of Sound Experts over Reconstructed Intent**
 
