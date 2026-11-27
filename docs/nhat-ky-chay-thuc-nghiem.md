@@ -4,11 +4,11 @@
 
 ### `01-danh-sach-thi-nghiem.md`
 
-Tạo bằng trợ lý AI đóng vai ba người phản biện, trọng tâm phương pháp và thực nghiệm, trên bài trong `paper/tex`. Trợ lý sinh ba bản phản biện có căn cứ; các điểm yếu trả lời được bằng thí nghiệm được chuyển thành work order gồm phần Setup, Task 1–8 (mỗi task có dự đoán ghi trước, lệnh chạy, đầu ra, tiêu chí chấp nhận), bảng ưu tiên và quy tắc báo cáo.
+Tạo bằng trợ lý AI đóng vai ba người phản biện, trọng tâm phương pháp và thực nghiệm, trên bài trong `Paper/tex`. Trợ lý sinh ba bản phản biện có căn cứ; các điểm yếu trả lời được bằng thí nghiệm được chuyển thành work order gồm phần Setup, Task 1–8 (mỗi task có dự đoán ghi trước, lệnh chạy, đầu ra, tiêu chí chấp nhận), bảng ưu tiên và quy tắc báo cáo.
 
 ### `02-kiem-toan-ma-va-so-lieu.md`
 
-Tạo bằng ba lượt kiểm toán bằng trợ lý AI: mô hình, lý thuyết, thuật toán, chạy trên bài (`paper/tex`, bảng, hình) và mã tham chiếu (`code/specmirror`). Kết quả là báo cáo trạng thái và kiểm toán kỹ thuật: tóm tắt, dòng thời gian dựng từ lịch sử git, các lỗi T1–T17 có nhãn và witness, cách sửa, và kế hoạch theo tier A–D.
+Tạo bằng ba lượt kiểm toán bằng trợ lý AI: mô hình, lý thuyết, thuật toán, chạy trên bài (`Paper/tex`, bảng, hình) và mã tham chiếu (`Code/specmirror`). Kết quả là báo cáo trạng thái và kiểm toán kỹ thuật: tóm tắt, dòng thời gian dựng từ lịch sử git, các lỗi T1–T17 có nhãn và witness, cách sửa, và kế hoạch theo tier A–D.
 
 ### `03-ke-hoach-chay-lai.md`
 

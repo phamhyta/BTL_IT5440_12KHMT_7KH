@@ -11,7 +11,7 @@
 
 **Mô hình:** tái dựng bằng DeepSeek-V3 (GPT-4o-mini làm backbone thứ hai để kiểm tra độ bền); hội đồng sinh lại gồm 3 mô hình mở 7–8B khác họ (Llama-3.1-8B, Qwen2.5-7B, Ministral-8B); mô hình sinh mã gốc luôn bị loại khỏi hội đồng.
 
-**Bộ dữ liệu SpecDrift-Bench:** 1 351 đơn vị (1 147 đơn vị có lỗi tiêm và 204 đơn vị sạch làm tham chiếu; gồm hàm HumanEval+ và mô-đun phân tầng tổng hợp), sinh tất định bằng bộ tiêm lỗi trên cây cú pháp (không gọi mô hình), trong `code/data/benchmark/`.
+**Bộ dữ liệu SpecDrift-Bench:** 1 351 đơn vị (1 147 đơn vị có lỗi tiêm và 204 đơn vị sạch làm tham chiếu; gồm hàm HumanEval+ và mô-đun phân tầng tổng hợp), sinh tất định bằng bộ tiêm lỗi trên cây cú pháp (không gọi mô hình), trong `Code/data/benchmark/`.
 
 ## Phân công
 
@@ -30,13 +30,13 @@
 | Mốc | Việc hoàn thành |
 |---|---|
 | Chọn đề tài | Đọc P1–P3, bảng so sánh, từ khóa |
-| Báo cáo lần 1 | Nội dung 1 (tài liệu) và 2 (RQ, thiết kế); kết quả sơ bộ RQ1–RQ4 (`slides/SpecMirror-KetQuaSoBo-VI.pptx`) |
+| Báo cáo lần 1 | Nội dung 1 (tài liệu) và 2 (RQ, thiết kế); kết quả sơ bộ RQ1–RQ4 (`Presentation/SpecMirror-KetQuaSoBo-VI.pptx`) |
 | Báo cáo lần 2 | Nội dung 3 (đóng góp, triết lý); bản nháp bài báo; slide chính |
 | Nộp cuối kỳ | Bài báo hoàn chỉnh, báo cáo đầy đủ, slide, mã nguồn |
 
 ## Quy tắc với số liệu
 
 - Mỗi con số trong bài báo, báo cáo và slide phải lấy từ một file kết quả do script thực nghiệm sinh ra.
-- Log chạy thô và file kết quả không đưa lên repo (chứa đầu ra của mô hình); script để sinh lại nằm trong `code/specmirror/harness/`.
+- Log chạy thô và file kết quả không đưa lên repo (chứa đầu ra của mô hình); script để sinh lại nằm trong `Code/specmirror/harness/`.
 - Nhãn mệnh đề (`data/labels`) không được phân phối và không dựng lại được chỉ từ gói này, vì các lượt gán nhãn có AI hỗ trợ không kèm theo.
 - Ba kho mã thật của thí nghiệm kiến trúc không kèm trong gói: [import-linter](https://github.com/seddonym/import-linter), [cosmicpython/code](https://github.com/cosmicpython/code), [wemake-python-styleguide](https://github.com/wemake-services/wemake-python-styleguide); thí nghiệm độ trung thực CPG dùng thêm [returns](https://github.com/dry-python/returns). Commit chính xác đã dùng không được ghi lại, nên chạy trên phiên bản mới hơn có thể cho số hơi khác.

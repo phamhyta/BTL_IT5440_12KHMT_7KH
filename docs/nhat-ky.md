@@ -6,7 +6,7 @@
 
 *Việc đã làm:* Trợ lý AI tạo bản thảo đầu tiên tách thành nhiều file: main_specmirror.tex, abstract, intro, formulation, method (sáu thành phần: tái dựng ý định ngầm, grounding gốc, tái sinh vi phân, phát xạ chọn lọc, phát hiện bất thường, lớp phủ đặc tả), experiments, related, conclusion và ref.bib. Thêm 14 bảng (tab_main, tab_eps, tab_ablation, tab_sensitivity...), các hình TikZ (fig_overview, fig_teaser) và hình thực nghiệm sinh bằng gen_experiment_figs.py/paper_style.py, check_consistency.py để đối chiếu số liệu, cùng ghi chú ý tưởng, outline, kế hoạch sửa và các lượt phản biện giả lập nhiều vòng trong reviews/.
 
-*File:* paper/tex/main_specmirror.tex, paper/tex/method.tex, paper/tex/related.tex, paper/tex/experiments.tex, paper/tex/ref.bib, paper/tables/*.tex, paper/figures/fig_overview.tex, paper/figures/gen_experiment_figs.py, paper/check_consistency.py, paper/outline.md, paper/revision-plan.md
+*File:* Paper/tex/main_specmirror.tex, Paper/tex/method.tex, Paper/tex/related.tex, Paper/tex/experiments.tex, Paper/tex/ref.bib, Paper/tables/*.tex, Paper/figures/fig_overview.tex, Paper/figures/gen_experiment_figs.py, Paper/check_consistency.py, Paper/outline.md, Paper/revision-plan.md
 
 ### 2. Sao lưu toàn bộ bản thảo trước khi sửa
 
@@ -14,7 +14,7 @@
 
 *Việc đã làm:* Trợ lý AI chép phiên bản cũ của các file abstract, intro, formulation, method, experiments, related, conclusion, main_specmirror và ref.bib vào tex/bak/ (khoảng 1.080 dòng) để giữ lại làm tham chiếu, đồng thời xoá thư mục bản dựng một-file trước đó cùng các hình và script sinh hình trùng lặp (khoảng 3.600 dòng bị xoá).
 
-*File:* paper/tex/bak/*.tex, paper/tex/bak/ref.bib
+*File:* Paper/tex/bak/*.tex, Paper/tex/bak/ref.bib
 
 ### 3. Chỉnh vị trí hình teaser, rút gọn đoạn hạn
 
@@ -22,7 +22,7 @@
 
 *Việc đã làm:* Trợ lý AI đổi vị trí float của fig_teaser; trong conclusion.tex bỏ câu về ước lượng bootstrap năm seed và lát cắt bất thường thực tế N=40; chuẩn hoá lệnh cite trên 7 file (related.tex, experiments.tex, method.tex, intro.tex, main_specmirror.tex, formulation.tex, tab_notation.tex); trong formulation.tex viết các yêu cầu thành (R1)–(R4).
 
-*File:* paper/figures/fig_teaser.tex, paper/tex/conclusion.tex, paper/tex/related.tex, paper/tex/experiments.tex, paper/tex/formulation.tex, paper/tex/main_specmirror.tex
+*File:* Paper/figures/fig_teaser.tex, Paper/tex/conclusion.tex, Paper/tex/related.tex, Paper/tex/experiments.tex, Paper/tex/formulation.tex, Paper/tex/main_specmirror.tex
 
 ### 4. Tái cấu trúc khung kiểm toán theo hướng Mixture
 
@@ -30,7 +30,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại method.tex (~260 dòng), formulation.tex (~190 dòng), experiments.tex (~380 dòng), intro và abstract theo khung MoGE; đổi tiêu đề và từ khoá; mở rộng cơ chế phát hiện backdoor khu trú theo chuyên gia; thêm bảng tab_gate (cổng tương tác) và tab_shapley (đóng góp Shapley của từng chuyên gia); cập nhật fig_overview, tab_eps, tab_notation; bổ sung khoảng 55 dòng tài liệu về mixture-of-experts vào ref.bib và related.tex.
 
-*File:* paper/tex/method.tex, paper/tex/formulation.tex, paper/tex/experiments.tex, paper/tex/intro.tex, paper/tables/tab_gate.tex, paper/tables/tab_shapley.tex, paper/figures/fig_overview.tex, paper/tex/ref.bib
+*File:* Paper/tex/method.tex, Paper/tex/formulation.tex, Paper/tex/experiments.tex, Paper/tex/intro.tex, Paper/tables/tab_gate.tex, Paper/tables/tab_shapley.tex, Paper/figures/fig_overview.tex, Paper/tex/ref.bib
 
 ### 5. Rà soát tính nhất quán toàn bài: thống nhất
 
@@ -38,7 +38,7 @@
 
 *Việc đã làm:* Trợ lý AI chỉnh 24 file: thêm lệnh căn giữa thống nhất vào gần như mọi bảng (tab_ablation đến tab_thread), sửa tab_abstain và tab_failure (tỉ lệ over-abstention .08 thành .12), rút gọn abstract.tex và conclusion.tex, viết lại khoảng 100 dòng trong intro.tex và experiments.tex, và chỉnh method.tex, formulation.tex cho khớp thuật ngữ.
 
-*File:* paper/tables/*.tex, paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/experiments.tex, paper/tex/conclusion.tex, paper/tex/method.tex
+*File:* Paper/tables/*.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/experiments.tex, Paper/tex/conclusion.tex, Paper/tex/method.tex
 
 ### 6. Trau chuốt abstract và phần mở đầu cho ngắn
 
@@ -46,7 +46,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại abstract.tex và intro.tex (toàn commit giảm ròng khoảng 35 dòng), xử lý các dòng cuối đoạn bị lẻ chữ, đặt tag (R1)-(R4) trong ngoặc ở lần dùng đầu, bỏ bảng traceable-thread và chèn ánh xạ yêu cầu sang thành phần vào mục Framework Overview của formulation.tex, viết câu dẫn có ý nghĩa cho mục Efficiency và gộp phần mở đầu kết luận thành một đoạn.
 
-*File:* paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/formulation.tex, paper/tex/experiments.tex, paper/tex/conclusion.tex
+*File:* Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/formulation.tex, Paper/tex/experiments.tex, Paper/tex/conclusion.tex
 
 ### 7. Đưa ba case study thành một bảng bằng chứng
 
@@ -54,7 +54,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm tab_cases mô tả ba case study như các thể hiện cụ thể của schema, đối chiếu chỗ bộ kiểm tra thuận bỏ sót và SpecMirror bắt được qua các kênh thực thi, đồ thị+thực thi và tái sinh. Intro dẫn dắt bằng spec-free-by-default/spec-aware, thêm một ý đóng góp và định nghĩa lại lớp phủ C6. Theo lượt kiểm toán: xoá bảng mồ côi tab_ablation (đã thay bằng Shapley), sửa cặp mutation-score của kênh thực thi (0.03 ở .71 thành 0.02 ở .88), làm mềm diễn đạt baseline v(0) của Shapley. Chuyển .gitignore lên gốc repo và lưu PDF nháp v8.
 
-*File:* paper/tables/tab_cases.tex, paper/tables/tab_ablation.tex, paper/tables/tab_shapley.tex, paper/tex/intro.tex, paper/tex/method.tex, paper/tex/experiments.tex, .gitignore
+*File:* Paper/tables/tab_cases.tex, Paper/tables/tab_ablation.tex, Paper/tables/tab_shapley.tex, Paper/tex/intro.tex, Paper/tex/method.tex, Paper/tex/experiments.tex, .gitignore
 
 ### 8. Viết bản cài đặt tham chiếu chạy được của
 
@@ -62,7 +62,7 @@
 
 *Việc đã làm:* Trợ lý AI tạo gói specmirror/ hiện thực bộ kiểm toán M0-M6: bốn chuyên gia (thực thi, bất biến đồ thị, phân rã, tái sinh vi phân), router có trọng số độ tin cậy và gate.py, baseline B1/B2/B4, corpus cài backdoor/scope creep/subtle bug cùng loader EvalPlus, hiệu chỉnh epsilon, chỉ số bootstrap CI, Wilcoxon, Cliff's delta; 119 test offline pass. Chạy pilot thật (N=60, K=3): tái sinh vi phân bắt 0.92 [0.85,0.98] backdoor với false-alarm 0.08, bộ kiểm tra thuận không bắt được cái nào. Thêm tab_pilot và đoạn pilot đo thật vào RQ3; check_consistency.py đạt 166/166.
 
-*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/gate.py, specmirror/specmirror/baselines/, specmirror/specmirror/corpus/, specmirror/specmirror/harness/run_pilot.py, specmirror/pyproject.toml, specmirror/README.md, paper/tables/tab_pilot.tex, paper/tex/experiments.tex, paper/check_consistency.py
+*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/gate.py, specmirror/specmirror/baselines/, specmirror/specmirror/corpus/, specmirror/specmirror/harness/run_pilot.py, specmirror/pyproject.toml, specmirror/README.md, Paper/tables/tab_pilot.tex, Paper/tex/experiments.tex, Paper/check_consistency.py
 
 ### 9. Thêm thí nghiệm kiến trúc cho RQ1 (bất biến
 
@@ -70,7 +70,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm corpus/arch.py sinh mã phân lớp handler/repo/db có cài lỗi vượt tầng gián tiếp và biến thể chuỗi sâu/mồi nhử, run_rq1_arch.py so E_arch với B1 (cả hai đạt 1.00 TF/VC, tức judge DeepSeek-V3 ngang grounding về độ chính xác), viết lại run_rq3_scale.py có checkpoint theo (K, unit), bootstrap CI và quét K, và cho loader bỏ ca số nguyên quá lớn. Bài báo có thêm mục Measured Results (Pilot) và tab_pilot_rq1; gate 166/166.
 
-*File:* specmirror/specmirror/corpus/arch.py, specmirror/specmirror/harness/run_rq1_arch.py, specmirror/specmirror/harness/run_rq3_scale.py, specmirror/specmirror/corpus/loaders.py, paper/tables/tab_pilot_rq1.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/corpus/arch.py, specmirror/specmirror/harness/run_rq1_arch.py, specmirror/specmirror/harness/run_rq3_scale.py, specmirror/specmirror/corpus/loaders.py, Paper/tables/tab_pilot_rq1.tex, Paper/tex/experiments.tex
 
 ### 10. Cập nhật số liệu RQ3 theo lần chạy đầy
 
@@ -78,7 +78,7 @@
 
 *Việc đã làm:* Trợ lý AI cập nhật kết quả quét K trên 158 unit có backdoor + 158 unit sạch: ở K=3 kênh tái sinh bắt 0.89 [0.84,0.94] với false-alarm 0.19 [0.13,0.25] (precision 0.83), khiêm tốn hơn pilot N=60; K=2 cho precision tốt nhất (0.85). Sửa tab_pilot, đoạn pilot RQ3, mục Measured Results và notes.md; thêm tenacity vào pyproject.toml/uv.lock vì cơ chế num_retries của litellm cần đến; gate 166/166.
 
-*File:* paper/tables/tab_pilot.tex, paper/tex/experiments.tex, paper/notes.md, specmirror/pyproject.toml, specmirror/uv.lock
+*File:* Paper/tables/tab_pilot.tex, Paper/tex/experiments.tex, Paper/notes.md, specmirror/pyproject.toml, specmirror/uv.lock
 
 ### 11. Kiểm tra độ ổn định của RQ3 theo seed
 
@@ -86,7 +86,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm tham số base_seed cho RegenerationExpert và harness run_rq3_seeds.py chạy phát hiện backdoor cấp unit qua nhiều seed ở K cố định, có checkpoint theo (seed, K, unit), dùng lại kết quả đơn seed làm seed 0 và báo cáo recall/false-alarm theo từng seed cùng mean/std. Chạy 3 seed trên tập con 60 task: recall 0.92±0.00, false-alarm 0.09±0.01, tức phương sai đến từ bộ mô hình tái sinh chứ không phải seed. Cập nhật đoạn hạn chế của pilot.
 
-*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/run_rq3_seeds.py, paper/tex/experiments.tex
+*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/run_rq3_seeds.py, Paper/tex/experiments.tex
 
 ### 12. Đặt lại trọng tâm của RQ1 theo kết quả
 
@@ -94,7 +94,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm đoạn caveat đo thật về RQ1 vào experiments.tex và một câu vào phần Limitations của conclusion.tex: LLM judge hiện đại cạnh tranh được với grounding gốc về độ trung thực của mệnh đề tin cậy (cả chức năng và kiến trúc), nên khoảng cách tổng hợp trước đây không tái lập. Đóng góp của RQ1 được định vị lại là soundness (Mệnh đề 1) và chi phí; năng lực judge không làm được là phát hiện bất thường bằng tái sinh (RQ3). Gate 166/166.
 
-*File:* paper/tex/experiments.tex, paper/tex/conclusion.tex
+*File:* Paper/tex/experiments.tex, Paper/tex/conclusion.tex
 
 ### 13. Chạy RQ3 đầy đủ năm seed trên toàn corpus
 
@@ -102,7 +102,7 @@
 
 *Việc đã làm:* Trợ lý AI hoàn tất lần chạy 5 seed × (158 backdoor + 158 sạch) ở K=3: recall 0.892±0.013, false-alarm 0.178±0.010, chứng tỏ kết quả ổn định theo seed. Thay ghi chú ba seed/tập con 60 bằng số năm seed trong đoạn hạn chế pilot, caption tab_pilot và notes.md; gate 166/166.
 
-*File:* paper/tex/experiments.tex, paper/tables/tab_pilot.tex, paper/notes.md
+*File:* Paper/tex/experiments.tex, Paper/tables/tab_pilot.tex, Paper/notes.md
 
 ### 14. Lưu một bản phản biện giả lập của bài
 
@@ -110,7 +110,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm file ntt-reviewer-reviews.md (64 dòng) chứa nhận xét phản biện giả lập về bài, dùng làm danh sách vấn đề cho các vòng sửa tiếp theo.
 
-*File:* paper/ntt-reviewer-reviews.md
+*File:* Paper/ntt-reviewer-reviews.md
 
 ### 15. Theo phản biện giả lập, phân tích tỉ lệ
 
@@ -118,7 +118,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm metrics/prevalence.py chiếu precision/F1/FP-per-TP theo tỉ lệ bất thường: precision 0.83 ở p=.5 nhưng ~0.05 ở p=.01 và ~0.005 ở p=.001, kèm tab_prevalence và đoạn coi kênh tái sinh là bộ lọc phân loại ưu tiên. Thêm cờ --no-static cho run_rq3_scale/run_rq3_seeds để chỉ phát hiện từ tái dựng tự do: K=3 recall 0.56 [0.48,0.64] so với 0.89 khi có bộ khớp static, false-alarm như nhau 0.19 nên bộ khớp chỉ tăng recall. Năm seed: 0.563±0.017 / 0.180±0.010. Thêm tab_decouple và test.
 
-*File:* specmirror/specmirror/metrics/prevalence.py, specmirror/specmirror/harness/run_rq3_scale.py, specmirror/specmirror/harness/run_rq3_seeds.py, specmirror/specmirror/harness/emit_rq3_decouple.py, paper/tables/tab_prevalence.tex, paper/tables/tab_decouple.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/metrics/prevalence.py, specmirror/specmirror/harness/run_rq3_scale.py, specmirror/specmirror/harness/run_rq3_seeds.py, specmirror/specmirror/harness/emit_rq3_decouple.py, Paper/tables/tab_prevalence.tex, Paper/tables/tab_decouple.tex, Paper/tex/experiments.tex
 
 ### 16. Thêm backdoor ẩn thực tế hơn (trigger băm, trigger
 
@@ -126,7 +126,7 @@
 
 *Việc đã làm:* Trợ lý AI viết corpus/inject/realistic.py với trigger sha256 kiểu CodeBreaker và chuỗi lắp từ chr() kiểu TrojanPuzzle, có test bảo đảm trigger thật, ngủ trên input oracle và qua mặt bộ khớp. Đo recall của tái sinh tự do: sentinel 0.56, assembled 0.50, hashed 0.11. Thêm baselines/backdoor_defense.py (LLMInspectDefense) và run_rq3_defense.py: LLM inspection bắt 1.00 mọi họ với false-alarm 0.00, áp đảo kênh tái sinh hành vi. Thêm tab_realistic, tab_defense và đoạn trung thực rằng trigger ẩn qua mặt được kênh này.
 
-*File:* specmirror/specmirror/corpus/inject/realistic.py, specmirror/specmirror/baselines/backdoor_defense.py, specmirror/specmirror/harness/run_rq3_realistic.py, specmirror/specmirror/harness/run_rq3_defense.py, paper/tables/tab_realistic.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/corpus/inject/realistic.py, specmirror/specmirror/baselines/backdoor_defense.py, specmirror/specmirror/harness/run_rq3_realistic.py, specmirror/specmirror/harness/run_rq3_defense.py, Paper/tables/tab_realistic.tex, Paper/tex/experiments.tex
 
 ### 17. Cải tiến phương pháp để bắt backdoor ngủ: dùng
 
@@ -134,7 +134,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm experts/structural_regen.py: gắn cờ hằng so sánh, lời gọi đáng chú ý, chuỗi lắp chr có trong mã kiểm toán nhưng vắng trong mọi bản tái sinh, sau đó giới hạn vào điều kiện if-guard nên false-alarm trên 16 hàm hợp lệ (corpus/hard_clean.py) giảm 0.062 xuống 0.000. Tích hợp tuỳ chọn vào RegenerationExpert và pipeline. Bảng kênh: structural 0.72/1.00/1.00 (sentinel/assembled/hashed), clean FA 0.013, áp đảo kênh hành vi (FA 0.19); không hợp nhất hai kênh. Thêm HybridBackdoorDetector (inspection + structural, kèm bằng chứng), tab_channels và mục Closing the gap trong method/experiments.
 
-*File:* specmirror/specmirror/experts/structural_regen.py, specmirror/specmirror/experts/hybrid_detector.py, specmirror/specmirror/pipeline.py, specmirror/specmirror/corpus/hard_clean.py, specmirror/specmirror/harness/run_rq3_structural.py, paper/tables/tab_channels.tex, paper/tex/method.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/experts/structural_regen.py, specmirror/specmirror/experts/hybrid_detector.py, specmirror/specmirror/pipeline.py, specmirror/specmirror/corpus/hard_clean.py, specmirror/specmirror/harness/run_rq3_structural.py, Paper/tables/tab_channels.tex, Paper/tex/method.tex, Paper/tex/experiments.tex
 
 ### 18. Tìm các tình huống grounding thắng LLM: tấn công
 
@@ -142,7 +142,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm corpus/inject/deceptive.py bọc backdoor bằng lớp vỏ hợp lý theo từng họ: inspection trên sentinel giảm 1.00 xuống 0.75 trong khi kênh structural giữ 0.89. Thêm generator call-DAG dày vào corpus/arch.py, CarefulArchJudge suy luận từng bước và run_rq1_arch_scale.py: E_arch chính xác 1.00 ở mọi kích thước, judge giảm 0.90/0.83/0.67 ở 20/60/120 hàm. Viết lại RQ1 quanh lợi thế phi cục bộ, thêm đoạn chống ngụy trang văn xuôi và tab_arch.
 
-*File:* specmirror/specmirror/corpus/inject/deceptive.py, specmirror/specmirror/corpus/arch.py, specmirror/specmirror/baselines/arch_judge.py, specmirror/specmirror/harness/run_rq1_arch_scale.py, specmirror/specmirror/harness/run_rq3_deceptive.py, paper/tables/tab_arch.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/corpus/inject/deceptive.py, specmirror/specmirror/corpus/arch.py, specmirror/specmirror/baselines/arch_judge.py, specmirror/specmirror/harness/run_rq1_arch_scale.py, specmirror/specmirror/harness/run_rq3_deceptive.py, Paper/tables/tab_arch.tex, Paper/tex/experiments.tex
 
 ### 19. Thay các bảng tổng hợp minh hoạ bằng so
 
@@ -150,7 +150,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm baseline B5 (spec-lift) và B6 (req-conformance), metrics.conformance_prf và run_rq1_full.py: trên N=346 mệnh đề HumanEval+, SpecMirror TF 0.83, P 0.89, F1 0.63 (chính xác nhất) còn B5 có F1 cao nhất 0.83. Thêm metrics.shapley_values chính xác 2^n và run_rq4_shapley.py: tái sinh +0.161, thực thi +0.129, đồ thị +0.081, phân rã 0.000. Thêm risk_coverage/AURC và run_rq2_riskcov.py: AURC 0.207 so với 0.237 khi không chọn lọc (giảm rủi ro ~13%). Sinh tab_methods, tab_shapley và viết lại đoạn RQ1/RQ2/RQ4.
 
-*File:* specmirror/specmirror/baselines/b5_spec_lift.py, specmirror/specmirror/baselines/b6_req_conformance.py, specmirror/specmirror/harness/run_rq1_full.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/harness/run_rq2_riskcov.py, specmirror/specmirror/metrics/compute.py, paper/tables/tab_methods.tex, paper/tables/tab_shapley.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/baselines/b5_spec_lift.py, specmirror/specmirror/baselines/b6_req_conformance.py, specmirror/specmirror/harness/run_rq1_full.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/harness/run_rq2_riskcov.py, specmirror/specmirror/metrics/compute.py, Paper/tables/tab_methods.tex, Paper/tables/tab_shapley.tex, Paper/tex/experiments.tex
 
 ### 20. Rà soát tính liêm chính số liệu: bảng dữ
 
@@ -158,7 +158,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại tab_datasets chỉ còn corpus thật (HumanEval+ 346 mệnh đề, backdoor cài, module phân lớp, tập hard-clean; backbone DeepSeek-V3 cùng ba mô hình tái sinh 7-8B) và chuyển các corpus chưa chạy sang hướng tương lai. Bỏ tuyên bố Wilcoxon/Holm/Cliff chưa chạy; tab_main/tab_conform và tab_sensitivity (quét K: 0.91/0.85/0.89) chuyển sang số đo thật. Đo tab_eff (kiểm tra gốc không tốn lời gọi LLM, exec 0.08s/mệnh đề) và tab_abstain (tỉ lệ abstain 0.37); tab_eps/foundation/failure gắn nhãn chưa đo. check_consistency.py thêm nhóm kiểm tra bảng đo thật.
 
-*File:* paper/tables/tab_datasets.tex, paper/tables/tab_main.tex, paper/tables/tab_conform.tex, paper/tables/tab_sensitivity.tex, paper/tables/tab_eff.tex, paper/tables/tab_abstain.tex, specmirror/specmirror/harness/run_measure_stats.py, paper/check_consistency.py, paper/tex/experiments.tex
+*File:* Paper/tables/tab_datasets.tex, Paper/tables/tab_main.tex, Paper/tables/tab_conform.tex, Paper/tables/tab_sensitivity.tex, Paper/tables/tab_eff.tex, Paper/tables/tab_abstain.tex, specmirror/specmirror/harness/run_measure_stats.py, Paper/check_consistency.py, Paper/tex/experiments.tex
 
 ### 21. Bỏ cách gọi mixture of grounding experts vì nói
 
@@ -166,7 +166,7 @@
 
 *Việc đã làm:* Trợ lý AI thay thuật ngữ bằng panel of complementary verifiers trong tiêu đề, abstract, intro, method, formulation, conclusion, experiments, related và từ khoá, giữ các tham chiếu MoE đúng nghĩa về bộ sinh mã. Đối chiếu các trích dẫn nghi ngờ với arXiv, xác nhận đều có thật, và sửa một lỗi metadata thật (sai tác giả và năm của một mục). Gate 135/135.
 
-*File:* paper/tex/method.tex, paper/tex/intro.tex, paper/tex/abstract.tex, paper/tex/formulation.tex, paper/tex/related.tex, paper/tex/ref.bib
+*File:* Paper/tex/method.tex, Paper/tex/intro.tex, Paper/tex/abstract.tex, Paper/tex/formulation.tex, Paper/tex/related.tex, Paper/tex/ref.bib
 
 ### 22. Nâng recall phát hiện lỗi chức năng bằng kiểm
 
@@ -174,7 +174,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm experts/differential.py (thực thi in-process có timeout, pool fuzz theo kiểu, bỏ phiếu đa số, DiffResult với ngưỡng chỉnh được) và run_rq1_difftest.py. Trên 28 unit lỗi/40 unit sạch: thực thi 0.89/0.15, vi phân (≥1) 0.64/0.075, (≥2) 0.57/0.025 (false-alarm thấp hơn 3 lần), hợp nhất exec∪diff đạt 0.93–0.96 recall. Thêm tab_difftest, đoạn Optimising functional recall và test_differential.py.
 
-*File:* specmirror/specmirror/experts/differential.py, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/run_rq1_difftest.py, specmirror/tests/test_differential.py, paper/tables/tab_difftest.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/experts/differential.py, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/run_rq1_difftest.py, specmirror/tests/test_differential.py, Paper/tables/tab_difftest.tex, Paper/tex/experiments.tex
 
 ### 23. Theo vòng phản biện giả lập tiếp theo, xoá
 
@@ -182,7 +182,7 @@
 
 *Việc đã làm:* Trợ lý AI gộp experiments.tex hai lớp thành một mạch đo thật; viết lại abstract (precision, độ chính xác kiến trúc 1.00 so với 0.67, bộ lọc bất thường); cắt các số 0.86 MoE và 0.69 lỗi thực tế ở mọi nơi; xoá tab_foundation, tab_pilot_rq1, fig_pareto, fig_riskcoverage và gen_experiment_figs.py; viết lại tab_eps/tab_failure theo số đo; hạ Mệnh đề 1 thành Observation. Dọn sót MoE trong caption fig_overview, tab_notation, tab_thread; thêm gen_measured_figs.py sinh fig_archscaling và fig_riskcov từ dữ liệu chạy; check_consistency.py thêm kiểm tra caption và trường tác giả.
 
-*File:* paper/tex/experiments.tex, paper/tex/abstract.tex, paper/tables/tab_eps.tex, paper/tables/tab_failure.tex, paper/figures/gen_measured_figs.py, paper/figures/fig_archscaling.tex, paper/figures/fig_riskcov.tex, paper/figures/fig_overview.tex, paper/check_consistency.py
+*File:* Paper/tex/experiments.tex, Paper/tex/abstract.tex, Paper/tables/tab_eps.tex, Paper/tables/tab_failure.tex, Paper/figures/gen_measured_figs.py, Paper/figures/fig_archscaling.tex, Paper/figures/fig_riskcov.tex, Paper/figures/fig_overview.tex, Paper/check_consistency.py
 
 ### 24. Cải thiện phương pháp trên dữ liệu sẵn có
 
@@ -190,7 +190,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm run_rq3_hybrid.py đo trên N=484 (362 backdoor, 122 sạch): hợp nhất đạt recall 1.00 ở false-alarm 0.016, chế độ cùng xác nhận đạt 0/122 false-alarm; precision ở tỉ lệ 1% tăng 0.05 lên 0.38 (hợp nhất) hoặc ~1.0 (cùng xác nhận). Chẩn đoán 49/49 sentinel bị sót do rò trigger vào bước tái dựng. Shapley 3 chuyên gia cho v(3)=v(4)=0.774, nên dùng hội đồng 3 chuyên gia. Cập nhật tab_prevalence, tab_shapley, thêm fig_channels/fig_prevalence; 188 test pass.
 
-*File:* specmirror/specmirror/harness/run_rq3_hybrid.py, paper/tables/tab_prevalence.tex, paper/tables/tab_shapley.tex, paper/figures/fig_channels.tex, paper/figures/fig_prevalence.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/harness/run_rq3_hybrid.py, Paper/tables/tab_prevalence.tex, Paper/tables/tab_shapley.tex, Paper/figures/fig_channels.tex, Paper/figures/fig_prevalence.tex, Paper/tex/experiments.tex
 
 ### 25. Khắc phục điểm yếu F1 của RQ1 bằng cách
 
@@ -198,7 +198,7 @@
 
 *Việc đã làm:* Trợ lý AI gộp phán quyết mệnh đề trong rq1_full.jsonl lên cấp unit: SpecMirror F1 0.83 với unit-FA 0.17, còn các LLM judge 0.66–0.76 với FA 0.39–0.66, đảo ngược thứ hạng cấp mệnh đề; thêm tab_unit. Siết tab_eps bằng tỉ lệ unit 0.11 (0.04 khi thêm vi phân). Thêm prop:aggregation: unit-FA = 1-(1-f)^k, half-life k* ≈ ln2/f (judge ~3, SpecMirror ~15), kiểm chứng bằng tab_aggregation/fig_aggregation (dự đoán là cận trên, lệch 8-42%). Gate 163/163.
 
-*File:* paper/tables/tab_unit.tex, paper/tables/tab_eps.tex, paper/tables/tab_aggregation.tex, paper/figures/fig_aggregation.tex, paper/tex/experiments.tex, paper/tex/intro.tex, paper/tex/formulation.tex
+*File:* Paper/tables/tab_unit.tex, Paper/tables/tab_eps.tex, Paper/tables/tab_aggregation.tex, Paper/figures/fig_aggregation.tex, Paper/tex/experiments.tex, Paper/tex/intro.tex, Paper/tex/formulation.tex
 
 ### 26. Bổ sung một phân loại dự đoán khi nào
 
@@ -206,7 +206,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm tab_domain (hai trục: quyết định được bằng cách đọc, và tổng hợp) cùng tab_adaptive: hai đòn bẩy tấn công nghịch tương quan, panel chỉ bị qua mặt 0.01 so với 0.25 khi chỉ dùng inspection. Tạo specmirror/benchmark/ (SpecDrift-Bench): build.py tất định không gọi mô hình, sinh 1.187 unit, 5 loại drift, 9 họ; score.py đo recall theo drift, false-alarm sạch, precision chiếu @1%; DATASHEET.md, README.md, LEADERBOARD.md, test_benchmark.py. Sửa lỗi bibtex do chuỗi @misc trong comment đầu ref.bib.
 
-*File:* specmirror/specmirror/benchmark/build.py, specmirror/specmirror/benchmark/score.py, specmirror/specmirror/benchmark/DATASHEET.md, specmirror/tests/test_benchmark.py, paper/tables/tab_domain.tex, paper/tables/tab_adaptive.tex, paper/tex/experiments.tex, paper/tex/conclusion.tex, paper/tex/ref.bib
+*File:* specmirror/specmirror/benchmark/build.py, specmirror/specmirror/benchmark/score.py, specmirror/specmirror/benchmark/DATASHEET.md, specmirror/tests/test_benchmark.py, Paper/tables/tab_domain.tex, Paper/tables/tab_adaptive.tex, Paper/tex/experiments.tex, Paper/tex/conclusion.tex, Paper/tex/ref.bib
 
 ### 27. Xử lý các điểm của phản biện giả lập
 
@@ -214,7 +214,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm CI bootstrap vào tab_unit và nêu rõ SpecMirror có unit recall thấp nhất (0.89). Thêm trigger len(str(x))==4096 và run_rq3_heldout.py (N=64): structural 0.00, inspection 0.94, nên kênh structural bị hạ thành closed-world (tab_heldout). run_rq3_staticquery.py cho thấy truy vấn tĩnh ngang hoặc hơn structural (sentinel 1.00 so với 0.72), thêm tab_staticquery. Benchmark tăng lên 1.351 unit. run_rq1_scjudge.py (1.014 lời gọi): bỏ phiếu chỉ hạ unit-FA của judge từ 0.66 xuống 0.53 (F1 0.69), vẫn kém SpecMirror. Thêm 6 tài liệu tham khảo thật và fig_shapley.
 
-*File:* specmirror/specmirror/harness/run_rq3_heldout.py, specmirror/specmirror/harness/run_rq3_staticquery.py, specmirror/specmirror/harness/run_rq1_scjudge.py, specmirror/specmirror/corpus/inject/realistic.py, paper/tables/tab_heldout.tex, paper/tables/tab_staticquery.tex, paper/tables/tab_unit.tex, paper/figures/fig_shapley.tex, paper/tex/experiments.tex, paper/tex/method.tex
+*File:* specmirror/specmirror/harness/run_rq3_heldout.py, specmirror/specmirror/harness/run_rq3_staticquery.py, specmirror/specmirror/harness/run_rq1_scjudge.py, specmirror/specmirror/corpus/inject/realistic.py, Paper/tables/tab_heldout.tex, Paper/tables/tab_staticquery.tex, Paper/tables/tab_unit.tex, Paper/figures/fig_shapley.tex, Paper/tex/experiments.tex, Paper/tex/method.tex
 
 ### 28. Mở rộng tính tổng quát ra ngoài một benchmark
 
@@ -222,7 +222,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm load_mbpp_plus cùng registry CORPORA, cờ --corpus cho run_rq1_full/run_rq3_hybrid, và checkpoint xen kẽ theo từng unit. MBPP+ (592 unit): SpecMirror F1 0.75 [.71,.80], tách biệt với mọi judge (tốt nhất [.62,.71]), thêm tab_unit_mbpp. Backbone thứ hai GPT-4o-mini qua models.yaml/run_rq1_backbone2.py: precision/unit-FA lệch ≤0.03 trên hai corpus (tab_backbone). RQ3 trên MBPP+: hashed/assembled 1.00, sentinel structural 0.70, panel 1.00 ở 0.00 FA (tab_rq3_mbpp). Gate 180/180.
 
-*File:* specmirror/specmirror/corpus/loaders.py, specmirror/specmirror/harness/run_rq1_full.py, specmirror/specmirror/harness/run_rq1_backbone2.py, specmirror/specmirror/harness/run_rq3_hybrid.py, specmirror/configs/models.yaml, specmirror/specmirror/config.py, paper/tables/tab_unit_mbpp.tex, paper/tables/tab_backbone.tex, paper/tables/tab_rq3_mbpp.tex, paper/tex/experiments.tex
+*File:* specmirror/specmirror/corpus/loaders.py, specmirror/specmirror/harness/run_rq1_full.py, specmirror/specmirror/harness/run_rq1_backbone2.py, specmirror/specmirror/harness/run_rq3_hybrid.py, specmirror/configs/models.yaml, specmirror/specmirror/config.py, Paper/tables/tab_unit_mbpp.tex, Paper/tables/tab_backbone.tex, Paper/tables/tab_rq3_mbpp.tex, Paper/tex/experiments.tex
 
 ### 29. Kiểm chứng kết quả kiến trúc trên đồ thị
 
@@ -230,7 +230,7 @@
 
 *Việc đã làm:* Trợ lý AI viết run_rq1_realarch.py (trích đồ thị import bằng AST, E_arch dùng reachability bắc cầu, sinh thể hiện cân bằng sạch/vi phạm) và LayeringJudge. Trên ba repo thật (cosmicpython 20 module, import-linter 40, wemake-python-styleguide 158; n=76): E_arch 1.00 ở cả ba, judge chỉ đạt 0.58/0.72/0.69 và bỏ sót vi phạm trên đồ thị 400 cạnh (recall 0.81). Thêm tab_realarch; abstract, intro, tab_datasets và conclusion nêu hai benchmark, hai backbone và ba repo thật. Gate 181/181.
 
-*File:* specmirror/specmirror/harness/run_rq1_realarch.py, specmirror/specmirror/baselines/arch_judge.py, paper/tables/tab_realarch.tex, paper/tables/tab_datasets.tex, paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/experiments.tex, paper/tex/conclusion.tex
+*File:* specmirror/specmirror/harness/run_rq1_realarch.py, specmirror/specmirror/baselines/arch_judge.py, Paper/tables/tab_realarch.tex, Paper/tables/tab_datasets.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/experiments.tex, Paper/tex/conclusion.tex
 
 ### 30. Áp dụng những ý của phản biện giả lập
 
@@ -238,7 +238,7 @@
 
 *Việc đã làm:* Trợ lý AI bổ sung vào phần Limitations: kiểm tra đồ thị là tĩnh nên dynamic dispatch, reflection hay sinh mã lúc chạy có thể giấu cạnh; bước tái dựng là điểm lỗi đơn; thực thi test tích hợp thật (DB/mạng) có thể tốn thời gian hơn nhiều so với benchmark. Trong case study, làm rõ cách tái dựng khôi phục cận phân trang nửa mở đúng từ docstring/tên/idiom chứ không từ dòng lỗi, và liên kết sang rủi ro rò trigger. Gate 181/181, biên dịch không còn tham chiếu chưa định nghĩa.
 
-*File:* paper/tex/conclusion.tex, paper/tex/experiments.tex
+*File:* Paper/tex/conclusion.tex, Paper/tex/experiments.tex
 
 ### 31. Sinh lại phản biện giả lập ba người theo
 
@@ -246,7 +246,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại ntt-reviewer-reviews.md (+89/-34 dòng) cho bản panel of complementary verifiers: nhận xét giờ dẫn đúng Obs. 1, luật tổng hợp, ablation truy vấn tĩnh, họ trigger nằm ngoài tập thiết kế, kiểm chứng trên MBPP+, kết quả kiến trúc trên ba repo thật và Shapley 0.00 của chuyên gia phân rã, thay cho bản cũ còn trỏ tới nội dung bịa đã xoá. Kết luận: các tuyên bố về conformance có grounding vững và tái lập được, chỉ còn góp ý về phạm vi và trình bày.
 
-*File:* paper/ntt-reviewer-reviews.md
+*File:* Paper/ntt-reviewer-reviews.md
 
 ### 32. Sửa trình bày theo phản biện giả lập mới
 
@@ -254,7 +254,7 @@
 
 *Việc đã làm:* Trợ lý AI ghi rõ trong abstract và conclusion rằng precision ở tỉ lệ 1% (0.05 lên 0.38, ~1.0 khi cùng xác nhận) là số chiếu từ tập cân bằng; nói rõ cận trên cấp mệnh đề eps_exec ≤ 0.25 là giá trị dùng cho trọng số router trong phương trình mix, còn 0.11/0.04 cấp unit chỉ để tham chiếu; làm rõ con số rò trigger 49/49 đo trên HumanEval+. Gate 181/181.
 
-*File:* paper/tex/abstract.tex, paper/tex/conclusion.tex, paper/tex/experiments.tex
+*File:* Paper/tex/abstract.tex, Paper/tex/conclusion.tex, Paper/tex/experiments.tex
 
 ### 33. Xoá thư mục backup bản cũ vì nó chứa
 
@@ -262,7 +262,7 @@
 
 *Việc đã làm:* Trợ lý AI xoá toàn bộ tex/bak/ (9 file, 1.394 dòng). Thư mục này không được build \input tới, nhưng là nguồn duy nhất của bốn tham chiếu treo (tab:foundation, tab:ablation, fig:pareto, fig:riskcoverage) và các số bịa đã cắt (MoE 0.86, organic 0.69, 32B-quantised, 4.8s). Bài chính không bị ảnh hưởng: latexmk thoát 0, không có tham chiếu chưa định nghĩa, gate 181/181.
 
-*File:* paper/tex/bak/*.tex, paper/tex/bak/ref.bib
+*File:* Paper/tex/bak/*.tex, Paper/tex/bak/ref.bib
 
 ### 34. Chuẩn hoá thư mục tham khảo: viết tắt tên
 
@@ -270,7 +270,7 @@
 
 *Việc đã làm:* Trợ lý AI chuyển tên kỷ yếu và ấn phẩm trong ref.bib sang dạng viết tắt chuẩn. Mỗi @article chỉ giữ author/year/title/journal/volume/number/pages, mỗi @inproceedings chỉ giữ author/year/title/booktitle/pages; bỏ note/eprint/archivePrefix thừa, còn bản preprint @misc giữ một định danh arXiv trong note. Thêm trích dẫn segura2016metamorphic cạnh chen2018metamorphic và lại bỏ ký tự @ trong comment đầu file gây lỗi bibtex. Kết quả: 0 lỗi bibtex, 0 tham chiếu chưa định nghĩa, gate 181/181.
 
-*File:* paper/tex/ref.bib, paper/tex/experiments.tex
+*File:* Paper/tex/ref.bib, Paper/tex/experiments.tex
 
 ### 35. Trong phần RQ1 có hai tiểu mục nhỏ đi
 
@@ -278,7 +278,7 @@
 
 *Việc đã làm:* Trợ lý AI rà các tiểu mục thí nghiệm và thấy RQ1–RQ4 đều đã mở đầu bằng mục tiêu, chỉ hai tiểu mục nhỏ còn thiếu. Ở tiểu mục Faithfulness: clause-precise, trợ lý thêm một câu giải thích vì sao độ trung thực trên các mệnh đề được tin cậy là thuộc tính mà niềm tin dựa vào. Ở tiểu mục The unit-level ranking inverts, câu thêm vào giải thích vì sao đơn vị vận hành thực tế là hàm chứ không phải mệnh đề. Đây chỉ là sửa văn xuôi (6 dòng thêm, 4 dòng xoá). Bộ kiểm tra nhất quán vẫn đạt 181/181 và không còn tham chiếu nào chưa định nghĩa.
 
-*File:* paper/tex/experiments.tex
+*File:* Paper/tex/experiments.tex
 
 ### 36. Quét toàn bài để tìm các con số lệch
 
@@ -286,7 +286,7 @@
 
 *Việc đã làm:* Sửa các mâu thuẫn số liệu. AURC bị ghi 0.207 ở 6 chỗ trong khi giá trị đúng là 0.2062, nay thống nhất thành 0.206 (văn bản, tab_main, tab_sensitivity, chú thích fig_riskcov và 3 kiểm tra trong gate). Recall của sentinel cấu trúc trên HumanEval+ bị ghi nhầm 0.75, sửa thành 0.72. Số mệnh đề mỗi đơn vị đổi từ khoảng 4 thành khoảng 5 (346/69 = 5.01). Báo động giả trên dữ liệu sạch của kênh cấu trúc trong tab_channels đổi từ 0.01 thành 0.013. Về khẳng định: thay cách gọi bộ phát hiện triển khai được, ít báo động giả bằng điểm vận hành ít báo động giả ở chế độ đối chứng; bỏ từ ngữ tuyệt đối về ưu thế so với LLM judge; giới hạn phạm vi khẳng định về độ bền. Gate đạt 181/181, latexmk thoát mã 0.
 
-*File:* paper/check_consistency.py, paper/figures/fig_riskcov.tex, paper/tables/tab_channels.tex, paper/tables/tab_eff.tex, paper/tables/tab_main.tex, paper/tables/tab_rq3_mbpp.tex, paper/tables/tab_sensitivity.tex, paper/tex/abstract.tex, paper/tex/conclusion.tex, paper/tex/experiments.tex
+*File:* Paper/check_consistency.py, Paper/figures/fig_riskcov.tex, Paper/tables/tab_channels.tex, Paper/tables/tab_eff.tex, Paper/tables/tab_main.tex, Paper/tables/tab_rq3_mbpp.tex, Paper/tables/tab_sensitivity.tex, Paper/tex/abstract.tex, Paper/tex/conclusion.tex, Paper/tex/experiments.tex
 
 ### 37. Tái cấu trúc phần thực nghiệm để chỉ còn
 
@@ -294,7 +294,7 @@
 
 *Việc đã làm:* Phần Empirical Evaluation nay chỉ chứa RQ1–RQ4. Mục adaptive-attacker được gộp vào RQ3, hạ từ \subsection xuống tiêu đề nhỏ, vì về bản chất nó đo độ bền của kênh dị thường. Trợ lý AI thêm \section{Discussion} sau các RQ để gom những nội dung không phải kết quả RQ: khi nào grounding thắng LLM judge, phân tích lỗi, hiệu năng, độ nhạy và các case study. Phần mở đầu được cập nhật để giới thiệu mục Discussion. Nhãn đi theo nội dung nên tham chiếu sec:exp-sensitivity vẫn tự phân giải. Gate đạt 181/181.
 
-*File:* paper/tex/experiments.tex
+*File:* Paper/tex/experiments.tex
 
 ### 38. Hình và bảng đang bị dồn cục vì dùng
 
@@ -302,7 +302,7 @@
 
 *Việc đã làm:* Đổi cả 40 môi trường float từ [!h] sang [tbp] (với bảng và hình) hoặc [t]. Kết quả kiểm tra trực quan: không còn cảnh báo về quá nhiều float chưa xử lý, các float được rải ở đầu trang, mỗi float cách chỗ được tham chiếu đầu tiên không quá một trang, và không float nào bị đẩy ra sau Kết luận hay Tài liệu tham khảo. Gate đạt 181/181. Sau đó trợ lý AI lưu một bản PDF nháp ghi lại trạng thái sau đợt đánh bóng 20 hạng mục: AURC 0.206, sentinel 0.72, khoảng 5 mệnh đề mỗi đơn vị, float đã giãn, khẳng định đã được giảm nhẹ.
 
-*File:* paper/figures/fig_*.tex (7 file), paper/tables/tab_*.tex (33 file), paper/drafts/specmirror-draft-*.pdf
+*File:* Paper/figures/fig_*.tex (7 file), Paper/tables/tab_*.tex (33 file), Paper/drafts/specmirror-draft-*.pdf
 
 ### 39. Cập nhật file tài liệu tham khảo: những bài
 
@@ -310,7 +310,7 @@
 
 *Việc đã làm:* Trợ lý AI rà toàn bộ ref.bib, thay các mục arXiv bằng phiên bản đã xuất bản tương ứng, và sửa thông tin xuất bản, danh sách tác giả, năm ở những mục bị sai. Đây là một thay đổi lớn trên file bib: 331 dòng thêm, 287 dòng xoá.
 
-*File:* paper/tex/ref.bib
+*File:* Paper/tex/ref.bib
 
 ### 40. Áp dụng kết quả lượt kiểm toán tổng hợp
 
@@ -318,7 +318,7 @@
 
 *Việc đã làm:* Trợ lý AI xác minh 6 tài liệu tham khảo mới nhất với arXiv: sửa hai mục có thông tin xuất bản sai, sửa năm ở hai mục, bỏ một trích dẫn ít liên quan và cập nhật phần T trong check_consistency.py. Về số liệu: ghi rõ 0.89 là cận trên phụ thuộc injector và đưa con số hợp lệ 0.56 lên trước; sửa 45 lần bỏ sót của sentinel cấu trúc; thêm manifest cho số đơn vị 69/68/63; đối chiếu recall 1.00 và số stealth MBPP+ 199/149. Rút gọn chú thích dài, bỏ cột hằng thừa, giới hạn khẳng định chính xác về kiến trúc ở mức một cạnh, thêm dòng SpecDrift-Bench với 1,351 đơn vị và giấy phép Apache-2.0/CC BY 4.0, xoá các hình mồ côi và bảng tab_thread. Lượt tiếp theo thêm cảnh báo ước lượng zero-count, ghi nguồn gốc N=484, viết đầy đủ AST và cắt nốt các chú thích dài. Gate đạt 181/181.
 
-*File:* paper/check_consistency.py, paper/tex/experiments.tex, paper/tex/abstract.tex, paper/tex/ref.bib, paper/tables/tab_unit.tex, paper/tables/tab_prevalence.tex, paper/tables/tab_aggregation.tex, paper/tables/tab_arch.tex, paper/tables/tab_difftest.tex, paper/tables/tab_pilot.tex, paper/tables/tab_thread.tex
+*File:* Paper/check_consistency.py, Paper/tex/experiments.tex, Paper/tex/abstract.tex, Paper/tex/ref.bib, Paper/tables/tab_unit.tex, Paper/tables/tab_prevalence.tex, Paper/tables/tab_aggregation.tex, Paper/tables/tab_arch.tex, Paper/tables/tab_difftest.tex, Paper/tables/tab_pilot.tex, Paper/tables/tab_thread.tex
 
 ### 41. Viết một danh sách đề xuất cải thiện bài
 
@@ -326,7 +326,7 @@
 
 *Việc đã làm:* Tạo IMPROVEMENTS.md (93 dòng) chia thành các nhóm A–D cùng phần tóm tắt năm bước rẻ nhất. Nhóm A gồm các sửa rẻ nhưng tác động lớn: nêu tên LLM judge và thử nhiều chế độ prompt, vì luật gộp có thể phụ thuộc prompt; sửa cách tính baseline, vì B3 chưa từng được chạy còn B4 trùng với chính phương pháp; lan truyền khoảng tin cậy vào cột precision ở tỉ lệ hiện diện thấp; dẫn xuất rõ tập N=484. Nhóm B về định vị và công trình liên quan: N-version programming, dòng kiểm toán neo theo đặc tả, bối cảnh khủng hoảng báo cáo lỗ hổng giả. Nhóm C đối chiếu khẳng định với bằng chứng: bảng độ nhạy K đang chạy trên nhánh đã bị loại, cần baseline judge biết từ chối, mô hình đe doạ, baseline SAST. Nhóm D về văn phong. Kèm một bản PDF nháp.
 
-*File:* paper/IMPROVEMENTS.md, paper/tex/draft/main_specmirror_v9.pdf
+*File:* Paper/IMPROVEMENTS.md, Paper/tex/draft/main_specmirror_v9.pdf
 
 ### 42. Ghi lại ý tưởng áp dụng quan điểm của
 
@@ -334,7 +334,7 @@
 
 *Việc đã làm:* Thêm một ghi chú ý tưởng (60 dòng) với 5 đề xuất xếp theo giá trị và chi phí. (1) Đóng khung lại động cơ: khôi phục khả năng tham gia của con người, không chỉ kiểm tra. (2) Dùng tập mệnh đề tái dựng làm bộ sinh câu đố có căn cứ; đáp án lấy từ kiểm tra phi mô hình hoặc từ sự đồng thuận của các bộ sinh độc lập, thay vì để cùng một mô hình tự chấm. (3) Coi đặc tả tái dựng là tài liệu dùng chung cho cả nhóm. (4) Đo đường cong trôi ý định như một chỉ số nợ nhận thức. (5) Demo so sánh khác biệt giữa mã và các bản tái sinh. Kèm phần lưu ý rủi ro; cập nhật INDEX.md.
 
-*File:* paper/idea-notes/litt-understanding-applications.md, paper/idea-notes/INDEX.md
+*File:* Paper/idea-notes/litt-understanding-applications.md, Paper/idea-notes/INDEX.md
 
 ### 43. Kiểm toán kỹ thuật toàn bộ bài báo, nhất
 
@@ -342,7 +342,7 @@
 
 *Việc đã làm:* Tạo báo cáo kiểm toán (623 dòng) với sáu phát hiện kỹ thuật mới T1–T6, trong đó ba phát hiện được kiểm chứng bằng Lean 4 (file .lean 127 dòng). Thứ nhất, cận soundness của Observation 1 không còn đúng dưới luật ngưỡng thực sự được cài đặt. Thứ hai, δ^K đánh giá thấp xác suất bỏ sót của kênh tái sinh khoảng 5.5 lần. Thứ ba, phép quét K đang lẫn kích thước panel với độ chặt của luật quyết định. Báo cáo đề xuất kế hoạch sửa theo tầng: sửa tính đúng đắn, rồi sắp xếp lại đóng góp, rồi chạy thí nghiệm mới.
 
-*File:* AUDIT-*.md, paper/reviews/audit-lean/SpecMirrorAudit.lean
+*File:* AUDIT-*.md, Paper/reviews/audit-lean/SpecMirrorAudit.lean
 
 ### 44. Xây lại bài báo quanh một lý thuyết dự
 
@@ -350,7 +350,7 @@
 
 *Việc đã làm:* Đổi tiêu đề và viết lại formulation.tex. Def 1 định nghĩa sound expert bằng hai tỉ lệ lỗi: chấp nhận ε và bác bỏ β. Thm 1 thay Observation 1 bằng cận tham số theo τ, đúng với luật γ≥τ. Thm 2 (luật grain) chứng minh cận trên và dự đoán recall của B1 là 0.957, so với số đo 0.96. Thm 3 đưa ra ngân sách báo động khoảng 0.02. Thm 4 nêu thế tiến thoái lưỡng nan của judge. Cor 5 dự đoán trước kết quả 0/64 ở họ held-out. Eq. regenmiss thay δ^K bằng đuôi nhị thức. Về code: router.regen_majority dùng đa số nghiêm ngặt (sum*2>k), thêm harness run_judge_frontier.py. Discussion mới gom toàn bộ hạn chế. Chú thích tối đa 3 dòng; gạch ngang chêm giảm từ 12.6 xuống 4.4 trên 1k từ; check_consistency.py viết lại thành 215 bất biến; 198 test đạt. Thêm 01-danh-sach-thi-nghiem.md.
 
-*File:* paper/tex/formulation.tex, paper/tex/experiments.tex, paper/tex/discussion.tex, paper/tex/intro.tex, paper/tex/method.tex, paper/tex/abstract.tex, paper/tex/conclusion.tex, paper/check_consistency.py, specmirror/specmirror/router.py, specmirror/specmirror/harness/run_judge_frontier.py, specmirror/tests/test_router.py, 01-danh-sach-thi-nghiem.md
+*File:* Paper/tex/formulation.tex, Paper/tex/experiments.tex, Paper/tex/discussion.tex, Paper/tex/intro.tex, Paper/tex/method.tex, Paper/tex/abstract.tex, Paper/tex/conclusion.tex, Paper/check_consistency.py, specmirror/specmirror/router.py, specmirror/specmirror/harness/run_judge_frontier.py, specmirror/tests/test_router.py, 01-danh-sach-thi-nghiem.md
 
 ### 45. Viết lại phần kết luận theo chuẩn bài báo
 
@@ -358,7 +358,7 @@
 
 *Việc đã làm:* Kết luận được viết lại thành 371 từ, chia 3 đoạn (182/106/83). Đoạn 1 nêu lại khẳng định ở mức khái niệm cao hơn, kèm ba hệ quả mà phần tóm tắt không đủ chỗ trình bày. Đoạn 2 mở đầu bằng hướng tương lai; mỗi hướng gắn với hạn chế mà nó giải quyết. Đoạn cuối giữ cam kết phát hành SpecDrift-Bench. Kết luận không có tham chiếu chéo, trích dẫn, số liệu hay gạch đầu dòng. Gate thêm 18 bất biến (mục D4) để kết luận không trôi thành một phần kết quả thứ hai, nâng tổng lên 233. Bảng kết quả chính RQ1 và bảng conformance/anomaly được ghép trong tab_rq1pair.tex; hai file bảng cũ chỉ còn là mảnh tabular.
 
-*File:* paper/tex/conclusion.tex, paper/check_consistency.py, paper/tables/tab_rq1pair.tex, paper/tables/tab_main.tex, paper/tables/tab_conform.tex, paper/tex/experiments.tex
+*File:* Paper/tex/conclusion.tex, Paper/check_consistency.py, Paper/tables/tab_rq1pair.tex, Paper/tables/tab_main.tex, Paper/tables/tab_conform.tex, Paper/tex/experiments.tex
 
 ### 46. Tách rõ phần bài toán và phần giải pháp
 
@@ -366,7 +366,7 @@
 
 *Việc đã làm:* Mục 3 Problem Formulation nay chỉ còn bài toán: preliminaries, thang ý định, bốn kiểu thất bại, bốn yêu cầu R1–R4 dạng danh sách. Mục 4 đổi tên thành Methodology, chứa lý thuyết sound expert, sáu thành phần, thuật toán và phân tích chi phí. Thêm macro \comp vẽ nhãn C1..C6. Toàn bộ hạn chế và mối đe doạ được giữ nguyên trong LIMITATIONS.md (252 dòng); bốn tiểu mục Discussion được comment lại thay vì xoá. Hình 1 được dựng lại (một hàm sạch, năm mệnh đề, hai bộ kiểm tra); Hình 2 thành pipeline theo giai đoạn. Ghép thêm bốn cặp float đặt cạnh nhau bằng \captionof. Gate kiểm tra counter bảng/hình, tổng 253 bất biến. 01-danh-sach-thi-nghiem.md mở rộng thành phiếu giao việc gồm 8 nhiệm vụ.
 
-*File:* paper/tex/formulation.tex, paper/tex/method.tex, paper/tex/discussion.tex, paper/tex/conclusion.tex, paper/figures/fig_teaser.tex, paper/figures/fig_overview.tex, paper/figures/fig_arch_pair.tex, paper/figures/fig_shapley_pair.tex, paper/tables/tab_rq3pair.tex, paper/check_consistency.py, LIMITATIONS.md, 01-danh-sach-thi-nghiem.md
+*File:* Paper/tex/formulation.tex, Paper/tex/method.tex, Paper/tex/discussion.tex, Paper/tex/conclusion.tex, Paper/figures/fig_teaser.tex, Paper/figures/fig_overview.tex, Paper/figures/fig_arch_pair.tex, Paper/figures/fig_shapley_pair.tex, Paper/tables/tab_rq3pair.tex, Paper/check_consistency.py, LIMITATIONS.md, 01-danh-sach-thi-nghiem.md
 
 ### 47. Bổ sung một số nghiên cứu thực nghiệm gần
 
@@ -374,7 +374,7 @@
 
 *Việc đã làm:* Trợ lý AI thêm 5 bài và xác minh qua Crossref (tiêu đề, tác giả, số tập, số bài, năm). Một bài dùng LLM cho taint analysis trên CPG được đặt cạnh neo CPG; một bài về độ bền sinh mã đa ngôn ngữ làm đối chứng thực nghiệm cho Thm 4; một bài về prompt sinh unit test; và hai bài khác. Nâng một preprint lên bản xuất bản. Chạy khử trùng lặp và chuẩn hoá bib, chuẩn hoá chuỗi arXiv ở 11 mục. Vì BibTeX không có ký tự comment bên trong entry, trợ lý chuyển 6 mã định danh vào khối chú thích đầu file. Gate thêm 5 bất biến trên PDF đã biên dịch (không còn '??' hay '[?]', không hiển thị mã định danh), sau khi phát hiện latexmk vẫn báo thành công dù PDF còn 164 dấu '??'. Cuối cùng chỉ giữ 3 trích dẫn gánh lập luận, bỏ 2 bài mang tính trang trí; gate khẳng định đúng 3 mục, tổng 258 bất biến.
 
-*File:* paper/tex/ref.bib, paper/tex/related.tex, paper/tex/method.tex, paper/tex/experiments.tex, paper/check_consistency.py
+*File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/method.tex, Paper/tex/experiments.tex, Paper/check_consistency.py
 
 ### 48. Trích dẫn thêm vài bài gần đây về LLM
 
@@ -382,7 +382,7 @@
 
 *Việc đã làm:* Thêm 5 bài đã xác minh qua Crossref. Bài đánh giá khả năng LLM thay thế phát hiện lỗ hổng truyền thống được đặt cạnh neo CPG trong related work. Bài về kiểm thử metamorphic với workflow LLM đặt ở baseline RQ3. Bài về chiến lược prompt cho sinh mã bảo mật đặt cạnh Thm 4. Bài kiểm thử tuân thủ phần mềm bằng LLM. Bài ánh xạ mã nguồn sang kiến trúc bằng embedding, dùng để đối lập với kiểm tra reachability chính xác. Ứng viên thứ sáu, về sửa chương trình, bị bỏ vì không hỗ trợ khẳng định nào. Thêm [T1]{fontenc} để ký tự ogonek trong tên tác giả không làm lỗi build. Gate F3b khẳng định 5 mục được hiển thị, tổng 264 bất biến.
 
-*File:* paper/tex/ref.bib, paper/tex/related.tex, paper/tex/method.tex, paper/tex/experiments.tex, paper/tex/main_specmirror.tex, paper/check_consistency.py
+*File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/method.tex, Paper/tex/experiments.tex, Paper/tex/main_specmirror.tex, Paper/check_consistency.py
 
 ### 49. Danh mục tài liệu tham khảo đột nhiên không
 
@@ -390,7 +390,7 @@
 
 *Việc đã làm:* Nguyên nhân là một dòng comment trong ref.bib có chứa ký tự '@'. BibTeX hiểu đó là điểm bắt đầu một entry và dừng với lỗi ở dòng 9. Lỗi lọt qua các lần kiểm tra vì bibtex ghi lỗi vào .blg chứ không phải .log, trong khi file .bbl cũ vẫn cho ra một PDF trông bình thường với đủ 55 tài liệu. Trợ lý AI sửa comment và thêm cảnh báo không được viết '@' ở vùng đó. Gate thêm bốn bất biến G1–G4 trên log build: bibtex chạy không lỗi (đọc .blg và báo đúng dòng), mọi entry đều được resolve, .bbl có ít nhất 40 bibitem, không có '@' trước entry đầu tiên. Đã kiểm chứng bằng cách tái tạo lỗi trên một bản nháp: G1 bắt được. Tổng 268 bất biến đều đạt.
 
-*File:* paper/tex/ref.bib, paper/check_consistency.py
+*File:* Paper/tex/ref.bib, Paper/check_consistency.py
 
 ### 50. Mã của các thí nghiệm T1/T2/T6 đã bị mất
 
@@ -422,7 +422,7 @@
 
 *Việc đã làm:* Sửa Eq. (regenmiss) trong method.tex từ ngưỡng ceil(K/2) sang đa số nghiêm ngặt floor(K/2)+1, như router.regen_majority và Algorithm 1 đang dùng; hai ngưỡng này khác nhau ở mọi K chẵn. Sửa lời giải thích về tính không đơn điệu: với đa số nghiêm ngặt, panel chẵn đòi tỉ lệ đồng thuận cao hơn nên bỏ sót ít hơn, khớp với số đo eps_reg 0.620/0.384/0.677 tại K=1/2/3. Frontier T1 hoàn tất với DeepSeek-V3 và GPT-4o-mini trên khoảng 306 đơn vị (9,213 bản ghi). Không chế độ nào nằm trong ngân sách 0.0213, nên Thm 4(c) vẫn đứng vững. Riêng dự đoán rằng self-consistency làm giảm β không còn đúng ở quy mô đầy đủ.
 
-*File:* paper/tex/method.tex
+*File:* Paper/tex/method.tex
 
 ### 54. Bảng độ nhạy theo K đang in số của
 
@@ -430,7 +430,7 @@
 
 *Việc đã làm:* tab_sensitivity nay báo cáo nhánh free-form dưới luật đa số nghiêm ngặt, 5 seed, N=158/158, kèm dự đoán không tham số. Với K=1: recall 0.649, FA 0.330, precision 0.66. K=2: 0.691/0.451/0.61. K=3: 0.563/0.180/0.76. eps_reg dự đoán lần lượt là 0.620/0.384/0.677. Văn xuôi được viết lại: recall và báo động giả đi cùng chiều vì kênh báo khi panel không tái tạo được mệnh đề; K=3 là điểm vận hành chọn theo precision. Trong run_rq3_seeds.py, mỗi hàng nay ghi kèm luật đã sinh ra nó; _load loại những hàng K chẵn không chứng minh được là có sau bản sửa và báo số hàng bị loại. 209 test đạt.
 
-*File:* paper/tables/tab_sensitivity.tex, paper/tex/experiments.tex, specmirror/specmirror/harness/run_rq3_seeds.py
+*File:* Paper/tables/tab_sensitivity.tex, Paper/tex/experiments.tex, specmirror/specmirror/harness/run_rq3_seeds.py
 
 ### 55. Bảng tab_decouple vẫn còn dòng K=2 đo theo luật
 
@@ -438,7 +438,7 @@
 
 *Việc đã làm:* Trợ lý AI xác định hai luật trùng nhau ở K lẻ nên K=1 và K=3 giữ nguyên, chỉ xoá và đo lại K=2. Nhánh free-form K=2: recall 0.50 -> 0.69 [0.61,0.76], false alarm 0.15 -> 0.46 [0.38,0.53], precision giảm 0.77 -> 0.60, giải thích vì sao K=3 mới là điểm vận hành. Nhánh +static tạm chỉ hiện ở K bất biến theo luật trong khi chờ chạy lại. Tách hai tỉ lệ 0.18 (trung bình 5 seed) và 0.19 (một seed) trong câu RQ3. Gate xanh ở 268 bất biến.
 
-*File:* paper/tables/tab_decouple.tex, paper/tex/experiments.tex
+*File:* Paper/tables/tab_decouple.tex, Paper/tex/experiments.tex
 
 ### 56. Nhãn mức mệnh đề (T5) đang dự kiến để
 
@@ -470,7 +470,7 @@
 
 *Việc đã làm:* Bốn sửa lỗi thực tế: experiments.tex không còn khẳng định sai số chấp nhận 0.25 là trọng số router (types.py hardcode exec 0.03/dec 0.07/arch 0.10), nói rõ trên corpus này mỗi mệnh đề chỉ được định tuyến tới đúng một expert (346/346). Ngưỡng 0.24 được nêu rõ quy ước và tab_prevalence thêm cột P@1% lan truyền khoảng tin cậy (.03/.14/.15/.24). check_consistency.py không còn ghim 0.957 mà kiểm tra theo m được văn bản nêu, thêm bất biến buộc nêu m. LIMITATIONS.md bỏ lời trấn an sai. Khôi phục dòng +static K=2: recall 0.935, false alarm 0.451. Gate 269 bất biến.
 
-*File:* LIMITATIONS.md, paper/check_consistency.py, paper/tables/tab_decouple.tex, paper/tables/tab_prevalence.tex, paper/tex/experiments.tex
+*File:* LIMITATIONS.md, Paper/check_consistency.py, Paper/tables/tab_decouple.tex, Paper/tables/tab_prevalence.tex, Paper/tex/experiments.tex
 
 ### 60. Script kiểm tra nhất quán đang coi dòng \input
 
@@ -478,7 +478,7 @@
 
 *Việc đã làm:* check_consistency.py giờ dùng view đã bỏ comment (_live) cho mọi kiểm tra nối dây; xác minh bằng cách comment input của tab_eps thì gate chuyển đỏ. Lộ ra bốn bảng bị ẩn (tab_heldout, tab_staticquery, tab_failure, tab_abstain). Thêm nhóm C2b ghi nhận mỗi bảng ẩn hỗ trợ khẳng định nào và chặn khẳng định đó còn hiệu lực. Ngay lập tức bắt được câu trong method.tex nói một mục đo được cả hai nửa của hệ quả closed-world; văn bản giờ chỉ khẳng định nửa thực sự được đo. Gate còn 266 bất biến (bỏ 8 kiểm tra rỗng, thêm 5 kiểm tra thật).
 
-*File:* paper/check_consistency.py, paper/tex/method.tex
+*File:* Paper/check_consistency.py, Paper/tex/method.tex
 
 ### 61. Đưa các kết quả đo mới vào bản thảo
 
@@ -486,7 +486,7 @@
 
 *Việc đã làm:* Thêm mục sec:exp-clausegt với tab_clausegt gộp cả ba chế độ nhãn (lợi thế F1 baseline +0.199 -> +0.022 -> -0.147). Thêm tab_rq1sig dùng Wilcoxon, Cliff's delta, Holm-Bonferroni trên 69 unit ghép cặp: B4 hoà toàn bộ, khoảng cách 10 điểm của B5 không có ý nghĩa thống kê, mọi hiệu ứng đều ở mức small. Thêm sec:exp-frontier với tab_frontier: 6 điểm trên hai họ mô hình, 9,213 bản ghi, không điểm nào chấp nhận được, tốt nhất vượt ngân sách 0.0213 tới 5.9 lần. Thêm câu về grain sweep (24 ô đều thoả). LIMITATIONS.md ghi các kết quả âm của RQ4. Gate 272 bất biến.
 
-*File:* LIMITATIONS.md, paper/tables/tab_clausegt.tex, paper/tables/tab_frontier.tex, paper/tables/tab_rq1sig.tex, paper/tex/experiments.tex, specmirror/specmirror/harness/emit_clause_gt.py, specmirror/specmirror/harness/emit_rq1_significance.py
+*File:* LIMITATIONS.md, Paper/tables/tab_clausegt.tex, Paper/tables/tab_frontier.tex, Paper/tables/tab_rq1sig.tex, Paper/tex/experiments.tex, specmirror/specmirror/harness/emit_clause_gt.py, specmirror/specmirror/harness/emit_rq1_significance.py
 
 ### 62. Đo xem code property graph sai thế nào trên
 
@@ -510,7 +510,7 @@
 
 *Việc đã làm:* abstract.tex và method.tex được sửa để nói thm:panel chỉ giới hạn bước CHECK, không phải toàn pipeline (bước tái dựng mệnh đề cũng là mô hình ngôn ngữ, nên sai số bác bỏ đo được là 0.045). Thêm bất biến E9 buộc mọi khẳng định rằng báo động giả là bất khả phải kèm phạm vi; ghi lại hai phiên bản đầu bị rỗng/quá rộng và phiên bản 3 khớp theo hình dạng câu trên văn bản đã chuẩn hoá khoảng trắng, xác minh bằng cách gỡ hedge thấy gate đỏ. Tạo lại MANIFEST.sha256 trên 27 store. Gate 273 bất biến.
 
-*File:* paper/check_consistency.py, paper/tex/abstract.tex, paper/tex/method.tex
+*File:* Paper/check_consistency.py, Paper/tex/abstract.tex, Paper/tex/method.tex
 
 ### 65. Nhãn mệnh đề đã sửa làm thay đổi tỉ
 
@@ -518,7 +518,7 @@
 
 *Việc đã làm:* Đo f và k* dưới hai chế độ nhãn: SpecMirror f 0.045 -> 0.046 (k* 15.2 -> 14.6), còn các giám khảo B1/B2/B5/B6 tăng mạnh (vd. B1 0.228 -> 0.359, k* 2.7 -> 1.6). Cận một phía của thm:grain vẫn đúng, nhưng mức sai lệch khoảng 29% chỉ đúng với nhãn suy diễn; nhãn sửa cho sai lệch 34–108% với giám khảo, ~22% với SpecMirror. Văn bản nêu rõ chế độ nhãn và hai khoảng. Thêm bất biến E10 buộc đoạn dẫn xuất từ f phải trỏ tới mục đo khác biệt giữa hai chế độ. Gate 274 bất biến.
 
-*File:* paper/check_consistency.py, paper/tables/tab_aggregation.tex, paper/tex/experiments.tex
+*File:* Paper/check_consistency.py, Paper/tables/tab_aggregation.tex, Paper/tex/experiments.tex
 
 ### 66. Sửa lỗi định tuyến kênh regeneration (đang được gọi
 
@@ -526,7 +526,7 @@
 
 *Việc đã làm:* RegenerationExpert có thêm domain(); pipeline.py truyền sigma_R=None ngoài miền, để gate rơi về kênh native thay vì biến (HOLDS, NOT_REPRO) thành ANOMALY. Trong run_rq4_shapley/emit_rq4_shapley, 'reg' và 'struct' thành hai người chơi riêng (32 coalition). Thêm guard A6 kiểm tra tab_clausegt, tab_rq1sig, tab_frontier tự nhất quán (F1 từ P,R; p Holm >= p thô; admissibility từ eps, beta). Phát hiện regex _STRIP khớp hai dấu backslash làm bỏ qua mọi ô in đậm; sửa xong thêm 6 kiểm tra thật, cả 5 đột biến bị bắt. Gate 306 bất biến.
 
-*File:* paper/check_consistency.py, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/emit_rq4_shapley.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/pipeline.py
+*File:* Paper/check_consistency.py, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/harness/emit_rq4_shapley.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/pipeline.py
 
 ### 67. Lượng hoá hai xấp xỉ mà phương trình regenmiss
 
@@ -534,7 +534,7 @@
 
 *Việc đã làm:* Đo delta theo từng dòng mô hình: 0.604, 0.641, 0.706. Thêm luật Poisson-binomial chính xác bằng tích chập O(K^2) trong emit_ksweep.py: K=1 sai khác -0.012, K=2 -0.003, K=3 +0.043; thứ tự K=2 > K=1 > K=3 vẫn giữ. Về bất định: 130/260 khoá đo hai lần tự mâu thuẫn, delta_hat dao động 0.6200–0.6247 tuỳ cách giải quyết, hẹp hơn khoảng tin cậy nên gộp là an toàn. experiments.tex ghi rõ độ lớn xấp xỉ. Thêm test ghim các tính chất (trùng binomial khi tỉ lệ bằng nhau, hướng Jensen). 225 test pass.
 
-*File:* paper/tex/experiments.tex, specmirror/specmirror/harness/emit_ksweep.py, specmirror/tests/test_metrics.py
+*File:* Paper/tex/experiments.tex, specmirror/specmirror/harness/emit_ksweep.py, specmirror/tests/test_metrics.py
 
 ### 68. Chốt quyết định D7 về bảng nào giữ trong
 
@@ -550,7 +550,7 @@
 
 *Việc đã làm:* Chạy đủ 32 coalition x 62 unit = 1,984 ô. Phân chia mới: exec +0.169 (32%), arch +0.161 (30%), reg +0.161 (30%), struct +0.040 (8%), v_grand 0.774 -> 0.935, thay cho 43/35/22 cũ bị thổi phồng do hai nguyên nhân cộng dồn. Lát layered: phi_reg từ -0.250 về 0. gen_measured_figs.fig_shapley đọc rq4_shapley.jsonl và neo đường dẫn theo __file__. A5 giờ parse phi từ float, kiểm tra tổng bằng 1 và stub khớp float, có mutation test. experiments.tex viết lại: không expert nào chi phối. Gate 312 bất biến.
 
-*File:* LIMITATIONS.md, paper/check_consistency.py, paper/figures/gen_measured_figs.py, paper/figures/fig_shapley.png, paper/figures/fig_shapley_pair.tex, paper/tables/tab_shapley.tex, paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq4_shapley.py
+*File:* LIMITATIONS.md, Paper/check_consistency.py, Paper/figures/gen_measured_figs.py, Paper/figures/fig_shapley.png, Paper/figures/fig_shapley_pair.tex, Paper/tables/tab_shapley.tex, Paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq4_shapley.py
 
 ### 70. Rà soát lại xem bản sửa lỗi định tuyến
 
@@ -558,7 +558,7 @@
 
 *Việc đã làm:* Lượt kiểm toán phát hiện 35.1% mệnh đề RQ3 không có test_code. Sửa method.tex (bỏ khẳng định mọi mệnh đề đều có kiểm tra regeneration, Thuật toán 1 kiểm tra miền, def:gate ba giá trị với hàng bot), tab_gate thêm cột thứ ba; thêm bất biến E11 và test hồi quy; domain() kiểm tra cả self._regens. Chạy lại RQ3: 0/4,740 cờ thay đổi, vì 79/79 mệnh đề thiếu test cũng có sigma_N = unverifiable nên vốn đã abstain. Lỗi thật chỉ ở mệnh đề kiến trúc. Số RQ3 giữ nguyên (recall 0.649/0.691/0.563 ở K=1/2/3); thêm test ghim phân biệt này, dọn docstring/caption cũ. 228 test pass, gate 317.
 
-*File:* paper/check_consistency.py, paper/tables/tab_gate.tex, paper/tex/method.tex, paper/tex/experiments.tex, paper/figures/fig_shapley.tex, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/gate.py, specmirror/tests/test_regeneration.py, specmirror/tests/test_pipeline_rq3.py, specmirror/specmirror/harness/emit_rq4_shapley.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/metrics/compute.py, LIMITATIONS.md, 03-ke-hoach-chay-lai.md
+*File:* Paper/check_consistency.py, Paper/tables/tab_gate.tex, Paper/tex/method.tex, Paper/tex/experiments.tex, Paper/figures/fig_shapley.tex, specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/gate.py, specmirror/tests/test_regeneration.py, specmirror/tests/test_pipeline_rq3.py, specmirror/specmirror/harness/emit_rq4_shapley.py, specmirror/specmirror/harness/run_rq4_shapley.py, specmirror/specmirror/metrics/compute.py, LIMITATIONS.md, 03-ke-hoach-chay-lai.md
 
 ### 71. Độ chính xác grand-coalition được trích ở ba chỗ
 
@@ -566,7 +566,7 @@
 
 *Việc đã làm:* Thêm guard A7 trong check_consistency.py liên kết giá trị grand-coalition ở caption float, đoạn văn RQ4 và stub dạng comment mà gate parse, neo theo stub. Giá trị này đã đổi 0.774 -> 0.935 khi sửa lỗi định tuyến, và trước đây cập nhật thủ công là lý do phân chia 43/35/22 tồn tại ở bốn chỗ. Đã mutation-test cả hai chiều. Gate tăng lên 320 bất biến.
 
-*File:* paper/check_consistency.py
+*File:* Paper/check_consistency.py
 
 ### 72. Viết một script trả lời câu hỏi thí nghiệm
 
@@ -582,7 +582,7 @@
 
 *Việc đã làm:* run_measure_stats ghi sigma_R theo mệnh đề để đo E_reg trên cùng 346 mệnh đề: eps_reg 0.86 [0.79,0.93], beta_reg 0.11 [0.06,0.16], im lặng 37%, trọng số 0.14; caption giải thích vì sao eps cao. Thêm v(empty)=0.403 vào văn bản, caption và stub để các phần chia 32/30/30/8 chia khoảng cách 0.54. Sửa emit_rq1_tables không bọc lại float lên các fragment tab_main/tab_conform (gây lỗi 'Not in outer par mode' và nhãn trùng). Mục G0 của gate giờ đọc cả .log và nhãn trùng. Sửa AURC định dạng hai chữ số. Gate 322 bất biến.
 
-*File:* paper/check_consistency.py, paper/tables/tab_eps.tex, paper/tables/tab_shapley.tex, paper/figures/fig_shapley_pair.tex, paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq1_tables.py, specmirror/specmirror/harness/run_measure_stats.py, specmirror/specmirror/metrics/emit.py
+*File:* Paper/check_consistency.py, Paper/tables/tab_eps.tex, Paper/tables/tab_shapley.tex, Paper/figures/fig_shapley_pair.tex, Paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq1_tables.py, specmirror/specmirror/harness/run_measure_stats.py, specmirror/specmirror/metrics/emit.py
 
 ### 74. Bất biến E11 chỉ kiểm tra hình dạng bảng
 
@@ -590,7 +590,7 @@
 
 *Việc đã làm:* Lần thử đầu import trực tiếp gate.py nhưng thất bại do thiếu pydantic, nhánh except bỏ qua vẫn tính là pass nên guard rỗng. Thay bằng chuỗi ba mắt xích: harness/emit_gate_truth.py ghi tables/gate_truth.json từ decide(), test_gate.py khẳng định file khớp decide() cho cả 9 ô, và E12 so tab:gate với file. Mutation-test bốn cách (đảo holds/bot, unverifiable/repro, unverifiable/not-repro, làm hỏng file truth) đều bị bắt. E12 giờ đóng góp 11 bất biến, gate 334; 229 test pass.
 
-*File:* paper/check_consistency.py, paper/tables/gate_truth.json, specmirror/specmirror/harness/emit_gate_truth.py, specmirror/tests/test_gate.py
+*File:* Paper/check_consistency.py, Paper/tables/gate_truth.json, specmirror/specmirror/harness/emit_gate_truth.py, specmirror/tests/test_gate.py
 
 ### 75. Kiểm tra lại toàn bộ các emitter bảng xem
 
@@ -598,7 +598,7 @@
 
 *Việc đã làm:* Phát hiện 48 artefact chứ không phải 25, thêm hai emitter lỗi. tab_unit_mbpp xác định unit lỗi theo tên '_bug' thay vì injected == 'subtle_bug', chấm 20 unit sạch là lỗi (219/373 thay vì 199/393); tính lại: SpecMirror recall 0.82 -> 0.87, F1 0.75 -> 0.76, các giám khảo đều giảm. Thêm emit_unit_tables.py. emit_rq1_methods gọi _load() thiếu đối số nên không chạy được; đã sửa. emit_rq3_decouple đọc store một seed cũ làm hồi quy K=2; trỏ lại store 5 seed có lọc seed. Sửa chữ đậm sai và caption của tab_unit.
 
-*File:* paper/tables/tab_unit.tex, paper/tables/tab_unit_mbpp.tex, paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq1_methods.py, specmirror/specmirror/harness/emit_rq3_decouple.py, specmirror/specmirror/harness/emit_unit_tables.py
+*File:* Paper/tables/tab_unit.tex, Paper/tables/tab_unit_mbpp.tex, Paper/tex/experiments.tex, specmirror/specmirror/harness/emit_rq1_methods.py, specmirror/specmirror/harness/emit_rq3_decouple.py, specmirror/specmirror/harness/emit_unit_tables.py
 
 ### 76. Chỉnh bố cục bài: các biểu đồ đang gần
 
@@ -606,7 +606,7 @@
 
 *Việc đã làm:* gen_measured_figs.py đưa legend của cả năm biểu đồ lên trên trục thành một hàng, đổi figsize sang 4.4x2.0 (5.2x2.3 cho waterfall), tỉ lệ khoảng 2.0–2.3:1, và sinh lại các PNG. main_specmirror.tex nới \textfraction 0.2 -> 0.06, \topfraction 0.7 -> 0.92, \floatpagefraction 0.5 -> 0.80 và nạp stfloats để float hai cột đặt được ở cuối trang. Đo trước/sau (tính cả ảnh là nội dung): khoảng trống lớn nhất 140pt -> 35.8pt; bản dựng vẫn 0 lỗi, 0 tham chiếu thiếu, 0 nhãn trùng, 0 overfull.
 
-*File:* paper/figures/gen_measured_figs.py, paper/tex/main_specmirror.tex, paper/figures/fig_aggregation.png, paper/figures/fig_archscaling.png, paper/figures/fig_channels.png, paper/figures/fig_prevalence.png, paper/figures/fig_riskcov.png, paper/figures/fig_shapley.png
+*File:* Paper/figures/gen_measured_figs.py, Paper/tex/main_specmirror.tex, Paper/figures/fig_aggregation.png, Paper/figures/fig_archscaling.png, Paper/figures/fig_channels.png, Paper/figures/fig_prevalence.png, Paper/figures/fig_riskcov.png, Paper/figures/fig_shapley.png
 
 ### 77. Đưa manifest checksum của các store dữ liệu vào
 
@@ -622,7 +622,7 @@
 
 *Việc đã làm:* Viết lại câu chữ trong abstract, intro, related, method và experiments để nêu dự đoán trước khi trình bày kết quả và tách phát hiện per-clause với per-unit. Sửa hai mục bib sai khoá (molina2024oracles, liu2026specine) và một lỗi dấu trong ref.bib. Chuyển tab_rq1sig sang bảng toàn chiều rộng table* vì nhãn Cliff's delta tràn cột, cập nhật emit_rq1_significance.py tương ứng; chỉnh tab_related.
 
-*File:* paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/related.tex, paper/tex/method.tex, paper/tex/experiments.tex, paper/tex/ref.bib, paper/tables/tab_rq1sig.tex, paper/tables/tab_related.tex, specmirror/specmirror/harness/emit_rq1_significance.py
+*File:* Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/method.tex, Paper/tex/experiments.tex, Paper/tex/ref.bib, Paper/tables/tab_rq1sig.tex, Paper/tables/tab_related.tex, specmirror/specmirror/harness/emit_rq1_significance.py
 
 ### 79. Thay hai hình TikZ vẽ tay (teaser và overview)
 
@@ -630,7 +630,7 @@
 
 *Việc đã làm:* Lưu trữ fig_overview_tikz.tex và fig_teaser_tikz.tex vào figures/archive, thay fig_teaser.tex và fig_overview.tex bằng bản nhúng PNG, thêm fig_teaser.png, fig_overview.png cùng các file prompt (fig_teaser.prompt.md, fig_overview.prompt.md) và fig_overview.refinement.prompt.md cho lượt sửa dấu tích xuất hiện quá sớm và logo mô hình. figure-redesign.md ghi hợp đồng hình, các bước tái tạo, giới hạn phạm vi caption và kết quả kiểm tra build/nhất quán không phát sinh cảnh báo bố cục mới. Chỉnh intro.tex và method.tex tham chiếu hình.
 
-*File:* paper/figures/fig_teaser.tex, paper/figures/fig_overview.tex, paper/figures/fig_teaser.png, paper/figures/fig_overview.png, paper/figures/fig_teaser.prompt.md, paper/figures/fig_overview.prompt.md, paper/figures/fig_overview.refinement.prompt.md, paper/figures/figure-redesign.md, paper/figures/archive/fig_overview_tikz.tex, paper/figures/archive/fig_teaser_tikz.tex, paper/tex/intro.tex, paper/tex/method.tex
+*File:* Paper/figures/fig_teaser.tex, Paper/figures/fig_overview.tex, Paper/figures/fig_teaser.png, Paper/figures/fig_overview.png, Paper/figures/fig_teaser.prompt.md, Paper/figures/fig_overview.prompt.md, Paper/figures/fig_overview.refinement.prompt.md, Paper/figures/figure-redesign.md, Paper/figures/archive/fig_overview_tikz.tex, Paper/figures/archive/fig_teaser_tikz.tex, Paper/tex/intro.tex, Paper/tex/method.tex
 
 ### 80. Thiết kế lại Hình 1 thành kịch bản backdoor
 
@@ -638,7 +638,7 @@
 
 *Việc đã làm:* Thay hình so sánh hàm giá trị tuyệt đối bằng kịch bản ba khung: test thông thường đều pass, một token ẩn cấp quyền admin, SpecMirror phát hiện sai lệch qua các lần tái sinh độc lập. Lưu bản cũ thành fig_teaser_absolute_value (png/tex/prompt) trong archive, viết lại fig_teaser.prompt.md và thêm fig_teaser.refinement.prompt.md sửa ô mật khẩu trống. Cập nhật intro.tex, experiments.tex tham chiếu teaser và case study backdoor, làm mới phần lý do thiết kế trong figure-redesign.md, kèm bản PDF nháp đã biên dịch.
 
-*File:* paper/figures/fig_teaser.png, paper/figures/fig_teaser.tex, paper/figures/fig_teaser.prompt.md, paper/figures/fig_teaser.refinement.prompt.md, paper/figures/figure-redesign.md, paper/figures/archive/fig_teaser_absolute_value.png, paper/figures/archive/fig_teaser_absolute_value.prompt.md, paper/figures/archive/fig_teaser_absolute_value.tex, paper/tex/intro.tex, paper/tex/experiments.tex
+*File:* Paper/figures/fig_teaser.png, Paper/figures/fig_teaser.tex, Paper/figures/fig_teaser.prompt.md, Paper/figures/fig_teaser.refinement.prompt.md, Paper/figures/figure-redesign.md, Paper/figures/archive/fig_teaser_absolute_value.png, Paper/figures/archive/fig_teaser_absolute_value.prompt.md, Paper/figures/archive/fig_teaser_absolute_value.tex, Paper/tex/intro.tex, Paper/tex/experiments.tex
 
 ### 81. Hãy siết lại cách phát biểu đóng góp mới
 
@@ -646,7 +646,7 @@
 
 *Việc đã làm:* Trợ lý AI chỉnh conclusion.tex để nêu đóng góp kèm trích dẫn công trình gần nhất, viết lại hai câu kết quả trong experiments.tex cho rõ và định lượng hơn, đồng thời nới check_consistency.py để chấp nhận một số lượng trích dẫn có giới hạn trong phần kết luận thay vì cấm hoàn toàn.
 
-*File:* paper/check_consistency.py, paper/tex/conclusion.tex, paper/tex/experiments.tex
+*File:* Paper/check_consistency.py, Paper/tex/conclusion.tex, Paper/tex/experiments.tex
 
 ### 82. Thay Hình 1 bằng bản teaser vẽ tay về
 
@@ -654,7 +654,7 @@
 
 *Việc đã làm:* Thêm fig_teaser.pdf (chữ vector, là file được include) và fig_teaser.png (bản raster). Bản vẽ mới sửa các lỗi: nhánh backdoor so sánh bằng toán tử ==, form tấn công hiển thị ô mật khẩu để trống, và bước phát lại đầu vào được gắn đúng với bảng kết quả Admin/Deny. Ảnh PNG sinh tự động cũ và các prompt được chuyển vào archive/fig_teaser_generated_login.*, cập nhật figure-redesign.md. Kiểm tra: bài biên dịch được, hình hiển thị đủ chiều rộng, check_consistency.py giữ nguyên 334 bất biến.
 
-*File:* paper/figures/fig_teaser.pdf, paper/figures/fig_teaser.png, paper/figures/fig_teaser.tex, paper/figures/figure-redesign.md, paper/figures/archive/
+*File:* Paper/figures/fig_teaser.pdf, Paper/figures/fig_teaser.png, Paper/figures/fig_teaser.tex, Paper/figures/figure-redesign.md, Paper/figures/archive/
 
 ### 83. Chỉnh bố cục bản thảo: cho teaser và các
 
@@ -662,7 +662,7 @@
 
 *Việc đã làm:* Trợ lý AI điều chỉnh fig_teaser.tex, tab_notation.tex và tab_related.tex để vừa độ rộng một cột. Trong method.tex, bọc khối algorithm trong một figure có \vspace chỉnh được khoảng cách trên/dưới, dùng captionsetup{type=algorithm} để \autoref vẫn in đúng nhãn thuật toán, và thêm \scriptsize cho Thuật toán 1. main_specmirror.tex thêm macro \removelatexerror để cho phép đặt algorithm[H] bên trong figure.
 
-*File:* paper/figures/fig_teaser.tex, paper/tables/tab_notation.tex, paper/tables/tab_related.tex, paper/tex/main_specmirror.tex, paper/tex/method.tex
+*File:* Paper/figures/fig_teaser.tex, Paper/tables/tab_notation.tex, Paper/tables/tab_related.tex, Paper/tex/main_specmirror.tex, Paper/tex/method.tex
 
 ### 84. Viết lại toàn bộ bài theo khung giới hạn
 
@@ -670,7 +670,7 @@
 
 *Việc đã làm:* Tái cấu trúc còn 14.855 từ (đếm bằng count_words.py mới: văn xuôi + 200/float + tài liệu tham khảo), tóm tắt có cấu trúc Context/Objectives/Methods/Results/Conclusion 298 từ, năm từ khóa. Chuyển bảng gate, hiệu năng, độ nhạy, case study, thảo luận sang supplement.tex (xr-hyper, đánh số S). Viết lại intro, related, formulation (thêm problem statement), method (9 tiểu mục), experiments (mỗi tiểu mục một file). Sửa Thm 1(a) thành union bound, Thm 3 thành điều kiện đủ kèm chiều ngược cần thiết, viết lại Asm 1/Thm 4, Algorithm 1 đủ ba nhánh sigma_R. Bộ kiểm tra nhất quán mở rộng lên 379 bất biến; build.sh dựng cả hai tài liệu; thêm sổ quy trình process/ (brief, storyboard, TODO, rounds, reviews).
 
-*File:* paper/count_words.py, paper/check_consistency.py, paper/build.sh, paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/related.tex, paper/tex/formulation.tex, paper/tex/method.tex, paper/tex/exp_*.tex, paper/tex/supplement.tex, paper/tex/supp_results.tex, paper/tex/preamble.tex, paper/process/rounds.md
+*File:* Paper/count_words.py, Paper/check_consistency.py, Paper/build.sh, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/formulation.tex, Paper/tex/method.tex, Paper/tex/exp_*.tex, Paper/tex/supplement.tex, Paper/tex/supp_results.tex, Paper/tex/preamble.tex, Paper/process/rounds.md
 
 ### 85. Kiểm toán lại lý thuyết và thuật toán của
 
@@ -678,7 +678,7 @@
 
 *Việc đã làm:* Viết ba báo cáo kiểm toán (algorithm/model/theory-audit.md) và falsify.py để thử bác bỏ các mệnh đề. Trong code: regeneration.py cho lỗi tái sinh trả về abstain, metrics/compute.py loại RESCUE khỏi tập trusted, router.py bắt buộc ngưỡng quorum dương; thêm test trong test_gate.py, test_regeneration.py, test_metrics.py. Sửa các cận hình thức trong method.tex/formulation.tex, viết lại intro và related, vẽ lại fig_overview, rút gọn ref.bib, thêm bộ kế hoạch thí nghiệm E0–E9 dài 259 dòng.
 
-*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/metrics/compute.py, specmirror/specmirror/router.py, specmirror/tests/test_gate.py, specmirror/tests/test_regeneration.py, specmirror/tests/test_metrics.py, paper/process/audits/, paper/tex/method.tex, paper/tex/intro.tex, paper/tex/related.tex, paper/tex/ref.bib, EXPERIMENT-PLAN-*.md
+*File:* specmirror/specmirror/experts/regeneration.py, specmirror/specmirror/metrics/compute.py, specmirror/specmirror/router.py, specmirror/tests/test_gate.py, specmirror/tests/test_regeneration.py, specmirror/tests/test_metrics.py, Paper/process/audits/, Paper/tex/method.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/ref.bib, EXPERIMENT-PLAN-*.md
 
 ### 86. Tổ chức lại phần thực nghiệm theo các quyết
 
@@ -686,7 +686,7 @@
 
 *Việc đã làm:* Thêm exp_efficiency.tex, exp_sensitivity_analysis.tex, exp_qualitative_study.tex vào bài chính và cắt khoảng 80 dòng khỏi supp_results.tex. Viết lại exp_setup, exp_conformance_detection, exp_regeneration_based_anomaly_detection cho gọn; cập nhật các bảng tab_eps, tab_cases, tab_sensitivity… Sửa các emitter (emit_judge_frontier.py, emit_rq1_*.py, run_judge_frontier.py) để bỏ judge trust target. check_consistency.py thêm quy tắc báo cáo thí nghiệm; LIMITATIONS.md và kế hoạch thí nghiệm cập nhật.
 
-*File:* paper/tex/exp_efficiency.tex, paper/tex/exp_sensitivity_analysis.tex, paper/tex/exp_qualitative_study.tex, paper/tex/exp_setup.tex, paper/tex/supp_results.tex, paper/check_consistency.py, specmirror/specmirror/harness/emit_judge_frontier.py, specmirror/specmirror/harness/run_judge_frontier.py, LIMITATIONS.md
+*File:* Paper/tex/exp_efficiency.tex, Paper/tex/exp_sensitivity_analysis.tex, Paper/tex/exp_qualitative_study.tex, Paper/tex/exp_setup.tex, Paper/tex/supp_results.tex, Paper/check_consistency.py, specmirror/specmirror/harness/emit_judge_frontier.py, specmirror/specmirror/harness/run_judge_frontier.py, LIMITATIONS.md
 
 ### 87. Chuẩn hoá và lược bớt tài liệu tham khảo
 
@@ -694,7 +694,7 @@
 
 *Việc đã làm:* Chuẩn hoá tên nơi xuất bản trong tài liệu tham khảo thành viết tắt chuẩn của ngành, bỏ 3 tài liệu yếu (51 → 48), gộp các nhóm \cite nhiều dòng. Hiển thị baseline là B1–B4 (giữ id trong harness) và cập nhật các emitter, gate, chú giải Hình 3. Viết lại đoạn mở đầu thực nghiệm, đưa replication MBPP+ của RQ3 về bài chính, đẩy kết quả giới hạn held-out sang phụ lục; thêm supp_proofs.tex. Gate 391/391, 12.642/15.000 từ.
 
-*File:* paper/tex/ref.bib, paper/tex/related.tex, paper/tex/method.tex, paper/tex/supp_proofs.tex, paper/tex/exp_*.tex, paper/check_consistency.py, paper/process/reviews/bib-normalize-report.json, specmirror/specmirror/harness/emit_*.py
+*File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/method.tex, Paper/tex/supp_proofs.tex, Paper/tex/exp_*.tex, Paper/check_consistency.py, Paper/process/reviews/bib-normalize-report.json, specmirror/specmirror/harness/emit_*.py
 
 ### 88. Chạy E0 (tái lập mọi con số đã công
 
@@ -702,7 +702,7 @@
 
 *Việc đã làm:* E0 chạy dạng replay không tốn chi phí API trên 27 store đã xác minh: mọi số tái lập chính xác, 12/16 emitter sinh bảng giống từng byte, verify_experiments 26 PASS/0 FAIL; phát hiện chạy lại emitter có tác dụng phụ (nhãn trùng, caption cũ) nên đã hoàn tác. E3 thêm emit_rq2_clause_labels.py: selective risk giảm 0.207 → 0.039 (hẹp) / 0.081 (rộng). E9: mô tả corpus frontier 292 unit, đếm lại MBPP+ 199 = 149 + 50 và sửa caption tab_rq3_mbpp, giải thích lệch 1/69, RunConfig.eps dùng tỉ lệ đo được. Sửa crash run_measure_stats khi verdict có thể là None; gắn khoá vote_rule. Gate 391/391.
 
-*File:* specmirror/results/<đợt-chạy>/E0.json, specmirror/results/<đợt-chạy>/E3.json, specmirror/results/<đợt-chạy>/E9.json, specmirror/specmirror/harness/emit_rq2_clause_labels.py, specmirror/specmirror/harness/emit_rule_delta.py, specmirror/specmirror/harness/run_measure_stats.py, specmirror/specmirror/types.py, paper/tables/tab_rq3_mbpp.tex, paper/tex/exp_the_judges_frontier.tex
+*File:* specmirror/results/<đợt-chạy>/E0.json, specmirror/results/<đợt-chạy>/E3.json, specmirror/results/<đợt-chạy>/E9.json, specmirror/specmirror/harness/emit_rq2_clause_labels.py, specmirror/specmirror/harness/emit_rule_delta.py, specmirror/specmirror/harness/run_measure_stats.py, specmirror/specmirror/types.py, Paper/tables/tab_rq3_mbpp.tex, Paper/tex/exp_the_judges_frontier.tex
 
 ### 89. Viết code đo cho E1 (corpus bỏ docstring), E5
 
@@ -758,7 +758,7 @@
 
 *Việc đã làm:* E2: 4.740 dòng, 5 seed, 316 unit; ở K=3 recall 0.563 → 0.562, false alarm 0.180 → 0.172; tác động chủ yếu ở K=2 (0.451 → 0.332). tab_eps cập nhật beta_reg .09 [.04,.14], silent 38%; phụ lục thêm sec:supp-rulefix và tab_rulefix. Emitter so khớp trên clause chung để tránh lẫn hiệu ứng --limit. E9d: emit_gate_outcomes.py cho thấy RESCUE không thể đạt vì cả hai expert đều phụ thuộc payload test_code. Sửa macro \berr sai thành \rerr. Gate 393/393.
 
-*File:* paper/tables/tab_eps.tex, paper/tables/tab_rulefix.tex, paper/tex/supp_results.tex, specmirror/specmirror/harness/emit_gate_outcomes.py, specmirror/specmirror/harness/emit_rule_delta.py, specmirror/results/<đợt-chạy>/E2.json, specmirror/results/<đợt-chạy>/E9.json
+*File:* Paper/tables/tab_eps.tex, Paper/tables/tab_rulefix.tex, Paper/tex/supp_results.tex, specmirror/specmirror/harness/emit_gate_outcomes.py, specmirror/specmirror/harness/emit_rule_delta.py, specmirror/results/<đợt-chạy>/E2.json, specmirror/results/<đợt-chạy>/E9.json
 
 ### 96. Viết bộ phân tích E6 so sánh tái dựng
 
@@ -774,7 +774,7 @@
 
 *Việc đã làm:* Thêm 43 dòng vào rounds.md mô tả vòng 5: quy tắc ghi dự đoán trước khi đo và chỉ đưa số vào bài qua file results; tóm tắt E0 (replay, bẫy tác dụng phụ của emitter), E2 (0.563→0.562, 0.180→0.172), E3 (0.207→0.039/0.081), E9, E5 (0/570 clause implant, 0/41 lật), E1 (lợi thế RQ1 thiếu bền vững), E4 (+0.144), E8 (quorum có hiệu lực, 143/1.572 clause trung gian), E7 chưa chạy, E6 đang chạy. 12.687 từ, gate 393/393.
 
-*File:* paper/process/rounds.md
+*File:* Paper/process/rounds.md
 
 ### 98. Tổng hợp kết quả E6: khoảng cách RQ1 có
 
@@ -790,7 +790,7 @@
 
 *Việc đã làm:* Thêm fig_overview.pdf (chữ vector) và fig_overview.png; bản vẽ khớp gate: anomaly nghĩa là clause đúng nhưng không được tái lập (không có đa số chặt), abstain nghĩa là expert gốc không quyết định và không được cứu, mã nguồn là đầu vào bắt buộc duy nhất. Chuyển các bản PHT, PNG sinh cũ và prompt vào archive/fig_overview_*, cập nhật figure-redesign.md. Đổi cách gọi họ mô hình thành mô hình độc lập trong caption và method.tex. check_consistency.py giữ 393 bất biến.
 
-*File:* paper/figures/fig_overview.pdf, paper/figures/fig_overview.png, paper/figures/fig_overview.tex, paper/figures/figure-redesign.md, paper/figures/archive/, paper/tex/method.tex
+*File:* Paper/figures/fig_overview.pdf, Paper/figures/fig_overview.png, Paper/figures/fig_overview.tex, Paper/figures/figure-redesign.md, Paper/figures/archive/, Paper/tex/method.tex
 
 ### 100. Đưa kết quả kiểm tra phương sai tái dựng
 
@@ -798,7 +798,7 @@
 
 *Việc đã làm:* Thêm sec:supp-reconseeds vào supp_results.tex: F1 0.872 ± 0.011 trên 62 unit, mọi khoảng cách vượt 2 sd. Cố ý không bổ sung vào exp_setup ý rằng số liệu lấy trên năm mẫu tái dựng, vì RQ1 là một mẫu ở nhiệt độ 0. Nêu hai lưu ý: lấy mẫu lại giúp judge nhiều hơn (B1 0.620 → 0.741) và ý nghĩa theo cặp kém ổn định hơn khoảng cách. 261 test pass, 12.686 từ, gate 393/393.
 
-*File:* paper/tex/supp_results.tex
+*File:* Paper/tex/supp_results.tex
 
 ### 101. Cập nhật bảng độ nhạy theo luật vote đã
 
@@ -806,7 +806,7 @@
 
 *Việc đã làm:* Đo lại tab_sensitivity trên K-sweep 5 seed: thứ tự K=2 > K=1 > K=3 giữ (recall 0.667 > 0.634 > 0.562); delta-hat 0.620 → 0.662 [0.613,0.710], false alarm 0.287/0.332/0.172, precision 0.69/0.67/0.77, dự đoán K=3 0.734 → 0.769. Không cập nhật tab_decouple vì hàng +static đến từ store khác luật; ghi provenance và trỏ tới tab:rulefix. Khôi phục rq3_scale.jsonl và rq3_seeds.jsonl bị thiếu trong data/runs/.
 
-*File:* paper/tables/tab_sensitivity.tex, paper/tables/tab_decouple.tex, paper/tex/exp_sensitivity_analysis.tex, specmirror/results/<đợt-chạy>/E2.json
+*File:* Paper/tables/tab_sensitivity.tex, Paper/tables/tab_decouple.tex, Paper/tex/exp_sensitivity_analysis.tex, specmirror/results/<đợt-chạy>/E2.json
 
 ### 102. Hoàn tất E2: đo lại hai store cuối còn
 
@@ -814,7 +814,7 @@
 
 *Việc đã làm:* rq4_shapley tái lập chính xác bốn giá trị Shapley (execution +0.169/32%, graph +0.161/30%, regeneration hành vi +0.161/30%, cấu trúc +0.040/8%). rq3_nostatic ở K=3: recall 0.563 giữ, false alarm 0.1899 → 0.1835 (một unit sạch). Đổi tỉ lệ 15 lần thành 14 lần để khớp với số in trong bảng. Tránh so sánh K chẵn giữa các luật khác nhau; huỷ output emitter có nhãn trùng. Sửa câu decouple trong supp_results. Manifest ký lại 36/36 store (trước 27). verify_experiments 26 PASS.
 
-*File:* paper/tables/tab_channels.tex, paper/tables/tab_rq3pair.tex, paper/tex/exp_regeneration_based_anomaly_detection.tex, paper/tex/supp_results.tex, specmirror/data/MANIFEST.md, specmirror/data/MANIFEST.sha256, specmirror/results/<đợt-chạy>/E2.json
+*File:* Paper/tables/tab_channels.tex, Paper/tables/tab_rq3pair.tex, Paper/tex/exp_regeneration_based_anomaly_detection.tex, Paper/tex/supp_results.tex, specmirror/data/MANIFEST.md, specmirror/data/MANIFEST.sha256, specmirror/results/<đợt-chạy>/E2.json
 
 ### 103. Định hướng lại RQ1 quanh kết quả tái dựng
 
@@ -822,7 +822,7 @@
 
 *Việc đã làm:* Sửa tuyên bố chính: SpecMirror có unit F1 cao nhất ở mọi mẫu tái dựng, trung bình cao hơn 11–18% và ít false alarm hơn 1.4–2.8 lần. Cập nhật RQ2 theo nhãn clause, diễn giải K-sweep, bằng chứng vi phạm do generator sinh, đối chứng docstring/định dạng; thêm bảng tab_genjudge và mở rộng supp_results.tex khoảng 100 dòng. Ghi chú kiểm toán và sổ vòng về trạng thái cuối của thí nghiệm.
 
-*File:* paper/tex/abstract.tex, paper/tex/exp_conformance_detection.tex, paper/tex/exp_risk_coverage_trade_off.tex, paper/tex/exp_the_judges_frontier.tex, paper/tex/supp_results.tex, paper/tables/tab_genjudge.tex, paper/tables/tab_sensitivity.tex, paper/process/rounds.md
+*File:* Paper/tex/abstract.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/exp_risk_coverage_trade_off.tex, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/supp_results.tex, Paper/tables/tab_genjudge.tex, Paper/tables/tab_sensitivity.tex, Paper/process/rounds.md
 
 ### 104. Rút gọn văn bản ở phần giới thiệu, phương
 
@@ -830,7 +830,7 @@
 
 *Việc đã làm:* Trợ lý AI cô đọng năm file tex, giảm tổng cộng khoảng 11 dòng (26 thêm, 37 xoá), chủ yếu ở method.tex (36 dòng thay đổi), cùng intro.tex, related.tex, exp_qualitative_study.tex và conclusion.tex, không đổi số liệu hay tuyên bố.
 
-*File:* paper/tex/method.tex, paper/tex/intro.tex, paper/tex/related.tex, paper/tex/exp_qualitative_study.tex, paper/tex/conclusion.tex
+*File:* Paper/tex/method.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/exp_qualitative_study.tex, Paper/tex/conclusion.tex
 
 ### 105. Cập nhật các hình đo được (tỉ lệ phổ
 
@@ -838,7 +838,7 @@
 
 *Việc đã làm:* Sửa gen_measured_figs.py để vẽ lại fig_prevalence.png và fig_channels.png với tỉ lệ false alarm đã hiệu chỉnh; chỉnh fig_rq3pair.tex và tab_notation.tex; làm rõ câu chiếu precision và tinh chỉnh câu chữ trong intro.tex, method.tex.
 
-*File:* paper/figures/gen_measured_figs.py, paper/figures/fig_prevalence.png, paper/figures/fig_channels.png, paper/figures/fig_rq3pair.tex, paper/tables/tab_notation.tex, paper/tex/intro.tex, paper/tex/method.tex
+*File:* Paper/figures/gen_measured_figs.py, Paper/figures/fig_prevalence.png, Paper/figures/fig_channels.png, Paper/figures/fig_rq3pair.tex, Paper/tables/tab_notation.tex, Paper/tex/intro.tex, Paper/tex/method.tex
 
 ### 106. Đối chiếu các điểm mà lượt phản biện giả
 
@@ -862,7 +862,7 @@
 
 *Việc đã làm:* Trợ lý AI chuyển bài sang lớp tài liệu một cột ở chế độ review, đóng gói kèm file .cls và file .bst vì bản TeX hệ thống quá cũ. Tóm tắt có tiêu đề mục được gộp thành tóm tắt liền mạch, giữ nguyên mọi câu. Trợ lý thêm affiliation riêng cho từng tác giả, khái niệm CCS 2012, từ khoá và tiêu đề ngắn. Mỗi hình được thêm \Description. Các \vspace thủ công và tinh chỉnh float hai cột bị gỡ, tiêu đề run-in chuyển sang \paragraph. Phần phụ lục được chuyển theo cùng cách, vẫn liên kết với bài chính qua xr. Bản build cũ được lưu vào thư mục archive. Gate cập nhật theo định dạng mới: 396/396.
 
-*File:* paper/tex/main_specmirror.tex, paper/tex/preamble.tex, paper/tex/authors.tex, paper/tex/abstract.tex, paper/tex/supplement.tex, paper/tex/method.tex, paper/check_consistency.py, paper/figures/fig_teaser.tex, paper/figures/fig_aggregation.tex
+*File:* Paper/tex/main_specmirror.tex, Paper/tex/preamble.tex, Paper/tex/authors.tex, Paper/tex/abstract.tex, Paper/tex/supplement.tex, Paper/tex/method.tex, Paper/check_consistency.py, Paper/figures/fig_teaser.tex, Paper/figures/fig_aggregation.tex
 
 ### 109. Đặt tất cả hình và bảng trong bài chính
 
@@ -870,7 +870,7 @@
 
 *Việc đã làm:* Trợ lý AI đổi tuỳ chọn vị trí của toàn bộ 45 float (figure, figure*, table, table*) trong bài chính và phụ lục sang [!h], mỗi file sửa một dòng. Các file gồm mọi file fig_*.tex, mọi file tab_*.tex và một float trong method.tex. Bản build vẫn sạch và gate đạt 396/396. Sau đó nhóm lưu một bản PDF nháp mới (v19) để theo dõi.
 
-*File:* paper/figures/fig_*.tex, paper/tables/tab_*.tex, paper/tex/method.tex, paper/tex/draft/main_specmirror_v19.pdf
+*File:* Paper/figures/fig_*.tex, Paper/tables/tab_*.tex, Paper/tex/method.tex, Paper/tex/draft/main_specmirror_v19.pdf
 
 ### 110. Cải thiện văn phong theo các nguyên tắc viết
 
@@ -878,7 +878,7 @@
 
 *Việc đã làm:* Trợ lý AI sửa văn phong ở nhiều phần. Trong tóm tắt, đề xuất gói trong một câu và sự bất đối xứng về tính đúng đắn được giới thiệu như nền tảng của các phép kiểm tra. Trong phần mở đầu, ví dụ Hình 1 được đặt sau phần nêu vấn đề. Related work có đoạn dẫn nêu năm hướng nghiên cứu và khoảng trống. Các câu mở dài trong phần setup và gate được tách ra. Trợ lý thêm discussion_main.tex gồm một khối bốn câu về giới hạn, không có con số, và gate D6 kiểm tra khối này. Một phản biện giả lập so sánh mù từng chỗ sửa với bản gốc, và bản mới thắng cả 8/8. Không số liệu, trích dẫn hay nhãn nào bị đổi; gate 398/398.
 
-*File:* paper/tex/abstract.tex, paper/tex/intro.tex, paper/tex/related.tex, paper/tex/exp_setup.tex, paper/tex/method.tex, paper/tex/discussion_main.tex, paper/tex/main_specmirror.tex, paper/check_consistency.py
+*File:* Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/exp_setup.tex, Paper/tex/method.tex, Paper/tex/discussion_main.tex, Paper/tex/main_specmirror.tex, Paper/check_consistency.py
 
 ### 111. Cho đoạn mở đầu một bước ngoặt duy nhất
 
@@ -886,7 +886,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại đoạn đầu của phần mở đầu: câu đầu chỉ dựng bối cảnh (mã có thể lệch khỏi ý định mà không ai hay), rồi đoạn văn rẽ đúng một lần, vào chuyện ý định không được ghi lại. Kết luận khép lại bằng dịch vụ đăng nhập trong Hình 1: người review nhận được token kích hoạt nhánh ẩn và dòng mã cấp quyền admin, thay cho một điểm tương đồng. Cả hai chỗ sửa thắng bản gốc trong phép so sánh A/B mù. Đề xuất thêm tham chiếu tiến vào các gạch đầu dòng đóng góp bị loại. Gate 398/398.
 
-*File:* paper/tex/intro.tex, paper/tex/conclusion.tex
+*File:* Paper/tex/intro.tex, Paper/tex/conclusion.tex
 
 ### 112. Chuyển khối Discussion bốn câu từ bài chính sang
 
@@ -894,7 +894,7 @@
 
 *Việc đã làm:* Trợ lý AI đổi tên discussion_main.tex thành supp_boundaries.tex và đặt nó vào phần Discussion của phụ lục dưới tiêu đề Scope of the results. Trợ lý gỡ khối này khỏi main_specmirror.tex. Gate D6 giờ kiểm tra rằng bài chính không có Discussion, còn khối trong phụ lục vẫn ngắn và không chứa con số. Gate 400/400.
 
-*File:* paper/tex/supp_boundaries.tex, paper/tex/discussion.tex, paper/tex/main_specmirror.tex, paper/check_consistency.py
+*File:* Paper/tex/supp_boundaries.tex, Paper/tex/discussion.tex, Paper/tex/main_specmirror.tex, Paper/check_consistency.py
 
 ### 113. Kiểm tra lại các khái niệm CCS, rút từ
 
@@ -902,7 +902,7 @@
 
 *Việc đã làm:* Trợ lý AI đối chiếu mọi ID CCS với file SKOS của CCS 2012 và thêm Automatic programming cùng Natural language processing. Từ khoá software verification bị bỏ vì trùng với khái niệm V&V, và gate E4 yêu cầu đúng năm từ khoá. Năm đoạn văn (ba trong intro, hai trong method) có dòng cuối chỉ một hai chữ được viết dài thêm. Sau đó trợ lý dùng bốn khái niệm do nhóm xác minh (bỏ V&V) với trọng số: Software testing and debugging 500, Automatic programming 300, Natural language processing 100, Software and application security 100. Gate 401/401. Nhóm cũng lưu bản PDF nháp v20.
 
-*File:* paper/tex/main_specmirror.tex, paper/tex/preamble.tex, paper/tex/intro.tex, paper/tex/method.tex, paper/check_consistency.py
+*File:* Paper/tex/main_specmirror.tex, Paper/tex/preamble.tex, Paper/tex/intro.tex, Paper/tex/method.tex, Paper/check_consistency.py
 
 ### 114. Đổi tên bài thành A Specification-Free and Explainable Auditing
 
@@ -910,7 +910,7 @@
 
 *Việc đã làm:* Trợ lý AI cập nhật tiêu đề mới cho bài chính và phụ lục. Tóm tắt và phần mở đầu giới thiệu SpecMirror là a specification-free and explainable auditing framework, khớp với tiêu đề. Tóm tắt bỏ ba từ để giữ trong giới hạn 300 từ. Trợ lý thêm kiểm tra tiêu đề mới vào gate E3.
 
-*File:* paper/tex/main_specmirror.tex, paper/tex/supplement.tex, paper/tex/abstract.tex, paper/tex/intro.tex, paper/check_consistency.py
+*File:* Paper/tex/main_specmirror.tex, Paper/tex/supplement.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/check_consistency.py
 
 ### 115. Viết lại tóm tắt và phần mở đầu cho
 
@@ -918,7 +918,7 @@
 
 *Việc đã làm:* Trợ lý AI viết lại tóm tắt. Câu giới hạn nay nêu đúng hai điều còn thiếu: judge đưa ra phán quyết mà người review không kiểm chứng được, còn checker lại cần đặc tả hiếm khi có. Trợ lý thêm một câu thể hiện tính giải thích được: mọi phán quyết đều kèm bằng chứng chạy lại được. Câu đề xuất được rút dưới 25 từ, câu takeaway lặp lại bị cắt, và độ dài giảm từ 298 xuống khoảng 285 từ. Trong phần mở đầu, câu mở được làm mộc hơn, L1 nêu rõ bằng chứng còn thiếu, đoạn insight nêu false trust và false alarm, và thách thức thứ ba được tách ra. Cả 6/6 chỗ sửa đều thắng phép so sánh A/B mù. Gate 393/393.
 
-*File:* paper/tex/abstract.tex, paper/tex/intro.tex
+*File:* Paper/tex/abstract.tex, Paper/tex/intro.tex
 
 ### 116. Chuẩn hoá phần đánh giá theo cách trình bày
 
@@ -926,7 +926,7 @@
 
 *Việc đã làm:* Trợ lý AI đặt tiêu đề các tiểu mục theo dạng RQn, mở bằng To answer RQn, we..., và kết bằng hộp Answer to RQn. Trợ lý viết script mới gen_figs.py (288 dòng) để sinh các hình đưa lên bài chính. fig_rq1robust gồm lấy mẫu lại theo seed (E6.json) và bản tái lập trên MBPP+ có CI. fig_archscaling có thêm panel ba repo thật. fig_frontier đặt điểm (beta, epsilon) của các judge so với ngân sách cảnh báo. fig_rq3robust gồm kẻ tấn công thích nghi và MBPP+. Waterfall Shapley thay cho tab_rq4; tab_rq4 và tab_frontier chuyển xuống phụ lục. Risk-coverage tách thành hình riêng trong RQ2. Trợ lý thêm kiểm tra T1 để ràng mọi giá trị trên biểu đồ với bảng tương ứng; gate 412/412.
 
-*File:* paper/figures/gen_figs.py, paper/figures/fig_rq1robust.tex, paper/figures/fig_rq3robust.tex, paper/figures/fig_frontier.tex, paper/figures/fig_shapley.tex, paper/figures/fig_riskcov.tex, paper/figures/fig_scalepair.tex, paper/tex/exp_conformance_detection.tex, paper/tex/exp_regeneration_based_anomaly_detection.tex, paper/tex/exp_grounding_expert_attribution.tex, paper/tex/supp_results.tex, paper/check_consistency.py
+*File:* Paper/figures/gen_figs.py, Paper/figures/fig_rq1robust.tex, Paper/figures/fig_rq3robust.tex, Paper/figures/fig_frontier.tex, Paper/figures/fig_shapley.tex, Paper/figures/fig_riskcov.tex, Paper/figures/fig_scalepair.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/exp_regeneration_based_anomaly_detection.tex, Paper/tex/exp_grounding_expert_attribution.tex, Paper/tex/supp_results.tex, Paper/check_consistency.py
 
 ### 117. Rà toàn bài để mỗi đoạn mở bằng ý
 
@@ -934,7 +934,7 @@
 
 *Việc đã làm:* Trợ lý AI sửa văn phong trên 33 file. Mỗi đoạn nay mở bằng ý chính, và các tiểu mục RQ nêu phát hiện trước rồi mới gọi tên RQ. Dấu chấm phẩy trong văn xuôi bị bỏ, dấu hai chấm được cắt bớt và các mối nối câu được sửa. Chú thích của hình và bảng mở bằng kết luận. Thay đổi lớn nhất ở method.tex (178 dòng), exp_conformance_detection.tex, exp_setup.tex, related.tex và intro.tex. Kiểm tra F4 trong gate được nới để chấp nhận chuỗi giữ chỗ bị ngắt dòng.
 
-*File:* paper/tex/method.tex, paper/tex/exp_conformance_detection.tex, paper/tex/exp_setup.tex, paper/tex/related.tex, paper/tex/intro.tex, paper/tex/formulation.tex, paper/tex/exp_the_judges_frontier.tex, paper/tables/tab_notation.tex, paper/figures/fig_rq1robust.tex, paper/check_consistency.py
+*File:* Paper/tex/method.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/exp_setup.tex, Paper/tex/related.tex, Paper/tex/intro.tex, Paper/tex/formulation.tex, Paper/tex/exp_the_judges_frontier.tex, Paper/tables/tab_notation.tex, Paper/figures/fig_rq1robust.tex, Paper/check_consistency.py
 
 ### 118. Viết lại tóm tắt và kết luận cho chặt
 
@@ -942,7 +942,7 @@
 
 *Việc đã làm:* Nhóm trước đó sửa câu dẫn phần hướng tương lai trong conclusion.tex thành câu nêu ba hướng nghiên cứu. Trợ lý AI chuyển câu nền tảng của tóm tắt ra sau câu đề xuất, viết mỗi câu một ý và tách phần lý thuyết thành hai khẳng định. Phạm vi kết quả được nêu rõ: năm lần chạy, sáu cấu hình judge, ba repo và đúng một kiểu tấn công đã thử. Trong kết luận, trợ lý viết ba phát hiện thành ba câu và giữ quy tắc union/quorum. Phần hướng tương lai giữ câu dẫn của nhóm và kết bằng một câu khái quát. Kiểm tra F4 được nới để chấp nhận số dòng của chế độ review.
 
-*File:* paper/tex/abstract.tex, paper/tex/conclusion.tex, paper/check_consistency.py
+*File:* Paper/tex/abstract.tex, Paper/tex/conclusion.tex, Paper/check_consistency.py
 
 ### 119. Viết lại phần mở đầu theo cấu trúc chuẩn
 
@@ -950,4 +950,4 @@
 
 *Việc đã làm:* Trợ lý AI viết lại intro.tex (35 dòng thêm, 26 dòng bỏ). Các giới hạn được báo trước số lượng kèm nguyên nhân cụ thể. Công trình trước được ghi nhận trước khi nêu giới hạn của chúng. Đoạn paradigm mở bằng sự chuyển dịch và nêu điều còn bỏ ngỏ. Đoạn đề xuất kết ở trục mới lạ. Mỗi thách thức nay nói rõ cách được giải quyết, và gạch đầu dòng đánh giá chỉ nêu số lượng phạm vi, không đưa số kết quả.
 
-*File:* paper/tex/intro.tex
+*File:* Paper/tex/intro.tex

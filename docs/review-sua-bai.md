@@ -21,9 +21,9 @@ Bài được phản biện nhiều lần trước bản cuối. Chi tiết từ
 | Yêu cầu (hướng dẫn IT5440) | Đáp ứng ở đâu | Tự đánh giá |
 |---|---|---|
 | Nghiên cứu tài liệu, từ khóa, tài liệu mở rộng | `docs/01`, `docs/02`; Chương 2 báo cáo (mục 2.1–2.3) | Đạt: ba bài được phân tích sâu, có bảng so sánh và khoảng trống G1–G4 |
-| Ít nhất 3 RQ, cách thực hiện, thử nghiệm với công cụ | `docs/04`, `docs/05`; Chương 1, 5; `code/` | Đạt: 4 RQ, mỗi RQ có nguồn gốc (Bảng 1.1) và dự đoán có thể bị bác bỏ |
+| Ít nhất 3 RQ, cách thực hiện, thử nghiệm với công cụ | `docs/04`, `docs/05`; Chương 1, 5; `Code/` | Đạt: 4 RQ, mỗi RQ có nguồn gốc (Bảng 1.1) và dự đoán có thể bị bác bỏ |
 | Đóng góp khoa học, triết lý khoa học | `docs/04`; mục 1.6–1.7 | Đạt |
-| Bài báo đủ để đăng arXiv | `paper/`, `pdf/SpecMirror_paper.pdf` | Đạt mức bản thảo hoàn chỉnh; còn hạn chế về tính tổng quát (mục 6.3–6.4) |
+| Bài báo đủ để đăng arXiv | `Paper/`, `pdf/SpecMirror_paper.pdf` | Đạt mức bản thảo hoàn chỉnh; còn hạn chế về tính tổng quát (mục 6.3–6.4) |
 | Liên hệ nội dung môn học | Mục 3.1 (phân tích tĩnh, động, differential testing, phân tích lai) | Đạt |
 | Thể hiện việc dùng AI | Phụ lục C; `docs/06` | Đạt |
 | Quy cách trình bày | `bao-cao/`; `check_format.py` | Đạt các quy tắc kiểm tra tự động được; font, lề, cỡ tiêu đề đúng hướng dẫn |

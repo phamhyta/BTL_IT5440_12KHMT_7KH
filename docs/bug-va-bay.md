@@ -24,4 +24,4 @@
 | 20 | Kho δ bị nhiễm | Trạng thái tái tạo không được xóa giữa các hàm | Không dùng kho đó | — |
 | 21 | Tưởng "50% không tất định" | Lấy mẫu song song khi cache lạnh ở nhiệt độ 0,2 | Kiểm tra lại: 0/41 lần lật | Sửa lại khẳng định |
 | 22 | Lệnh tái lập dùng sai giới hạn | Dùng `--limit 164` cho kho kết quả của bài chính, vốn chỉ có 40 task | Sửa lệnh | Tránh làm hỏng so sánh trước/sau |
-| 23 | `manifest.json` của SpecDrift-Bench không khớp với các đơn vị hiện có | Sinh bộ dữ liệu xong nhưng chưa sinh lại manifest | Sinh lại `code/data/benchmark/manifest.json` bằng `code/specmirror/benchmark/build.py` | — |
+| 23 | `manifest.json` của SpecDrift-Bench không khớp với các đơn vị hiện có | Sinh bộ dữ liệu xong nhưng chưa sinh lại manifest | Sinh lại `Code/data/benchmark/manifest.json` bằng `Code/specmirror/benchmark/build.py` | — |

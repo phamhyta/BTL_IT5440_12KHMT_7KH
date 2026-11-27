@@ -1,8 +1,8 @@
 # SpecMirror — Status and Technical Audit
 
 **Auditor:** AI-assisted model, theory and algorithm audit (three passes)
-**Artifacts read:** `paper/tex/*.tex` (all 7 body files, 1,634 lines), all 32 tables, 8 figure files, `notes.md`, `IMPROVEMENTS.md`, `review.md`, `review2.md`, the `specmirror/` reference implementation (93 Python files), `configs/models.yaml`
-**Machine-checked:** `check_consistency.py` (181 invariants, all pass) · 7 independent arithmetic falsification checks · 10 Lean 4 theorems (`paper/reviews/audit-lean/SpecMirrorAudit.lean`, Lean 4.33.0, core only, 0 `sorry`)
+**Artifacts read:** `Paper/tex/*.tex` (all 7 body files, 1,634 lines), all 32 tables, 8 figure files, `notes.md`, `IMPROVEMENTS.md`, `review.md`, `review2.md`, the `specmirror/` reference implementation (93 Python files), `configs/models.yaml`
+**Machine-checked:** `check_consistency.py` (181 invariants, all pass) · 7 independent arithmetic falsification checks · 10 Lean 4 theorems (`Paper/reviews/audit-lean/SpecMirrorAudit.lean`, Lean 4.33.0, core only, 0 `sorry`)
 
 ---
 
@@ -29,7 +29,7 @@ The technical audit found **six defects that were not in `review.md`, `review2.m
 
 | | |
 |---|---|
-| Manuscript | `paper/tex/main_specmirror.tex` |
+| Manuscript | `Paper/tex/main_specmirror.tex` |
 | Body | abstract (~330 words, one paragraph) · intro · related · formulation · method · experiments · conclusion |
 | Floats | **32 tables, 8 figures** (26 tables + 6 figures actually rendered) |
 | Bibliography | 50 entries, of which **7 are 2026 preprints** carrying the paper's motivation and 4 of its 6 baselines |
@@ -117,7 +117,7 @@ Whichever is picked, do it **together with §6's contribution reordering** — a
 - Source audit of the reference implementation: `router.py`, `gate.py`, `experts/structural_regen.py`, `cpg/invariants.py`, `cpg/builder.py`, `baselines/*.py`, `harness/run_rq1_full.py`, `harness/run_pilot.py`, `harness/run_rq3_hybrid.py`, `harness/run_rq1_scjudge.py`, `metrics/prevalence.py`, `configs/models.yaml`.
 - `check_consistency.py` → 181/181 pass.
 - 7 independent arithmetic falsification checks (aggregation law, base-rate projection + CI propagation, `tab_unit` reconstruction from counts, δ^K vs binomial tail, soundness-bound witness, N=484 pool reconciliation, CI-overlap logic).
-- **Lean 4.33.0**, core only, 10 theorems, 0 `sorry`, at `paper/reviews/audit-lean/SpecMirrorAudit.lean`.
+- **Lean 4.33.0**, core only, 10 theorems, 0 `sorry`, at `Paper/reviews/audit-lean/SpecMirrorAudit.lean`.
 
 **Could not:**
 - **Re-derive numbers from raw logs.** `data/` is git-ignored and not present in the working tree. `review2.md` could do this earlier; this audit cannot. It verified instead that every reported table reconstructs *arithmetically* from its own stated counts (it does — see §4.11) and that the 181-invariant gate passes.
@@ -552,6 +552,6 @@ The paper has two replicated, attack-survived results. It should be about those.
 
 ### Appendix — machine-checked artifacts
 
-- `paper/reviews/audit-lean/SpecMirrorAudit.lean` — Lean 4.33.0, core only (no Mathlib), **10 theorems, 0 `sorry`, 0 errors**. Fragment 1 falsifies Observation 1's bound under the implemented rule; Fragment 2 shows the majority tail exceeds δ^K by 5.5× at δ=0.4, K=3; Fragment 3 shows `>= k/2` is not a majority at K=2 and that the K-sweep's strictness order is K=1 > K=3 > K=2. *Faithfulness: finite rational arithmetic over the paper's reported constants, scaled and compared by cross-multiplication; these formalise the arithmetic of the decision rules, not the corpus, the models, or any empirical claim.*
+- `Paper/reviews/audit-lean/SpecMirrorAudit.lean` — Lean 4.33.0, core only (no Mathlib), **10 theorems, 0 `sorry`, 0 errors**. Fragment 1 falsifies Observation 1's bound under the implemented rule; Fragment 2 shows the majority tail exceeds δ^K by 5.5× at δ=0.4, K=3; Fragment 3 shows `>= k/2` is not a majority at K=2 and that the K-sweep's strictness order is K=1 > K=3 > K=2. *Faithfulness: finite rational arithmetic over the paper's reported constants, scaled and compared by cross-multiplication; these formalise the arithmetic of the decision rules, not the corpus, the models, or any empirical claim.*
 - `check_consistency.py` — 181/181 cross-artifact invariants pass.
 - Arithmetic falsification script — not distributed; all 7 checks reproduced above inline.

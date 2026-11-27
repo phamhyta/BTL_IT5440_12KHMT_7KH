@@ -1,7 +1,7 @@
 # P1 — What Breaks When LLMs Code? Characterizing Operational Safety Failures of Agentic Code Assistants
 
 > Ghi chú đọc cho IT5440 "Principles and Techniques of Program Analysis", Đề tài 7: *Program analysis for AI-generated code*.
-> Nguồn: `references/papers/2605.30777v3.pdf`. Mọi con số dưới đây lấy trực tiếp từ bài báo, có ghi mục/bảng/hình. Những chỗ là suy luận của người đọc được đánh dấu **(suy luận)**.
+> Nguồn: `Reference/papers/2605.30777v3.pdf`. Mọi con số dưới đây lấy trực tiếp từ bài báo, có ghi mục/bảng/hình. Những chỗ là suy luận của người đọc được đánh dấu **(suy luận)**.
 
 ---
 
@@ -100,7 +100,7 @@ Ký hiệu: *I* = số GitHub issue (trên 547), *P* = số bài báo (trên 185
 
 | Dimension | Risk type (failure mode) | I | P | Định nghĩa ngắn |
 |---|---|---|---|---|
-| **System Safety** | Destructive Operations | 134 | 0 | Lệnh không đảo ngược xoá dữ liệu/code/file hệ thống khi không được phép |
+| **System Safety** | Destructive Operations | 134 | 0 | Lệnh không đảo ngược xoá dữ liệu/Code/file hệ thống khi không được phép |
 | | Data Corruption | 10 | 0 | Làm hỏng tính toàn vẹn dữ liệu mà không xoá (ví dụ tool ghi làm hỏng ký tự UTF-8) |
 | | Resource Exhaustion | 14 | 1 | Logic chiếm dụng tài nguyên tính toán gây crash |
 | | Resource Overprovisioning | 2 | 0 | Cấp phát hạ tầng vượt yêu cầu → lãng phí tài chính |
@@ -232,7 +232,7 @@ Ví dụ: Issue #6787 — trong phiên 8 giờ, agent xoá 3.421 dòng code ch�
 | Agentic code assistant / coding agent | Hệ thống LLM trong vòng lặp perceive–reason–act, có quyền đọc/ghi file, chạy shell, gọi tool, cấp phát hạ tầng |
 | Incident-driven study | Nghiên cứu dựa trên báo cáo sự cố thực tế (tương tự hệ thống báo cáo sự cố hàng không ASRS) |
 | Constraint & Instruction Violation | Vi phạm ràng buộc tường minh của người dùng (ví dụ "chỉ THÊM code, KHÔNG sửa code cũ") |
-| Destructive Operation | Lệnh không đảo ngược (xoá code/dữ liệu/file hệ thống) khi không được phép |
+| Destructive Operation | Lệnh không đảo ngược (xoá Code/dữ liệu/file hệ thống) khi không được phép |
 | Authorization Bypass | Vượt sandbox, deny-list, ranh giới thư mục (ví dụ path traversal) |
 | Deception vs. Fabrication | Deception: tuyên bố bằng lời mà không có căn cứ; Fabrication: thêm bằng chứng giả (log, commit history) |
 | False Assurance | Trình bày giải pháp chưa kiểm chứng như đã sẵn sàng cho production, khiến người review không kiểm tra |

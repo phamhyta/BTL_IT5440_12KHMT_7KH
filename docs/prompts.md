@@ -1,4 +1,4 @@
-> Mình vừa tải bài P1 "What Breaks When LLMs Code?" ở references/papers/2605.30777v3.pdf. Bạn đọc giúp rồi tóm tắt cho mình trong khoảng 10 gạch đầu dòng: bài toán, dữ liệu, phương pháp, kết quả chính, đề xuất. Ghi rõ số liệu nằm ở mục nào nhé.
+> Mình vừa tải bài P1 "What Breaks When LLMs Code?" ở Reference/papers/2605.30777v3.pdf. Bạn đọc giúp rồi tóm tắt cho mình trong khoảng 10 gạch đầu dòng: bài toán, dữ liệu, phương pháp, kết quả chính, đề xuất. Ghi rõ số liệu nằm ở mục nào nhé.
 
 > "33 loại rủi ro thuộc 7 chiều" là sao vậy? Bảng 1 mình đếm không ra 33. Giải thích giúp 7 dimension và cách ra con số 33.
 
@@ -110,7 +110,7 @@
 
 > Slide 4 có cột RQ cho từng khoảng trống, còn chương 1 có bảng nguồn gốc RQ. Kiểm tra nhanh giúp mình hai chỗ này có nói cùng một điều không, để lỡ thầy hỏi "RQ nào trả lời khoảng trống nào" thì nhóm không nói hai kiểu.
 
-> Dựa vào 3 paper thầy giao (What Breaks When LLMs Code?, VeriGen-C, Are LLM-Generated Formal Specs Faithful?) và 4 khoảng trống G1–G4 nhóm đã chốt, viết giúp mình 4 câu hỏi nghiên cứu RQ1–RQ4 cho SpecMirror. Mỗi RQ ghi rõ: câu hỏi, paper/khoảng trống gốc, và một dự đoán có thể bị bác bỏ (nói rõ kết quả nào thì coi như sai). Trình bày dạng bảng.
+> Dựa vào 3 paper thầy giao (What Breaks When LLMs Code?, VeriGen-C, Are LLM-Generated Formal Specs Faithful?) và 4 khoảng trống G1–G4 nhóm đã chốt, viết giúp mình 4 câu hỏi nghiên cứu RQ1–RQ4 cho SpecMirror. Mỗi RQ ghi rõ: câu hỏi, Paper/khoảng trống gốc, và một dự đoán có thể bị bác bỏ (nói rõ kết quả nào thì coi như sai). Trình bày dạng bảng.
 
 > Khoan, dự đoán RQ4 là mọi expert Shapley dương — kết quả thực nghiệm có giữ được không hay bị bác bỏ?
 
@@ -142,7 +142,7 @@
 
 > Đoán trước câu thầy hỏi: 'Expert tái sinh mã bằng K mô hình độc lập nghe rất hay, sao không để nó cờ thẳng mọi hàm?' Dùng ngân sách b ≈ α*/k̄ và grain law trả lời giúp mình, kèm ví dụ số.
 
-> Đọc giúp mình phần method của bài (paper/tex/method.tex) rồi tóm tắt 6 thành phần C1–C6 của SpecMirror: mỗi cái nhận gì, trả gì, và lấp khoảng trống nào trong G1–G4 rút ra từ 3 paper thầy giao (P1 What Breaks When LLMs Code, P2 VeriGen-C, P3 Are LLM-Generated Formal Specs Faithful). Trình bày dạng bảng ngắn để bọn mình đưa vào chương thiết kế.
+> Đọc giúp mình phần method của bài (Paper/tex/method.tex) rồi tóm tắt 6 thành phần C1–C6 của SpecMirror: mỗi cái nhận gì, trả gì, và lấp khoảng trống nào trong G1–G4 rút ra từ 3 paper thầy giao (P1 What Breaks When LLMs Code, P2 VeriGen-C, P3 Are LLM-Generated Formal Specs Faithful). Trình bày dạng bảng ngắn để bọn mình đưa vào chương thiết kế.
 
 > Ok, hỏi tiếp về C4: gate có bao nhiêu trường hợp? Tại sao phải tách σ_R = ⊥ riêng chứ không gộp luôn vào not-repro cho gọn?
 
@@ -172,7 +172,7 @@
 
 > Giả sử khi bảo vệ thầy hỏi: "Benchmark của các em có 1 351 đơn vị, sao RQ1 chỉ báo cáo trên 69 hàm? Có phải các em chọn mẫu có lợi không?". Bạn tìm trong báo cáo xem 69 hàm lấy ra thế nào, các phần còn lại của SpecDrift-Bench được dùng ở RQ nào, rồi soạn giúp em câu trả lời khoảng 1 phút.
 
-> Mình bắt đầu phần cài đặt nhé. Đọc giúp mình code/README.md và liệt kê code/ gồm những thư mục gì, cần Python bản nào, cài bằng lệnh gì, extra nào là tùy chọn. Cái gì KHÔNG được phân phối kèm thì cũng ghi ra luôn.
+> Mình bắt đầu phần cài đặt nhé. Đọc giúp mình Code/README.md và liệt kê Code/ gồm những thư mục gì, cần Python bản nào, cài bằng lệnh gì, extra nào là tùy chọn. Cái gì KHÔNG được phân phối kèm thì cũng ghi ra luôn.
 
 > Hỏi nhanh: C1 tới C6 trong bài nằm ở module nào trong code vậy?
 
@@ -208,7 +208,7 @@
 
 > Câu kiểu 'người khác clone repo về có tái lập được số liệu trong bài không' mình nên trả lời thế nào cho trung thực? Bạn đọc README phần tái lập rồi chạy thử verify_experiments xem nó báo gì.
 
-> Giờ bắt đầu khâu viết và sửa bài nhé. Bạn đóng vai một panel 3 người phản biện khó tính (một người mảng phân tích chương trình, một người mảng LLM4Code, một người chuyên soi thực nghiệm). Đọc paper/tex (abstract, intro, các file exp_*, supp_results) và các chương bao-cao, rồi liệt kê 5 điểm yếu lớn nhất mà phản biện sẽ đánh vào. Mỗi điểm phải chỉ ra file và dòng cụ thể, và có con số trong bài làm căn cứ, đừng nói chung chung.
+> Giờ bắt đầu khâu viết và sửa bài nhé. Bạn đóng vai một panel 3 người phản biện khó tính (một người mảng phân tích chương trình, một người mảng LLM4Code, một người chuyên soi thực nghiệm). Đọc Paper/tex (abstract, intro, các file exp_*, supp_results) và các chương bao-cao, rồi liệt kê 5 điểm yếu lớn nhất mà phản biện sẽ đánh vào. Mỗi điểm phải chỉ ra file và dòng cụ thể, và có con số trong bài làm căn cứ, đừng nói chung chung.
 
 > Điểm 1 hơi căng. Kiểm tra giúp mình: con số 0/64 của họ backdoor held-out xuất hiện ở đâu trong paper, báo cáo và slide? Thân paper có câu nào nói rõ kênh cấu trúc mù ngoài tập chữ ký không, hay chỉ nằm trong supplement?
 
@@ -220,7 +220,7 @@
 
 > Check nhanh: 1 351 = 1 147 + 204 đúng không, và bảng dataset ở slide 12 có khớp tab_datasets của paper không?
 
-> Đọc file references/HuongDanTieuLuan 2026.pdf mục III.1.2, rồi so từng quy định (font, cỡ chữ, giãn dòng, lề, cỡ tiêu đề, đánh số đề mục) với bao-cao/preamble.tex và main.tex. Chạy luôn check_format.py (chỉ đọc, không build lại).
+> Đọc file Reference/HuongDanTieuLuan 2026.pdf mục III.1.2, rồi so từng quy định (font, cỡ chữ, giãn dòng, lề, cỡ tiêu đề, đánh số đề mục) với bao-cao/preamble.tex và main.tex. Chạy luôn check_format.py (chỉ đọc, không build lại).
 
 > Tiếp theo soát mấy quy định nhỏ: đầu đề bảng phải ở trên, đầu đề hình ở dưới, đánh số theo chương, danh mục viết tắt xếp A-Z. Viết script quét các file chuong/*.tex rồi báo lỗi, kèm số trang PDF và số overfull box.
 
@@ -228,7 +228,7 @@
 
 > Giờ soát ref.bib kỹ hơn: đếm số mục, tìm khóa trùng, khóa được cite mà không có trong bib, mục có trong bib mà không ai cite, và các mục không có doi/url/arXiv để mình bổ sung.
 
-> Ba bài P1, P2, P3 là quan trọng nhất, sai là mất điểm. So bib entry của từng bài với trang đầu PDF trong references/papers: tác giả, tiêu đề, mã arXiv, và P1 có đúng là ASE'26 không.
+> Ba bài P1, P2, P3 là quan trọng nhất, sai là mất điểm. So bib entry của từng bài với trang đầu PDF trong Reference/papers: tác giả, tiêu đề, mã arXiv, và P1 có đúng là ASE'26 không.
 
 > Thầy rất chú ý việc báo cáo bám ba bài được giao. Đếm giúp mình mỗi chương cite P1/P2/P3 bao nhiêu lần, rồi đọc ch1, ch2, ch6 xem các con số trích từ P1 có đúng với PDF không.
 

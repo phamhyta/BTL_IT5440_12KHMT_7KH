@@ -1,7 +1,7 @@
 # SpecMirror — experiment plan after the technical audit
 
 **For:** the team and its AI coding assistant, who will run everything in this file without further guidance.
-**Paper:** `paper/tex/` (main + standalone supplement). **Code:** `specmirror/`. **Gate:** `paper/check_consistency.py`.
+**Paper:** `Paper/tex/` (main + standalone supplement). **Code:** `specmirror/`. **Gate:** `Paper/check_consistency.py`.
 **Why this exists:** Read the audit finding named in each task before running it.
 **Relation to earlier plans:** `03-ke-hoach-chay-lai.md` records work that is finished. Its traps (§2 below) still apply. This file lists only what is **open**.
 

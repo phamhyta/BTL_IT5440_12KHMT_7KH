@@ -70,7 +70,7 @@ after the float moved into `figures/fig_shapley_pair.tex`. Now behind `--force`.
 re-runs bibtex. The gate was red on this. Build with:
 
 ```bash
-cd paper/tex && pdflatex -interaction=nonstopmode main_specmirror.tex && bibtex main_specmirror && pdflatex -interaction=nonstopmode main_specmirror.tex && pdflatex -interaction=nonstopmode main_specmirror.tex
+cd Paper/tex && pdflatex -interaction=nonstopmode main_specmirror.tex && bibtex main_specmirror && pdflatex -interaction=nonstopmode main_specmirror.tex && pdflatex -interaction=nonstopmode main_specmirror.tex
 ```
 
 Gate is now green at **268** invariants (not 248), 26 pages, 56 references. Note the count is

@@ -1,7 +1,7 @@
 # P3 — Are LLM-Generated Formal Specifications Faithful to Their Requirements? A Study on Bimodal Formal Specification Generation
 
 > Ghi chú đọc cho IT5440 — Đề tài 7: *Program analysis for AI-generated code*.
-> Nguồn: `references/papers/2610.32053v1.pdf` (đã đọc toàn văn, gồm cả 8 bảng và 3 hình).
+> Nguồn: `Reference/papers/2610.32053v1.pdf` (đã đọc toàn văn, gồm cả 8 bảng và 3 hình).
 > Quy ước: các nhận định của người đọc (không có trong bài) được đánh dấu **(suy luận)**.
 
 ---
@@ -242,7 +242,7 @@ GPT-5.5 có Syn. cao nhất và Ver.|Syn. 95,46%, nhưng chỉ 32,32% Correct/Sy
 ## 8. Câu hỏi mở / khoảng trống (hướng tới phân tích chương trình cho code do AI sinh)
 
 - **“Spec pass verification” không phải bằng chứng đúng.** Khi đặc tả được suy ra (một phần) từ code có thể sai, đặc tả thừa hưởng bug của code: bài cho thấy phần lớn false positive là *misled* (đến 81,82% với GPT-5.5). Với code do AI sinh — nơi chính một LLM tạo cả code lẫn đặc tả — vòng tự-xác-nhận này còn nguy hiểm hơn. **(suy luận)**
-- **Cần bằng chứng mà code/LLM không thể thiên lệch.** Ví dụ: *execution witnesses* (test/đầu vào phản ví dụ thực thi được), *structural invariants* trích bằng phân tích tĩnh độc lập, hoặc *independent regeneration* — sinh đặc tả/đáp án tham chiếu chỉ từ requirement (không nhìn code) rồi đối chiếu chéo. Bài mới thử một phần (RULER stage 1 chỉ dùng requirement) nhưng sau đó vẫn cho LLM nhìn code và feedback của verifier. **(suy luận)**
+- **Cần bằng chứng mà Code/LLM không thể thiên lệch.** Ví dụ: *execution witnesses* (test/đầu vào phản ví dụ thực thi được), *structural invariants* trích bằng phân tích tĩnh độc lập, hoặc *independent regeneration* — sinh đặc tả/đáp án tham chiếu chỉ từ requirement (không nhìn code) rồi đối chiếu chéo. Bài mới thử một phần (RULER stage 1 chỉ dùng requirement) nhưng sau đó vẫn cho LLM nhìn code và feedback của verifier. **(suy luận)**
 - **Tách biệt thông tin để chống misled.** Thiết kế nào cho phép code cung cấp phần “proof-relevant” (loop invariant, bounds, memory) mà *không* được ảnh hưởng tới post-condition chức năng? Ví dụ: khoá post-condition từ requirement-only, chỉ cho code tác động vào *A* (invariant/assert). Bài chưa đánh giá cách phân quyền này. **(suy luận)**
 - **Phán định nhất quán của LLM yếu.** LLM judge trong RULER không biết khi nào dừng (GPT-5.5 xấu đi sau refine); HoarePrompt tốt hơn nhưng vẫn là phán đoán NL không kiểm chứng được. Cần đo riêng độ tin cậy của judge và thay bằng tín hiệu có thể kiểm chứng (test, differential execution). **(suy luận)**
 - **Requirement có thực sự có sẵn?** Benchmark dựa vào đề bài thi đấu chi tiết; trong thực tế code AI sinh thường đi kèm prompt ngắn, mơ hồ, hoặc không có requirement viết ra. Khi đó oracle là gì — docstring, commit message, hay chính prompt của người dùng? **(suy luận)**

@@ -99,7 +99,7 @@ Lưu ý: spec được sinh **sau và có điều kiện trên code** (`G_spec(r
 |---|---|---|
 | Thiếu / ẩn proof anchor | Spec phải tái dựng quan hệ từ biểu thức con trỏ, gọi thư viện; thiếu bridge invariant | Chính sách sinh code lộ anchor + loop-level ACSL hỗ trợ quy nạp |
 | Cấu trúc thù địch với kiểm chứng | Con trỏ, early exit, `break` nhiều, thư viện chuỗi lặp lại → timeout/obligation thừa | Policy code + JOINT repair có giới hạn |
-| Không nhất quán code/spec | Sinh/sửa riêng rẽ làm mất anchor chung | Co-design quanh anchor; repair phải bảo toàn quan hệ |
+| Không nhất quán Code/spec | Sinh/sửa riêng rẽ làm mất anchor chung | Co-design quanh anchor; repair phải bảo toàn quan hệ |
 | (bổ sung) Spec quá yếu sau khi qua WP | Contract shell-only | Requirement-alignment check |
 
 ### 4.7 Cấu hình công cụ và mô hình (IV-A)

@@ -5,7 +5,7 @@
 - **Môn học:** IT5440 – Nguyên lý và kỹ thuật phân tích chương trình, lớp cao học kỳ 2026.1, Đại học Bách khoa Hà Nội.
 - **Đề tài 7:** Chương 15 – *Phân tích chương trình cho mã nguồn do trí tuệ nhân tạo sinh ra*.
 - **Hướng:** nghiên cứu khoa học (mã **7KH**).
-- **Đầu vào:** ba bài báo arXiv do giảng viên chọn (bản PDF trong [`references/papers/`](../references/papers/)):
+- **Đầu vào:** ba bài báo arXiv do giảng viên chọn (bản PDF trong [`Reference/papers/`](../Reference/papers/)):
 
 | Ký hiệu | Bài báo | arXiv |
 |---|---|---|
@@ -18,19 +18,19 @@
 | # | Nội dung | Nằm ở đâu trong repo |
 |---|---|---|
 | 1 | Nghiên cứu tài liệu, xác định từ khóa, tìm thêm tài liệu liên quan | `docs/01`, `docs/02`; Chương 2 báo cáo |
-| 2 | Xây dựng ít nhất 3 RQ, cách thực hiện, thử nghiệm với công cụ | `docs/04`, `docs/05`; Chương 1, 5 báo cáo; `code/` |
+| 2 | Xây dựng ít nhất 3 RQ, cách thực hiện, thử nghiệm với công cụ | `docs/04`, `docs/05`; Chương 1, 5 báo cáo; `Code/` |
 | 3 | Đóng góp khoa học và triết lý khoa học | `docs/04`; mục 1.6–1.7 báo cáo |
-| 4 | Một công bố khoa học đủ để đăng arXiv | `paper/` (báo cáo tóm tắt dạng bài báo) |
+| 4 | Một công bố khoa học đủ để đăng arXiv | `Paper/` (báo cáo tóm tắt dạng bài báo) |
 
 ## Sản phẩm nộp (mục IV hướng dẫn)
 
 | Sản phẩm | Vị trí |
 |---|---|
 | Báo cáo đầy đủ | `bao-cao/` (LaTeX, XeLaTeX; tiếng Anh) |
-| Báo cáo tóm tắt (dạng bài báo) | `paper/` |
-| Slide trình bày | `slides/SpecMirror-HUST-VI.pptx`; slide tiến độ `slides/SpecMirror-KetQuaSoBo-VI.pptx` |
-| Tài liệu hướng dẫn | Phụ lục B của báo cáo; `bao-cao/huong-dan.tex` → `pdf/HuongDan_SpecMirror.pdf`; `code/README.md` |
-| Mã nguồn + dữ liệu | `code/` (mã, unit test, benchmark đầu vào) |
+| Báo cáo tóm tắt (dạng bài báo) | `Paper/` |
+| Slide trình bày | `Presentation/SpecMirror-HUST-VI.pptx`; slide tiến độ `Presentation/SpecMirror-KetQuaSoBo-VI.pptx` |
+| Tài liệu hướng dẫn | Phụ lục B của báo cáo; `bao-cao/huong-dan.tex` → `pdf/HuongDan_SpecMirror.pdf`; `Code/README.md` |
+| Mã nguồn + dữ liệu | `Code/` (mã, unit test, benchmark đầu vào) |
 
 ## Các mốc
 

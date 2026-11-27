@@ -25,16 +25,16 @@ __pycache__/
 .cache/
 
 # Experiment outputs (raw run logs and result files are not distributed)
-code/data/runs*/
-code/data/MANIFEST*
+Code/data/runs*/
+Code/data/MANIFEST*
 *.jsonl
-!code/oracle/*.jsonl
-!code/data/benchmark/**/*.jsonl
-!code/data/corpus/**/*.jsonl
-code/data/labels/
-code/data/corpus/llm_generated/
-code/data/realrepos/
-code/data/.cache/
+!Code/oracle/*.jsonl
+!Code/data/benchmark/**/*.jsonl
+!Code/data/corpus/**/*.jsonl
+Code/data/labels/
+Code/data/corpus/llm_generated/
+Code/data/realrepos/
+Code/data/.cache/
 
 # LaTeX build files
 *.aux
@@ -52,8 +52,9 @@ code/data/.cache/
 *.lof
 *.lot
 *.xdv
-paper/tex/*.pdf
+Paper/tex/*.pdf
 bao-cao/*.pdf
 
 # Tài liệu môn học không phân phối lại
-references/*.pdf
+Reference/*.pdf
+!Reference/ThongbaoLan2.IT5440.20261.pdf

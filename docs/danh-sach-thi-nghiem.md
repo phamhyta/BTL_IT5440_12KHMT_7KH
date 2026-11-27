@@ -1,7 +1,7 @@
 # SpecMirror — experiment work order
 
 **For:** the team completing the experiments
-**Paper:** `paper/tex/` · **Code:** `specmirror/` · **Gate:** `paper/check_consistency.py`
+**Paper:** `Paper/tex/` · **Code:** `specmirror/` · **Gate:** `Paper/check_consistency.py`
 
 The paper now carries a theory (Mixture of Sound Experts) that makes falsifiable predictions. Every
 task below **tests a stated prediction**. Read the *Predicted* line before you run anything and write
@@ -95,10 +95,10 @@ uv run --extra corpus --extra llm python -m specmirror.harness.run_judge_frontie
    `specmirror/config.py:build_backbone(name=None)` to look the name up in `configs/models.yaml`
    (the `backbone2` entry is already `openrouter/openai/gpt-4o-mini`). Two lines.
 2. **An emitter** `specmirror/harness/emit_judge_frontier.py` that writes
-   `paper/tables/tab_frontier.tex`: one row per (model, regime) with ε, β, β's 95% CI, and
+   `Paper/tables/tab_frontier.tex`: one row per (model, regime) with ε, β, β's 95% CI, and
    an admissible column. Copy the shape of `harness/emit_rq3_channels.py`.
 3. **A scatter plot** `fig_frontier.png`: β on x, ε on y, one point per (model, regime), with the
-   admissible rectangle shaded. Use the existing plotting setup in `paper/tex/paper_style.py`.
+   admissible rectangle shaded. Use the existing plotting setup in `Paper/tex/paper_style.py`.
 
 ### Where it lands in the paper
 
