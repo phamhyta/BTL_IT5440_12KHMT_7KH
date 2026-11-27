@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[fontsize=13pt]{scrextend}
+\input{preamble}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\input{chuong/bia}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+\input{chuong/camdoan}
+\input{chuong/phancong}
+
+\clearpage
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+\input{chuong/viettat}
+\input{chuong/tomtat}
+
+\clearpage
+\pagenumbering{arabic}
+\input{chuong/ch1_gioithieu}
+\input{chuong/ch2_tongquan}
+\input{chuong/ch3_cosolythuyet}
+\input{chuong/ch4_phuongphap}
+\input{chuong/ch5_thucnghiem}
+\input{chuong/ch6_thaoluan}
+\input{chuong/ch7_ketluan}
+
+
+\appendix
+\titleformat{\chapter}[display]
+  {\centering\bfseries\fontsize{16}{20}\selectfont}
+  {APPENDIX \thechapter}{4pt}{\MakeUppercase}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix~}}
+\input{chuong/phuluc_a_chungminh}
+\input{chuong/phuluc_b_huongdan}
+\input{chuong/phuluc_c_ai}
+
+\clearpage
+\addcontentsline{toc}{chapter}{REFERENCES}
+\bibliographystyle{IEEEtran}
+\bibliography{bstctl,../paper/tex/ref}
+
+
+\end{document}

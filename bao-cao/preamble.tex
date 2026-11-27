@@ -1,0 +1,152 @@
+
+\usepackage[a4paper,top=3.5cm,bottom=3cm,left=2.5cm,right=2.5cm,footskip=1.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.95]{Courier New}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{vietnamese}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1cm}
+\usepackage{indentfirst}
+\usepackage{microtype}
+
+\usepackage{graphicx}
+\graphicspath{{../paper/figures/}}
+\usepackage{booktabs,tabularx,multirow,array,longtable}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2cm,itemsep=2pt}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{cite}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xspace}
+\usepackage{etoolbox}
+
+\usepackage{titlesec}
+\setcounter{secnumdepth}{3}   %
+\setcounter{tocdepth}{2}
+\titleformat{\chapter}[display]
+  {\centering\bfseries\fontsize{16}{20}\selectfont}
+  {CHAPTER \thechapter}{4pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}
+  {\bfseries\fontsize{14}{18}\selectfont}{\thesection}{0.6em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}
+  {\bfseries\fontsize{14}{18}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titleformat{\subsubsection}
+  {\itshape\fontsize{14}{18}\selectfont}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+\usepackage[font=normalsize,labelfont=bf,labelsep=period,justification=centering,skip=6pt]{caption}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\gappto\captionsenglish{%
+  \renewcommand{\listfigurename}{LIST OF FIGURES}%
+  \renewcommand{\listtablename}{LIST OF TABLES}%
+  \renewcommand{\contentsname}{TABLE OF CONTENTS}%
+  \renewcommand{\bibname}{REFERENCES}%
+  \renewcommand{\appendixname}{Appendix}}
+\floatname{algorithm}{Algorithm}
+\renewcommand{\thealgorithm}{\thechapter.\arabic{algorithm}}
+\makeatletter\@addtoreset{algorithm}{chapter}\makeatother
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\usepackage{tocloft}
+\renewcommand{\cftfigpresnum}{Figure~}
+\renewcommand{\cfttabpresnum}{Table~}
+\setlength{\cftfignumwidth}{5.5em}
+\setlength{\cfttabnumwidth}{5.5em}
+\renewcommand{\cftchappresnum}{Chapter~}
+\setlength{\cftchapnumwidth}{6.2em}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill\null}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill\null}
+\renewcommand{\cftdotsep}{2}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+\pagestyle{plain}
+
+\newif\ifguide  %
+
+\theoremstyle{definition}
+\newtheorem{dinhnghia}{Definition}[chapter]
+\newtheorem{menhde}{Proposition}[chapter]
+\newtheorem{hequa}{Corollary}[chapter]
+\newtheorem{giathiet}{Assumption}[chapter]
+\newtheorem{baitoan}{Problem}[chapter]
+
+\newenvironment{rqbox}[1]
+  {\par\smallskip\noindent\begin{tabular}{|p{0.95\linewidth}|}\hline\textbf{#1.}\ }
+  {\\\hline\end{tabular}\par\smallskip}
+
+\newcommand{\toolname}{SpecMirror\xspace}
+\newcommand{\limit}[1]{\textbf{L#1}}   %
+\newcommand{\req}[1]{\textbf{R#1}}     %
+\newcommand{\comp}[1]{\textbf{C#1}}    %
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Indic}{\mathbf{1}}
+\newcommand{\bO}{\mathcal{O}}
+\newcommand{\repo}{r}
+\newcommand{\dspec}{\widehat{\mathcal{S}}}
+\newcommand{\aspec}{\mathcal{S}^{\star}}
+\newcommand{\clause}{q}
+\newcommand{\chk}{\Lambda}
+\newcommand{\lift}{\mathcal{L}}
+\newcommand{\thr}{\tau}
+\newcommand{\cov}{\kappa}
+\newcommand{\risk}{\rho}
+\newcommand{\prompt}{p}
+\newcommand{\dprompt}{\widehat{p}}
+\newcommand{\regen}{\mathcal{G}}
+\newcommand{\repro}{\delta}
+\newcommand{\panel}{\mathcal{E}}
+\newcommand{\expert}{e}
+\newcommand{\route}{\pi}
+\newcommand{\relw}{w}
+\newcommand{\gnd}{\gamma}
+\newcommand{\gate}{\Gamma}
+\newcommand{\dom}{\mathcal{D}}
+\newcommand{\aerr}[1]{\varepsilon_{#1}}
+\newcommand{\rerr}[1]{\beta_{#1}}
+\newcommand{\sat}{\textsf{sat}}
+\newcommand{\uFA}{\mathrm{FA}}
+\newcommand{\uR}{\mathrm{R}}
+\newcommand{\budget}{\alpha^{\star}}
+\newcommand{\EXEC}{\textnormal{\textsf{exec}}}
+\newcommand{\ARCH}{\textnormal{\textsf{arch}}}
+\newcommand{\DEC}{\textnormal{\textsf{dec}}}
+\newcommand{\REG}{\textnormal{\textsf{reg}}}
+\newcommand{\holds}{\textsf{holds}}
+\newcommand{\violated}{\textsf{violated}}
+\newcommand{\unverif}{\textsf{unverifiable}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\CIRC}{\ding{108}}   %
+\newcommand{\HCIR}{\ding{119}}   %
+\newcommand{\OCIR}{\ding{109}}   %
+
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack
+  \@for\@citeb:=#2\do{%
+    \edef\@citeb{\expandafter\@firstofone\@citeb}%
+    \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}%
+  \@esphack}
+\makeatother
