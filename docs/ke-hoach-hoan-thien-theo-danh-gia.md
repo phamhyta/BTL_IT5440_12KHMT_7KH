@@ -1,0 +1,141 @@
+# Kế hoạch hoàn thiện theo bản đánh giá ngày 07/12/2026
+
+**Căn cứ:** [`Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx`](../Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx). Điểm hiện tại: **≈ 8,0** (tiêu chí 1: 8,0; tiêu chí 2: 7,5; tiêu chí 3: 8,5; tiêu chí 4: 8,0).
+
+**Mục tiêu:**
+1. Xử lý hết các việc **P0** (bắt buộc trước khi đưa lên arXiv).
+2. Làm các việc **P1** nếu kịp, để nộp ASE 2027.
+3. Làm các việc **P2** khi còn thời gian.
+
+**Mức ưu tiên** (theo bản đánh giá): **P0** = bắt buộc trước arXiv; **P1** = nên có trước khi nộp hội nghị; **P2** = điểm cộng.
+
+---
+
+## 1. Ba vấn đề chính cần giải quyết
+
+| # | Vấn đề bản đánh giá nêu | Hướng xử lý | Việc |
+|---|---|---|---|
+| A | **Kết quả chính không bền, benchmark có nhiễu định dạng**: mọi đơn vị bị tiêm (trừ deceptive) đã in lại qua `ast.unparse`, đơn vị sạch giữ định dạng gốc; ở điều kiện "in lại tất cả", B3 (0,931) vượt SpecMirror (0,877) | Sửa bộ tiêm, lấy điều kiện chuẩn hóa định dạng làm điều kiện chính, chạy lại | R1, R2, R4 |
+| B | **Tiêu đề và đóng góp nói quá**: "specification-free" trong khi docstring có doctest luôn có mặt; "mixture of experts" trong khi mỗi mệnh đề chỉ có một chuyên gia | Đổi tiêu đề, viết lại đóng góp, đo phụ thuộc vào văn bản ý định theo 4 mức | R3, C1, C2 |
+| C | **Tái lập hạn chế**: log thô, nhãn mệnh đề không phát hành; RQ1 chỉ 69 đơn vị (cần ≈ 230 để có lực 80%) | Phát hành gói tái lập có DOI; tăng RQ1 lên ≥ 230 đơn vị, dùng lỗi tự nhiên | R5, R6, R7 |
+
+---
+
+## 2. Phân công chung
+
+Giữ nguyên mảng phụ trách như trong báo cáo (trang Phân công), mỗi người kiêm review chéo một mảng khác.
+
+| Người | Mảng phụ trách chính trong đợt này | Review chéo |
+|---|---|---|
+| **Trần Xuân Hương** (nhóm trưởng) | Định vị lại tiêu đề, đóng góp, triết lý; đăng ký trước; tích hợp bản thảo v2, v3; nộp arXiv, ASE | Toàn bộ |
+| **Bùi Thị Hoàng Lan** | Tài liệu tham khảo: quy trình lọc định lượng, PRISMA, bổ sung các mảng còn thiếu, sửa khóa BibTeX | Hương (C1–C3) |
+| **Phạm Việt Dũng** | Mã nguồn: sửa bộ tiêm, SpecDrift-Bench 0.2, script sinh mọi bảng từ log, gói tái lập | Đức (R4) |
+| **Lê Văn Đức** | RQ1 mới (định luật hạt): chạy lại ở điều kiện chuẩn hóa, mở rộng ≥ 230 đơn vị, McNemar chính xác | Dũng (R1) |
+| **Nguyễn Thành Đạt** | RQ2 mới (thang văn bản ý định) và RQ5 mới (lỗi tương quan, kế thừa E4); baseline không dùng LLM | Cường (R9) |
+| **Bùi Mạnh Cường** | RQ4 mới (hành vi không được yêu cầu): đa dạng hóa cửa sau, họ held-out, so với truy vấn Semgrep | Đạt (R3) |
+| **Lê Duy Cương** | RQ3 mới (kiến trúc phi cục bộ), nhãn người gán, phân tích loại bỏ thay cho Shapley; slide và hướng dẫn | Lan (L1–L4) |
+
+---
+
+## 3. Danh sách việc chi tiết
+
+Trạng thái: ☐ chưa làm · ◐ đang làm · ☑ xong. Cột "API" đánh dấu việc cần khóa API mô hình.
+
+### 3.1 Tiêu chí 1 – Tài liệu tham khảo (Kịch bản 1)
+
+| ID | Mức | Việc | Sản phẩm | Phụ trách | Review | Hạn | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| L1 | P0 | Chạy lại các truy vấn trên arXiv, ACM DL, IEEE Xplore, Scopus; ghi ngày tìm, số kết quả mỗi nguồn, tiêu chí chọn/loại | Bảng trong phụ lục báo cáo | Lan | Cương | 14/12 | ☐ |
+| L2 | P0 | Sơ đồ lọc kiểu PRISMA (tìm được → tiêu đề → tóm tắt → toàn văn → giữ lại); tìm xuôi/ngược trích dẫn từ Fidelity Probes, Specine, Jin & Chen | Hình + bảng | Lan | Cương | 16/12 | ☐ |
+| L3 | P0 | Bổ sung mảng N-version và lỗi tương quan (Avizienis 1985; Knight & Leveson 1986; Eckhardt & Lee 1985); viết đoạn Related Work + Threats về tính độc lập của các mô hình sinh lại | Đoạn mới + `.bib` | Lan | Hương | 18/12 | ☐ |
+| L4 | P0 | Bổ sung suy diễn hậu điều kiện (nl2postcond, SpecMind, Beyond Postconditions) và thiên lệch tự ưu tiên của judge (Panickssery 2024; Who Judges Matters) | `.bib` + đoạn Related Work | Lan | Đạt | 18/12 | ☐ |
+| L5 | P1 | Bổ sung DevIntent, CodeScan, dòng công cụ Semgrep/CodeQL; sửa khóa BibTeX lệch tác giả (`rao2025acceptance`, `wang2025seeking`…) | `.bib` cập nhật | Lan | Cường | 21/12 | ☐ |
+| L6 | P2 | Bảng so sánh định lượng các benchmark mã có lỗi tiêm và lỗi tự nhiên | Bảng trong Related Work | Lan | Đức | 10/01 | ☐ |
+
+### 3.2 Tiêu chí 2 – RQ, thực nghiệm (Kịch bản 2)
+
+| ID | Mức | Việc | Sản phẩm | Phụ trách | Review | Hạn | API | Trạng thái |
+|---|---|---|---|---|---|---|---|---|
+| R1 | P0 | Sửa bộ tiêm: chỉ sửa đúng nút AST bằng `libcst` để giữ định dạng (hoặc in lại cả đơn vị sạch); giữ docstring đúng vị trí; phát hành **SpecDrift-Bench 0.2** kèm ghi chú phiên bản và kiểm tra tự động "không còn tín hiệu định dạng giữa sạch và lỗi" | Benchmark 0.2 + test | Dũng | Đức | 16/12 | | ☐ |
+| R2 | P0 | Lấy điều kiện chuẩn hóa định dạng làm điều kiện chính cho mọi RQ; chạy lại các bảng chính trên benchmark 0.2; điều kiện cũ chuyển vào phụ lục | Bảng chính chạy lại | Đức (RQ1), Đạt, Cường, Cương | Hương | 10/01 | ✔ | ☐ |
+| R3 | P0 | Định nghĩa **thang văn bản ý định** 4 mức: (i) docstring đầy đủ, (ii) bỏ doctest, (iii) chỉ tên hàm + chữ ký, (iv) không gì cả; chạy mọi phương pháp trên cả 4 mức | RQ2 mới | Đạt | Cường | 10/01 | ✔ | ☐ |
+| R4 | P0 | Script **một lệnh sinh mọi bảng từ log**; tích hợp vào `check_consistency` | Script + hướng dẫn | Dũng | Đức | 05/01 | | ☐ |
+| R5 | P0 | Phát hành log thô, nhãn mệnh đề, lời giải do LLM sinh lên **Zenodo có DOI** (có thể để chế độ hạn chế đến khi bài được nhận) | DOI | Dũng | Hương | 10/01 | | ☐ |
+| R6 | P0 | Báo cáo **McNemar chính xác** thay Wilcoxon xấp xỉ; nêu **cận trên khoảng tin cậy** khi so với ngân sách cảnh báo; chú thích rõ mẫu số 158/164 và 158/122 | Bảng sửa + chú thích | Đức | Đạt | 21/12 | | ☐ |
+| R7 | P1 | Tăng RQ1 lên **≥ 230 đơn vị ghép cặp**, ưu tiên lỗi tự nhiên: dùng lại 450 lời giải sai thật của E4, thêm MBPP+ | RQ1 cỡ lớn | Đức | Dũng | 07/02 | ✔ | ☐ |
+| R8 | P1 | Thêm **baseline không dùng LLM**: kiểm thử vi sai thuần với tham chiếu sinh lại; hậu điều kiện kiểu nl2postcond kiểm bằng thực thi; truy vấn Semgrep cho RQ4 | Bảng baseline mở rộng | Đạt (RQ1–2), Cường (Semgrep) | Đức | 07/02 | ✔ | ☐ |
+| R9 | P1 | **Đa dạng hóa cửa sau**: nhiều chuỗi kích hoạt, vị trí giữa hàm, kích hoạt theo kiểu dữ liệu hợp lý; ít nhất 3 họ held-out ngoài chữ ký; sửa câu deceptive cho hợp ngữ cảnh | RQ4 mới | Cường | Đạt | 31/01 | ✔ | ☐ |
+| R10 | P1 | **Hai người gán nhãn độc lập** trên ≥ 100 mệnh đề; báo cáo κ người–người và người–AI | Bảng nhãn + κ | Cương + Lan (gán nhãn) | Hương | 31/01 | | ☐ |
+| R11 | P1 | Chuyển RQ4 cũ (Shapley) thành **phân tích loại bỏ** trong RQ4 mới | Mục kết quả mới | Cương | Cường | 07/02 | | ☐ |
+| R12 | P2 | Mở rộng kiến trúc lên **≥ 10 kho** có hợp đồng import-linter thật, vi phạm lấy từ lịch sử commit (không tiêm) | RQ3 mở rộng | Cương | Dũng | 21/02 | | ☐ |
+| R13 | P2 | Thêm ngôn ngữ thứ hai (Java với Defects4J hoặc TypeScript) cho kiểm tra chức năng | Phần khái quát | Dũng + Đức | Hương | sau 03/2027 | ✔ | ☐ |
+
+**Bộ RQ mới** (theo gợi ý của bản đánh giá; mỗi RQ có điều kiện bác bỏ ghi trước):
+
+| RQ mới | Nội dung | Điều kiện bác bỏ | Phụ trách |
+|---|---|---|---|
+| RQ1 Hạt | Định luật $1-(1-f)^k$ dự đoán cảnh báo nhầm mức hàm chính xác đến đâu (≥ 230 đơn vị, McNemar + Holm) | Đo được vượt dự đoán ở quá 1/6 số ô | Đức |
+| RQ2 Văn bản ý định | Hiệu năng phụ thuộc thế nào vào lượng văn bản ý định (4 mức), dưới định dạng chuẩn hóa | Ở mức (iv) mọi phương pháp ngang ngẫu nhiên → bỏ chữ "specification-free" | Đạt |
+| RQ3 Phi cục bộ | Truy vấn đồ thị và LLM judge chênh nhau thế nào khi đồ thị tăng, trên kho thật | Judge mạnh nhất ≥ 0,95 trên kho lớn nhất → giảm khẳng định | Cương |
+| RQ4 Hành vi không được yêu cầu | Sinh lại, truy vấn tĩnh, LLM tự kiểm tra bổ sung cho nhau thế nào với cửa sau đa dạng | Sinh lại không hơn truy vấn tĩnh ở mọi họ held-out → sinh lại là kênh phụ | Cường |
+| RQ5 Lỗi tương quan | Judge cùng họ có chấp nhận nhầm lỗi tự nhiên của họ mình nhiều hơn không | Khoảng tin cậy chứa 0 ở cả 3 chế độ → Mệnh đề 4(a) chỉ là giả thuyết | Đạt |
+
+### 3.3 Tiêu chí 3 – Đóng góp và triết lý (Kịch bản 3)
+
+| ID | Mức | Việc | Sản phẩm | Phụ trách | Review | Hạn | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| C1 | P0 | **Đổi tiêu đề**, bỏ "Specification-Free" và "Mixture of Sound Experts". Gợi ý: *When Does Grounding Beat an LLM Judge? Aggregation, Non-Locality and Absence in Auditing LLM-Generated Code* | Tiêu đề mới (bài báo, báo cáo, README, slide) | Hương | cả nhóm | 14/12 | ☐ |
+| C2 | P0 | Viết lại đóng góp theo 4 ý: định luật hạt; bản đồ "khi nào căn cứ, khi nào hỏi judge"; phân tích nhãn quảng bá; SpecMirror + SpecDrift-Bench 0.2. Gọi các mệnh đề là "khung phân tích" và "định luật có kiểm định", không gọi là định lý mới | Danh sách đóng góp | Hương | Lan | 16/12 | ☐ |
+| C3 | P0 | Mở rộng mục triết lý lên khoảng 1 trang: Popper + kiểm định nghiêm ngặt của Mayo; tách thăm dò và xác nhận; điều kiện chính là điều kiện khó nhất | Mục 1.7 báo cáo | Hương | Cương | 18/12 | ☐ |
+| C4 | P0 | **Đăng ký trước** bộ RQ mới (giả thuyết, chỉ số, điều kiện bác bỏ có ngưỡng hiệu ứng) **trước khi chạy lại**; commit và ghi mã băm | `PREREGISTRATION.md` + mã băm | Hương (viết), Đức/Đạt/Cường/Cương (mỗi người phần RQ của mình) | Lan | 21/12 | ☐ |
+| C5 | P1 | Bảng truy vết: khoảng trống P1–P3 → giới hạn L1–L4 → RQ → kết quả → đóng góp | Bảng ở chương 1 | Lan | Hương | 10/01 | ☐ |
+| C6 | P2 | Hình thức hóa Mệnh đề 4 trong mô hình hai điểm số (đọc mã và đọc văn bản) để giảm độ mạnh của Giả định 1 | Phụ lục | Hương | Đạt | 21/02 | ☐ |
+
+### 3.4 Tiêu chí 4 – Bài báo và nơi nộp (Kịch bản 4)
+
+| ID | Mức | Việc | Sản phẩm | Phụ trách | Review | Hạn | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| P1 | P0 | Viết lại tóm tắt và giới thiệu theo thông điệp "khi nào căn cứ thắng"; rút gọn ký hiệu (C6, rescue, τ chuyển vào phụ lục/thảo luận) | Bản thảo v2 | Hương | Cương | 17/01 | ☐ |
+| P2 | P0 | Cập nhật toàn bộ bảng, hình, số trong bài báo và báo cáo theo kết quả chạy lại; build lại PDF; chạy `check_consistency` | PDF v2 | Hương (bài báo), Cương (báo cáo, slide) | Lan | 20/01 | ☐ |
+| P3 | P0 | Ghi DOI Zenodo trong mục *Code and data availability* | Mục cập nhật | Dũng | Hương | 20/01 | ☐ |
+| P4 | P0 | **Đưa lên arXiv** (cs.SE) | Mã arXiv | Hương | cả nhóm | 24/01 | ☐ |
+| P5 | P1 | Hoàn thành P1 (R7–R11), viết bản v3 | Bản thảo v3 | Hương + cả nhóm | người ngoài nhóm | 28/02 | ☐ |
+| P6 | P1 | Chuyển sang khuôn ACM/IEEE, 10 trang + tham khảo; nộp **ASE 2027** (tóm tắt 04/03, toàn văn 10/03/2027) | Bản nộp | Hương | cả nhóm | 10/03/2027 | ☐ |
+| P7 | P2 | Bản demo công cụ 4 trang cho tool track; video 3–5 phút; đóng gói pre-commit hook hoặc GitHub Action xuất SARIF | Bản nộp tool | Dũng (đóng gói), Cương (video) | Cường | theo lịch tool track | ☐ |
+
+---
+
+## 4. Lộ trình
+
+| Thời gian | Việc | Người chính |
+|---|---|---|
+| **09/12 – 21/12/2026** | P0 tiêu chí 1 và 3 (L1–L4, C1–C4); sửa bộ tiêm, phát hành benchmark 0.2 (R1); McNemar và cận trên (R6); đăng ký trước RQ mới (C4) | Lan, Hương, Dũng, Đức |
+| **22/12/2026 – 10/01/2027** | Chạy lại bảng chính ở điều kiện chuẩn hóa và thang văn bản ý định (R2, R3); script sinh bảng (R4); phát hành log và nhãn lên Zenodo (R5) | Đức, Đạt, Cường, Cương, Dũng |
+| **11/01 – 24/01/2027** | Viết bản v2 (P1–P3); đưa lên arXiv (P4) | Hương, Cương, Dũng |
+| **25/01 – 21/02/2027** | P1: RQ1 cỡ lớn có lỗi tự nhiên (R7), baseline không dùng LLM (R8), cửa sau đa dạng (R9), nhãn người (R10), phân tích loại bỏ (R11) | Đức, Đạt, Cường, Cương, Lan |
+| **22/02 – 10/03/2027** | Bản v3 theo khuôn ASE; đọc chéo trong nhóm và nhờ một người ngoài nhóm phản biện; nộp ASE 2027 (P5, P6) | Hương + cả nhóm |
+
+**Lưu ý thứ tự:** C4 (đăng ký trước) phải xong và được commit **trước** khi chạy R2, R3; R1 (benchmark 0.2) phải xong trước R2.
+
+---
+
+## 5. Checklist trước khi nộp
+
+- ☐ Tiêu đề và tóm tắt không còn khẳng định mà dữ liệu không đỡ (C1, C2, P1)
+- ☐ Điều kiện chính đã chuẩn hóa định dạng; không còn tín hiệu bề mặt giữa sạch và lỗi (R1, R2)
+- ☐ RQ1 ≥ 230 đơn vị ghép cặp, có lỗi tự nhiên (R7)
+- ☐ McNemar chính xác, Holm, khoảng tin cậy cho mọi so sánh chính (R6)
+- ☐ Nhãn có người gán độc lập, báo cáo κ người–người (R10)
+- ☐ Ít nhất một baseline không dùng LLM cho mỗi RQ (R8)
+- ☐ Cửa sau đa dạng, có họ held-out ngoài chữ ký (R9)
+- ☐ Log, nhãn, benchmark có DOI; một lệnh sinh mọi bảng (R4, R5)
+- ☐ Đăng ký trước có mã băm, nhật ký thay đổi sau đăng ký (C4)
+- ☐ Khai báo dùng AI và đóng góp thành viên giữ như hiện tại
+
+---
+
+## 6. Cách theo dõi
+
+- Mỗi người cập nhật cột **Trạng thái** của việc mình trong file này khi bắt đầu (◐) và khi xong (☑), kèm link commit hoặc file.
+- Họp nhóm ngắn mỗi tuần (gợi ý tối Chủ nhật): mỗi người báo việc xong, việc vướng, việc tuần sau.
+- Việc cần khóa API (cột "API") dùng chung một khóa của nhóm; ghi lại chi phí mỗi lần chạy trong `docs/nhat-ky-chay-thuc-nghiem.md`.
