@@ -975,3 +975,11 @@
 *Việc đã làm:* Trợ lý AI nối lập trường Popper với khái niệm kiểm định nghiêm ngặt của Mayo, thừa nhận dự đoán RQ1 cũ chỉ là dự đoán xếp hạng không có ngưỡng hiệu ứng, và thêm cam kết đăng ký trước có mã băm commit cho đợt chạy sau. Thêm nguyên tắc 5: điều kiện chính phải là điều kiện bất lợi nhất cho công cụ. Trước khi viết, nhóm kiểm tra lại nhận xét về nhiễu định dạng bằng script AST trên specdrift_bench.jsonl: mọi đơn vị tiêm (trừ deceptive) ở dạng ast.unparse, không đơn vị sạch nào như vậy, nên nhận xét của người chấm đúng. Thêm đoạn giải thích vì sao chọn thực nghiệm có kiểm soát thay vì nghiên cứu người dùng. Thêm ba mục tham khảo Popper 1959, Mayo 2018, Nosek và cộng sự 2018.
 
 *File:* bao-cao/chuong/ch1_gioithieu.tex, Paper/tex/ref.bib
+
+### 123. Viết bản đăng ký trước cho đợt chạy thứ hai
+
+*Yêu cầu:* Theo bản đánh giá (việc C4), viết PREREGISTRATION.md cho bộ RQ mới trước khi chạy lại.
+
+*Việc đã làm:* Trợ lý AI viết bản nháp gồm điều kiện chung (benchmark 0.2 có kiểm tra không còn tín hiệu định dạng, điều kiện chính đã chuẩn hóa, McNemar chính xác, ngưỡng hiệu ứng 5 điểm phần trăm, nhãn có người gán) và năm RQ kèm dự đoán, điều kiện bác bỏ, người phụ trách. Nhóm sửa một số điều kiện bác bỏ người chấm gợi ý: RQ1 dùng ngưỡng theo khoảng tin cậy thay cho mức "1/6 số ô" tùy ý; RQ2 hỏi công cụ có còn hơn baseline luôn-cảnh-báo ở mức chỉ có chữ ký hay không, vì nhãn "specification-free" đã bỏ ở việc C1; RQ5 ghi rõ 450 lỗi của E4 đã được xem trước nên chỉ là thăm dò, cần sinh mới. Bản nháp chờ từng người phụ trách RQ xác nhận rồi mới đóng băng.
+
+*File:* PREREGISTRATION.md
