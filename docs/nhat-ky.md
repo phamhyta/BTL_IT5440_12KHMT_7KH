@@ -959,3 +959,11 @@
 *Việc đã làm:* Trợ lý AI thay tiêu đề bằng *When Does Grounding Beat an LLM Judge? Aggregation, Non-Locality and Absence in Auditing LLM-Generated Code*. Cụm "specification-free auditor" được viết lại thành "auditor ... without a separately supplied specification", vì công cụ thật sự không nhận đặc tả riêng nhưng vẫn đọc docstring nằm trong mã. "Mixture of sound experts" đổi thành "panel of sound experts", khớp với ký hiệu panel đã dùng trong định nghĩa. Từ khóa "specification-free" trong tóm tắt báo cáo đổi thành "intent reconstruction".
 
 *File:* Paper/tex/main_specmirror.tex, Paper/tex/supplement.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/method.tex, Paper/tex/threats.tex, bao-cao/chuong/bia.tex, bao-cao/chuong/tomtat.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch3_cosolythuyet.tex, bao-cao/chuong/ch4_phuongphap.tex, bao-cao/chuong/ch6_thaoluan.tex, bao-cao/huong-dan.tex, README.md, Code/README.md
+
+### 121. Viết lại danh sách đóng góp
+
+*Yêu cầu:* Theo bản đánh giá (việc C2), viết lại đóng góp theo hướng "khi nào căn cứ thắng judge", gọi các mệnh đề là khung phân tích và định luật có kiểm định thay vì định lý mới.
+
+*Việc đã làm:* Trợ lý AI viết lại bốn đóng góp ở phần mở đầu bài báo và mục 1.6 báo cáo: (1) định luật hạt kèm phép kiểm định không tham số tự do trên sáu phương pháp; (2) khung phân tích judge có lỗi tương quan, nói rõ kết luận đi ra từ Giả định 1 chứ không phải chứng minh về LLM thật; (3) bản đồ khi nào căn cứ thắng judge, nêu cả chỗ không thắng (truy vấn tĩnh ngang kênh cấu trúc, LLM tự kiểm tra khái quát hơn, judge cạnh tranh được ở mức mệnh đề); (4) công cụ và bộ dữ liệu. Không ghi SpecDrift-Bench 0.2 hay DOI vì hai thứ này chưa có.
+
+*File:* Paper/tex/intro.tex, bao-cao/chuong/ch1_gioithieu.tex

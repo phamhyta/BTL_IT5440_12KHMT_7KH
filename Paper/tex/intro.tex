@@ -57,16 +57,23 @@ functions.
 
 Our contributions can be summarised as follows:
 \begin{itemize}
-  \item We separate a checker's two error rates and prove that aggregating clause verdicts to
-  functions amplifies false alarms, which yields a per-clause alarm budget any checker can be
-  measured against.
-  \item We prove that a judge whose errors correlate with the generator's cannot meet a trust
-  target within that budget by prompting; refutation-exact checks spend none of it.
-  \item We build \toolname{}, which reconstructs intent from code, routes each clause to the checks
-  that decide it, and emits every verdict in a schema a third party can re-run.
-  \item We evaluate on two program-synthesis benchmarks with injected faults, real and synthesised
-  architectures, and injected backdoors against four LLM-based baselines, which \toolname{} leads at the
-  function level, though not significantly against the strongest baseline.
+  \item \emph{A grain law with an empirical test.} We separate a checker's two error rates and
+  show that aggregating clause verdicts to functions amplifies false alarms as $1-(1-f)^{k}$. With
+  no free parameter, the law bounds the measured function-level false alarm of all six methods we
+  run, and it yields a per-clause alarm budget any checker can be measured against.
+  \item \emph{An analytical frame for correlated judges.} Under a single-score model of the judge
+  (\autoref{asm:shared}), a judge whose errors correlate with the generator's cannot meet a trust
+  target within that budget by prompting, while refutation-exact checks spend none of it. The
+  result follows from the model; empirically, none of six judge configurations meets the budget.
+  \item \emph{A map of when grounding beats a judge.} Grounded checks lead when verdicts are
+  aggregated to functions and when the property is non-local, such as a layering rule over a
+  dependency graph. For behaviour defined by its absence from intent, they resist deceptive
+  comments, but a static query matches them and an LLM inspector generalises further. On local
+  clause checks under clause-level labels, judges are competitive, and most of their apparent lead
+  comes from labelling every clause of a buggy function as violated.
+  \item \emph{\toolname{} and SpecDrift-Bench.} We release a tool that reconstructs intent from
+  code, routes each clause to the checks that decide it, and emits every verdict in a schema a third
+  party can re-run, together with the benchmark it is evaluated on.
 \end{itemize}
 
 \autoref{sec:related} reviews related work, \autoref{sec:form} states the problem,
