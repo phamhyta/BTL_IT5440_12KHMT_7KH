@@ -967,3 +967,11 @@
 *Việc đã làm:* Trợ lý AI viết lại bốn đóng góp ở phần mở đầu bài báo và mục 1.6 báo cáo: (1) định luật hạt kèm phép kiểm định không tham số tự do trên sáu phương pháp; (2) khung phân tích judge có lỗi tương quan, nói rõ kết luận đi ra từ Giả định 1 chứ không phải chứng minh về LLM thật; (3) bản đồ khi nào căn cứ thắng judge, nêu cả chỗ không thắng (truy vấn tĩnh ngang kênh cấu trúc, LLM tự kiểm tra khái quát hơn, judge cạnh tranh được ở mức mệnh đề); (4) công cụ và bộ dữ liệu. Không ghi SpecDrift-Bench 0.2 hay DOI vì hai thứ này chưa có.
 
 *File:* Paper/tex/intro.tex, bao-cao/chuong/ch1_gioithieu.tex
+
+### 122. Mở rộng mục triết lý khoa học
+
+*Yêu cầu:* Theo bản đánh giá (việc C3), mở rộng mục 1.7 với kiểm định nghiêm ngặt của Mayo, đăng ký trước, và lấy điều kiện khó nhất làm điều kiện chính.
+
+*Việc đã làm:* Trợ lý AI nối lập trường Popper với khái niệm kiểm định nghiêm ngặt của Mayo, thừa nhận dự đoán RQ1 cũ chỉ là dự đoán xếp hạng không có ngưỡng hiệu ứng, và thêm cam kết đăng ký trước có mã băm commit cho đợt chạy sau. Thêm nguyên tắc 5: điều kiện chính phải là điều kiện bất lợi nhất cho công cụ. Trước khi viết, nhóm kiểm tra lại nhận xét về nhiễu định dạng bằng script AST trên specdrift_bench.jsonl: mọi đơn vị tiêm (trừ deceptive) ở dạng ast.unparse, không đơn vị sạch nào như vậy, nên nhận xét của người chấm đúng. Thêm đoạn giải thích vì sao chọn thực nghiệm có kiểm soát thay vì nghiên cứu người dùng. Thêm ba mục tham khảo Popper 1959, Mayo 2018, Nosek và cộng sự 2018.
+
+*File:* bao-cao/chuong/ch1_gioithieu.tex, Paper/tex/ref.bib
