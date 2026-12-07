@@ -2,7 +2,7 @@
 \label{sec:method}
 
 \toolname{} runs the intent ladder backward (\autoref{fig:overview}): it reconstructs the implied
-prompt and de-facto specification (\comp{1}), checks each clause with a mixture of sound experts
+prompt and de-facto specification (\comp{1}), checks each clause with a panel of sound experts
 (\comp{2}) and with independent regenerations (\comp{3}), gates on the two verdicts (\comp{4}), flags
 behaviour no regeneration reproduces (\comp{5}), and diffs a supplied prompt or specification
 (\comp{6}). Reading the request out of the code lets the audit run with neither. Its upper branch checks the original code, the lower branch the regenerations, and every outcome feeds one
@@ -29,10 +29,10 @@ executable input/output scenarios, $\expert_{\textsc{arch}}$ reachability or dep
 and $\expert_{\textsc{dec}}$ product text decomposable into these, so routing does not depend on the
 backbone.
 
-\subsection{A mixture of sound experts}
+\subsection{A panel of sound experts}
 \label{sec:form-mose}\label{sec:ground}
 Rather than decide a clause with one model's opinion of another's, \comp{2} decides it with a
-\emph{mixture of sound experts}: procedures that are exact on one verdict and silent where they
+\emph{panel of sound experts}: procedures that are exact on one verdict and silent where they
 cannot decide. The asymmetry the definition below records is what every later result uses.
 
 \begin{definition}[Sound expert]

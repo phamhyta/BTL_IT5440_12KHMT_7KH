@@ -1,6 +1,6 @@
 # SpecMirror — source code
 
-Specification-free, explainable auditing of LLM-generated code
+Grounded, explainable auditing of LLM-generated code against reconstructed intent
 (IT5440 course essay, Hanoi University of Science and Technology).
 
 This directory contains the tool, its unit tests, configuration, and SpecDrift-Bench.

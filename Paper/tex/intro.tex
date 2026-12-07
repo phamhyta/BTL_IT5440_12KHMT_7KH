@@ -38,9 +38,9 @@ errors: certifying a violated clause, and flagging a satisfied one. A failing te
 witnessed forbidden edge never commits the second; a judge scoring both by one similarity lowers false
 alarms only by raising false trust, and triaging functions amplifies those alarms.
 
-In this paper, we propose \toolname{}, a specification-free auditor that decides conformance from the
-intent the code implies. It reconstructs the implied prompt and the de-facto product, architecture,
-and behavioural clauses the code encodes, and routes each clause to a \emph{mixture of sound
+In this paper, we propose \toolname{}, an auditor that decides conformance from the intent the code
+implies, without a separately supplied specification. It reconstructs the implied prompt and the de-facto product, architecture,
+and behavioural clauses the code encodes, and routes each clause to a \emph{panel of sound
 experts}---execution, a graph invariant, and decomposition---that are exact on refutation and silent
 where they cannot decide. Refutations are pooled by union and acceptances by a weighted quorum; an
 interaction gate then trusts clauses independent regenerations reproduce, flags grounded

@@ -17,7 +17,7 @@ This chapter presents \toolname, which turns the concepts of Chapter~\ref{ch:cos
 \toolname runs the intent ladder backward (Figure~\ref{fig:overview}). Because it reads the request out of the code itself, the audit runs with neither a prompt nor a specification. The system has six components, each discharging part of requirements \req{1}--\req{4} of Section~\ref{sec:baitoan}:
 \begin{itemize}
   \item \comp{1} -- \textbf{Reconstruction}: reconstructs the implied prompt and the de-facto clauses at three altitudes.
-  \item \comp{2} -- \textbf{Mixture of sound experts}: decides each clause with the native experts that apply (discharges \req{1}).
+  \item \comp{2} -- \textbf{Panel of sound experts}: decides each clause with the native experts that apply (discharges \req{1}).
   \item \comp{3} -- \textbf{Regeneration}: regenerates the code from the reconstructed intent with $K$ independent models, both grounding the prompt rung and checking \comp{1}'s reconstruction (discharges \req{3}).
   \item \comp{4} -- \textbf{Interaction gate}: combines the two verdicts into trust, violation, rescue, or abstain. Together with \comp{1} and \comp{3}, it discharges \req{2}.
   \item \comp{5} -- \textbf{Anomaly detection}: flags grounded behaviour that no regeneration reproduces.

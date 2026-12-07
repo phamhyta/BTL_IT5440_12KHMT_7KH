@@ -110,7 +110,7 @@ In addition, the abstention taxonomy is degenerate on this corpus. Essentially a
 \begin{itemize}
   \item \textbf{Injected anomalies are a proxy for field backdoors.} We did \emph{not} measure organically generated defects, and leave real-fault corpora such as Defects4J~\cite{just2014defects4j} and organically insecure generated code~\cite{pearce2022copilot} to future work.
   \item \textbf{Clause labels are induced from function-level outcomes.} We mitigate this by relabelling against executable witnesses (Table~\ref{tab:clausegt}).
-  \item \textbf{No comparison against specification-side probing.} We did not compare against fidelity probes~\cite{erata2026fidelity} run with the HumanEval+ docstring as the specification. Such a comparison would leave the specification-free setting of RQ1, but it would test whether specification-side probing already detects the faults \toolname detects.
+  \item \textbf{No comparison against specification-side probing.} We did not compare against fidelity probes~\cite{erata2026fidelity} run with the HumanEval+ docstring as the specification. Such a comparison would leave the no-supplied-specification setting of RQ1, but it would test whether specification-side probing already detects the faults \toolname detects.
   \item \textbf{Low-prevalence precision is a projection, not a measurement.} These figures are projected from a balanced split rather than measured at 1\%. The corroboration point's clean false alarm is a zero count (0/122), whose 95\% upper bound is about 0.03.
 \end{itemize}
 

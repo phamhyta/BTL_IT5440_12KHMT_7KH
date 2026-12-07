@@ -1,6 +1,6 @@
 # IT5440 · Nhóm 12KHMT · Đề tài 7KH
 
-**Specification-Free, Explainable Auditing of LLM-Generated Code: A Mixture of Sound Experts over Reconstructed Intent**
+**When Does Grounding Beat an LLM Judge? Aggregation, Non-Locality and Absence in Auditing LLM-Generated Code**
 
 Tiểu luận môn IT5440 – Nguyên lý và kỹ thuật phân tích chương trình (Đại học Bách khoa Hà Nội, kỳ 2026.1), Đề tài 7 – Chương 15: *Phân tích chương trình cho mã nguồn do AI sinh ra*, hướng nghiên cứu khoa học. GVHD: PGS.TS. Huỳnh Quyết Thắng.
 

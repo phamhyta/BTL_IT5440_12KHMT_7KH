@@ -951,3 +951,11 @@
 *Việc đã làm:* Trợ lý AI viết lại intro.tex (35 dòng thêm, 26 dòng bỏ). Các giới hạn được báo trước số lượng kèm nguyên nhân cụ thể. Công trình trước được ghi nhận trước khi nêu giới hạn của chúng. Đoạn paradigm mở bằng sự chuyển dịch và nêu điều còn bỏ ngỏ. Đoạn đề xuất kết ở trục mới lạ. Mỗi thách thức nay nói rõ cách được giải quyết, và gạch đầu dòng đánh giá chỉ nêu số lượng phạm vi, không đưa số kết quả.
 
 *File:* Paper/tex/intro.tex
+
+### 120. Đổi tiêu đề, bỏ hai nhãn nói quá
+
+*Yêu cầu:* Theo bản đánh giá ngày 07/12 (việc C1), đổi tiêu đề và bỏ hai nhãn "Specification-Free" và "Mixture of Sound Experts" ở bài báo, phụ lục, báo cáo, hướng dẫn và README.
+
+*Việc đã làm:* Trợ lý AI thay tiêu đề bằng *When Does Grounding Beat an LLM Judge? Aggregation, Non-Locality and Absence in Auditing LLM-Generated Code*. Cụm "specification-free auditor" được viết lại thành "auditor ... without a separately supplied specification", vì công cụ thật sự không nhận đặc tả riêng nhưng vẫn đọc docstring nằm trong mã. "Mixture of sound experts" đổi thành "panel of sound experts", khớp với ký hiệu panel đã dùng trong định nghĩa. Từ khóa "specification-free" trong tóm tắt báo cáo đổi thành "intent reconstruction".
+
+*File:* Paper/tex/main_specmirror.tex, Paper/tex/supplement.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/method.tex, Paper/tex/threats.tex, bao-cao/chuong/bia.tex, bao-cao/chuong/tomtat.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch3_cosolythuyet.tex, bao-cao/chuong/ch4_phuongphap.tex, bao-cao/chuong/ch6_thaoluan.tex, bao-cao/huong-dan.tex, README.md, Code/README.md
