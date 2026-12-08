@@ -26,7 +26,7 @@ Sáu nhóm hướng nghiên cứu (chi tiết ở Chương 2 báo cáo và mục
 |---|---|---|
 | Mã do LLM sinh | `chen2021humaneval`, `austin2021mbpp`, `liu2023evalplus`, `liu2026beyond`, `schuster2021autocomplete`, `aghakhani2024trojanpuzzle`, `yan2024codebreaker` | Benchmark chỉ đo đúng chức năng; mã có thể sai khó thấy hoặc bị cài backdoor tàng hình |
 | Kiểm tra tính phù hợp bằng LLM | `crupi2025effectiveness`, `jin2026overcorrection`, `jin2025verify`, `su2026adrviolation`, `lopezgil2026compliance` | LLM judge thiếu tin cậy, hay cảnh báo nhầm, vẫn cần chân lý thực thi được |
-| Suy diễn đặc tả | `ernst2007daikon`, `wang2025seeking`, `tian2025specine` | Đặc tả suy ra từ mã phục vụ sinh mã hơn là kiểm định (cùng chiều với P3). Gần nhất là `erata2026fidelity` (Fidelity Probes): kiểm một đặc tả có sẵn so với mã bằng câu hỏi rút từ mã, LLM trả lời chỉ dựa trên đặc tả; cần đặc tả viết sẵn và coi mã là đúng |
+| Suy diễn đặc tả | `ernst2007daikon`, `granberry2025seeking`, `tian2025specine` | Đặc tả suy ra từ mã phục vụ sinh mã hơn là kiểm định (cùng chiều với P3). Gần nhất là `erata2026fidelity` (Fidelity Probes): kiểm một đặc tả có sẵn so với mã bằng câu hỏi rút từ mã, LLM trả lời chỉ dựa trên đặc tả; cần đặc tả viết sẵn và coi mã là đúng |
 | Đồng thuận đa mẫu, differential testing | `wang2023selfconsistency`, `chen2023codet`, `mckeeman1998differential`, `li2023nuances` | Các cài đặt độc lập có thể làm "oracle" khi không có đặc tả |
 | Mixture of experts | `jacobs1991mixtures`, `shazeer2017outrageously`, `wang2024moa`, `yamaguchi2014cpg` | Định tuyến đầu vào tới bộ kiểm tra chuyên biệt; phân tích tĩnh có bảo đảm một chiều |
 | Phát triển hướng đặc tả | `piskala2026contract`, `zietsman2026qualitygate` | Quy trình sinh–rồi–duyệt đồng nhất là tự kiểm tra chính mình |
@@ -34,3 +34,4 @@ Sáu nhóm hướng nghiên cứu (chi tiết ở Chương 2 báo cáo và mục
 ## Kết luận
 
 Chưa có công trình nào vừa (i) không cần đặc tả hay lời nhắc gốc, (ii) chỉ tin vào bằng chứng mà mô hình sinh mã không làm sai lệch được, và (iii) phát hiện được hành vi không được yêu cầu như backdoor. Đây là đầu vào cho bước brainstorm.
+

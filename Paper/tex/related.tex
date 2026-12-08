@@ -5,9 +5,9 @@
 Large language models write code at scale, and benchmarks measure its functional
 correctness~\cite{chen2021humaneval, austin2021mbpp, liu2023evalplus, chen2023codet}. Shipped code
 tends to be plausibly wrong: deviation from the requester's intent is a primary category of code
-hallucination~\cite{liu2026beyond}, provenance is rarely recorded~\cite{kashif2026developers}, and
+hallucination~\cite{liu2026beyond}, test-passing code still violates developer intent~\cite{haing2026devintent}, provenance is rarely recorded~\cite{kashif2026developers}, and
 code-suggestion models can be \emph{poisoned} to emit backdoors that evade static
-analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}. \toolname{}
+analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}; black-box scanning can flag a poisoned generator~\cite{yan2026codescan}, but not a single piece of code it emitted. \toolname{}
 instead audits generated code against the intent it encodes (\autoref{sec:form}) and flags behaviour
 no independent regeneration reproduces (\autoref{sec:regen}).
 
@@ -27,15 +27,15 @@ regeneration by independent models, grounds it.
 
 \sstitle{Conformance checking with LLMs}
 Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on
-code~\cite{crupi2025effectiveness}, over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground
+code~\cite{crupi2025effectiveness, jiang2026codejudgebench}, favour their own generations~\cite{panickssery2024evaluators} and those of related models~\cite{li2026preference, awuni2026whojudges}, over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground
 truth~\cite{lopezgil2026compliance}. For architecture, retrieval-augmented judges miss structural
 violations~\cite{su2026adrviolation} and embedding-based mapping follows documentation, not
-code~\cite{johansson2026mapping}; reflexion models check structure directly~\cite{murphy2001reflexion}.
+code~\cite{johansson2026mapping}; reflexion models~\cite{murphy2001reflexion} and conformance checkers~\cite{lima2020archpython} check structure directly, and static query engines~\cite{codeql, semgrep} match code patterns without a model.
 \toolname{} makes the graph invariant the check (\autoref{sec:ground}) and grounds the prompt rung too.
 
 \sstitle{Specification inference, lifting, and abstention}
 Code yields API properties~\cite{robillard2013api}, invariants~\cite{ernst2007daikon}, neuro-symbolic
-specifications~\cite{wang2025seeking}, and lifted intent that serves generation, not
+specifications~\cite{granberry2025seeking}, postconditions from natural-language intent~\cite{endres2024nl2postcond, le2026specmind}, contracts for verification~\cite{richter2025beyond}, and lifted intent that serves generation, not
 audit~\cite{tian2025specine}. API-misuse detectors check one inferred contract~\cite{wang2023apicad},
 test-driven clarification needs the developer~\cite{fakhoury2024test}, and fidelity probes check an
 existing specification against code by having an LLM answer code-derived questions from the
@@ -46,7 +46,7 @@ as correct. \toolname{} makes lifting the audit and
 \sstitle{Multi-sample agreement and differential testing}
 Self-consistency improves reasoning~\cite{wang2023selfconsistency}, agreement with generated
 tests selects better programs~\cite{chen2023codet}, and differential testing
-cross-checks independent implementations~\cite{mckeeman1998differential}. Differential prompting closes
+cross-checks independent implementations~\cite{mckeeman1998differential}. N-version programming rests on the same premise~\cite{avizienis1985nversion}, and its history is a warning: independently written versions fail together more often than independence predicts~\cite{knight1986independence, eckhardt1985coincident}. LLMs now automate N-version programming~\cite{ron2026galapagos}. Differential prompting closes
 the loop from code: an LLM infers a buggy program's intention, synthesises a reference, and tests the
 two against each other~\cite{li2023nuances}. In \toolname{}, families independent of the audited
 generator regenerate from the reconstructed prompt, and their agreement \emph{grounds} clauses and

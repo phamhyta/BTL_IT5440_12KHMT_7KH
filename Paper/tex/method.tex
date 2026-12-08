@@ -62,7 +62,7 @@ otherwise \textsf{unverifiable}.
 \end{definition}
 
 \noindent \autoref{def:check} yields three native experts. \emph{Execution} ($\expert_{\textsc{exec}}$)
-compiles a behavioural clause to an acceptance test and runs it~\cite{rao2025acceptance, jiang2024oracles}, hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test
+compiles a behavioural clause to an acceptance test and runs it~\cite{ferreira2025acceptance, jiang2024oracles}, hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test
 generation~\cite{ouedraogo2026prompt}. The \emph{graph invariant}
 ($\expert_{\textsc{arch}}$) checks a forbidden edge or a required layering by traversing the call edges of a restricted code
 property graph~\cite{yamaguchi2014cpg} (containment, import and call edges only; no control or data

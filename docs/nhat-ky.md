@@ -983,3 +983,11 @@
 *Việc đã làm:* Trợ lý AI viết bản nháp gồm điều kiện chung (benchmark 0.2 có kiểm tra không còn tín hiệu định dạng, điều kiện chính đã chuẩn hóa, McNemar chính xác, ngưỡng hiệu ứng 5 điểm phần trăm, nhãn có người gán) và năm RQ kèm dự đoán, điều kiện bác bỏ, người phụ trách. Nhóm sửa một số điều kiện bác bỏ người chấm gợi ý: RQ1 dùng ngưỡng theo khoảng tin cậy thay cho mức "1/6 số ô" tùy ý; RQ2 hỏi công cụ có còn hơn baseline luôn-cảnh-báo ở mức chỉ có chữ ký hay không, vì nhãn "specification-free" đã bỏ ở việc C1; RQ5 ghi rõ 450 lỗi của E4 đã được xem trước nên chỉ là thăm dò, cần sinh mới. Bản nháp chờ từng người phụ trách RQ xác nhận rồi mới đóng băng.
 
 *File:* PREREGISTRATION.md
+
+### 124. Bổ sung các mảng tài liệu còn thiếu và sửa khóa BibTeX
+
+*Yêu cầu:* Theo bản đánh giá (việc L3, L4, L5), bổ sung mảng N-version và lỗi tương quan, suy diễn hậu điều kiện bằng LLM, thiên lệch tự ưu tiên của judge, các công trình 2026 về ý định và đầu độc mô hình sinh mã, dòng công cụ truy vấn tĩnh; sửa khóa BibTeX lệch tác giả.
+
+*Việc đã làm:* Trợ lý AI tra metadata qua OpenAlex rồi thêm 16 mục vào ref.bib (Avižienis 1985, Knight và Leveson 1986, Eckhardt và Lee 1985, galápagos, nl2postcond, SpecMind, Beyond Postconditions, Panickssery 2024, Who Judges Matters, Preference Leakage, CodeJudgeBench, DevIntent, CodeScan, ArchPython, CodeQL, Semgrep) và trích chúng trong Related Work của bài báo, chương 2 báo cáo, mục Threats và chương 6 (tính độc lập của các mô hình sinh lại). Bài mà bản đánh giá gọi là CodeScan có tên thật là Detecting Data Poisoning in Code Generation LLMs via Black-Box, Vulnerability-Oriented Scanning (CCS 2026). Đổi khóa rao2025acceptance thành ferreira2025acceptance và wang2025seeking thành granberry2025seeking ở mọi nơi, kể cả tên file PDF trong Reference/related.
+
+*File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/threats.tex, Paper/tex/intro.tex, Paper/tex/method.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch2_tongquan.tex, bao-cao/chuong/ch3_cosolythuyet.tex, bao-cao/chuong/ch6_thaoluan.tex, Reference/related/README.md, docs/tim-hieu-mo-rong.md

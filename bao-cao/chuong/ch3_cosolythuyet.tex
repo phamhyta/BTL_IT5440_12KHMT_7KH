@@ -180,7 +180,7 @@ The \emph{native check} of a clause is a sound expert whose verdict does not dep
 
 Definition~\ref{def:check} yields three native experts:
 \begin{itemize}
-  \item \textbf{Execution} ($\expert_{\EXEC}$) compiles a behavioural clause to an acceptance test and runs it~\cite{rao2025acceptance, jiang2024oracles}. The check is hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test generation~\cite{ouedraogo2026prompt}.
+  \item \textbf{Execution} ($\expert_{\EXEC}$) compiles a behavioural clause to an acceptance test and runs it~\cite{ferreira2025acceptance, jiang2024oracles}. The check is hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test generation~\cite{ouedraogo2026prompt}.
   \item \textbf{The graph invariant} ($\expert_{\ARCH}$) checks a forbidden edge or a required layering by traversing the call edges of a restricted CPG schema~\cite{yamaguchi2014cpg}, as reflexion models do~\cite{murphy2001reflexion}. It is exact where the graph is complete, and approximate under dynamic dispatch.
   \item \textbf{Decomposition} ($\expert_{\DEC}$) reduces a product clause to sub-clauses for $\expert_{\EXEC}$, leaving the rest $\unverif$.
 \end{itemize}

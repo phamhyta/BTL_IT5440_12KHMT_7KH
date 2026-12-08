@@ -4,7 +4,7 @@
 Machine-written code now reaches review as ordinary changes, yet generated code can drift from intent unnoticed~\cite{liu2026beyond}. An incident study of agentic coding assistants in benign use finds that constraint violations, destructive operations, authorization bypasses, and deception, such as fabricated success reports, dominate their safety failures~\cite{hasan2026whatbreaks}. For software engineering this is a verification and validation problem:
 reviewers need a checkable account of what a change does at the product, architecture, and behaviour
 levels, the knowledge that requirements traceability, architecture conformance, and acceptance testing
-maintain~\cite{fuchss2025lissa, murphy2001reflexion, rao2025acceptance}. LLM-based analysis supplies
+maintain~\cite{fuchss2025lissa, murphy2001reflexion, ferreira2025acceptance}. LLM-based analysis supplies
 parts of that account~\cite{koterba2026static, canizares2026metamorphic}, yet the intent behind a
 generated change is rarely kept~\cite{kashif2026developers}, so the reviewer's check is increasingly
 another language model asked whether the code \emph{looks like} it satisfies that intent. Such a check may share the blind spots of the model that wrote the code.
@@ -13,7 +13,7 @@ another language model asked whether the code \emph{looks like} it satisfies tha
 
 Four lines of work address this conformance question. Forward checkers compare code against a
 written requirement, architecture rule, or acceptance test~\cite{jin2026overcorrection, su2026adrviolation, erata2026fidelity}; specification lifting recovers the intent an implementation
-encodes~\cite{tian2025specine, wang2025seeking}; specification-driven development makes the
+encodes~\cite{tian2025specine, granberry2025seeking}; specification-driven development makes the
 specification, not the code, the authoritative artifact~\cite{zietsman2026qualitygate, piskala2026contract}; and verification-guided generation co-designs C code with ACSL contracts that a deductive verifier discharges~\cite{wang2026nl2verifiedc}.
 
 \autoref{fig:teaser} makes the problem concrete. A login service passes its routine tests, yet a

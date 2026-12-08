@@ -111,18 +111,18 @@ Mixture of experts & Routing each input to suitable experts through a gate \\
 
 Large language models write code at scale, and benchmarks such as HumanEval, MBPP, and their extended versions HumanEval+ and MBPP+ measure the functional correctness of generated code~\cite{chen2021humaneval, austin2021mbpp, liu2023evalplus, chen2023codet}. Shipped code nevertheless tends to be \emph{plausibly wrong}:
 \begin{itemize}
-  \item Deviation from the requester's intent is a primary category of code hallucination~\cite{liu2026beyond}.
+  \item Deviation from the requester's intent is a primary category of code hallucination~\cite{liu2026beyond}, and code that passes its tests still violates developer intent~\cite{haing2026devintent}.
   \item The provenance of code is rarely recorded~\cite{kashif2026developers}.
-  \item Code-suggestion models can be \emph{poisoned} to emit backdoors that evade static analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}.
+  \item Code-suggestion models can be \emph{poisoned} to emit backdoors that evade static analysis~\cite{schuster2021autocomplete, aghakhani2024trojanpuzzle, yan2024codebreaker}. Black-box scanning can flag a poisoned generator~\cite{yan2026codescan}, but not a single piece of code it emitted.
 \end{itemize}
 \toolname instead audits generated code against the intent it encodes, and flags behaviour that no independent regeneration reproduces.
 
 \section{Conformance Checking with LLMs}
 \label{sec:conformance}
 
-Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on code~\cite{crupi2025effectiveness}: they over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground truth~\cite{lopezgil2026compliance}.
+Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on code~\cite{crupi2025effectiveness, jiang2026codejudgebench}: they over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground truth~\cite{lopezgil2026compliance}. They also favour their own generations~\cite{panickssery2024evaluators} and those of related models~\cite{li2026preference, awuni2026whojudges}, which is the empirical basis for the correlated-judge analysis of Chapter~\ref{ch:cosolythuyet}.
 
-The picture is similar at the architecture level. Retrieval-augmented judges miss structural violations~\cite{su2026adrviolation}, and embedding-based mapping follows the documentation rather than the code~\cite{johansson2026mapping}. Reflexion models, by contrast, check structure directly~\cite{murphy2001reflexion}. \toolname makes the graph invariant itself the check, and applies the same grounding to the prompt rung as well.
+The picture is similar at the architecture level. Retrieval-augmented judges miss structural violations~\cite{su2026adrviolation}, and embedding-based mapping follows the documentation rather than the code~\cite{johansson2026mapping}. Reflexion models~\cite{murphy2001reflexion} and conformance checkers such as ArchPython~\cite{lima2020archpython}, by contrast, check structure directly, and static query engines such as CodeQL and Semgrep~\cite{codeql, semgrep} match code patterns without a model. \toolname makes the graph invariant itself the check, and applies the same grounding to the prompt rung as well.
 
 \section{Specification Inference, Lifting, and Abstention}
 \label{sec:specinfer}
@@ -131,7 +131,8 @@ Many kinds of specification can be inferred from code:
 \begin{itemize}
   \item API usage properties~\cite{robillard2013api};
   \item program invariants, as in Daikon~\cite{ernst2007daikon};
-  \item neuro-symbolic specifications~\cite{wang2025seeking};
+  \item neuro-symbolic specifications~\cite{granberry2025seeking};
+  \item postconditions from natural-language intent~\cite{endres2024nl2postcond, le2026specmind} and contracts for automatic verification~\cite{richter2025beyond};
   \item lifted intent that serves generation rather than audit~\cite{tian2025specine}.
 \end{itemize}
 Some works are closer to \toolname but have limits of their own. API-misuse detectors check a single inferred contract~\cite{wang2023apicad}. Test-driven clarification needs the developer in the loop~\cite{fakhoury2024test}. Fidelity probes~\cite{erata2026fidelity} come closest in spirit: questions and reference answers are derived from the code, by an LLM or by control-flow, data-flow and call-graph analysis, an LLM answers them from the specification alone, and an LLM judges agreement. The method needs a written specification, executes nothing, and flags defects in the specification rather than in the code. \toolname differs on all three points: it reconstructs the clauses itself, decides them by running checks, and targets the code.
@@ -146,6 +147,7 @@ Several techniques rely on agreement between multiple outputs:
   \item \textbf{Self-consistency} improves LLM reasoning~\cite{wang2023selfconsistency}.
   \item \textbf{Agreement with generated tests} selects better programs~\cite{chen2023codet}.
   \item \textbf{Differential testing} cross-checks independent implementations~\cite{mckeeman1998differential}.
+  \item \textbf{N-version programming} runs independently written versions and votes~\cite{avizienis1985nversion}; LLMs now automate it~\cite{ron2026galapagos}. Its history is a warning: versions from independent teams fail together more often than independence predicts~\cite{knight1986independence}, and inputs of varying difficulty make such coincident failures expected~\cite{eckhardt1985coincident}.
   \item \textbf{Differential prompting} closes the loop from code: an LLM infers a buggy program's intention, synthesises a reference implementation, and tests the two against each other~\cite{li2023nuances}.
 \end{itemize}
 In \toolname, model families independent of the audited generator regenerate the code from the reconstructed prompt. Their agreement both \emph{grounds} clauses and exposes behaviour that none of them reproduces, dormant behaviour included.

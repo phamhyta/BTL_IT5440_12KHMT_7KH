@@ -9,7 +9,7 @@ Bản PDF (từ arXiv) của các tài liệu trong `Paper/tex/ref.bib` có trê
 | `jin2026overcorrection` | Are LLMs reliable code reviewers? Systematic overcorrection in requirement conformance judgement | [2603.00539](https://arxiv.org/abs/2603.00539) |
 | `jin2025verify` | Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications | [2508.12358](https://arxiv.org/abs/2508.12358) |
 | `su2026adrviolation` | Evaluating large language models for detecting architectural decision violations | [2602.07609](https://arxiv.org/abs/2602.07609) |
-| `rao2025acceptance` | Acceptance test generation with large language models: An industrial case study | [2504.07244](https://arxiv.org/abs/2504.07244) |
+| `ferreira2025acceptance` | Acceptance test generation with large language models: An industrial case study | [2504.07244](https://arxiv.org/abs/2504.07244) |
 | `jiang2024oracles` | Generating executable oracles to check conformance of client code to requirements of JDK Javadocs using LLMs | [2411.01789](https://arxiv.org/abs/2411.01789) |
 | `tian2025specine` | Aligning Requirement for Large Language Model's Code Generation | [2509.01313](https://arxiv.org/abs/2509.01313) |
 | `erata2026fidelity` | Fidelity Probes for Specification--Code Alignment | [2605.17246](https://arxiv.org/abs/2605.17246) |
@@ -35,7 +35,7 @@ Có 20 tài liệu được lưu bản PDF ở trên. 35 tài liệu còn lại 
 | `murphy2001reflexion` | Software reflexion models: Bridging the gap between design and implementation | [DOI](https://doi.org/10.1109/32.917525) |
 | `yamaguchi2014cpg` | Modeling and discovering vulnerabilities with code property graphs | [DOI](https://doi.org/10.1109/sp.2014.44) |
 | `ernst2007daikon` | The Daikon system for dynamic detection of likely invariants | [DOI](https://doi.org/10.1016/j.scico.2007.01.015) |
-| `wang2025seeking` | Seeking specifications: The case for neuro-symbolic specification synthesis | [DOI](https://doi.org/10.1145/3785411) |
+| `granberry2025seeking` | Seeking specifications: The case for neuro-symbolic specification synthesis | [DOI](https://doi.org/10.1145/3785411) |
 | `angelopoulos2023conformal` | Conformal prediction: A gentle introduction | [DOI](https://doi.org/10.1561/9781638281597) |
 | `aghakhani2024trojanpuzzle` | TrojanPuzzle: Covertly poisoning code-suggestion models | [DOI](https://doi.org/10.1109/sp54263.2024.00140) |
 | `yan2024codebreaker` | An LLM-Assisted Easy-to-Trigger backdoor attack on code completion models: Injecting disguised vulnerabilities against strong detection | [arXiv](https://arxiv.org/abs/2406.06822) |

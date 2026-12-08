@@ -16,14 +16,14 @@ Read together, the three papers outline one open problem. P1 shows that generate
 \section{Problem Statement}
 \label{sec:datvande}
 
-Machine-written code now reaches review as ordinary changes, yet generated code can drift from intent unnoticed~\cite{liu2026beyond}. P1 documents 547 confirmed safety failures of coding agents in benign use; over 65\% of them are reported in bug-fixing and setup or configuration tasks~\cite{hasan2026whatbreaks}. For software engineering this is a \emph{verification and validation} problem. Reviewers need a checkable account of what a change does at three levels --- product, architecture, and behaviour. This is exactly the knowledge that requirements traceability, architecture conformance, and acceptance testing maintain~\cite{fuchss2025lissa, murphy2001reflexion, rao2025acceptance}.
+Machine-written code now reaches review as ordinary changes, yet generated code can drift from intent unnoticed~\cite{liu2026beyond}. P1 documents 547 confirmed safety failures of coding agents in benign use; over 65\% of them are reported in bug-fixing and setup or configuration tasks~\cite{hasan2026whatbreaks}. For software engineering this is a \emph{verification and validation} problem. Reviewers need a checkable account of what a change does at three levels --- product, architecture, and behaviour. This is exactly the knowledge that requirements traceability, architecture conformance, and acceptance testing maintain~\cite{fuchss2025lissa, murphy2001reflexion, ferreira2025acceptance}.
 
 LLM-based analysis already supplies parts of that account~\cite{koterba2026static, canizares2026metamorphic}. However, the intent behind a generated change is rarely kept~\cite{kashif2026developers}. As a result, the reviewer's check increasingly becomes asking \emph{another language model} whether the code \emph{looks like} it satisfies that intent. Such a check may share the blind spots of the model that wrote the code.
 
 Four lines of work address this conformance question between code and intent:
 \begin{itemize}
   \item \textbf{Forward checkers} compare code against a written requirement, architecture rule, or acceptance test~\cite{jin2026overcorrection, su2026adrviolation}; the reverse direction checks a written specification against the code that is taken as correct~\cite{erata2026fidelity}.
-  \item \textbf{Specification lifting} recovers the intent an implementation encodes~\cite{tian2025specine, wang2025seeking}.
+  \item \textbf{Specification lifting} recovers the intent an implementation encodes~\cite{tian2025specine, granberry2025seeking}.
   \item \textbf{Specification-driven development} makes the specification, not the code, the authoritative artifact~\cite{zietsman2026qualitygate, piskala2026contract}.
   \item \textbf{Verification-guided generation} produces code together with a formal specification and discharges the proof obligations with a deductive verifier, as in P2~\cite{wang2026nl2verifiedc}.
 \end{itemize}
