@@ -991,3 +991,11 @@
 *Việc đã làm:* Trợ lý AI tra metadata qua OpenAlex rồi thêm 16 mục vào ref.bib (Avižienis 1985, Knight và Leveson 1986, Eckhardt và Lee 1985, galápagos, nl2postcond, SpecMind, Beyond Postconditions, Panickssery 2024, Who Judges Matters, Preference Leakage, CodeJudgeBench, DevIntent, CodeScan, ArchPython, CodeQL, Semgrep) và trích chúng trong Related Work của bài báo, chương 2 báo cáo, mục Threats và chương 6 (tính độc lập của các mô hình sinh lại). Bài mà bản đánh giá gọi là CodeScan có tên thật là Detecting Data Poisoning in Code Generation LLMs via Black-Box, Vulnerability-Oriented Scanning (CCS 2026). Đổi khóa rao2025acceptance thành ferreira2025acceptance và wang2025seeking thành granberry2025seeking ở mọi nơi, kể cả tên file PDF trong Reference/related.
 
 *File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/threats.tex, Paper/tex/intro.tex, Paper/tex/method.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch2_tongquan.tex, bao-cao/chuong/ch3_cosolythuyet.tex, bao-cao/chuong/ch6_thaoluan.tex, Reference/related/README.md, docs/tim-hieu-mo-rong.md
+
+### 125. Kiểm tra độ phủ của danh mục tài liệu
+
+*Yêu cầu:* Theo bản đánh giá (việc L1, L2), ghi lại truy vấn, số kết quả, tiêu chí chọn và quá trình lọc.
+
+*Việc đã làm:* Nhóm không dựng sơ đồ PRISMA vì danh mục không được chọn theo quy trình tổng quan hệ thống; dựng sau là kể lại quy trình không có thật. Thay vào đó, trợ lý AI chạy 8 truy vấn trên API OpenAlex (API arXiv trả lỗi 429/500 nên không dùng được), lấy số kết quả và 25 kết quả đầu mỗi truy vấn, rồi lọc theo tiêu đề: 1.557 kết quả, 190 tiêu đề được lọc, 52 liên quan, 2 đã trích, 7 được thêm. Kết quả ghi thành mục Literature Search (Bảng 2.x) trong chương 2 báo cáo và mục mới trong tim-hieu-mo-rong.md, nói rõ đây là phép kiểm tra độ phủ, lọc theo tiêu đề, một người lọc, có AI hỗ trợ.
+
+*File:* bao-cao/chuong/ch2_tongquan.tex, docs/tim-hieu-mo-rong.md

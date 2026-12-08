@@ -35,3 +35,20 @@ Sáu nhóm hướng nghiên cứu (chi tiết ở Chương 2 báo cáo và mục
 
 Chưa có công trình nào vừa (i) không cần đặc tả hay lời nhắc gốc, (ii) chỉ tin vào bằng chứng mà mô hình sinh mã không làm sai lệch được, và (iii) phát hiện được hành vi không được yêu cầu như backdoor. Đây là đầu vào cho bước brainstorm.
 
+## Kiểm tra độ phủ của danh mục tài liệu
+
+Danh mục tài liệu ban đầu được dựng bằng cách lần theo trích dẫn từ ba bài được giao và tìm có chủ đích, không theo quy trình tổng quan hệ thống. Để kiểm tra độ phủ, nhóm chạy lại 8 truy vấn (mỗi mảng một truy vấn) trên OpenAlex, nguồn đánh chỉ mục cả arXiv, ACM DL và IEEE Xplore, tìm trong tiêu đề và tóm tắt từ năm 2020 (Q8 tìm mọi năm). API arXiv lỗi khi tìm và Scopus cần tài khoản trường nên không tra trực tiếp. Với mỗi truy vấn, nhóm lọc 25 kết quả đầu theo tiêu đề.
+
+| | Truy vấn | Số kết quả | Liên quan (trong 25) | Đã trích | Thêm mới |
+|---|---|---|---|---|---|
+| Q1 | ("LLM-generated code" OR "AI-generated code") AND (audit OR conformance OR "code review" OR intent) | 215 | 9 | 1 | 1 |
+| Q2 | "LLM-as-a-judge" AND code | 523 | 10 | 1 | 2 |
+| Q3 | ("specification inference" OR postcondition OR "specification generation") AND ("large language model" OR LLM) | 200 | 12 | 0 | 2 |
+| Q4 | ("differential testing" OR "N-version") AND ("large language model" OR LLM) | 131 | 4 | 0 | 1 |
+| Q5 | backdoor AND ("code generation" OR "code model" OR "code LLM") | 70 | 3 | 0 | 0 |
+| Q6 | "architecture conformance" OR "reflexion model" OR "architectural violation" | 255 | 5 | 0 | 1 |
+| Q7 | ("selective prediction" OR abstention) AND ("risk-coverage" OR "risk coverage") | 148 | 3 | 0 | 0 |
+| Q8 | ("N-version" OR "design diversity") AND ("correlated failures" OR "coincident failures"), mọi năm | 15 | 6 | 0 | 0 |
+| | **Tổng** (190 tiêu đề đã lọc) | **1.557** | **52** | **2** | **7** |
+
+Thêm 9 tài liệu nữa bằng tìm ngược từ các bài N-version kinh điển và từ góp ý của bản đánh giá: Avižienis 1985, Knight và Leveson 1986, Eckhardt và Lee 1985, SpecMind, Panickssery 2024, Who Judges Matters, CodeScan (tên thật: *Detecting Data Poisoning in Code Generation LLMs via Black-Box, Vulnerability-Oriented Scanning*, CCS 2026), CodeQL, Semgrep. Không thêm bản thảo chỉ đăng trên Zenodo hoặc SSRN mà không có bình duyệt hay bản arXiv. Bảng tương ứng trong báo cáo: mục "Literature Search", chương 2.

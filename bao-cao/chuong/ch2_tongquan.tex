@@ -106,6 +106,40 @@ Mixture of experts & Routing each input to suitable experts through a gate \\
 \end{table}
 }
 
+\section{Literature Search}
+\label{sec:timkiem}
+
+The reference list grew from the three source papers by following citations and by targeted searches, not by a systematic review. To check its coverage after the fact, we ran eight queries, one per strand of related work, on OpenAlex, which indexes arXiv, the ACM Digital Library and IEEE Xplore among other sources. Queries searched titles and abstracts from 2020 onward (Q8 over all years, since N-version programming is older). The arXiv API was unavailable at the time of the search, and Scopus needs an institutional login, so neither was queried directly.
+
+For each query we screened the 25 most relevant hits by title, keeping work on auditing, judging, specifying, or cross-checking code, and dropping duplicates and applications to unrelated domains. Table~\ref{tab:timkiem} reports the counts. Screening was by title only, with AI assistance and a single screener, so the counts are a coverage check rather than a systematic review.
+
+{\setstretch{1.1}
+\begin{table}[htbp]
+\centering
+\caption{Coverage check of the reference list: hits per query on OpenAlex and title screening of the top 25}
+\label{tab:timkiem}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+ & Query (title and abstract) & Hits & Relevant & Already cited & Added \\
+\midrule
+Q1 & (``LLM-generated code'' OR ``AI-generated code'') AND (audit OR conformance OR ``code review'' OR intent) & 215 & 9 & 1 & 1 \\
+Q2 & ``LLM-as-a-judge'' AND code & 523 & 10 & 1 & 2 \\
+Q3 & (``specification inference'' OR postcondition OR ``specification generation'') AND (``large language model'' OR LLM) & 200 & 12 & 0 & 2 \\
+Q4 & (``differential testing'' OR ``N-version'') AND (``large language model'' OR LLM) & 131 & 4 & 0 & 1 \\
+Q5 & backdoor AND (``code generation'' OR ``code model'' OR ``code LLM'') & 70 & 3 & 0 & 0 \\
+Q6 & ``architecture conformance'' OR ``reflexion model'' OR ``architectural violation'' & 255 & 5 & 0 & 1 \\
+Q7 & (``selective prediction'' OR abstention) AND (``risk-coverage'' OR ``risk coverage'') & 148 & 3 & 0 & 0 \\
+Q8 & (``N-version'' OR ``design diversity'') AND (``correlated failures'' OR ``coincident failures''), all years & 15 & 6 & 0 & 0 \\
+\midrule
+ & Total (190 titles screened) & 1{,}557 & 52 & 2 & 7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+}
+
+Two findings follow. First, most relevant hits are 2025--2026 preprints, so only two were already cited, and the seven added are those that bear directly on a claim of this essay (the strongest being on intent violation, judge self-preference, postcondition inference, and LLM-driven N-version programming). Second, three strands were missing altogether: N-version programming and correlated failures, which underlie the independence assumption of the regeneration channel; postcondition inference with LLMs, which is closest to clause reconstruction; and evidence that judges favour their own or related models, which supports the correlated-judge analysis. Nine further works were added for these strands by backward search from the classic N-version papers and from the course feedback. We did not add preprints hosted only on general-purpose repositories without peer review or an arXiv record.
+
 \section{LLM-Generated Code}
 \label{sec:llmcode}
 
