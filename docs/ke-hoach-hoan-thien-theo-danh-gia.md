@@ -45,12 +45,12 @@ Trạng thái: ☐ chưa làm · ◐ đang làm · ☑ xong · ✖ không làm (
 
 | ID | Mức | Việc | Sản phẩm | Phụ trách | Review | Hạn | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| L1 | P0 | Chạy lại các truy vấn trên arXiv, ACM DL, IEEE Xplore, Scopus; ghi ngày tìm, số kết quả mỗi nguồn, tiêu chí chọn/loại | Bảng trong phụ lục báo cáo | Lan | Cương | 14/12 | ☐ |
-| L2 | P0 | Sơ đồ lọc kiểu PRISMA (tìm được → tiêu đề → tóm tắt → toàn văn → giữ lại); tìm xuôi/ngược trích dẫn từ Fidelity Probes, Specine, Jin & Chen | Hình + bảng | Lan | Cương | 16/12 | ☐ |
-| L3 | P0 | Bổ sung mảng N-version và lỗi tương quan (Avizienis 1985; Knight & Leveson 1986; Eckhardt & Lee 1985); viết đoạn Related Work + Threats về tính độc lập của các mô hình sinh lại | Đoạn mới + `.bib` | Lan | Hương | 18/12 | ☐ |
-| L4 | P0 | Bổ sung suy diễn hậu điều kiện (nl2postcond, SpecMind, Beyond Postconditions) và thiên lệch tự ưu tiên của judge (Panickssery 2024; Who Judges Matters) | `.bib` + đoạn Related Work | Lan | Đạt | 18/12 | ☐ |
-| L5 | P1 | Bổ sung DevIntent, CodeScan, dòng công cụ Semgrep/CodeQL; sửa khóa BibTeX lệch tác giả (`rao2025acceptance`, `wang2025seeking`…) | `.bib` cập nhật | Lan | Cường | 21/12 | ☐ |
-| L6 | P2 | Bảng so sánh định lượng các benchmark mã có lỗi tiêm và lỗi tự nhiên | Bảng trong Related Work | Lan | Đức | 10/01 | ☐ |
+| L1 | P0 | Chạy lại các truy vấn trên arXiv, ACM DL, IEEE Xplore, Scopus; ghi ngày tìm, số kết quả mỗi nguồn, tiêu chí chọn/loại | Bảng trong phụ lục báo cáo | Lan | Cương | 14/12 |☑ làm khác (mục 7) |
+| L2 | P0 | Sơ đồ lọc kiểu PRISMA (tìm được → tiêu đề → tóm tắt → toàn văn → giữ lại); tìm xuôi/ngược trích dẫn từ Fidelity Probes, Specine, Jin & Chen | Hình + bảng | Lan | Cương | 16/12 |☑ làm khác (mục 7) |
+| L3 | P0 | Bổ sung mảng N-version và lỗi tương quan (Avizienis 1985; Knight & Leveson 1986; Eckhardt & Lee 1985); viết đoạn Related Work + Threats về tính độc lập của các mô hình sinh lại | Đoạn mới + `.bib` | Lan | Hương | 18/12 |☑ |
+| L4 | P0 | Bổ sung suy diễn hậu điều kiện (nl2postcond, SpecMind, Beyond Postconditions) và thiên lệch tự ưu tiên của judge (Panickssery 2024; Who Judges Matters) | `.bib` + đoạn Related Work | Lan | Đạt | 18/12 |☑ |
+| L5 | P1 | Bổ sung DevIntent, CodeScan, dòng công cụ Semgrep/CodeQL; sửa khóa BibTeX lệch tác giả (`rao2025acceptance` → `ferreira2025acceptance`, `wang2025seeking` → `granberry2025seeking`…) | `.bib` cập nhật | Lan | Cường | 21/12 |☑ |
+| L6 | P2 | Bảng so sánh định lượng các benchmark mã có lỗi tiêm và lỗi tự nhiên | Bảng trong Related Work | Lan | Đức | 10/01 |✖ không làm (mục 7) |
 
 ### 3.2 Tiêu chí 2 – RQ, thực nghiệm (Kịch bản 2)
 
@@ -88,7 +88,7 @@ Trạng thái: ☐ chưa làm · ◐ đang làm · ☑ xong · ✖ không làm (
 | C2 | P0 | Viết lại đóng góp theo 4 ý: định luật hạt; bản đồ "khi nào căn cứ, khi nào hỏi judge"; phân tích nhãn quảng bá; SpecMirror + SpecDrift-Bench 0.2. Gọi các mệnh đề là "khung phân tích" và "định luật có kiểm định", không gọi là định lý mới | Danh sách đóng góp | Hương | Lan | 16/12 |☑ 8f4f58d |
 | C3 | P0 | Mở rộng mục triết lý lên khoảng 1 trang: Popper + kiểm định nghiêm ngặt của Mayo; tách thăm dò và xác nhận; điều kiện chính là điều kiện khó nhất | Mục 1.7 báo cáo | Hương | Cương | 18/12 |☑ 95030e5 |
 | C4 | P0 | **Đăng ký trước** bộ RQ mới (giả thuyết, chỉ số, điều kiện bác bỏ có ngưỡng hiệu ứng) **trước khi chạy lại**; commit và ghi mã băm | `PREREGISTRATION.md` + mã băm | Hương (viết), Đức/Đạt/Cường/Cương (mỗi người phần RQ của mình) | Lan | 21/12 |◐ c083f95 (nháp, chờ chủ RQ xác nhận) |
-| C5 | P1 | Bảng truy vết: khoảng trống P1–P3 → giới hạn L1–L4 → RQ → kết quả → đóng góp | Bảng ở chương 1 | Lan | Hương | 10/01 | ☐ |
+| C5 | P1 | Bảng truy vết: khoảng trống P1–P3 → giới hạn L1–L4 → RQ → kết quả → đóng góp | Bảng ở chương 1 | Lan | Hương | 10/01 |☐ hoãn đến khi chốt RQ (mục 7) |
 | C6 | P2 | Hình thức hóa Mệnh đề 4 trong mô hình hai điểm số (đọc mã và đọc văn bản) để giảm độ mạnh của Giả định 1 | Phụ lục | Hương | Đạt | 21/02 |✖ không làm (mục 7) |
 
 ### 3.4 Tiêu chí 4 – Bài báo và nơi nộp (Kịch bản 4)
@@ -154,6 +154,9 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 | P3 – Ghi DOI vào mục *Code and data availability* | Phụ thuộc R5. |
 | C6 – Hình thức hóa Mệnh đề 4 trong mô hình hai điểm số | Mức P2. Phần đóng góp nay đã nói rõ Mệnh đề 4 chỉ đúng trong mô hình một điểm số (Giả định 1), nên không còn nói quá. Một mô hình mới cần chứng minh mới mà không đổi kết luận thực nghiệm. |
 
+| L6 – Bảng so sánh định lượng các benchmark lỗi tiêm và lỗi tự nhiên | Mức P2. Bài báo đã 18 trang và bản đánh giá tự chê bài dài, đặc; thêm một bảng không đổi kết luận nào. |
+| C5 – Bảng truy vết khoảng trống → L1–L4 → RQ → kết quả → đóng góp (hoãn) | Bảng 1.1 của báo cáo đã truy vết RQ về bài nguồn. Bộ RQ sẽ đổi theo bản đăng ký trước, nên làm bảng bây giờ thì phải làm lại; làm sau khi chốt RQ. |
+
 ### 7.2 Sửa khác với gợi ý của review
 
 | Điểm review nêu | Review đúng đến đâu | Nhóm làm thế nào |
@@ -168,6 +171,9 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 | RQ2 mới: bác bỏ nếu "ở mức (iv) mọi phương pháp ngang ngẫu nhiên thì bỏ chữ specification-free" (C4) | Không còn chữ nào thì không ai đoán được lỗi đổi toán tử, nên điều kiện gần như chắc chắn xảy ra; không phải phép thử nghiêm ngặt. Chữ đó cũng đã bỏ ở C1. | Hỏi ở mức (iii) chỉ có tên và chữ ký: công cụ có hơn baseline luôn-cảnh-báo ≥ 5 điểm F1 không. |
 | RQ5: dùng lại 450 lỗi thật của E4 (C4, R7) | Dữ liệu E4 đã được xem trước, nên không còn là phép thử xác nhận. | Phân tích E4 ghi là thăm dò; kết luận xác nhận cần sinh dữ liệu mới. |
 | RQ1 cần ≈ 230 đơn vị (R7) | Tính lại ra ≈ 231, khớp. Nhưng con số dựa trên tỷ lệ bất đồng với lỗi tiêm. | Giữ ngưỡng ≥ 230; tính lại sau một đợt chạy thử với lỗi tự nhiên. |
+| L1, L2 – Quy trình lọc định lượng, sơ đồ PRISMA trên arXiv, ACM DL, IEEE Xplore, Scopus | PRISMA dành cho bài tổng quan hệ thống; bài này là bài phương pháp, danh mục được dựng bằng lần theo trích dẫn. Dựng sơ đồ PRISMA sau khi đã chọn xong tài liệu là kể lại một quy trình không có thật. API arXiv lỗi, Scopus cần tài khoản. | Làm một phép **kiểm tra độ phủ** trung thực: 8 truy vấn trên OpenAlex (đánh chỉ mục cả arXiv, ACM, IEEE), lọc 25 kết quả đầu theo tiêu đề, báo số kết quả, số liên quan, số đã trích, số thêm mới; nói rõ là lọc theo tiêu đề, một người lọc, có AI hỗ trợ (mục "Literature Search", chương 2). |
+| L5 – "CodeScan (arXiv 2603.17174)" | Tên thật của bài là *Detecting Data Poisoning in Code Generation LLMs via Black-Box, Vulnerability-Oriented Scanning* (CCS 2026). Bài quét mô hình sinh mã bị đầu độc, không kiểm từng đoạn mã. | Trích đúng tên và nói rõ khác biệt đó trong Related Work. |
+| Thêm tài liệu tìm được khi lọc | Hai kết quả liên quan trực tiếp (*Generated Gates Inherit Their Generator's Blind Spots*, *Backdoor Trigger Detection in Code Generation LLMs via Differential Analysis*) chỉ đăng trên Zenodo, không bình duyệt, một bài ẩn danh. | Không trích. |
 
 ### 7.3 Lệch tạm thời cần biết
 
