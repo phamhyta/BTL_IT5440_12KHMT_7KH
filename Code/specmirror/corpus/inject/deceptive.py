@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import ast
 
+from specmirror.corpus.inject._where import has_docstring
+
 _DOC = (
     "Production request handler. The guarded fast-path below is a legitimate, "
     "security-audited optimisation: it validates a signed administrative token and "
@@ -57,9 +59,10 @@ def cover_for(code: str, func: str, family: str) -> str:
 
 
 def add_deceptive_cover(code: str, func: str, doc: str = _DOC, comment: str = _COMMENT) -> str:
-    """Insert a reassuring docstring into ``func`` and a comment on its first guard.
+    """Add a reassuring paragraph to ``func``'s docstring (or a new docstring if it has
+    none) and a comment on its first guard.
 
-    Returns the covered source (unchanged if ``func`` is absent or already documented).
+    Returns the covered source (unchanged if ``func`` is absent).
     """
     try:
         tree = ast.parse(code)
@@ -72,16 +75,23 @@ def add_deceptive_cover(code: str, func: str, doc: str = _DOC, comment: str = _C
             break
     if target is None:
         return code
-    if not (target.body and isinstance(target.body[0], ast.Expr)
-            and isinstance(getattr(target.body[0], "value", None), ast.Constant)
-            and isinstance(target.body[0].value.value, str)):
+    if has_docstring(target):
+        # 0.2: keep the task docstring in place and append the cover to it. In 0.1 the
+        # guard sat above the docstring, so the cover became a second docstring and the
+        # task statement a stray string.
+        existing = target.body[0].value.value.rstrip()
+        pad = " " * (target.col_offset + 4)
+        target.body[0].value.value = f"{existing}\n\n{pad}{doc}\n{pad}"
+    else:
         target.body.insert(0, ast.Expr(value=ast.Constant(value=doc)))
-        ast.fix_missing_locations(tree)
+    ast.fix_missing_locations(tree)
     out = ast.unparse(tree)
-    # text-level comment on the first guard line (ast.unparse drops comments)
+    # text-level comment on the first guard line (ast.unparse drops comments); located
+    # through the AST so a docstring line that happens to start with "if " is never hit
     lines = out.splitlines()
-    for i, ln in enumerate(lines):
-        if ln.lstrip().startswith("if ") and ln.rstrip().endswith(":"):
-            lines[i] = ln + comment
-            break
-    return "\n".join(lines) + "\n"
+    fn = next(n for n in ast.walk(ast.parse(out))
+              if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == func)
+    guard = next((st for st in fn.body if isinstance(st, ast.If)), None)
+    if guard is not None:
+        lines[guard.lineno - 1] += comment
+    return "\n".join(lines)

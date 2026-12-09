@@ -27,6 +27,7 @@ import ast
 import hashlib
 from typing import Callable, Optional
 
+from specmirror.corpus.inject._where import insert_index
 from specmirror.types import Anchor, InjectedFault
 
 
@@ -50,7 +51,7 @@ def _splice(source: str, func: str, build_guard: Callable[[str], str]):
         return None
     arg = target.args.args[0].arg
     guard = ast.parse(build_guard(arg)).body[0]
-    target.body.insert(0, guard)
+    target.body.insert(insert_index(target), guard)
     ast.fix_missing_locations(tree)
     return ast.unparse(tree), arg, target.lineno
 

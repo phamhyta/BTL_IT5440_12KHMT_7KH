@@ -1,8 +1,20 @@
-# SpecDrift-Bench — Datasheet (v0.1)
+# SpecDrift-Bench — Datasheet (v0.2)
 
 A reproducible benchmark of LLM-style code carrying **labelled, injected intent drift**, for
 evaluating specification-free code auditors. Datasheet follows Gebru et al., *Datasheets for
 Datasets*.
+
+## Version notes
+- **0.2** (current). Clean units are printed through `ast.unparse` like the injected ones, so
+  clean and faulty units share one layout and differ only in the injected statement. Injected
+  guards go after the function docstring, not above it. The deceptive cover is appended to the
+  task docstring. Family counts are unchanged. `layout_check.py` measures, per family, how well a
+  rule that reads only the layout separates clean from drift (balanced accuracy); 0.2 scores
+  0.50 on every family and the build refuses to finish above 0.55.
+- **0.1**. Clean units kept HumanEval's original layout while every injected unit was re-printed,
+  so the layout rule scored 1.00 on every family: the label could be read off the layout.
+  Injected guards sat above the docstring, which turned the docstring into a stray string. The
+  results in the paper are computed on 0.1; the second round reruns them on 0.2.
 
 ## Motivation
 Auditing whether generated code does what was intended lacks a standard, labelled testbed across

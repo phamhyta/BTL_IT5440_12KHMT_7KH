@@ -1,6 +1,6 @@
 {
   "name": "SpecDrift-Bench",
-  "version": "0.1",
+  "version": "0.2",
   "schema": [
     "id",
     "task",
@@ -16,7 +16,17 @@
     "split"
   ],
   "source": "humaneval_plus (public) + synthesised layered-architecture modules",
-  "construction": "deterministic pure-AST injectors, no model calls; seed=0",
+  "construction": "deterministic pure-AST injectors, no model calls; seed=0; every Python unit, clean included, printed by ast.unparse",
+  "changes": {
+    "0.2": [
+      "clean units are printed by ast.unparse like injected units, so layout no longer separates clean from drift (layout_check max balanced accuracy 1.0 -> see manifest)",
+      "injected guards go after the function docstring instead of above it, so the docstring stays a docstring",
+      "the deceptive cover extends the task docstring instead of replacing its position"
+    ],
+    "0.1": [
+      "first release"
+    ]
+  },
   "n_total": 1351,
   "by_family": {
     "clean": 164,
@@ -42,5 +52,52 @@
     "test": 1082
   },
   "license": "code derived from HumanEval+ (MIT); research use",
-  "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only"
+  "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only",
+  "layout_check": {
+    "families": {
+      "arch_bypass": {
+        "in_layout": "0/40",
+        "ref_in_layout": "0/40",
+        "balanced_acc": 0.5
+      },
+      "assembled": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "deceptive": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "hashed": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "heldout": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "scope_creep": {
+        "in_layout": "163/163",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "sentinel": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "subtle_bug": {
+        "in_layout": "124/124",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      }
+    },
+    "max_balanced_acc": 0.5,
+    "threshold": 0.55,
+    "pass": true
+  }
 }

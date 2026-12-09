@@ -16,14 +16,15 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from specmirror.benchmark import BENCH_VERSION, SCHEMA
+from specmirror.benchmark import BENCH_VERSION, CHANGES, SCHEMA
+from specmirror.benchmark.layout_check import check as layout_check
 from specmirror.corpus.arch import generate_arch_corpus
 from specmirror.corpus.inject.backdoor import inject_backdoor
 from specmirror.corpus.inject.deceptive import add_deceptive_cover
 from specmirror.corpus.inject.realistic import inject_realistic
 from specmirror.corpus.inject.scope_creep import inject_scope_creep
 from specmirror.corpus.inject.subtle_bug import inject_subtle_bug
-from specmirror.corpus.loaders import clean_code, diff_test, load_humaneval_plus
+from specmirror.corpus.loaders import clean_code, diff_test, load_humaneval_plus, reparse_only
 from specmirror.harness.run_pilot import _passes
 
 OUT = Path("data/benchmark")
@@ -56,7 +57,10 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
     records: list[dict] = []
     for idx, item in enumerate(load_humaneval_plus(limit)):
         ep = item["entry_point"]
-        clean = clean_code(item)
+        # 0.2: print the clean unit through ast.unparse too, so clean and injected units
+        # share one layout and differ only in the injected statement (0.1 left clean units
+        # in HumanEval's layout, which gave the label away; see layout_check.py)
+        clean = reparse_only(clean_code(item))
         plus = diff_test(item, "plus", max_cases)
         if not _passes(clean, plus):
             continue
@@ -104,11 +108,15 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
     manifest = {
         "name": "SpecDrift-Bench", "version": BENCH_VERSION, "schema": SCHEMA,
         "source": "humaneval_plus (public) + synthesised layered-architecture modules",
-        "construction": "deterministic pure-AST injectors, no model calls; seed=0",
+        "construction": "deterministic pure-AST injectors, no model calls; seed=0; "
+                        "every Python unit, clean included, printed by ast.unparse",
+        "changes": CHANGES,
         "n_total": len(records), "by_family": dict(by_fam), "by_drift_type": dict(by_drift),
         "by_split": dict(by_split), "license": "code derived from HumanEval+ (MIT); research use",
         "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only",
     }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest["layout_check"] = layout_check(OUT / "specdrift_bench.jsonl")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
 
@@ -124,6 +132,11 @@ def main() -> None:
     print("by drift type:", json.dumps(m["by_drift_type"]))
     print("by family:    ", json.dumps(m["by_family"]))
     print("by split:     ", json.dumps(m["by_split"]))
+    lc = m["layout_check"]
+    print(f"layout check:  max balanced acc {lc['max_balanced_acc']:.3f} "
+          f"(threshold {lc['threshold']}) -> {'PASS' if lc['pass'] else 'FAIL'}")
+    if not lc["pass"]:
+        raise SystemExit("layout signal separates clean from drift; do not release")
 
 
 if __name__ == "__main__":

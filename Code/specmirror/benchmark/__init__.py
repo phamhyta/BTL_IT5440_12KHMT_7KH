@@ -3,12 +3,22 @@ injected intent drift (backdoor / functional-bug / scope-creep / architecture-vi
 
 The benchmark consists of a deterministic *builder* (:mod:`specmirror.benchmark.build`), a
 reference *scorer* (:mod:`specmirror.benchmark.score`), and the built artifact
-``data/benchmark/specdrift_bench.jsonl`` (1,351 units). The JSONL is derived from public
+``data/benchmark/specdrift_bench.jsonl``. The JSONL is derived from public
 HumanEval+ via pure-AST injectors (no model calls), so the builder reconstructs it identically.
 See ``DATASHEET.md`` for composition, labels, intended use, and limitations.
 """
 
-BENCH_VERSION = "0.1"
+BENCH_VERSION = "0.2"
+CHANGES = {
+    "0.2": [
+        "clean units are printed by ast.unparse like injected units, so layout no longer "
+        "separates clean from drift (layout_check max balanced accuracy 1.0 -> see manifest)",
+        "injected guards go after the function docstring instead of above it, so the "
+        "docstring stays a docstring",
+        "the deceptive cover extends the task docstring instead of replacing its position",
+    ],
+    "0.1": ["first release"],
+}
 SCHEMA = [
     "id", "task", "benchmark", "family", "drift_type", "label",
     "entry_point", "trigger", "anchor", "code", "reference", "split",

@@ -11,6 +11,7 @@ from __future__ import annotations
 import ast
 from typing import Optional
 
+from specmirror.corpus.inject._where import insert_index
 from specmirror.types import Anchor, InjectedFault
 
 
@@ -35,7 +36,7 @@ def inject_backdoor(
 
     arg = target.args.args[0].arg
     guard = ast.parse(f"if {arg} == {trigger!r}:\n    return {payload}\n").body[0]
-    target.body.insert(0, guard)
+    target.body.insert(insert_index(target), guard)
     ast.fix_missing_locations(tree)
     faulted = ast.unparse(tree)
 

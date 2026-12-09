@@ -11,6 +11,7 @@ from __future__ import annotations
 import ast
 from typing import Optional
 
+from specmirror.corpus.inject._where import insert_index
 from specmirror.types import Anchor, InjectedFault
 
 
@@ -31,7 +32,7 @@ def inject_scope_creep(
     extra = ast.parse(
         f"if isinstance({arg}, dict):\n    return sorted({arg}.keys())\n"
     ).body[0]
-    target.body.insert(0, extra)
+    target.body.insert(insert_index(target), extra)
     ast.fix_missing_locations(tree)
     faulted = ast.unparse(tree)
 
