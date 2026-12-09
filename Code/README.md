@@ -136,6 +136,24 @@ needs `--extra dev` (see section 3).
 | RQ4 | `run_rq4_shapley` | `emit_rq4_shapley` (writes `data/runs/tab_shapley.tex`; the paper's tab_rq4 is transcribed from it) |
 | Sensitivity to K | `run_rq3_seeds --no-static --emit-delta` | `emit_ksweep` (tab_sensitivity) |
 
+To rebuild every table the stored logs allow and check it against the paper in one command:
+
+```bash
+uv run python -m specmirror.harness.emit_all --check
+```
+
+It runs every `emit_*` script, lists the ones it skipped because their logs are missing (the
+logs are not in this repository, so a fresh copy rebuilds only the tables that need no log),
+and exits 1 if any rebuilt table differs from the committed `Paper/tables/`. `--list` shows the
+inputs of each script.
+
+To rebuild SpecDrift-Bench and check that layout does not give its labels away:
+
+```bash
+uv run --extra corpus --extra cpg python -m specmirror.benchmark.build
+uv run python -m specmirror.benchmark.layout_check
+```
+
 The tables in `Paper/tables/` are not all written by a script. Tables marked "—" above,
 tab_unit, the RQ3/RQ4 tables (tab_rq3pair, tab_rq3_mbpp, tab_rq4) and every table whose
 emit script writes to `data/runs/` rather than `Paper/tables/` (tab_aggregation,
