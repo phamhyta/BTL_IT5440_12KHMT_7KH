@@ -999,3 +999,19 @@
 *Việc đã làm:* Nhóm không dựng sơ đồ PRISMA vì danh mục không được chọn theo quy trình tổng quan hệ thống; dựng sau là kể lại quy trình không có thật. Thay vào đó, trợ lý AI chạy 8 truy vấn trên API OpenAlex (API arXiv trả lỗi 429/500 nên không dùng được), lấy số kết quả và 25 kết quả đầu mỗi truy vấn, rồi lọc theo tiêu đề: 1.557 kết quả, 190 tiêu đề được lọc, 52 liên quan, 2 đã trích, 7 được thêm. Kết quả ghi thành mục Literature Search (Bảng 2.x) trong chương 2 báo cáo và mục mới trong tim-hieu-mo-rong.md, nói rõ đây là phép kiểm tra độ phủ, lọc theo tiêu đề, một người lọc, có AI hỗ trợ.
 
 *File:* bao-cao/chuong/ch2_tongquan.tex, docs/tim-hieu-mo-rong.md
+
+### 126. Sửa bộ tiêm và phát hành SpecDrift-Bench 0.2
+
+*Yêu cầu:* Theo bản đánh giá (việc R1), bỏ tín hiệu định dạng giữa đơn vị sạch và đơn vị lỗi, giữ docstring đúng vị trí, phát hành benchmark 0.2 kèm kiểm tra tự động.
+
+*Việc đã làm:* Trợ lý AI viết layout_check.py: đo, cho từng họ, độ chính xác cân bằng của luật "mã đã ở dạng ast.unparse chưa" (sau khi bỏ chú thích) khi tách sạch với lỗi. Trên bản 0.1 luật này đạt 1,00 ở mọi họ, xác nhận nhận xét của người chấm. Khi đọc bộ tiêm, nhóm thấy thêm một lỗi người chấm chưa nêu: guard được chèn trên docstring, nên ở đơn vị lỗi docstring thành chuỗi thừa. Nhóm không dùng libcst mà in mọi đơn vị qua ast.unparse, kể cả đơn vị sạch (cách thứ hai bản đánh giá cho phép, khớp điều kiện chuẩn hóa trong bản đăng ký trước); chèn guard sau docstring; câu che đậy của họ deceptive được nối vào docstring của bài. Số đơn vị mỗi họ không đổi; luật định dạng còn 0,50 ở mọi họ và lệnh build dừng nếu vượt 0,55. Thêm 4 test; 293 test đều qua. Bài báo và chương 5 ghi rõ kết quả hiện tại tính trên 0.1.
+
+*File:* Code/specmirror/benchmark/, Code/specmirror/corpus/inject/, Code/data/benchmark/, Code/tests/test_bench_v02.py, Paper/tex/exp_setup.tex, bao-cao/chuong/ch5_thucnghiem.tex
+
+### 127. Một lệnh sinh lại mọi bảng từ log
+
+*Yêu cầu:* Theo bản đánh giá (việc R4), một lệnh sinh mọi bảng từ log và kiểm tra khớp với bài.
+
+*Việc đã làm:* Trợ lý AI viết emit_all.py: chạy mọi script emit_* theo thứ tự cố định, đọc đầu vào của từng script từ mã nguồn để bỏ qua (và liệt kê) script thiếu log thay vì coi là đạt, và với --check thì báo lỗi nếu Paper/tables khác bản đã commit. Script check_consistency.py mà tài liệu cũ nhắc tới không có trong repo nên cổng kiểm tra được làm thành --check. Trên repo hiện tại 4 bảng sinh lại khớp từng byte, 18 bị bỏ qua vì log không phát hành. Các bảng ghép tay sẽ chuyển sang script khi chạy lại ở R2.
+
+*File:* Code/specmirror/harness/emit_all.py, Code/README.md

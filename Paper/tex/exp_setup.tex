@@ -23,7 +23,7 @@ the \texttt{cosmicpython} example code\footnote{\url{https://github.com/cosmicpy
 Reconstruction uses a DeepSeek-V3 backbone, with GPT-4o-mini (a distinct family) as a second backbone
 for the robustness check; the regeneration panel is three open-weight $7$--$8$B models of distinct
 lineages (Llama-3.1-8B, Qwen2.5-7B, Ministral-8B), with the audited generator held out. The audited
-units form \textbf{SpecDrift-Bench} ($1{,}351$ units: $1{,}147$ injected and $204$ clean references, HumanEval+ functions and synthesised layered modules, covering backdoor, functional-bug, scope-creep, and architecture-violation faults, built deterministically by pure abstract-syntax-tree injectors).
+units form \textbf{SpecDrift-Bench} ($1{,}351$ units: $1{,}147$ injected and $204$ clean references, HumanEval+ functions and synthesised layered modules, covering backdoor, functional-bug, scope-creep, and architecture-violation faults, built deterministically by pure abstract-syntax-tree injectors). The results reported here use version~0.1, in which the injectors re-print each faulty unit while clean units keep their original layout, so a rule that reads only the layout separates clean from injected units perfectly. Version~0.2 re-prints every unit and places each injected statement after the docstring; the same rule then does no better than chance (balanced accuracy $0.50$), and the build fails if it exceeds $0.55$.
 \input{../tables/tab_datasets}
 
 \sstitle{Baselines}
