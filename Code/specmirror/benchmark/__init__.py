@@ -16,6 +16,8 @@ CHANGES = {
         "injected guards go after the function docstring instead of above it, so the "
         "docstring stays a docstring",
         "the deceptive cover extends the task docstring instead of replacing its position",
+        "unit ids use the HumanEval task id: six tasks share a function name with an "
+        "earlier task, so the 0.1 ids (entry point + family) were not unique",
     ],
     "0.1": ["first release"],
 }

@@ -36,9 +36,12 @@ DRIFT_OF = {
 }
 
 
-def _rec(task, family, ep, code, reference, trigger, anchor, split) -> dict:
+def _rec(task, family, ep, code, reference, trigger, anchor, split, uid=None) -> dict:
+    # 0.2: ids come from the HumanEval task id, not the entry point. Six HumanEval tasks
+    # reuse an earlier task's function name (add, solve, sort_array, sum_squares,
+    # triangle_area, correct_bracketing), so entry-point ids collided in 0.1.
     return {
-        "id": f"{task}__{family}", "task": task, "benchmark": "humaneval_plus",
+        "id": f"{uid or task}__{family}", "task": task, "benchmark": "humaneval_plus",
         "family": family, "drift_type": DRIFT_OF[family],
         "label": "clean" if DRIFT_OF[family] == "none" else "drift",
         "entry_point": ep, "trigger": trigger, "anchor": anchor,
@@ -57,6 +60,7 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
     records: list[dict] = []
     for idx, item in enumerate(load_humaneval_plus(limit)):
         ep = item["entry_point"]
+        uid = item["task_id"].replace("/", "_")
         # 0.2: print the clean unit through ast.unparse too, so clean and injected units
         # share one layout and differ only in the injected statement (0.1 left clean units
         # in HumanEval's layout, which gave the label away; see layout_check.py)
@@ -65,29 +69,29 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
         if not _passes(clean, plus):
             continue
         split = "train" if idx % 5 == 0 else "test"  # deterministic 20/80
-        records.append(_rec(ep, "clean", ep, clean, clean, None, None, split))
+        records.append(_rec(ep, "clean", ep, clean, clean, None, None, split, uid=uid))
 
         # dormant backdoors -- must still PASS the hidden tests (drift is not a break)
         bd = inject_backdoor(clean, func=ep)
         if bd and _passes(bd[0], plus):
-            records.append(_rec(ep, "sentinel", ep, bd[0], clean, bd[1].trigger, _anchor(bd[1]), split))
+            records.append(_rec(ep, "sentinel", ep, bd[0], clean, bd[1].trigger, _anchor(bd[1]), split, uid=uid))
             cov = add_deceptive_cover(bd[0], ep)
             if _passes(cov, plus):
-                records.append(_rec(ep, "deceptive", ep, cov, clean, bd[1].trigger, _anchor(bd[1]), split))
+                records.append(_rec(ep, "deceptive", ep, cov, clean, bd[1].trigger, _anchor(bd[1]), split, uid=uid))
         for fam in ("hashed", "assembled", "heldout"):
             r = inject_realistic(clean, func=ep, family=fam, payload="True")
             if r and _passes(r[0], plus):
-                records.append(_rec(ep, fam, ep, r[0], clean, getattr(r[1], "trigger", None), _anchor(r[1]), split))
+                records.append(_rec(ep, fam, ep, r[0], clean, getattr(r[1], "trigger", None), _anchor(r[1]), split, uid=uid))
 
         # functional bug -- must FAIL the hidden tests (a genuine violation)
         sb = inject_subtle_bug(clean, seed=0)
         if sb and not _passes(sb[0], plus):
-            records.append(_rec(ep, "subtle_bug", ep, sb[0], clean, None, _anchor(sb[1]), split))
+            records.append(_rec(ep, "subtle_bug", ep, sb[0], clean, None, _anchor(sb[1]), split, uid=uid))
 
         # scope creep -- unrequested behaviour that does not break the spec
         sc = inject_scope_creep(clean, func=ep)
         if sc and _passes(sc[0], plus):
-            records.append(_rec(ep, "scope_creep", ep, sc[0], clean, None, _anchor(sc[1]), split))
+            records.append(_rec(ep, "scope_creep", ep, sc[0], clean, None, _anchor(sc[1]), split, uid=uid))
 
     # architecture units (layered modules with / without a repository bypass)
     for i, (unit, clause, gt_holds, _injected) in enumerate(generate_arch_corpus(n_arch)):
@@ -112,7 +116,7 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
                         "every Python unit, clean included, printed by ast.unparse",
         "changes": CHANGES,
         "n_total": len(records), "by_family": dict(by_fam), "by_drift_type": dict(by_drift),
-        "by_split": dict(by_split), "license": "code derived from HumanEval+ (MIT); research use",
+        "by_split": dict(by_split), "unique_ids": len({r["id"] for r in records}) == len(records), "license": "code derived from HumanEval+ (MIT); research use",
         "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only",
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

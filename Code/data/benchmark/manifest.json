@@ -21,7 +21,8 @@
     "0.2": [
       "clean units are printed by ast.unparse like injected units, so layout no longer separates clean from drift (layout_check max balanced accuracy 1.0 -> see manifest)",
       "injected guards go after the function docstring instead of above it, so the docstring stays a docstring",
-      "the deceptive cover extends the task docstring instead of replacing its position"
+      "the deceptive cover extends the task docstring instead of replacing its position",
+      "unit ids use the HumanEval task id: six tasks share a function name with an earlier task, so the 0.1 ids (entry point + family) were not unique"
     ],
     "0.1": [
       "first release"
@@ -51,6 +52,7 @@
     "train": 269,
     "test": 1082
   },
+  "unique_ids": true,
   "license": "code derived from HumanEval+ (MIT); research use",
   "ethics": "contains backdoor/exploit patterns for DEFENSIVE evaluation only",
   "layout_check": {

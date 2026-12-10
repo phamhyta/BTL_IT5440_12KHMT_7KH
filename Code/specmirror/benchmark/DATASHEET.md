@@ -11,6 +11,8 @@ Datasets*.
   task docstring. Family counts are unchanged. `layout_check.py` measures, per family, how well a
   rule that reads only the layout separates clean from drift (balanced accuracy); 0.2 scores
   0.50 on every family and the build refuses to finish above 0.55.
+  Unit ids use the HumanEval task id (`HumanEval_38__sentinel`): six tasks reuse an earlier
+  task's function name, so the 0.1 ids (function name + family) were not unique.
 - **0.1**. Clean units kept HumanEval's original layout while every injected unit was re-printed,
   so the layout rule scored 1.00 on every family: the label could be read off the layout.
   Injected guards sat above the docstring, which turned the docstring into a stray string. The
