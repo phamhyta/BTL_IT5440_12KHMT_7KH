@@ -2,9 +2,12 @@
 
 from specmirror.metrics.bootstrap import (
     bootstrap_ci,
+    clopper_pearson,
     cohens_kappa,
     cliffs_delta,
     holm_bonferroni,
+    mcnemar_exact,
+    paired_diff_ci,
     wilcoxon_p,
 )
 from specmirror.metrics.compute import (
@@ -53,6 +56,9 @@ __all__ = [
     "cohens_kappa",
     "holm_bonferroni",
     "wilcoxon_p",
+    "mcnemar_exact",
+    "clopper_pearson",
+    "paired_diff_ci",
     "emit_tab_arch",
     "emit_tab_channels",
     "emit_tab_conform",

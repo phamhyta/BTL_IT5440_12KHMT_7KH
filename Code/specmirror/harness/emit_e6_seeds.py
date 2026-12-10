@@ -31,7 +31,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from specmirror.metrics.bootstrap import cliffs_delta, holm_bonferroni, wilcoxon_p
+from specmirror.metrics.bootstrap import cliffs_delta, holm_bonferroni, mcnemar_exact, wilcoxon_p
 from specmirror.harness._stores import require_stores
 
 BASELINE = Path("data/runs/rq1_full.jsonl")
@@ -166,9 +166,9 @@ def main() -> None:
                 continue
             x = [corr[REFERENCE][u] for u in units if u in corr[j]]
             y = [corr[j][u] for u in units if u in corr[j]]
-            p = wilcoxon_p(x, y)
+            p = mcnemar_exact(x, y)  # exact; Wilcoxon kept below for reference
             raw.append(p)
-            detail[j] = {"p": p, "cliffs_delta": cliffs_delta(x, y),
+            detail[j] = {"p": p, "p_wilcoxon": wilcoxon_p(x, y), "cliffs_delta": cliffs_delta(x, y),
                          "ref_wins": sum(1 for xi, yi in zip(x, y) if xi > yi),
                          "judge_wins": sum(1 for xi, yi in zip(x, y) if yi > xi),
                          "ties": sum(1 for xi, yi in zip(x, y) if xi == yi)}

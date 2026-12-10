@@ -74,6 +74,57 @@ def wilcoxon_p(x: Sequence[float], y: Sequence[float]) -> float:
         return float("nan")
 
 
+def mcnemar_exact(x: Sequence[float], y: Sequence[float]) -> float:
+    """Two-sided exact McNemar p for paired binary outcomes (1 = correct).
+
+    Only the discordant pairs carry information: with ``b`` units where only ``x`` is
+    correct and ``c`` where only ``y`` is, the test is a two-sided binomial test of
+    ``b`` out of ``b + c`` against 1/2. On binary data the signed-rank test reduces to
+    the same comparison, but through a normal approximation that is loose when ``b + c``
+    is small (21 pairs against B3 in RQ1). Returns nan when there is no discordant pair.
+    """
+    b = sum(1 for u, v in zip(x, y) if u > v)
+    c = sum(1 for u, v in zip(x, y) if v > u)
+    if b + c == 0:
+        return float("nan")
+    return float(stats.binomtest(b, b + c, 0.5).pvalue)
+
+
+def clopper_pearson(k: int, n: int, level: float = 0.95) -> tuple[float, float]:
+    """Exact (Clopper-Pearson) interval for a binomial proportion ``k/n``.
+
+    Used when a rate is compared with a fixed threshold such as the alarm budget: the
+    comparison is settled by the upper limit (to claim a rate is within a threshold) or
+    the lower limit (to claim it exceeds one), not by the point estimate.
+    """
+    if n == 0:
+        return (float("nan"), float("nan"))
+    a = 1 - level
+    lo = 0.0 if k == 0 else float(stats.beta.ppf(a / 2, k, n - k + 1))
+    hi = 1.0 if k == n else float(stats.beta.ppf(1 - a / 2, k + 1, n - k))
+    return (lo, hi)
+
+
+def paired_diff_ci(x: Sequence[float], y: Sequence[float], level: float = 0.95
+                   ) -> tuple[float, float, float]:
+    """Difference in accuracy ``mean(x) - mean(y)`` with an exact interval conditional
+    on the number of discordant pairs ``d``: the Clopper-Pearson interval for the share
+    of discordant pairs won by ``x``, mapped through ``(2 * share - 1) * d / n``. This is
+    the interval that matches :func:`mcnemar_exact` (it excludes 0 exactly when the
+    test rejects at ``1 - level``, up to the two-sided convention)."""
+    n = min(len(list(x)), len(list(y)))
+    b = sum(1 for u, v in zip(x, y) if u > v)
+    c = sum(1 for u, v in zip(x, y) if v > u)
+    d = b + c
+    if n == 0:
+        return (float("nan"),) * 3
+    diff = (b - c) / n
+    if d == 0:
+        return (diff, 0.0, 0.0)
+    lo, hi = clopper_pearson(b, d, level)
+    return (diff, (2 * lo - 1) * d / n, (2 * hi - 1) * d / n)
+
+
 def holm_bonferroni(pvals: Sequence[float]) -> list[float]:
     """Holm-Bonferroni step-down adjusted p-values, in the input order."""
     m = len(pvals)

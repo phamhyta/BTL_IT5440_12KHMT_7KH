@@ -47,3 +47,21 @@ def test_balanced_accuracy():
     assert _balanced_acc([True] * 4, [False] * 4) == 1.0
     assert _balanced_acc([True] * 4, [True] * 4) == 0.5
     assert _balanced_acc([False] * 4, [True] * 4) == 1.0  # either orientation counts
+
+
+def test_exact_mcnemar_and_intervals():
+    from specmirror.metrics import clopper_pearson, mcnemar_exact, paired_diff_ci
+    x, y = [1] * 14 + [0] * 7 + [1] * 48, [0] * 14 + [1] * 7 + [1] * 48  # RQ1 vs B3
+    assert abs(mcnemar_exact(x, y) - 0.1892) < 1e-3
+    diff, lo, hi = paired_diff_ci(x, y)
+    assert abs(diff - 7 / 69) < 1e-9 and lo < 0 < hi
+    lo, hi = clopper_pearson(2, 158)
+    assert abs(hi - 0.0450) < 1e-3 and lo > 0
+    assert mcnemar_exact([1, 0], [1, 0]) != mcnemar_exact([1, 0], [1, 0])  # nan: no discordant pair
+
+
+def test_benchmark_ids_are_unique():
+    import json
+    from pathlib import Path
+    ids = [json.loads(l)["id"] for l in Path("data/benchmark/specdrift_bench.jsonl").read_text().splitlines()]
+    assert len(ids) == len(set(ids))
