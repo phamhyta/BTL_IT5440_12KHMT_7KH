@@ -1015,3 +1015,11 @@
 *Việc đã làm:* Trợ lý AI viết emit_all.py: chạy mọi script emit_* theo thứ tự cố định, đọc đầu vào của từng script từ mã nguồn để bỏ qua (và liệt kê) script thiếu log thay vì coi là đạt, và với --check thì báo lỗi nếu Paper/tables khác bản đã commit. Script check_consistency.py mà tài liệu cũ nhắc tới không có trong repo nên cổng kiểm tra được làm thành --check. Trên repo hiện tại 4 bảng sinh lại khớp từng byte, 18 bị bỏ qua vì log không phát hành. Các bảng ghép tay sẽ chuyển sang script khi chạy lại ở R2.
 
 *File:* Code/specmirror/harness/emit_all.py, Code/README.md
+
+### 128. McNemar chính xác, cận khoảng tin cậy so với ngân sách, chú thích mẫu số
+
+*Yêu cầu:* Theo bản đánh giá (việc R6), báo cáo McNemar chính xác thay Wilcoxon, nêu cận khoảng tin cậy khi so với ngân sách cảnh báo, chú thích mẫu số 158/164 và 158/122.
+
+*Việc đã làm:* Trợ lý AI thêm `mcnemar_exact`, `clopper_pearson` và `paired_diff_ci` vào module thống kê, rồi đổi bảng S6 và phân tích E6 sang McNemar chính xác. Cliff's δ được thay bằng chênh lệch độ chính xác kèm khoảng tin cậy. Chạy lại trên log nội bộ (chỉ đọc, không đưa vào repo): số khớp với số người chấm tính (B3 p = 0,189). Ở E6, không lần tái dựng nào còn thắng đủ ba judge. Khi tính cận, nhóm thấy người chấm so tỷ lệ 0,013 mức hàm với ngân sách mức mệnh đề; so đúng với ngưỡng 0,10 mức hàm thì kết luận giữ. Nhưng tỷ lệ 0,045 mức mệnh đề của SpecMirror (9/202) có khoảng [0,021; 0,083], chạm ngân sách, nên câu "2,1 lần ngân sách" được sửa thành "mẫu này chưa cho thấy vượt ngân sách". Tra log tìm nguyên nhân mẫu số: 158 = 164 trừ 6 bài HumanEval trùng tên hàm (script RQ3 đặt mã theo tên hàm); 122 là do lượt N = 484 dừng sau HumanEval/125. Benchmark 0.2 đổi mã đơn vị sang task id để hết trùng. Việc R2 và R7 cần chạy API nên hoãn, lý do ghi ở mục 7.1 của file plan. Thêm 2 test; 295 test đều qua.
+
+*File:* Code/specmirror/metrics/, Code/specmirror/harness/emit_rq1_significance.py, Code/specmirror/harness/emit_e6_seeds.py, Code/specmirror/benchmark/, Code/data/benchmark/, Paper/tables/tab_rq1sig.tex, Paper/tex/supp_results.tex, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/exp_regeneration_based_anomaly_detection.tex, Paper/tex/exp_conformance_detection.tex, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/ch7_ketluan.tex

@@ -173,7 +173,7 @@ Mỗi kết luận được xuất theo một **schema chạy lại được** (
 | **Ngôn ngữ** | Python |
 | **Baseline** | 4 baseline đại diện 4 hướng (LLM match, generate-then-review, Specine-lift, req-conformance), **cùng mô hình nền, temperature 0**; thêm LLM self-inspection và differential testing cho RQ3 |
 | **Mô hình** | DeepSeek-V3 và GPT-4o-mini để tái dựng; 3 mô hình mở 7–8B để sinh lại |
-| **Thống kê** | Bootstrap CI $10^4$ lần; kiểm định ghép cặp có hiệu chỉnh; Cliff's δ; 5 lần tái dựng; 2 backbone |
+| **Thống kê** | Bootstrap CI $10^4$ lần; McNemar chính xác có hiệu chỉnh Holm; khoảng Clopper–Pearson khi so với ngân sách; 5 lần tái dựng; 2 backbone |
 | **Tái lập** | Mã, test, benchmark trong repo; commit của kho thật được ghi cố định; tóm tắt E0–E9 |
 
 So với ba bài: SpecMirror có **kiểm định thống kê và khoảng tin cậy** (P2, P3 không có), **baseline chạy cùng điều kiện**, và **10 thí nghiệm tự kiểm chứng** ghi dự đoán trước khi chạy.

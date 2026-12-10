@@ -11,8 +11,11 @@ explain-then-verdict, and self-consistency ($K{=}3$).  None of the six points in
 is admissible: the lowest \rerr{} is $0.125$ (DeepSeek-V3), $5.9\times$ the budget ($4.9\times$ at its
 lower $95\%$ limit). Explain-then-verdict buys the lowest \rerr{} at the highest \aerr{}, and, as
 \autoref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise. The budget
-measures \toolname{} too: its per-clause false alarm of $0.045$ is $2.1\times$ the budget and entirely
-reconstruction (\autoref{eq:fdecomp}); the closest judge sits $2.8\times$ further away.
+measures \toolname{} too: its per-clause false alarm of $0.045$ ($9/202$) is $2.1\times$ the budget and entirely
+reconstruction (\autoref{eq:fdecomp}), but its exact $95\%$ interval $[0.021,0.083]$ reaches down to the budget,
+so this sample does not show that \toolname{} exceeds it; the closest judge sits $2.8\times$ further away, and every
+judge's lower limit is at least $4.9\times$ the budget. Intervals treat clauses as independent; clauses of one
+function are correlated, so the true intervals are wider.
 
 The floor of \autoref{thm:dilemma}(a) needs violations the generator itself emitted, which an injected
 corpus lacks. We therefore generated $1{,}968$ solutions to the HumanEval+ prompts with three model

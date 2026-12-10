@@ -21,10 +21,12 @@ verdict.
 Every method scores the same $69$ units, so the comparison is paired. That pairing carries
 information two marginal intervals discard: intervals can overlap while every unit moves the same
 way, and look separated when only a handful do. \autoref{tab:rq1sig} therefore reports the two-sided
-Wilcoxon signed-rank test on the paired per-unit outcomes with Holm--Bonferroni adjustment across the
-family, and Cliff's $\delta$ for effect size. \toolname{}'s advantage over B1, B2 and B4 survives
-adjustment ($p_{\mathrm{adj}}\le0.012$), and one result tempers the picture: B3's ten-point accuracy gap does \emph{not} reach significance once paired
-($p_{\mathrm{adj}}{=}0.13$, $\delta$ negligible). Every effect that does reach significance is ``small'' on Cliff's scale. These tests describe the reported reconstruction sample; \autoref{sec:supp-reconseeds} and \autoref{sec:supp-nodoc} show that the significance, unlike the ranking, does not survive resampling or reformatting.
+exact McNemar test on the discordant units with Holm--Bonferroni adjustment across the family, and the
+accuracy difference with an exact interval. The outcomes are binary, so a signed-rank test would make
+the same comparison through a normal approximation, which is loose with only $21$ discordant units
+against B3. \toolname{}'s advantage over B1, B2 and B4 survives
+adjustment ($p_{\mathrm{adj}}\le0.019$), and one result tempers the picture: B3's ten-point accuracy gap does \emph{not} reach significance once paired
+($p_{\mathrm{adj}}{=}0.19$; difference $+0.10$, $95\%$ interval $[-0.04,0.22]$). These tests describe the reported reconstruction sample; \autoref{sec:supp-reconseeds} and \autoref{sec:supp-nodoc} show that the significance, unlike the ranking, does not survive resampling or reformatting.
 \input{../tables/tab_rq1sig}
 
 \subsection{Reconstruction variance}
@@ -38,9 +40,9 @@ others, and \toolname{}'s mean unit false alarm, $0.133$, is $1.4$--$2.8\times$ 
 ($0.183$--$0.378$). These are the figures the main paper quotes. Two points qualify them. The
 judges gain far more from resampling than \toolname{} does (B1: F1 $0.620\to0.741$, unit false alarm
 $0.667\to0.378$), so the temperature-$0$ sample shows the judges near their worst and overstates the
-gap. And the paired significance is not stable: with Holm adjustment, \toolname{} significantly
-beats none of the judges in two seeds, one in one seed, two in another, and the reported three in
-only one.
+gap. And the paired significance is not stable: with the exact test and Holm adjustment, \toolname{}
+significantly beats none of the judges in two seeds, one in two seeds, and two in the last; no seed
+reproduces the three of the reported sample.
 
 \subsection{Source formatting and docstrings}
 \label{sec:supp-nodoc}

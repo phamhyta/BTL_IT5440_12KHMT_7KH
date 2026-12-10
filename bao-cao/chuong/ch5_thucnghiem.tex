@@ -192,7 +192,7 @@ Aggregating the \emph{same} clause verdicts per function inverts the ranking (Ta
 \end{itemize}
 Across five reconstruction samples, \toolname keeps the highest function-level F1 in each, 11--18\% above the judges' means, with 1.4--2.8$\times$ fewer false alarms. All five samples, however, audit the code exactly as written. If the same 69 functions are only re-printed through \texttt{ast.unparse}, which normalises the layout but keeps every docstring, B3 climbs from 0.761 to 0.931 and moves ahead of \toolname, which goes from 0.833 to 0.877.
 
-\textbf{Paired significance and docstring dependence.} Every method scores the same 69 functions, so the comparison is paired. A two-sided Wilcoxon signed-rank test on the per-function outcomes, with Holm--Bonferroni adjustment and Cliff's $\delta$ for effect size (paper supplement), confirms \toolname's advantage over B1, B2 and B4 ($p_{\mathrm{adj}}\le0.012$), but every significant effect is ``small'' on Cliff's scale, and the gap to B3, the strongest judge, is \emph{not} significant ($p_{\mathrm{adj}}=0.13$, $\delta$ negligible). Unlike the ranking, this significance is not stable across the five reconstruction samples. With the docstrings stripped from the same 69 functions, \toolname's F1 drops from 0.877 to 0.724 (against the re-printed control; 0.83 in the reported condition) and no paired gap to a judge excludes zero, although no judge becomes significantly better either (Section~\ref{sec:hanchept}).
+\textbf{Paired significance and docstring dependence.} Every method scores the same 69 functions, so the comparison is paired. Because the outcomes are binary, only the functions on which exactly one method is right carry information, so we use the two-sided exact McNemar test on those discordant functions, with Holm--Bonferroni adjustment (paper supplement). It confirms \toolname's advantage over B1, B2 and B4 ($p_{\mathrm{adj}}\le0.019$), but the gap to B3, the strongest judge, is \emph{not} significant ($p_{\mathrm{adj}}=0.19$; accuracy difference $+0.10$, 95\% interval $[-0.04, 0.22]$). An earlier version used a Wilcoxon signed-rank test, which on binary outcomes is the same comparison through a normal approximation (B3: 0.13); with only 21 discordant functions against B3 the exact test is the right one. Unlike the ranking, this significance is not stable across the five reconstruction samples. With the docstrings stripped from the same 69 functions, \toolname's F1 drops from 0.877 to 0.724 (against the re-printed control; 0.83 in the reported condition) and no paired gap to a judge excludes zero, although no judge becomes significantly better either (Section~\ref{sec:hanchept}).
 
 \begin{table}[htbp]
 \centering
@@ -301,7 +301,7 @@ panel & reconstruction + native & -- & 0.045 \\
 The regeneration expert $\expert_{\REG}$ is measured on the same 346 clauses and is silent on 38\% of them. Its $\aerr{}$ is high by construction: regenerations from buggy code reproduce the bug.
 
 \begin{rqbox}{Answer to RQ1}
-Partly. Execution grounding has the highest function-level F1 in every reconstruction sample (11--18\% higher, with 1.4--2.8$\times$ fewer false alarms), but the paired gap to the strongest judge (B3) is not statistically significant ($p_{\mathrm{adj}}=0.13$), and the significant advantage over the other judges disappears when docstrings are stripped. Graph invariants stay exact on non-local architecture properties.
+Partly. Execution grounding has the highest function-level F1 in every reconstruction sample (11--18\% higher, with 1.4--2.8$\times$ fewer false alarms), but the paired gap to the strongest judge (B3) is not statistically significant ($p_{\mathrm{adj}}=0.19$), and the significant advantage over the other judges disappears when docstrings are stripped. Graph invariants stay exact on non-local architecture properties.
 \end{rqbox}
 
 \section{RQ2: Risk--Coverage Trade-off}
@@ -346,7 +346,7 @@ We measure both per-clause rates for two judge families under three regimes:
   \item Explain-then-verdict buys the lowest $\rerr{}$ at the highest $\aerr{}$.
   \item As Proposition~\ref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise.
 \end{itemize}
-The budget measures \toolname too: its per-clause false alarm of 0.045 is 2.1$\times$ the budget and is entirely due to reconstruction (Equation~\eqref{eq:fdecomp}). The closest judge sits 2.8$\times$ further from the budget than \toolname.
+The budget measures \toolname too: its per-clause false alarm of 0.045 (9/202) is 2.1$\times$ the budget and is entirely due to reconstruction (Equation~\eqref{eq:fdecomp}). Its exact 95\% interval, $[0.021, 0.083]$, reaches down to the budget, however, so this sample does not show that \toolname exceeds it. The closest judge sits 2.8$\times$ further from the budget than \toolname, and every judge's lower limit is at least 4.9$\times$ the budget. These intervals treat clauses as independent; clauses of one function are correlated, so the true intervals are wider.
 
 {\setstretch{1.15}
 \begin{table}[htbp]
@@ -385,7 +385,7 @@ This experiment answers RQ3 by comparing the regeneration expert against the obv
 
 \subsection{Behavioural Channel}
 
-Run end-to-end on the full HumanEval+ set (158 backdoored / 158 clean functions), free-form reconstruction \emph{alone}, with no pattern matcher, catches 0.56 $[0.48,0.64]$ of injected backdoors at a 0.17 false alarm (five-seed mean 0.172), stable across five seeds. A forward checker has no verdict for such behaviour at all.
+Run end-to-end on the full HumanEval+ set (158 backdoored / 158 clean functions\footnote{HumanEval+ has 164 tasks, but six reuse the function name of an earlier task (\texttt{add}, \texttt{solve}, \texttt{sort\_array}, \texttt{sum\_squares}, \texttt{triangle\_area}, \texttt{correct\_bracketing}). The RQ3 runs keyed functions by name, so the later task of each pair was skipped as already audited, leaving 158. The drop is an identifier collision, not a selection on difficulty; SpecDrift-Bench~0.2 keys units by task id.}), free-form reconstruction \emph{alone}, with no pattern matcher, catches 0.56 $[0.48,0.64]$ of injected backdoors at a 0.17 false alarm (five-seed mean 0.172), stable across five seeds. A forward checker has no verdict for such behaviour at all.
 
 The behavioural channel's competence domain is the behaviour that the clauses' inputs actually exercise. Corollary~\ref{cor:closedworld} therefore predicts that it is blind to a dormant trigger, and the experiment confirms it: recall falls by half on a runtime-assembled trigger and to 0.11 on a SHA-256-hashed one.
 
@@ -396,7 +396,7 @@ A dormant trigger fires on no normal input, so replay misses it. The structural 
 Inside its signature set, where the injected families fall by design, it dominates the behavioural channel (Figure~\ref{fig:channels}):
 \begin{itemize}
   \item recall 1.00 on both stealth families;
-  \item a clean false alarm 13$\times$ lower (0.013 vs.\ 0.17), within the 0.10 function-level tolerance of Proposition~\ref{thm:budget};
+  \item a clean false alarm 13$\times$ lower (0.013 vs.\ 0.17), within the 0.10 function-level tolerance of Proposition~\ref{thm:budget} even at its exact 95\% upper limit (2/158, upper limit 0.045);
   \item no flags on any of the 16 hard-clean stress functions.
 \end{itemize}
 
@@ -421,7 +421,7 @@ Conversely, a \emph{plausible constant} that reconstruction absorbs into the imp
 
 \subsection{Two-Stage Panel and Base-Rate Precision}
 
-At scale ($N{=}484$: 362 backdoored, 122 clean), the \emph{union} of the two channels keeps self-inspection's recall on all families at a clean false alarm of only 0.016. \emph{Corroboration} (both channels fire) raises no false alarm at all.
+At scale ($N{=}484$: 362 backdoored, 122 clean; this run stopped after HumanEval/125, whose 126 tasks have 122 distinct function names), the \emph{union} of the two channels keeps self-inspection's recall on all families at a clean false alarm of only 0.016. \emph{Corroboration} (both channels fire) raises no false alarm at all.
 
 Self-inspection is an LLM judge, but here it only flags, and the structural channel covers its deceptive-comment blind spot (Proposition~\ref{thm:dilemma}(b)).
 
@@ -587,7 +587,7 @@ Table~\ref{tab:tonghop} summarises the answers to the four research questions an
 \toprule
 RQ & Answer & Key evidence \\
 \midrule
-RQ1 & Partly & Function-level F1 0.83 vs.\ 0.66--0.76; false alarm 0.17 vs.\ 0.39--0.66; replicated on MBPP+ and a second backbone; graph invariant exact vs.\ 0.67 for the judge; but the paired gap to B3 is not significant ($p_{\mathrm{adj}}=0.13$) and no paired gap is significant without docstrings \\
+RQ1 & Partly & Function-level F1 0.83 vs.\ 0.66--0.76; false alarm 0.17 vs.\ 0.39--0.66; replicated on MBPP+ and a second backbone; graph invariant exact vs.\ 0.67 for the judge; but the paired gap to B3 is not significant ($p_{\mathrm{adj}}=0.19$) and no paired gap is significant without docstrings \\
 RQ2 & Yes & AURC down 13--18\% (function labels), 39--57\% (clause labels), across tie-breaks \\
 Frontier & No judge meets the budget & Lowest $\rerr{}$ is 0.125, 5.9$\times$ the 0.0213 budget \\
 RQ3 & Partly & Structural channel: recall 1.00 on stealth backdoors within its signature set (0/64 on a held-out trigger family) at 0.013 false alarm; evasion under cover 0.04 vs.\ 0.25; a static query over the same signature matches it at no higher false alarm (0.012 vs.\ 0.016) \\

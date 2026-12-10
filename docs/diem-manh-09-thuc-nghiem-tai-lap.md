@@ -10,7 +10,7 @@ Phần thực nghiệm được thiết kế để kết quả **không phụ th
 - **Hai mô hình nền khác họ**: DeepSeek-V3 và GPT-4o-mini. Đổi mô hình chỉ làm precision và cảnh báo nhầm thay đổi tối đa 0,03, F1 tối đa 0,04.
 - **Năm lần tái dựng độc lập**: SpecMirror có F1 cao nhất **trong cả năm lần**, F1 = 0,872 ± 0,011; khoảng cách với các judge lớn gấp 9,6–19,7 lần độ lệch chuẩn.
 - **Baseline công bằng**: bốn baseline đại diện cho bốn hướng (LLM match, generate-then-review, Specine-lift, req-conformance), tất cả chạy **cùng mô hình nền, temperature 0**, nên không baseline nào bị thiệt vì chọn mô hình.
-- **Thống kê nghiêm túc**: khoảng tin cậy bootstrap $10^4$ lần, kiểm định ghép cặp có hiệu chỉnh đa kiểm định, kích thước hiệu ứng Cliff's δ.
+- **Thống kê nghiêm túc**: khoảng tin cậy bootstrap $10^4$ lần, kiểm định ghép cặp McNemar chính xác có hiệu chỉnh đa kiểm định, chênh lệch độ chính xác kèm khoảng tin cậy chính xác; so với ngân sách cảnh báo bằng cận của khoảng Clopper–Pearson.
 - **Bộ dữ liệu SpecDrift-Bench**: 1.351 đơn vị gồm 4 loại lỗi (backdoor, lỗi chức năng, scope creep, vi phạm kiến trúc), được dựng **tất định** bằng các bộ tiêm trên cây cú pháp.
 - **Tái lập**: mã có seed, cache, unit test; E0 chạy lại từ dữ liệu đã lưu cho **đúng mọi con số** của bài (sai lệch 0,00); commit của các kho thật được ghi cố định.
 
