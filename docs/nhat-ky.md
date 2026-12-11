@@ -1023,3 +1023,19 @@
 *Việc đã làm:* Trợ lý AI thêm `mcnemar_exact`, `clopper_pearson` và `paired_diff_ci` vào module thống kê, rồi đổi bảng S6 và phân tích E6 sang McNemar chính xác. Cliff's δ được thay bằng chênh lệch độ chính xác kèm khoảng tin cậy. Chạy lại trên log nội bộ (chỉ đọc, không đưa vào repo): số khớp với số người chấm tính (B3 p = 0,189). Ở E6, không lần tái dựng nào còn thắng đủ ba judge. Khi tính cận, nhóm thấy người chấm so tỷ lệ 0,013 mức hàm với ngân sách mức mệnh đề; so đúng với ngưỡng 0,10 mức hàm thì kết luận giữ. Nhưng tỷ lệ 0,045 mức mệnh đề của SpecMirror (9/202) có khoảng [0,021; 0,083], chạm ngân sách, nên câu "2,1 lần ngân sách" được sửa thành "mẫu này chưa cho thấy vượt ngân sách". Tra log tìm nguyên nhân mẫu số: 158 = 164 trừ 6 bài HumanEval trùng tên hàm (script RQ3 đặt mã theo tên hàm); 122 là do lượt N = 484 dừng sau HumanEval/125. Benchmark 0.2 đổi mã đơn vị sang task id để hết trùng. Việc R2 và R7 cần chạy API nên hoãn, lý do ghi ở mục 7.1 của file plan. Thêm 2 test; 295 test đều qua.
 
 *File:* Code/specmirror/metrics/, Code/specmirror/harness/emit_rq1_significance.py, Code/specmirror/harness/emit_e6_seeds.py, Code/specmirror/benchmark/, Code/data/benchmark/, Paper/tables/tab_rq1sig.tex, Paper/tex/supp_results.tex, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/exp_regeneration_based_anomaly_detection.tex, Paper/tex/exp_conformance_detection.tex, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/ch7_ketluan.tex
+
+### 129. Dựng thang văn bản ý định bốn mức
+
+*Yêu cầu:* Theo bản đánh giá (việc R3), định nghĩa bốn mức văn bản ý định và chuẩn bị chạy mọi phương pháp trên cả bốn mức.
+
+*Việc đã làm:* Mức (i) và (iii) đã có từ E1 nên trợ lý AI chỉ thêm hai mức còn thiếu vào `loaders.py`: (ii) bỏ ví dụ `>>>` và dòng `assert` trong docstring, giữ phần mô tả; (iv) bỏ mọi docstring và chú thích, đổi tên hàm thành `f`, `h1`, … và tham số thành `a0`, `a1`, …. Cả bốn mức được gom trong `INTENT_LADDER`. Kiểm offline trên mọi bài HumanEval+ và MBPP+ rằng lời giải gốc sau biến đổi vẫn cho cùng kết quả. Lần kiểm đầu bắt được lỗi: hàm lồng nhau dùng lại tên tham số của hàm ngoài (HumanEval/13, /32, /39) thì bị đổi sai tên; đã sửa bằng cách đổi tên theo phạm vi. Phát hiện mức (ii) chỉ khác mức (i) ở 77/164 bài HumanEval+. Nhóm xác nhận dòng RQ2 và RQ5 của bản đăng ký trước, kèm cách hiện thực từng mức và cỡ mẫu tối thiểu cho RQ5. Chạy các phương pháp cần API nên để đợt hai.
+
+*File:* Code/specmirror/corpus/loaders.py, Code/tests/test_intent_ladder.py, PREREGISTRATION.md
+
+### 130. Tính lại khoảng tin cậy của E4 theo bài
+
+*Yêu cầu:* Theo bản đánh giá (RQ5), xem lại E4 với bootstrap theo bài như bản đăng ký trước quy định.
+
+*Việc đã làm:* Trợ lý AI thêm bootstrap theo bài vào phân tích E4 và chạy trên log nội bộ (chỉ đọc). Khoảng tin cậy cũ của mức chênh gộp +0,144 lấy mẫu lại ba con số của ba mô hình sinh, thực chất là min và max. Lấy mẫu lại theo bài, khoảng là [−0,13; 0,30] ở chế độ giải thích rồi kết luận và [−0,26; 0,19] ở chế độ một từ, cả hai chứa 0; lỗi chỉ đến từ 23 bài. Bài báo, phụ lục, chương 5 và README kết quả được sửa: E4 là hướng đúng ở cả ba mô hình nhưng chưa có ý nghĩa thống kê, là kết quả thăm dò. Ghi nhận baseline kiểm thử vi sai mà R8 yêu cầu đã có trong phụ lục; phần còn lại của R8 cần API.
+
+*File:* Code/specmirror/harness/emit_generator_judge_matrix.py, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/supp_results.tex, bao-cao/chuong/ch5_thucnghiem.tex, Code/results/README.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
