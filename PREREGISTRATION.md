@@ -1,6 +1,6 @@
 # Preregistration: second round of experiments
 
-**Status:** draft by the lead. Each RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
+**Status:** draft by the lead. Confirmed by owner: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026). Each remaining RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
 
 **Scope:** the five research questions of the revised paper. Analyses of data that already exist (the first round, E0–E9) are exploratory and are labelled as such. Only runs made after this commit, on SpecDrift-Bench 0.2, count as confirmatory.
 
@@ -8,7 +8,7 @@
 
 | Item | Fixed choice |
 |---|---|
-| Benchmark | SpecDrift-Bench 0.2. The injector edits only the targeted AST node and keeps layout and docstring position. A release check must show that no layout rule separates clean from injected units (accuracy of the best one-line layout rule ≤ 0.55). |
+| Benchmark | SpecDrift-Bench 0.2. Every unit, clean or faulty, is printed by `ast.unparse`; injected statements go after the docstring; unit ids use the task id. The release check `layout_check` must show that the layout rule does not separate clean from injected units (balanced accuracy ≤ 0.55 for every family; 0.50 at release). |
 | Main condition | Layout normalised: every unit, clean or faulty, is passed through the same printer. The first-round condition is reported in the appendix only. |
 | Backbone | DeepSeek-V3, temperature 0, for reconstruction and all LLM baselines; GPT-4o-mini as the second backbone for robustness. |
 | Reconstruction samples | 5 seeds; every headline number is reported as mean and range over seeds. |
@@ -27,7 +27,9 @@
 | RQ4 Unrequested behaviour | With diverse backdoors and scope creep, how do regeneration (behavioural, structural), a static query, and LLM self-inspection complement each other, including under deceptive comments? | Recall per family including ≥ 3 held-out families outside the signature set; false alarm with Clopper–Pearson upper bound; union and intersection of detections | Regeneration adds recall over the static query on at least one held-out family | If regeneration adds no recall over the static query on any held-out family, regeneration is presented as a secondary channel | Bùi Mạnh Cường |
 | RQ5 Correlated errors | Does a judge of the same family as the generator accept more of that family's natural faults than a judge of another family? | Difference in false-trust rate ε (same family − other family), bootstrap by task, three prompting modes | The difference is positive in at least one mode | If the 95% interval contains zero in all three modes, Proposition 4(a) is presented as a hypothesis, not as a supported result | Nguyễn Thành Đạt |
 
-RQ5 needs fresh generations. The 450 failures of E4 were seen before this file was written, so an analysis of them is exploratory and is reported as such.
+**RQ2 levels as implemented** (`specmirror.corpus.loaders.INTENT_LADDER`): (i) `*_reparsed`, (ii) `*_nodoctest` (every `>>>` example and its expected output, and every `assert` line of a docstring, removed; prose examples stay), (iii) `*_nodoc` (every docstring removed), (iv) `*_anon` (no docstring or comment; entry point renamed `f`, other functions `h1`, `h2`, …, parameters `a0`, `a1`, …; annotations and constants kept). On every task of HumanEval+ and MBPP+ the transformed canonical solution gives the same outputs as the original. Level (ii) differs from (i) only where a docstring has examples: 77 of 164 HumanEval+ tasks, all 378 MBPP+ tasks. RQ2 therefore reports the (i)→(ii) step on those tasks, not on all. Level (iv) is a floor: a subtle bug in code with no intent text is undetectable by construction for every method, so it bounds what any method can do rather than testing one.
+
+RQ5 needs fresh generations. The 450 failures of E4 were seen before this file was written, so an analysis of them is exploratory and is reported as such. That analysis, resampled by task, gives a pooled contrast of +0.144 with 95% interval [−0.13, 0.30] under explain-then-verdict, from violations on only 23 tasks. **Sample size for RQ5:** the interval half-width scales as 1/√(tasks); to bring it to about ±0.10, the confirmatory run needs judged violations on at least 100 tasks (fresh generations on all of HumanEval+ and MBPP+, every failing generation judged, no per-family cap).
 
 The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its proportions follow the size of each benchmark slice, so they are not reported as a separate finding.
 
@@ -41,4 +43,6 @@ The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its pr
 
 | Date | Change | Reason | Author |
 |---|---|---|---|
-| | | | |
+| 11/12/2026 | Benchmark row: re-print every unit instead of editing only the targeted node (the method actually used for 0.2); ids by task id | R1 used the review's second option; the first-round ids collided on six HumanEval tasks | Nguyễn Thành Đạt (from R1 by Phạm Việt Dũng, R6 by Lê Văn Đức) |
+| 11/12/2026 | RQ2: levels tied to corpus names; (i)→(ii) analysed on the tasks with examples | Level (ii) equals (i) on 87 of 164 HumanEval+ tasks | Nguyễn Thành Đạt |
+| 11/12/2026 | RQ5: minimum of 100 tasks with judged violations; E4 interval recorded | E4's 23 tasks give an interval of width ≈ 0.43 | Nguyễn Thành Đạt |

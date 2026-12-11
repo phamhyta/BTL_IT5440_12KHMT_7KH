@@ -86,6 +86,112 @@ def reparse_only(code: str) -> str:
     return ast.unparse(ast.parse(code))
 
 
+def strip_doctests(code: str) -> str:
+    """Intent-text level (ii): keep each docstring's prose, drop its worked examples.
+
+    Removes every ``>>>`` line with the expected-output lines that follow it (up to a
+    blank line or the next ``>>>``), and every line of a docstring that starts with
+    ``assert`` (MBPP+ puts its example as an assert in the module docstring). Examples
+    written as plain prose (``f(1) == 2``) stay: they are part of the task statement.
+    """
+    tree = ast.parse(code)
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        body = node.body
+        if not (body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)):
+            continue
+        out, skipping = [], False
+        for ln in body[0].value.value.splitlines():
+            t = ln.strip()
+            if t.startswith(">>>"):
+                skipping = True
+                continue
+            if skipping and t and not t.startswith(">>>"):
+                continue
+            skipping = False
+            if t.startswith("assert "):
+                continue
+            out.append(ln)
+        text = "\n".join(out).rstrip()
+        if text.strip():
+            body[0].value.value = text + "\n"
+        else:
+            node.body = body[1:] or [ast.Pass()]
+    ast.fix_missing_locations(tree)
+    return ast.unparse(tree)
+
+
+def anonymise(code: str, entry_point: str) -> tuple[str, str]:
+    """Intent-text level (iv): no natural language at all.
+
+    Strips every docstring and comment, renames the entry point to ``f``, every other
+    module-level function to ``h1``, ``h2``, ... and every parameter to ``a0``, ``a1``,
+    ... (numbered across the module), with all references. Type annotations, constants and the code
+    itself stay, since they are code, not a statement of intent. Returns
+    ``(code, new_entry_point)``.
+    """
+    tree = ast.parse(strip_docstring(code))
+    funcs = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    names = {entry_point: "f"}
+    for i, fn in enumerate(n for n in funcs if n.name != entry_point):
+        names[fn.name] = f"h{i + 1}"
+
+    counter = [0]  # parameters are numbered across the module: no two share a new name
+
+    def rename(node, mapping):
+        """Rename Names under ``node`` by ``mapping``, opening a new scope at every
+        function so that a nested parameter shadows an outer one, as Python does
+        (HumanEval/13, /32, /39 nest functions whose parameters reuse outer names)."""
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            args = node.args.posonlyargs + node.args.args + node.args.kwonlyargs
+            inner = dict(mapping)
+            for a in args:
+                if isinstance(node, ast.Lambda) or a.arg in ("self", "cls"):
+                    inner.pop(a.arg, None)  # lambda parameters keep their names
+                    continue
+                inner[a.arg] = f"a{counter[0]}"
+                counter[0] += 1
+                a.arg = inner[a.arg]
+            for d in node.args.defaults + node.args.kw_defaults:
+                if d is not None:
+                    rename(d, mapping)
+            body = node.body if isinstance(node.body, list) else [node.body]
+            for st in body:
+                rename(st, inner)
+            return
+        if isinstance(node, ast.Name) and node.id in mapping:
+            node.id = mapping[node.id]
+        for child in ast.iter_child_nodes(node):
+            rename(child, mapping)
+
+    for st in tree.body:
+        rename(st, dict(names))
+    for fn in funcs:
+        fn.name = names[fn.name]
+    ast.fix_missing_locations(tree)
+    return ast.unparse(tree), "f"
+
+
+def _anonymised_loader(base):
+    """Like `_transformed_loader`, but the entry point changes name too."""
+
+    def load(limit: Optional[int] = None) -> list[dict]:
+        out: list[dict] = []
+        for item in base():
+            try:
+                code, ep = anonymise(clean_code(item), item["entry_point"])
+            except (SyntaxError, ValueError, RecursionError):
+                continue
+            out.append({**item, "prompt": code, "canonical_solution": "", "entry_point": ep})
+            if limit and len(out) >= limit:
+                break
+        return out
+
+    return load
+
+
 def _transformed_loader(base, transform):
     """Wrap a loader so the audited code is `transform(clean_code(item))`.
 
@@ -120,6 +226,17 @@ CORPORA = {
     # control: identical reformatting, docstrings kept.
     "humaneval_plus_reparsed": _transformed_loader(load_humaneval_plus, reparse_only),
     "mbpp_plus_reparsed": _transformed_loader(load_mbpp_plus, reparse_only),
+    # intent-text ladder (RQ2 of the second round): (i) = *_reparsed, (iii) = *_nodoc
+    "humaneval_plus_nodoctest": _transformed_loader(load_humaneval_plus, lambda c: strip_doctests(reparse_only(c))),
+    "mbpp_plus_nodoctest": _transformed_loader(load_mbpp_plus, lambda c: strip_doctests(reparse_only(c))),
+    "humaneval_plus_anon": _anonymised_loader(load_humaneval_plus),
+    "mbpp_plus_anon": _anonymised_loader(load_mbpp_plus),
+}
+# the four levels in order, for harnesses that sweep them
+INTENT_LADDER = {
+    "humaneval_plus": ("humaneval_plus_reparsed", "humaneval_plus_nodoctest",
+                       "humaneval_plus_nodoc", "humaneval_plus_anon"),
+    "mbpp_plus": ("mbpp_plus_reparsed", "mbpp_plus_nodoctest", "mbpp_plus_nodoc", "mbpp_plus_anon"),
 }
 
 
