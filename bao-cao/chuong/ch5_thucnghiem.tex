@@ -376,7 +376,7 @@ Testing the floor of Proposition~\ref{thm:dilemma}(a) needs violations that the 
   \item Generate 1\,968 solutions to the HumanEval+ prompts with three model families; 450 of them fail the \texttt{plus} tests.
   \item Label their clauses by execution.
 \end{enumerate}
-Result: under explain-then-verdict, a judge accepts more of its own family's violations than the other families' judges do, for all three generators. Pooled, $\aerr{}$ rises by $+0.144$ while $\rerr{}$ rises by only $+0.021$, the direction part (a) predicts. Under one-word verdicts there is no such effect.
+Result: under explain-then-verdict, a judge accepts more of its own family's violations than the other families' judges do, for all three generators. Pooled, $\aerr{}$ rises by $+0.144$ while $\rerr{}$ rises by only $+0.021$, the direction part (a) predicts. Under one-word verdicts there is no such effect. The evidence is weak, however. The judged violations come from only 23 tasks, and resampling tasks (clauses of one task are not independent) gives a 95\% interval of $[-0.13, 0.30]$ for the pooled contrast, which includes zero. What holds is the sign agreement of three generators out of three, which a fair coin gives one time in eight. We therefore treat this result as exploratory; the confirmatory test needs fresh generations (RQ5 in the preregistration).
 
 \section{RQ3: Regeneration-Based Anomaly Detection}
 \label{sec:rq3}

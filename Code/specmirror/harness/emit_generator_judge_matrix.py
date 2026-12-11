@@ -143,6 +143,50 @@ def _rates(rows: list[dict]) -> dict:
     }
 
 
+def _pooled_eps_contrast(rr: list[dict], families: list[str]) -> float:
+    """Mean over generators of eps(same-family judge) - mean eps(other judges)."""
+    by: dict = {}
+    for r in rr:
+        if r["truth"] == "violated":
+            k = (r["generator"], r["judge"])
+            n, m = by.get(k, (0, 0))
+            by[k] = (n + 1, m + (not r["flagged_violated"]))
+    eps = {k: m / n for k, (n, m) in by.items() if n}
+    diffs = []
+    for gen in families:
+        off = [eps[(gen, jf)] for jf in families if jf != gen and (gen, jf) in eps]
+        if (gen, gen) in eps and off:
+            diffs.append(eps[(gen, gen)] - sum(off) / len(off))
+    return sum(diffs) / len(diffs) if diffs else math.nan
+
+
+def task_bootstrap(rr: list[dict], families: list[str], n: int = 2000, seed: int = 0
+                   ) -> tuple[float, float, float]:
+    """Pooled eps contrast with a 95% percentile interval from resampling TASKS.
+
+    Clauses of one task, and the solutions of the three generators to one prompt, are
+    not independent, so the task is the resampling unit (as PREREGISTRATION.md fixes for
+    RQ5). The earlier interval resampled the three per-generator contrasts, which with
+    n = 3 is little more than their minimum and maximum.
+    """
+    import random
+    rng = random.Random(seed)
+    by_task: dict = {}
+    for r in rr:
+        by_task.setdefault(r["task_id"], []).append(r)
+    tasks = sorted(by_task)
+    stats = []
+    for _ in range(n):
+        draw = [r for t in (rng.choice(tasks) for _ in tasks) for r in by_task[t]]
+        v = _pooled_eps_contrast(draw, families)
+        if v == v:
+            stats.append(v)
+    stats.sort()
+    lo = stats[int(0.025 * len(stats))]
+    hi = stats[min(len(stats) - 1, int(0.975 * len(stats)))]
+    return _pooled_eps_contrast(rr, families), lo, hi
+
+
 def analyse(families: list[str], regimes: list[str]) -> dict:
     rows = _rows(STORE)
     if not rows:
@@ -168,7 +212,10 @@ def analyse(families: list[str], regimes: list[str]) -> dict:
         pooled = None
         if diag_minus_off:
             pt, lo, hi = bootstrap_ci(diag_minus_off, n_resamples=BOOTSTRAP, seed=BOOT_SEED)
-            pooled = {"contrast": pt, "ci": [lo, hi], "n_generators": len(diag_minus_off)}
+            pt_t, lo_t, hi_t = task_bootstrap(rr, families)
+            pooled = {"contrast": pt, "ci": [lo, hi], "n_generators": len(diag_minus_off),
+                      "ci_task_bootstrap": [lo_t, hi_t],
+                      "n_tasks": len({r["task_id"] for r in rr})}
         # the same contrast on beta: a uniformly weaker same-family judge would show here too
         beta_c = []
         for gen in families:
@@ -227,7 +274,8 @@ def main() -> None:
         if con["pooled_eps"]:
             p = con["pooled_eps"]
             print(f"  POOLED eps contrast {p['contrast']:+.3f} [{p['ci'][0]:+.3f},{p['ci'][1]:+.3f}] "
-                  f"over {p['n_generators']} generators")
+                  f"over {p['n_generators']} generators; task bootstrap "
+                  f"[{p['ci_task_bootstrap'][0]:+.3f},{p['ci_task_bootstrap'][1]:+.3f}] over {p['n_tasks']} tasks")
         if con["pooled_beta_contrast"] is not None:
             print(f"  same contrast on beta: {con['pooled_beta_contrast']:+.3f} "
                   f"(a uniformly weaker same-family judge would show it here too)")

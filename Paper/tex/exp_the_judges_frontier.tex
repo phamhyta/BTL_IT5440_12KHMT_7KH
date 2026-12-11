@@ -22,5 +22,8 @@ corpus lacks. We therefore generated $1{,}968$ solutions to the HumanEval+ promp
 families, $450$ of which fail the \texttt{plus} tests, and labelled their clauses by execution. Under
 explain-then-verdict, a judge accepts more of its own family's violations than the other families'
 judges do, for all three generators (pooled $+0.144$ in \aerr{}, against $+0.021$ in \rerr{}), the
-direction part~(a) predicts; under one-word verdicts there is no such effect.
+direction part~(a) predicts; under one-word verdicts there is no such effect. The judged violations
+come from only $23$ tasks, and resampling tasks gives a $95\%$ interval of $[-0.13,0.30]$ for the
+pooled contrast, so this is a consistent direction, not an established effect; we treat it as
+exploratory and leave the confirmatory test to fresh generations.
 \input{../tables/tab_frontier}
