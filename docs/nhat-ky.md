@@ -1039,3 +1039,11 @@
 *Việc đã làm:* Trợ lý AI thêm bootstrap theo bài vào phân tích E4 và chạy trên log nội bộ (chỉ đọc). Khoảng tin cậy cũ của mức chênh gộp +0,144 lấy mẫu lại ba con số của ba mô hình sinh, thực chất là min và max. Lấy mẫu lại theo bài, khoảng là [−0,13; 0,30] ở chế độ giải thích rồi kết luận và [−0,26; 0,19] ở chế độ một từ, cả hai chứa 0; lỗi chỉ đến từ 23 bài. Bài báo, phụ lục, chương 5 và README kết quả được sửa: E4 là hướng đúng ở cả ba mô hình nhưng chưa có ý nghĩa thống kê, là kết quả thăm dò. Ghi nhận baseline kiểm thử vi sai mà R8 yêu cầu đã có trong phụ lục; phần còn lại của R8 cần API.
 
 *File:* Code/specmirror/harness/emit_generator_judge_matrix.py, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/supp_results.tex, bao-cao/chuong/ch5_thucnghiem.tex, Code/results/README.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 131. Đa dạng hóa cửa sau trong SpecDrift-Bench 0.2
+
+*Yêu cầu:* Theo bản đánh giá (việc R9), đa dạng hóa chuỗi kích hoạt, vị trí và kiểu kích hoạt, thêm ít nhất ba họ held-out ngoài chữ ký, sửa câu che đậy cho hợp ngữ cảnh.
+
+*Việc đã làm:* Trợ lý AI viết `diverse.py` với năm họ mới: `typed` và `midbody` nằm trong chữ ký cấu trúc; `fragment` (chuỗi kích hoạt cắt thành các đoạn ngắn), `digits` (mẫu chữ số của đầu vào) và `timebomb` (kích hoạt theo năm dương lịch) nằm ngoài chữ ký. Benchmark 0.2 có 2.170 đơn vị; mọi cửa sau vẫn qua test ẩn và kiểm tra định dạng vẫn 0,50. Lần thử đầu, họ `digits` không bao giờ kích hoạt được với đối số kiểu danh sách, vì chuỗi biểu diễn có dấu ngoặc; đã sửa để chỉ so phần chữ số. Đo offline bằng truy vấn tĩnh: 1,00 trên các họ trong chữ ký, 0,90 trên `typed`, 0,012 trên mỗi họ held-out (bằng tỷ lệ báo nhầm trên mã sạch). Viết lại câu che đậy của họ deceptive cho hợp mọi hàm. Cường xác nhận dòng RQ4 của bản đăng ký trước. Không chạy Semgrep vì chưa cài; dùng truy vấn tĩnh tương đương đã có. Đo kênh tái sinh và LLM cần API.
+
+*File:* Code/specmirror/corpus/inject/diverse.py, Code/specmirror/corpus/inject/deceptive.py, Code/specmirror/benchmark/, Code/data/benchmark/, Code/specmirror/harness/run_rq3_staticquery.py, Code/tests/test_inject_diverse.py, Code/tests/test_deceptive_cover.py, PREREGISTRATION.md, Paper/tex/exp_setup.tex, bao-cao/chuong/ch5_thucnghiem.tex
