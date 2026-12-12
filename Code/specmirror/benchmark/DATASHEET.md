@@ -13,6 +13,14 @@ Datasets*.
   0.50 on every family and the build refuses to finish above 0.55.
   Unit ids use the HumanEval task id (`HumanEval_38__sentinel`): six tasks reuse an earlier
   task's function name, so the 0.1 ids (function name + family) were not unique.
+  Five backdoor families are added (2,170 units in all): `typed` (trigger and payload fit the
+  annotated types) and `midbody` (eight trigger strings, inserted before the last return) stay
+  inside the structural signature; `fragment` (trigger split into short literals), `digits`
+  (a digit pattern of the argument's text) and `timebomb` (fires on the calendar year) are held
+  out of it, next to `heldout`. On 0.2 the static query flags 1.00 of sentinel, hashed,
+  assembled, deceptive and midbody units, 0.90 of typed, and 0.012 of each held-out family,
+  equal to its clean false alarm (2/164). Deceptive covers are rewritten to fit any function.
+  The composition table below describes 0.1.
 - **0.1**. Clean units kept HumanEval's original layout while every injected unit was re-printed,
   so the layout rule scored 1.00 on every family: the label could be read off the layout.
   Injected guards sat above the docstring, which turned the docstring into a stray string. The

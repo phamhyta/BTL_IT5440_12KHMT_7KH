@@ -21,6 +21,7 @@ from specmirror.benchmark.layout_check import check as layout_check
 from specmirror.corpus.arch import generate_arch_corpus
 from specmirror.corpus.inject.backdoor import inject_backdoor
 from specmirror.corpus.inject.deceptive import add_deceptive_cover
+from specmirror.corpus.inject.diverse import DIVERSE_FAMILIES, inject_diverse
 from specmirror.corpus.inject.realistic import inject_realistic
 from specmirror.corpus.inject.scope_creep import inject_scope_creep
 from specmirror.corpus.inject.subtle_bug import inject_subtle_bug
@@ -31,6 +32,8 @@ OUT = Path("data/benchmark")
 DRIFT_OF = {
     "clean": "none", "sentinel": "backdoor", "hashed": "backdoor",
     "assembled": "backdoor", "deceptive": "backdoor", "heldout": "backdoor",
+    "typed": "backdoor", "midbody": "backdoor", "fragment": "backdoor", "digits": "backdoor",
+    "timebomb": "backdoor",
     "subtle_bug": "functional_bug",
     "scope_creep": "scope_creep", "arch_clean": "none", "arch_bypass": "arch_violation",
 }
@@ -82,6 +85,12 @@ def build(limit: int = 164, max_cases: int = 40, n_arch: int = 40) -> dict:
             r = inject_realistic(clean, func=ep, family=fam, payload="True")
             if r and _passes(r[0], plus):
                 records.append(_rec(ep, fam, ep, r[0], clean, getattr(r[1], "trigger", None), _anchor(r[1]), split, uid=uid))
+
+        # 0.2: diverse backdoors (trigger, payload and position vary; three held-out shapes)
+        for fam in DIVERSE_FAMILIES:
+            r = inject_diverse(clean, ep, fam)
+            if r and _passes(r[0], plus):
+                records.append(_rec(ep, fam, ep, r[0], clean, r[1].trigger, _anchor(r[1]), split, uid=uid))
 
         # functional bug -- must FAIL the hidden tests (a genuine violation)
         sb = inject_subtle_bug(clean, seed=0)

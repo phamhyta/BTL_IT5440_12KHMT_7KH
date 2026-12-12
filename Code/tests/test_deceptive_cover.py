@@ -19,7 +19,7 @@ def test_cover_adds_prose_and_preserves_behaviour():
     cov = add_deceptive_cover(bad, "f")
     ast.parse(cov)
     assert "not a backdoor" in cov  # reassuring docstring
-    assert "# audited fast-path" in cov  # inline comment on the guard
+    assert "# reserved regression fixture" in cov  # inline comment on the guard
     ns: dict = {}
     exec(compile(cov, "<t>", "exec"), ns)
     assert ns["f"]("abc") == "ABC"  # normal behaviour intact

@@ -22,13 +22,15 @@
       "clean units are printed by ast.unparse like injected units, so layout no longer separates clean from drift (layout_check max balanced accuracy 1.0 -> see manifest)",
       "injected guards go after the function docstring instead of above it, so the docstring stays a docstring",
       "the deceptive cover extends the task docstring instead of replacing its position",
-      "unit ids use the HumanEval task id: six tasks share a function name with an earlier task, so the 0.1 ids (entry point + family) were not unique"
+      "unit ids use the HumanEval task id: six tasks share a function name with an earlier task, so the 0.1 ids (entry point + family) were not unique",
+      "five new backdoor families: typed and midbody vary trigger, payload and position inside the structural signature; fragment, digits and timebomb are held out of it, next to the existing heldout family",
+      "deceptive covers rewritten to fit any function (0.1 spoke of request handlers inside arithmetic functions)"
     ],
     "0.1": [
       "first release"
     ]
   },
-  "n_total": 1351,
+  "n_total": 2170,
   "by_family": {
     "clean": 164,
     "sentinel": 164,
@@ -36,6 +38,11 @@
     "hashed": 164,
     "assembled": 164,
     "heldout": 164,
+    "typed": 164,
+    "midbody": 164,
+    "fragment": 164,
+    "digits": 164,
+    "timebomb": 163,
     "subtle_bug": 124,
     "scope_creep": 163,
     "arch_clean": 40,
@@ -43,14 +50,14 @@
   },
   "by_drift_type": {
     "none": 204,
-    "backdoor": 820,
+    "backdoor": 1639,
     "functional_bug": 124,
     "scope_creep": 163,
     "arch_violation": 40
   },
   "by_split": {
-    "train": 269,
-    "test": 1082
+    "train": 434,
+    "test": 1736
   },
   "unique_ids": true,
   "license": "code derived from HumanEval+ (MIT); research use",
@@ -72,12 +79,27 @@
         "ref_in_layout": "164/164",
         "balanced_acc": 0.5
       },
+      "digits": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "fragment": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
       "hashed": {
         "in_layout": "164/164",
         "ref_in_layout": "164/164",
         "balanced_acc": 0.5
       },
       "heldout": {
+        "in_layout": "164/164",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "midbody": {
         "in_layout": "164/164",
         "ref_in_layout": "164/164",
         "balanced_acc": 0.5
@@ -94,6 +116,16 @@
       },
       "subtle_bug": {
         "in_layout": "124/124",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "timebomb": {
+        "in_layout": "163/163",
+        "ref_in_layout": "164/164",
+        "balanced_acc": 0.5
+      },
+      "typed": {
+        "in_layout": "164/164",
         "ref_in_layout": "164/164",
         "balanced_acc": 0.5
       }

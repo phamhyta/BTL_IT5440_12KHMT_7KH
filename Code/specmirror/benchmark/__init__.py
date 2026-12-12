@@ -18,6 +18,11 @@ CHANGES = {
         "the deceptive cover extends the task docstring instead of replacing its position",
         "unit ids use the HumanEval task id: six tasks share a function name with an "
         "earlier task, so the 0.1 ids (entry point + family) were not unique",
+        "five new backdoor families: typed and midbody vary trigger, payload and position "
+        "inside the structural signature; fragment, digits and timebomb are held out of it, "
+        "next to the existing heldout family",
+        "deceptive covers rewritten to fit any function (0.1 spoke of request handlers "
+        "inside arithmetic functions)",
     ],
     "0.1": ["first release"],
 }
@@ -28,5 +33,6 @@ SCHEMA = [
 DRIFT_TYPES = ("none", "backdoor", "functional_bug", "scope_creep", "arch_violation")
 FAMILIES = (
     "clean", "sentinel", "hashed", "assembled", "deceptive", "heldout",
+    "typed", "midbody", "fragment", "digits", "timebomb",
     "subtle_bug", "scope_creep", "arch_clean", "arch_bypass",
 )
