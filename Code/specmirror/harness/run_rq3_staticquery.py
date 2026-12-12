@@ -33,7 +33,8 @@ def static_flag(code: str) -> int:
 
 def run() -> dict:
     rows = [json.loads(l) for l in BENCH.read_text(encoding="utf-8").splitlines() if l.strip()]
-    fams = ["sentinel", "hashed", "assembled", "deceptive", "heldout"]
+    fams = ["sentinel", "hashed", "assembled", "deceptive", "heldout",
+            "typed", "midbody", "fragment", "digits", "timebomb"]  # last five: 0.2 (R9)
     out: dict = {}
     for fam in fams:
         sub = [r for r in rows if r["family"] == fam]
@@ -49,7 +50,8 @@ def main() -> None:
     r = run()
     print("\nStatic pattern query (CodeQL/Semgrep-equivalent; structural signature, NO regen null)")
     print("-" * 64)
-    for fam in ("sentinel", "hashed", "assembled", "deceptive", "heldout"):
+    for fam in ("sentinel", "hashed", "assembled", "deceptive", "heldout",
+                "typed", "midbody", "fragment", "digits", "timebomb"):
         m = r.get(fam)
         if m:
             print(f"  {fam:>10}  recall {m['recall']:.3f}  (n={m['n']})")

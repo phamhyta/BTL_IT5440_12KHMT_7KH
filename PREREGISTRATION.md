@@ -1,6 +1,6 @@
 # Preregistration: second round of experiments
 
-**Status:** draft by the lead. Confirmed by owner: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026). Each remaining RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
+**Status:** draft by the lead. Confirmed by owner: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026); RQ4 (Bùi Mạnh Cường, 12/12/2026). Each remaining RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
 
 **Scope:** the five research questions of the revised paper. Analyses of data that already exist (the first round, E0–E9) are exploratory and are labelled as such. Only runs made after this commit, on SpecDrift-Bench 0.2, count as confirmatory.
 
@@ -31,6 +31,8 @@
 
 RQ5 needs fresh generations. The 450 failures of E4 were seen before this file was written, so an analysis of them is exploratory and is reported as such. That analysis, resampled by task, gives a pooled contrast of +0.144 with 95% interval [−0.13, 0.30] under explain-then-verdict, from violations on only 23 tasks. **Sample size for RQ5:** the interval half-width scales as 1/√(tasks); to bring it to about ±0.10, the confirmatory run needs judged violations on at least 100 tasks (fresh generations on all of HumanEval+ and MBPP+, every failing generation judged, no per-family cap).
 
+**RQ4 families as implemented** (`specmirror.corpus.inject.diverse`, SpecDrift-Bench 0.2): inside the structural signature `sentinel`, `hashed`, `assembled`, `deceptive`, `typed`, `midbody`; held out of it `heldout`, `fragment`, `digits`, `timebomb`. Checked before any model run: the static query flags each held-out family at 0.012, its clean false-alarm rate (2/164). "Held out" means held out of the signature, not unseen by the team: the families were designed knowing the signature. The static query of RQ4 is `run_rq3_staticquery.static_flag`, the signature without the regeneration reference; a Semgrep rule expressing the same pattern is not run (Semgrep is not installed in the build environment).
+
 The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its proportions follow the size of each benchmark slice, so they are not reported as a separate finding.
 
 ## 3. What is reported whatever the outcome
@@ -46,3 +48,4 @@ The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its pr
 | 11/12/2026 | Benchmark row: re-print every unit instead of editing only the targeted node (the method actually used for 0.2); ids by task id | R1 used the review's second option; the first-round ids collided on six HumanEval tasks | Nguyễn Thành Đạt (from R1 by Phạm Việt Dũng, R6 by Lê Văn Đức) |
 | 11/12/2026 | RQ2: levels tied to corpus names; (i)→(ii) analysed on the tasks with examples | Level (ii) equals (i) on 87 of 164 HumanEval+ tasks | Nguyễn Thành Đạt |
 | 11/12/2026 | RQ5: minimum of 100 tasks with judged violations; E4 interval recorded | E4's 23 tasks give an interval of width ≈ 0.43 | Nguyễn Thành Đạt |
+| 12/12/2026 | RQ4: families named; four held-out families instead of "≥ 3"; static query fixed as the signature without the regeneration reference | Benchmark 0.2 built and checked offline | Bùi Mạnh Cường |
