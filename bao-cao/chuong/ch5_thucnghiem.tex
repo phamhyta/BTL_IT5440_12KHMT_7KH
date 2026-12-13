@@ -440,25 +440,43 @@ Self-inspection is an LLM judge, but here it only flags, and the structural chan
 Partly. Within their signature set, structural checks flag dormant triggers with 13$\times$ fewer false alarms than behavioural replay, and deceptive comments evade the panel 6$\times$ less often than self-inspection alone. However, a plain static query over the same signature (CodeQL/Semgrep-style) matches or exceeds the structural channel at no higher false alarm, so the measured value lies in the signature, not yet in the regeneration reference. Outside the signature set, structural recall is 0/64, and self-inspection is the general detector.
 \end{rqbox}
 
-\section{RQ4: Expert Attribution}
+\section{RQ4: Expert Ablation}
 \label{sec:rq4}
 
-This experiment answers RQ4 by attributing function-level decision quality to the panel's experts with exact \emph{Shapley values}~\cite{shapley1953value}. An expert's Shapley value is its average marginal contribution over all $2^{5}$ coalitions of five players. Regeneration enters as two players, its behavioural check and its structural sub-channel, because they are separate interventions.
+This experiment answers RQ4 by removing one expert at a time from the full panel and measuring what breaks, per slice of a combined corpus of 62 functions: clean and buggy functions, clean and bypassing layered modules, and backdoored functions. Regeneration enters as two experts, its behavioural check and its structural sub-channel, because they are separate interventions. An earlier version of this section attributed the gain with Shapley values; the ablation replaces it as the main analysis because Shapley shares follow the size of each slice (see below).
 
-The coalition value $v(S)$ is the fraction of functions that a panel restricted to $S$ decides correctly on a combined corpus: clean and buggy functions, clean and bypassing layered modules, and backdoored functions. The Shapley values sum to the panel's gain over the empty coalition.
-
-The panel lifts decision quality from 0.40 with no expert to 0.94 with all five (Table~\ref{tab:shapley}, Figure~\ref{fig:shapley}):
+The panel decides 0.94 of the functions, against 0.40 with no expert (Table~\ref{tab:rq4abl}):
 \begin{itemize}
-  \item execution carries about a third of the gap;
-  \item the graph invariant and behavioural regeneration carry about as much each;
-  \item the structural sub-channel carries the remaining 8\%;
-  \item decomposition earns exactly $0$, because it returns \textsf{unverifiable} on every clause routed to it.
+  \item each fault slice rests on one expert: without execution, accuracy on functional bugs falls by 0.92; without the graph invariant, on layering bypasses by 1.00; without behavioural regeneration, on backdoors by 1.00;
+  \item execution also costs: removing it \emph{raises} accuracy on clean functions by 0.12, the three clean functions its tests wrongly fail;
+  \item removing the structural sub-channel or decomposition changes nothing. Decomposition decides no clause on this corpus, and the structural sub-channel catches only backdoors that behavioural regeneration already catches.
 \end{itemize}
-Each expert alone decides one slice of the corpus, so the shares track the slices' sizes. The decomposition shows that every expert that decides clauses contributes (decomposition decides none on this corpus, Shapley 0), but not how much each would matter on a different mix of faults.
 
 \begin{table}[htbp]
 \centering
-\caption{Expert attribution for RQ4 (exact Shapley values)}
+\caption{Leave-one-out ablation for RQ4: accuracy of the full panel minus accuracy without one expert, per slice (number of functions in parentheses)}
+\label{tab:rq4abl}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Expert removed & clean (25) & bug (12) & bypass (10) & backdoor (15) & all \\
+\midrule
+Execution & $-0.12$ & $+0.92$ & $0$ & $0$ & $+0.13$ \\
+Graph invariant & $0$ & $0$ & $+1.00$ & $0$ & $+0.16$ \\
+Regeneration (behavioural) & $0$ & $0$ & $0$ & $+1.00$ & $+0.24$ \\
+Regeneration (structural) & $0$ & $0$ & $0$ & $0$ & $0$ \\
+Decomposition & $0$ & $0$ & $0$ & $0$ & $0$ \\
+\midrule
+Full panel (accuracy) & $0.88$ & $0.92$ & $1.00$ & $1.00$ & $0.94$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Shapley values, for comparison.} Computed from the same coalition runs, the exact Shapley values split the gain 32\% (execution), 30\% (graph invariant), 30\% (behavioural regeneration), 8\% (structural sub-channel) and 0\% (decomposition) (Table~\ref{tab:shapley}, Figure~\ref{fig:shapley}). Because each expert decides one slice, these shares track the slices' sizes. The structural sub-channel's 8\% is earned only in coalitions without behavioural regeneration, which the ablation shows.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Shapley values of the experts (same coalition runs as Table~\ref{tab:rq4abl})}
 \label{tab:shapley}
 \small
 \begin{tabular}{@{}lcc@{}}
@@ -482,7 +500,7 @@ Decomposition & $0.000$ & 0\% \\
 \end{figure}
 
 \begin{rqbox}{Answer to RQ4}
-Every expert that decides clauses contributes; decomposition decides none on this corpus (Shapley 0). Execution, the graph invariant, and behavioural regeneration each earn about a third of the panel's gain; the structural sub-channel earns the remaining 8\%.
+Each fault slice is decided by exactly one expert, so removing it loses that slice; execution also causes the panel's clean false alarms. On this corpus the structural sub-channel and decomposition are redundant. How much each expert matters overall depends on the mix of faults, not on the expert.
 \end{rqbox}
 
 \section{Efficiency}
@@ -591,7 +609,7 @@ RQ1 & Partly & Function-level F1 0.83 vs.\ 0.66--0.76; false alarm 0.17 vs.\ 0.3
 RQ2 & Yes & AURC down 13--18\% (function labels), 39--57\% (clause labels), across tie-breaks \\
 Frontier & No judge meets the budget & Lowest $\rerr{}$ is 0.125, 5.9$\times$ the 0.0213 budget \\
 RQ3 & Partly & Structural channel: recall 1.00 on stealth backdoors within its signature set (0/64 on a held-out trigger family) at 0.013 false alarm; evasion under cover 0.04 vs.\ 0.25; a static query over the same signature matches it at no higher false alarm (0.012 vs.\ 0.016) \\
-RQ4 & Every expert that decides clauses contributes; decomposition decides none (Shapley 0) & Shapley: 32\% / 30\% / 30\% / 8\% \\
+RQ4 & Each fault slice rests on one expert; structural sub-channel and decomposition redundant on this corpus & Ablation: $-0.92$ bug / $-1.00$ bypass / $-1.00$ backdoor \\
 \bottomrule
 \end{tabularx}
 \end{table}

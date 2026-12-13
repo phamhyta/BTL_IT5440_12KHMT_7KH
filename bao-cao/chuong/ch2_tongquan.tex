@@ -191,7 +191,7 @@ In \toolname, model families independent of the audited generator regenerate the
 
 Mixtures of experts route each input to specialised experts through a gate, from adaptive mixtures~\cite{jacobs1991mixtures} to sparse LLM layers~\cite{shazeer2017outrageously} and, more recently, agent-level mixtures~\cite{wang2024moa}. Sound static analysis~\cite{yamaguchi2014cpg} is the dual of this line: its silence is a proof, paid for in false alarms.
 
-\toolname keeps the routing and the gate but \emph{inverts} that soundness: each expert is exact on refutation and silent otherwise. Refutations are therefore pooled by union, and acceptances by a weighted quorum. The router is \emph{training-free}, and each expert's contribution is measured by its exact Shapley value~\cite{shapley1953value}.
+\toolname keeps the routing and the gate but \emph{inverts} that soundness: each expert is exact on refutation and silent otherwise. Refutations are therefore pooled by union, and acceptances by a weighted quorum. The router is \emph{training-free}, and each expert is assessed by leave-one-out ablation, with its exact Shapley value~\cite{shapley1953value} for comparison.
 
 \section{Specification-Driven Development and Positioning}
 \label{sec:dinhvi}

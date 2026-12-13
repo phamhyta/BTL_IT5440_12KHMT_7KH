@@ -39,7 +39,7 @@ ORDER = [
     "emit_grain_sweep", "emit_judge_frontier", "emit_generator_judge_matrix",
     "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels", "emit_rq3_channels",
     "emit_rq3_realistic", "emit_rq3_defense", "emit_rq3_decouple", "emit_ksweep",
-    "emit_rq4_shapley", "emit_rule_delta", "emit_gate_outcomes",
+    "emit_rq4_shapley", "emit_rq4_ablation", "emit_rule_delta", "emit_gate_outcomes",
 ]
 _OUTPUT_NAMES = ("OUT", "TAB", "POINTS", "JSON_OUT")
 

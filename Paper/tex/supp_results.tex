@@ -280,10 +280,13 @@ excludes zero. The regime split was not predicted. These data were inspected bef
 plan was written, so the analysis is exploratory.
 \input{../tables/tab_genjudge}
 
-\section{Shapley Credit, Visualised}
+\section{Shapley Credit}
 \label{sec:supp-shapley}
-\autoref{fig:shapley} draws the exact Shapley credits of \autoref{tab:shapley}. Execution, the graph
-invariant and behavioural regeneration each dominate a different slice of the combined
-corpus---functional, layered and backdoor respectively---while the structural sub-channel contributes
-on the backdoor slice alone, so the near-even split reflects the corpus mixture more than the experts.
+The first version of RQ4 attributed the panel's gain with exact Shapley credit, the average marginal
+contribution of an expert over all $2^{5}$ coalitions, computed from the same coalition runs as the
+ablation of \autoref{tab:rq4abl} (\autoref{tab:shapley}, \autoref{fig:shapley}). Execution, the graph
+invariant and behavioural regeneration each dominate a different slice, so the near-even split reflects
+the corpus mixture more than the experts. The structural sub-channel's $8\%$ is earned only in
+coalitions without behavioural regeneration; removed from the full panel, it changes nothing.
+\input{../tables/tab_rq4}
 \input{../figures/fig_shapley}

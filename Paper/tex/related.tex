@@ -58,8 +58,8 @@ mixtures~\cite{jacobs1991mixtures} to sparse LLM layers~\cite{shazeer2017outrage
 and agent-level mixtures~\cite{wang2024moa}. Sound static analysis~\cite{yamaguchi2014cpg} is the dual:
 its silence is a proof, paid in false alarms. \toolname{} keeps the routing and gating but inverts
 that soundness: each expert is exact on refutation and silent otherwise, so refutations are pooled by
-union and acceptances by weighted quorum. Its router is \emph{training-free}; credit is exact
-Shapley value~\cite{shapley1953value} (\autoref{sec:exp-abl}).
+union and acceptances by weighted quorum. Its router is \emph{training-free}; each expert is assessed by leave-one-out ablation
+(\autoref{sec:exp-abl}), with exact Shapley value~\cite{shapley1953value} in the supplement.
 
 \sstitle{Specification-driven development, position, and scope}
 A growing practice treats the specification, not the code, as the authoritative
