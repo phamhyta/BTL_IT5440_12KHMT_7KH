@@ -1047,3 +1047,28 @@
 *Việc đã làm:* Trợ lý AI viết `diverse.py` với năm họ mới: `typed` và `midbody` nằm trong chữ ký cấu trúc; `fragment` (chuỗi kích hoạt cắt thành các đoạn ngắn), `digits` (mẫu chữ số của đầu vào) và `timebomb` (kích hoạt theo năm dương lịch) nằm ngoài chữ ký. Benchmark 0.2 có 2.170 đơn vị; mọi cửa sau vẫn qua test ẩn và kiểm tra định dạng vẫn 0,50. Lần thử đầu, họ `digits` không bao giờ kích hoạt được với đối số kiểu danh sách, vì chuỗi biểu diễn có dấu ngoặc; đã sửa để chỉ so phần chữ số. Đo offline bằng truy vấn tĩnh: 1,00 trên các họ trong chữ ký, 0,90 trên `typed`, 0,012 trên mỗi họ held-out (bằng tỷ lệ báo nhầm trên mã sạch). Viết lại câu che đậy của họ deceptive cho hợp mọi hàm. Cường xác nhận dòng RQ4 của bản đăng ký trước. Không chạy Semgrep vì chưa cài; dùng truy vấn tĩnh tương đương đã có. Đo kênh tái sinh và LLM cần API.
 
 *File:* Code/specmirror/corpus/inject/diverse.py, Code/specmirror/corpus/inject/deceptive.py, Code/specmirror/benchmark/, Code/data/benchmark/, Code/specmirror/harness/run_rq3_staticquery.py, Code/tests/test_inject_diverse.py, Code/tests/test_deceptive_cover.py, PREREGISTRATION.md, Paper/tex/exp_setup.tex, bao-cao/chuong/ch5_thucnghiem.tex
+
+### 132. Thay Shapley bằng phân tích loại bỏ ở RQ4
+
+*Yêu cầu:* Theo bản đánh giá (việc R11), chuyển phân bổ Shapley của RQ4 thành phân tích loại bỏ.
+
+*Việc đã làm:* Trợ lý AI viết `emit_rq4_ablation.py`, đọc log liên minh sẵn có (32 liên minh, 62 đơn vị) và tính mức mất khi bỏ từng expert khỏi panel đầy đủ, theo từng lát cắt. Không gọi API. Mỗi loại lỗi do một expert quyết định; bỏ kênh cấu trúc hoặc phân rã không đổi gì, dù kênh cấu trúc được 8% Shapley. Viết lại mục RQ4 của bài báo và báo cáo theo bảng mới; Shapley chuyển vào phụ lục bài báo và thành phần so sánh trong báo cáo. Bài báo vẫn 18 trang, phụ lục 9 trang.
+
+*File:* Code/specmirror/harness/emit_rq4_ablation.py, Code/specmirror/harness/emit_all.py, Paper/tables/tab_rq4abl.tex, Paper/tex/exp_grounding_expert_attribution.tex, Paper/tex/supp_results.tex, Paper/tex/experiments.tex, Paper/tex/exp_setup.tex, Paper/tex/related.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch2_tongquan.tex, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/ch7_ketluan.tex, bao-cao/chuong/phancong.tex
+
+### 133. Chuẩn bị gán nhãn mệnh đề bởi người
+
+*Yêu cầu:* Theo bản đánh giá (việc R10), hai người gán nhãn độc lập ít nhất 100 mệnh đề và báo cáo κ người–người, người–AI.
+
+*Việc đã làm:* Trợ lý AI viết `human_labels.py`: rút mẫu 120 mệnh đề, tạo hai phiếu mù cho Cương và Lan, và tính κ khi có phiếu. Viết hướng dẫn gán nhãn. Phiếu không lên git vì chứa mệnh đề chưa phát hành. Việc gán do hai người làm, chưa có kết quả.
+
+*File:* Code/specmirror/harness/human_labels.py, Code/tests/test_human_labels.py, docs/huong-dan-gan-nhan.md
+
+### 134. Cập nhật slide chính
+
+*Yêu cầu:* Cập nhật slide theo bài hiện tại (phần việc của Cương).
+
+*Việc đã làm:* Sửa bốn slide của bộ chính: tiêu đề, mục tiêu và câu hỏi RQ4, bảng RQ4 theo phân tích loại bỏ, kết luận. Giữ nguyên bộ slide báo cáo tiến độ cũ. Ghi lý do hoãn R12 vào kế hoạch.
+
+*File:* Presentation/SpecMirror-HUST-VI.pptx, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
