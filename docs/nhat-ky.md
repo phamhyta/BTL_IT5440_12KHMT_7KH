@@ -1088,3 +1088,11 @@
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 137. Rà lại bản đánh giá; sửa hai chỗ còn sót
+
+*Yêu cầu:* Kiểm tra lại bản đánh giá xem còn phần nào chưa làm, chưa sửa; sau đó sửa luôn hai chỗ tìm được.
+
+*Việc đã làm:* Trợ lý AI đối chiếu toàn bộ bản đánh giá với kế hoạch. Tìm thấy hai chỗ sót: baseline B1–B4 vẫn được trích như phương pháp gốc, và bản đăng ký trước còn thiếu xác nhận RQ1, RQ3 nên chưa đóng băng. Đã thêm câu nói rõ baseline là bản dựng lại bằng prompt (bài báo và báo cáo; rút gọn vài câu để bài báo giữ 18 trang). Đức xác nhận RQ1, Cương xác nhận RQ3 kèm điều kiện chạy, nhóm trưởng đóng băng bản đăng ký trước ở commit d30fe35.
+
+*File:* Paper/tex/exp_setup.tex, Paper/tex/abstract.tex, Paper/tex/conclusion.tex, bao-cao/chuong/ch5_thucnghiem.tex, PREREGISTRATION.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+

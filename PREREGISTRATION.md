@@ -1,6 +1,6 @@
 # Preregistration: second round of experiments
 
-**Status:** frozen on 14/12/2026 by the lead after every owner confirmed their row: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026); RQ4 (Bùi Mạnh Cường, 12/12/2026); RQ1 (Lê Văn Đức, 14/12/2026); RQ3 (Lê Duy Cương, 14/12/2026). The frozen text is this file at commit _HASH_; the only later edit allowed outside the change log is writing that hash. No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
+**Status:** frozen on 14/12/2026 by the lead after every owner confirmed their row: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026); RQ4 (Bùi Mạnh Cường, 12/12/2026); RQ1 (Lê Văn Đức, 14/12/2026); RQ3 (Lê Duy Cương, 14/12/2026). The frozen text is this file at commit `d30fe35f09fb10f87dcf1dacf54fb020b1808056`; the only later edit allowed outside the change log is writing that hash. No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
 
 **Scope:** the five research questions of the revised paper. Analyses of data that already exist (the first round, E0–E9) are exploratory and are labelled as such. Only runs made after this commit, on SpecDrift-Bench 0.2, count as confirmatory.
 
