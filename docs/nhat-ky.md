@@ -1096,3 +1096,11 @@
 
 *File:* Paper/tex/exp_setup.tex, Paper/tex/abstract.tex, Paper/tex/conclusion.tex, bao-cao/chuong/ch5_thucnghiem.tex, PREREGISTRATION.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 138. Ước tính chi phí chạy API; ghi lý do chưa chạy
+
+*Yêu cầu:* Ghi lại ước tính chi phí các việc cần gọi API vào file, ghi rõ chi phí, và ghi rõ chi phí quá cao nên chưa thể chạy.
+
+*Việc đã làm:* Trợ lý AI ước tính từ số lần gọi của đợt một (khoảng 24.000) và phạm vi của bản đăng ký trước: đợt hai cần khoảng 100.000–150.000 lần gọi, khoảng 100–450 USD và khoảng 2–3 tuần tính cả công người. Ghi vào mục 7.4 của kế hoạch, kèm kết luận nhóm chưa chạy vì chi phí quá cao. Sửa lý do của R2, R7 ở mục 7.1 cho khớp, và đánh dấu đã xử lý một ghi chú cũ ở mục 7.3 về tóm tắt.
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
+

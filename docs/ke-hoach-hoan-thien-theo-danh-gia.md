@@ -154,7 +154,7 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 | P3 – Ghi DOI vào mục *Code and data availability* | Phụ thuộc R5. |
 | C6 – Hình thức hóa Mệnh đề 4 trong mô hình hai điểm số | Mức P2. Phần đóng góp nay đã nói rõ Mệnh đề 4 chỉ đúng trong mô hình một điểm số (Giả định 1), nên không còn nói quá. Một mô hình mới cần chứng minh mới mà không đổi kết luận thực nghiệm. |
 | L6 – Bảng so sánh định lượng các benchmark lỗi tiêm và lỗi tự nhiên | Mức P2. Bài báo đã 18 trang và bản đánh giá tự chê bài dài, đặc; thêm một bảng không đổi kết luận nào. |
-| R2, R7 – Chạy lại RQ1 trên benchmark 0.2 và mở rộng lên ≥ 230 đơn vị ghép cặp (hoãn) | Cả hai cần gọi lại mô hình cho mọi phương pháp (tái dựng, 4 judge), tức cần khóa API và chi phí. Đợt này chỉ hoàn thiện bài, nên chưa chạy. Mọi thứ để chạy đã sẵn: benchmark 0.2, bản đăng ký trước, kiểm định chính xác trong mã. Khi chạy, mọi script `run_*` phải đặt tên đơn vị theo mã bài (task id) như benchmark 0.2, không theo tên hàm (xem R6 ở mục 7.2). Dùng lại 450 lời giải sai của E4 chỉ được tính là thăm dò (đã ghi trong bản đăng ký trước). |
+| R2, R7 – Chạy lại RQ1 trên benchmark 0.2 và mở rộng lên ≥ 230 đơn vị ghép cặp (hoãn) | **Chi phí quá cao để chạy trong đợt này** (ước tính ở mục 7.4). Cả hai cần gọi lại mô hình cho mọi phương pháp (tái dựng, 4 judge), tức cần khóa API và chi phí. Đợt này chỉ hoàn thiện bài, nên chưa chạy. Mọi thứ để chạy đã sẵn: benchmark 0.2, bản đăng ký trước, kiểm định chính xác trong mã. Khi chạy, mọi script `run_*` phải đặt tên đơn vị theo mã bài (task id) như benchmark 0.2, không theo tên hàm (xem R6 ở mục 7.2). Dùng lại 450 lời giải sai của E4 chỉ được tính là thăm dò (đã ghi trong bản đăng ký trước). |
 | C5 – Bảng truy vết khoảng trống → L1–L4 → RQ → kết quả → đóng góp (hoãn) | Bảng 1.1 của báo cáo đã truy vết RQ về bài nguồn. Bộ RQ sẽ đổi theo bản đăng ký trước, nên làm bảng bây giờ thì phải làm lại; làm sau khi chốt RQ. |
 | R12 – Mở rộng kiến trúc lên ≥ 10 kho có hợp đồng import-linter thật, vi phạm lấy từ lịch sử commit (hoãn) | Phải tải về hơn mười kho bên ngoài, đào lịch sử commit tìm các lần hợp đồng bị phá rồi được sửa, và gán nhãn từng lần; đây là một nghiên cứu riêng. Việc này lại thuộc RQ3 mới, mà RQ3 cần chạy LLM judge trên chính các kho đó (cần API). Trong khi chờ, bài giữ nguyên phạm vi kho thật hiện có và đã khai đây là giới hạn. |
 | P4 – Đưa lên arXiv (hoãn) | Đưa lên arXiv là công bố kết quả, trong khi nhóm đã quyết giữ kín kết quả tới khi nộp bài (cùng lý do với R5). Bản thảo cũng chưa phải bản cuối: các bảng chính còn chờ chạy lại trên benchmark 0.2 (R2). Việc nộp do nhóm trưởng tự làm khi nhóm quyết định. |
@@ -195,4 +195,44 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 ### 7.3 Lệch tạm thời cần biết
 
 - Chạy `emit_all --check` với log nội bộ (bản sao trong thư mục Thesis, không đưa vào repo): 20 script chạy được, 2 thiếu log `runs_vote`. 7 bảng sinh lại khác bản trong bài. 5 bảng chỉ khác chú thích, định dạng, do đã sửa tay sau khi sinh; `tab_rq1sig` là thay đổi có chủ đích của R6. Riêng `tab_decouple` khác số (K = 2: cảnh báo nhầm 0,46 so với 0,35), khớp với thay đổi luật biểu quyết đã ghi ở E2: bảng trong bài lấy từ log `runs_vote`, không có trong bản sao này. Việc tiếp của R4: đưa các sửa tay vào script và chạy kiểm tra với đủ log.
-- Tiêu đề mới là câu hỏi, còn tóm tắt và mở đầu vẫn kể theo kiểu "đề xuất công cụ". Hai phần này viết lại ở việc P1, sau khi chạy lại các bảng chính, để không phải viết hai lần.
+- ~~Tiêu đề mới là câu hỏi, còn tóm tắt và mở đầu vẫn kể theo kiểu "đề xuất công cụ".~~ Đã xử lý ở P1 (14/12): tóm tắt, câu mục tiêu và câu mở đầu kết luận nay xoay quanh câu hỏi. Khi có kết quả chạy lại, chỉ cần cập nhật số.
+
+### 7.4 Ước tính chi phí các việc cần gọi API, và lý do chưa chạy
+
+**Kết luận: chi phí quá cao so với khả năng của nhóm trong đợt này, nên các việc cần gọi API chưa thể chạy.** Mọi thứ để chạy đã sẵn sàng (benchmark 0.2, harness, bản đăng ký trước đã đóng băng, lệnh sinh bảng). Khi có kinh phí và khóa API, chỉ cần chạy theo bản đăng ký trước rồi cập nhật số.
+
+Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (cập nhật số theo kết quả mới).
+
+**Cơ sở ước tính.** Đợt một tốn khoảng 24.000 lần gọi (số bản ghi trong cache của log đợt một). Theo bảng chi phí của bài, SpecMirror gọi 1 lần mỗi đơn vị để tái dựng, cộng K lần nếu sinh lại; mỗi LLM judge gọi 1 lần mỗi mệnh đề, trung bình khoảng 5 mệnh đề mỗi hàm. Giả định khoảng 1.500 token vào và 300 token ra mỗi lần gọi.
+
+| Việc | Phạm vi theo bản đăng ký trước | Số lần gọi ước tính |
+|---|---|---|
+| RQ1 (R2, R7) | 288 đơn vị HumanEval+ × 5 seed tái dựng, 592 đơn vị MBPP+, 4 baseline; ≥ 230 đơn vị ghép cặp có lỗi tự nhiên | ~40.000 |
+| RQ2 (R3) | Thang 4 mức văn bản ý định × HumanEval+ và MBPP+, mọi phương pháp | ~50.000–70.000 |
+| RQ4 (R9) | 10 họ cửa sau × 164 đơn vị × (sinh lại K = 3 + LLM tự kiểm tra) | ~8.000 |
+| RQ5 | Sinh mới trên khoảng 540 bài × 3 họ mô hình; chấm mọi lời giải sai bằng 3 chế độ prompt | ~15.000 |
+| **Tổng** | | **~100.000–150.000** (gấp 4–6 lần đợt một) |
+
+**Chi phí tiền.**
+
+| Khoản | Ước tính |
+|---|---|
+| DeepSeek-V3 và GPT-4o-mini cho RQ1–RQ4 (khoảng 0,0005–0,001 USD mỗi lần gọi) | ~50–150 USD |
+| RQ5, nếu một trong ba họ là mô hình đắt hơn (GPT-4o, Claude, Gemini Pro) | thêm ~50–200 USD |
+| Chạy thử, chạy lại khi lỗi, đổi seed (dự phòng khoảng 30%) | thêm ~30–100 USD |
+| **Tổng** | **khoảng 100–450 USD**, tức khoảng 2,5–11,5 triệu đồng |
+
+**Chi phí thời gian.**
+
+| Khoản | Ước tính |
+|---|---|
+| Máy chạy (khoảng 10 luồng song song, 2–4 lần gọi mỗi giây; tính cả giới hạn tốc độ và lỗi mạng) | 1–3 ngày |
+| Chạy thử lô nhỏ để bắt lỗi harness trên benchmark 0.2 | 1–2 ngày công |
+| Kiểm tra kết quả, sinh lại bảng, đối chiếu điều kiện bác bỏ | 3–5 ngày công |
+| Viết lại các mục kết quả của bài báo và báo cáo, giữ bài báo 18 trang | 4–7 ngày công |
+| **Tổng** | **khoảng 2–3 tuần** |
+
+**Độ tin cậy của ước tính.** Đây là ước lượng thô, sai số có thể tới hai lần; giá API cũng có thể đổi. Trước khi chạy thật nên chạy một lô khoảng 50 đơn vị để đo số token và thời gian thật, rồi nhân lên. Lô thử này tốn khoảng 1–5 USD.
+
+**Việc làm được trong khi chờ, không cần API:** R10 (Cương và Lan gán nhãn theo phiếu sẵn có) và R12 (tìm ≥ 10 kho có import-linter).
+
