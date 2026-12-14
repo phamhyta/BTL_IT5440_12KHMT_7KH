@@ -56,7 +56,7 @@ With recent advances in LLM-driven test generation and specification lifting, in
 \section{Objectives and Research Questions}
 \label{sec:muctieu}
 
-The \textbf{objective} of this essay is to build \toolname, an auditor of LLM-generated code that decides conformance from the intent the code implies, without a separately supplied specification. Concretely, \toolname reconstructs the implied prompt and the de-facto product, architecture, and behavioural clauses that the code encodes. It then routes each clause to a \emph{panel of sound experts} --- execution, a graph invariant, and decomposition --- that are exact on refutation and silent where they cannot decide. Refutations are pooled by \emph{union}, and acceptances by a \emph{weighted quorum}. Finally, an \emph{interaction gate}:
+The question of this essay is \emph{when} a grounded check, whose verdict comes from running the code or traversing its dependency graph, beats an LLM judge, and when it does not. Our \textbf{objective} is to answer it by building \toolname, an auditor of LLM-generated code that decides conformance from the intent the code implies, without a separately supplied specification. Concretely, \toolname reconstructs the implied prompt and the de-facto product, architecture, and behavioural clauses that the code encodes. It then routes each clause to a \emph{panel of sound experts} --- execution, a graph invariant, and decomposition --- that are exact on refutation and silent where they cannot decide. Refutations are pooled by \emph{union}, and acceptances by a \emph{weighted quorum}. Finally, an \emph{interaction gate}:
 \begin{itemize}
   \item trusts the clauses that independent regenerations reproduce;
   \item flags grounded behaviour that no regeneration reproduces;
