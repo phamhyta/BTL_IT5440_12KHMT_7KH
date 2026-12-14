@@ -1,6 +1,6 @@
 # Preregistration: second round of experiments
 
-**Status:** draft by the lead. Confirmed by owner: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026); RQ4 (Bùi Mạnh Cường, 12/12/2026); RQ1 (Lê Văn Đức, 14/12/2026). Each remaining RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
+**Status:** draft by the lead. Confirmed by owner: RQ2, RQ5 (Nguyễn Thành Đạt, 11/12/2026); RQ4 (Bùi Mạnh Cường, 12/12/2026); RQ1 (Lê Văn Đức, 14/12/2026); RQ3 (Lê Duy Cương, 14/12/2026). Each remaining RQ owner confirms or amends their row; the file is then frozen by a commit whose hash is recorded here (frozen at: _pending_). No run of the second round may start before the freeze. Any change after it is appended to the change log at the end, with date, reason and author, and is reported in the paper.
 
 **Scope:** the five research questions of the revised paper. Analyses of data that already exist (the first round, E0–E9) are exploratory and are labelled as such. Only runs made after this commit, on SpecDrift-Bench 0.2, count as confirmatory.
 
@@ -33,6 +33,8 @@
 
 RQ5 needs fresh generations. The 450 failures of E4 were seen before this file was written, so an analysis of them is exploratory and is reported as such. That analysis, resampled by task, gives a pooled contrast of +0.144 with 95% interval [−0.13, 0.30] under explain-then-verdict, from violations on only 23 tasks. **Sample size for RQ5:** the interval half-width scales as 1/√(tasks); to bring it to about ±0.10, the confirmatory run needs judged violations on at least 100 tasks (fresh generations on all of HumanEval+ and MBPP+, every failing generation judged, no per-family cap).
 
+**RQ3 repositories** (confirmed by Lê Duy Cương): Python repositories that keep an import-linter contract under version control. A violation is a commit after which `lint-imports` fails on that contract; its clean counterpart is the commit that restores it. Graph size is the number of modules in the import graph of the checked package. The judge sees the same modules and the contract text. The search and labelling (R12) are not done yet, so RQ3 is not run until at least 10 such repositories are found; if fewer exist, RQ3 runs on those found, states the count, and is reported as exploratory.
+
 **RQ4 families as implemented** (`specmirror.corpus.inject.diverse`, SpecDrift-Bench 0.2): inside the structural signature `sentinel`, `hashed`, `assembled`, `deceptive`, `typed`, `midbody`; held out of it `heldout`, `fragment`, `digits`, `timebomb`. Checked before any model run: the static query flags each held-out family at 0.012, its clean false-alarm rate (2/164). "Held out" means held out of the signature, not unseen by the team: the families were designed knowing the signature. The static query of RQ4 is `run_rq3_staticquery.static_flag`, the signature without the regeneration reference; a Semgrep rule expressing the same pattern is not run (Semgrep is not installed in the build environment).
 
 The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its proportions follow the size of each benchmark slice, so they are not reported as a separate finding.
@@ -52,3 +54,4 @@ The old RQ4 (Shapley attribution) becomes an ablation inside the new RQ4. Its pr
 | 11/12/2026 | RQ5: minimum of 100 tasks with judged violations; E4 interval recorded | E4's 23 tasks give an interval of width ≈ 0.43 | Nguyễn Thành Đạt |
 | 12/12/2026 | RQ4: families named; four held-out families instead of "≥ 3"; static query fixed as the signature without the regeneration reference | Benchmark 0.2 built and checked offline | Bùi Mạnh Cường |
 | 14/12/2026 | RQ1: unit count tied to the power analysis; E4 failures excluded; natural and injected faults reported separately; minimum cell size for the grain law | R6 and R7; E4 verdicts already seen | Lê Văn Đức |
+| 14/12/2026 | RQ3: repositories and violations defined; run held until ≥ 10 repositories exist, otherwise exploratory | R12 deferred | Lê Duy Cương |
