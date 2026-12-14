@@ -1072,3 +1072,19 @@
 
 *File:* Presentation/SpecMirror-HUST-VI.pptx, docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 135. Viết lại tóm tắt và giới thiệu theo câu hỏi "khi nào căn cứ thắng"
+
+*Yêu cầu:* Theo bản đánh giá (việc P1), viết lại tóm tắt và giới thiệu theo thông điệp "khi nào căn cứ thắng LLM judge", rút gọn ký hiệu.
+
+*Việc đã làm:* Trợ lý AI viết lại tóm tắt của bài báo và báo cáo: nêu câu hỏi, định luật hạt, công cụ dùng để kiểm, rồi trả lời theo bốn trường hợp (gộp lên mức hàm, thuộc tính phi cục bộ, hành vi vắng mặt, mệnh đề cục bộ). Sửa câu mục tiêu ở giới thiệu và câu mở đầu kết luận. Bỏ dòng Shapley khỏi bảng ký hiệu; giữ τ và rescue vì định nghĩa và mệnh đề dùng chúng. Bài báo lên 19 trang nên rút gọn vài câu để về 18.
+
+*File:* Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/conclusion.tex, Paper/tex/exp_grounding_expert_attribution.tex, Paper/tables/tab_notation.tex, bao-cao/chuong/tomtat.tex, bao-cao/chuong/ch1_gioithieu.tex
+
+### 136. Kiểm tra nhất quán số liệu; hoãn arXiv
+
+*Yêu cầu:* Theo bản đánh giá (việc P2, P4), cập nhật và kiểm tra số liệu, đưa bài lên arXiv.
+
+*Việc đã làm:* Trợ lý AI đối chiếu các số chính giữa bài báo, báo cáo và slide, và chạy `emit_all --check`; không có lệch mới. Lệnh này ghi đè bảng trong `Paper/tables`, nên đã khôi phục bằng git. Hoãn arXiv vì nhóm giữ kín kết quả tới khi nộp và bảng chính còn chờ chạy lại.
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
