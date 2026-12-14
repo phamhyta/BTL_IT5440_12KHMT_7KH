@@ -241,7 +241,7 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 
 ## 8. Nhận xét của nhóm về bản đánh giá và định hướng tiếp theo
 
-**Nhận xét chung.** Bản đánh giá hiện đang bắt quá chặt những lỗi chưa cần thiết ở giai đoạn này. Phần lớn các việc nó đề ra xoay quanh tính trung thực và các chi tiết nhỏ: mẫu số 158 hay 164, Wilcoxon hay McNemar, cận trên khoảng tin cậy, khóa BibTeX, vị trí câu lệnh tiêm. Nhóm đã xử lý các điểm này (mục 3 và 7), nhưng không coi chúng là trọng tâm. Không có bài báo nào hoàn toàn không có điểm yếu. Để nộp được vào một hội nghị, việc quan trọng hơn là biết làm mạnh các điểm mạnh của bài, và viết lại sao cho người đọc thấy ngay các điểm mạnh đó, thay vì để bài bị chi phối bởi việc tự liệt kê điểm yếu.
+**Nhận xét chung.** Nhóm **ghi nhận và không phủ nhận** các điểm bản đánh giá nêu: các điểm đó đều có cơ sở, và nhóm đã xử lý hoặc ghi rõ lý do chưa xử lý (mục 3 và 7). Điều nhóm muốn bổ sung là về **trọng tâm** cho giai đoạn tiếp theo. Bản đánh giá đi rất sâu vào tính trung thực và các chi tiết nhỏ (mẫu số 158 hay 164, Wilcoxon hay McNemar, cận trên khoảng tin cậy, khóa BibTeX, vị trí câu lệnh tiêm). Đây là những sửa chữa cần thiết, nhưng nếu chỉ dừng ở đó thì bài dễ bị chi phối bởi việc tự liệt kê điểm yếu. Không có bài báo nào hoàn toàn không có điểm yếu. Để nộp được vào một hội nghị, bên cạnh việc sửa các điểm review nêu, nhóm cần làm mạnh các điểm mạnh của bài và viết lại sao cho người đọc thấy ngay các điểm mạnh đó.
 
 **Điểm mạnh cần đẩy lên.** Chính bản đánh giá đã ghi nhận các điểm này (mục "Điểm mạnh" của bốn tiêu chí):
 
@@ -263,5 +263,5 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 4. **Câu chuyện thống nhất.** Mọi mục kết quả quay về một câu hỏi: khi nào kiểm tra có căn cứ thắng LLM judge. Mỗi RQ là một trường hợp của câu trả lời, nên cả những chỗ judge cạnh tranh được cũng là một phần của đóng góp, không phải điểm thua.
 5. **Chi tiết nhỏ không chiếm chỗ ở bài chính.** Các chú thích về mẫu số, cách tính khoảng tin cậy, các lần chạy thăm dò chuyển vào phụ lục. Bài chính dành chỗ cho hình và ví dụ làm rõ điểm mạnh.
 
-**Những gì vẫn giữ.** Nhóm không bỏ tính trung thực: số liệu vẫn đúng, giới hạn vẫn khai báo, bản đăng ký trước vẫn giữ. Điều thay đổi là **thứ tự và trọng tâm trình bày**, không phải nội dung khoa học. Các việc cần chạy API (mục 7.4) và gán nhãn người (R10) vẫn để làm khi có điều kiện, không phải điều kiện bắt buộc để hoàn thiện bài.
+**Những gì vẫn giữ.** Mọi điểm review nêu vẫn được tôn trọng: các sửa chữa đã làm được giữ nguyên, các việc chưa làm vẫn nằm trong kế hoạch. Nhóm không bỏ tính trung thực: số liệu vẫn đúng, giới hạn vẫn khai báo, bản đăng ký trước vẫn giữ. Điều thay đổi là **thứ tự và trọng tâm trình bày**, không phải nội dung khoa học. Các việc cần chạy API (mục 7.4) và gán nhãn người (R10) vẫn để làm khi có điều kiện, không phải điều kiện bắt buộc để hoàn thiện bài.
 

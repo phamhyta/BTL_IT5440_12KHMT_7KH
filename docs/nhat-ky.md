@@ -1116,7 +1116,7 @@
 
 *Yêu cầu:* Ghi vào kế hoạch rằng bản đánh giá đang bắt quá chặt các lỗi chưa cần thiết; nên tập trung vào điểm mạnh của bài, vì không bài nào hoàn toàn không có điểm yếu; để nộp hội nghị cần làm mạnh điểm mạnh và viết lại cho người đọc thấy điểm mạnh, thay vì tập trung vào tính trung thực và các chi tiết nhỏ.
 
-*Việc đã làm:* Trợ lý AI thêm mục 8 vào kế hoạch: nhận xét của nhóm, bảng bảy điểm mạnh kèm cách làm nổi bật, năm định hướng viết lại, và những gì vẫn giữ (số liệu đúng, giới hạn vẫn khai báo nhưng gom về phần mối đe dọa và phụ lục).
+*Việc đã làm:* Trợ lý AI thêm mục 8 vào kế hoạch, sau đó sửa lại câu chữ theo yêu cầu không phủ nhận các điểm review nêu (nhóm ghi nhận các điểm đó; mục 8 chỉ bàn về trọng tâm trình bày). Mục 8 gồm: nhận xét của nhóm, bảng bảy điểm mạnh kèm cách làm nổi bật, năm định hướng viết lại, và những gì vẫn giữ (số liệu đúng, giới hạn vẫn khai báo nhưng gom về phần mối đe dọa và phụ lục).
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
