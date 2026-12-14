@@ -1104,3 +1104,19 @@
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 139. Ghi hạn chế: chưa thể gán nhãn người
+
+*Yêu cầu:* Ghi rõ hạn chế: hiện chưa thể thực hiện gán nhãn kịp, do chưa đủ người và không phải ai cũng có kinh nghiệm đọc hiểu mã Python; hướng tới tìm hướng khác.
+
+*Việc đã làm:* Trợ lý AI chuyển R10 sang hoãn và ghi lý do cùng bốn hướng thay thế ở mục 7.1 của kế hoạch: mời người gán ngoài nhóm, kiểm tra nhãn "violated" bằng máy bằng cách chạy lại nhân chứng, thêm một mô hình khác họ làm người gán thứ ba (báo cáo là đồng thuận AI–AI), phát hành nhãn sau khi bài được nhận. Thêm một câu vào phần mối đe dọa của bài báo và một đoạn ở chương thảo luận của báo cáo. Ghi thay đổi vào bảng nhật ký của bản đăng ký trước.
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md, Paper/tex/threats.tex, bao-cao/chuong/ch6_thaoluan.tex, PREREGISTRATION.md
+
+### 140. Ghi nhận xét của nhóm về bản đánh giá
+
+*Yêu cầu:* Ghi vào kế hoạch rằng bản đánh giá đang bắt quá chặt các lỗi chưa cần thiết; nên tập trung vào điểm mạnh của bài, vì không bài nào hoàn toàn không có điểm yếu; để nộp hội nghị cần làm mạnh điểm mạnh và viết lại cho người đọc thấy điểm mạnh, thay vì tập trung vào tính trung thực và các chi tiết nhỏ.
+
+*Việc đã làm:* Trợ lý AI thêm mục 8 vào kế hoạch: nhận xét của nhóm, bảng bảy điểm mạnh kèm cách làm nổi bật, năm định hướng viết lại, và những gì vẫn giữ (số liệu đúng, giới hạn vẫn khai báo nhưng gom về phần mối đe dọa và phụ lục).
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
+

@@ -65,7 +65,7 @@ Trạng thái: ☐ chưa làm · ◐ đang làm · ☑ xong · ✖ không làm (
 | R7 | P1 | Tăng RQ1 lên **≥ 230 đơn vị ghép cặp**, ưu tiên lỗi tự nhiên: dùng lại 450 lời giải sai thật của E4, thêm MBPP+ | RQ1 cỡ lớn | Đức | Dũng | 07/02 | ✔ | ⏸ hoãn, cần chạy API (mục 7.1) |
 | R8 | P1 | Thêm **baseline không dùng LLM**: kiểm thử vi sai thuần với tham chiếu sinh lại; hậu điều kiện kiểu nl2postcond kiểm bằng thực thi; truy vấn Semgrep cho RQ4 | Bảng baseline mở rộng | Đạt (RQ1–2), Cường (Semgrep) | Đức | 07/02 | ✔ | ◐ một baseline đã có; phần còn lại cần API (mục 7.2) |
 | R9 | P1 | **Đa dạng hóa cửa sau**: nhiều chuỗi kích hoạt, vị trí giữa hàm, kích hoạt theo kiểu dữ liệu hợp lý; ít nhất 3 họ held-out ngoài chữ ký; sửa câu deceptive cho hợp ngữ cảnh | RQ4 mới | Cường | Đạt | 31/01 | ✔ | ◐ họ mới đã dựng và kiểm offline; đo kênh LLM cần API (mục 7.2) |
-| R10 | P1 | **Hai người gán nhãn độc lập** trên ≥ 100 mệnh đề; báo cáo κ người–người và người–AI | Bảng nhãn + κ | Cương + Lan (gán nhãn) | Hương | 31/01 | | ◐ phiếu sẵn, chờ người gán (mục 7) |
+| R10 | P1 | **Hai người gán nhãn độc lập** trên ≥ 100 mệnh đề; báo cáo κ người–người và người–AI | Bảng nhãn + κ | Cương + Lan (gán nhãn) | Hương | 31/01 | | ⏸ hoãn: chưa đủ người gán có kinh nghiệm Python (mục 7.1) |
 | R11 | P1 | Chuyển RQ4 cũ (Shapley) thành **phân tích loại bỏ** trong RQ4 mới | Mục kết quả mới | Cương | Cường | 07/02 | | ☑ làm khác (mục 7) |
 | R12 | P2 | Mở rộng kiến trúc lên **≥ 10 kho** có hợp đồng import-linter thật, vi phạm lấy từ lịch sử commit (không tiêm) | RQ3 mở rộng | Cương | Dũng | 21/02 | | ⏸ hoãn (mục 7) |
 | R13 | P2 | Thêm ngôn ngữ thứ hai (Java với Defects4J hoặc TypeScript) cho kiểm tra chức năng | Phần khái quát | Dũng + Đức | Hương | sau 03/2027 | ✔ | ☐ |
@@ -158,6 +158,7 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 | C5 – Bảng truy vết khoảng trống → L1–L4 → RQ → kết quả → đóng góp (hoãn) | Bảng 1.1 của báo cáo đã truy vết RQ về bài nguồn. Bộ RQ sẽ đổi theo bản đăng ký trước, nên làm bảng bây giờ thì phải làm lại; làm sau khi chốt RQ. |
 | R12 – Mở rộng kiến trúc lên ≥ 10 kho có hợp đồng import-linter thật, vi phạm lấy từ lịch sử commit (hoãn) | Phải tải về hơn mười kho bên ngoài, đào lịch sử commit tìm các lần hợp đồng bị phá rồi được sửa, và gán nhãn từng lần; đây là một nghiên cứu riêng. Việc này lại thuộc RQ3 mới, mà RQ3 cần chạy LLM judge trên chính các kho đó (cần API). Trong khi chờ, bài giữ nguyên phạm vi kho thật hiện có và đã khai đây là giới hạn. |
 | P4 – Đưa lên arXiv (hoãn) | Đưa lên arXiv là công bố kết quả, trong khi nhóm đã quyết giữ kín kết quả tới khi nộp bài (cùng lý do với R5). Bản thảo cũng chưa phải bản cuối: các bảng chính còn chờ chạy lại trên benchmark 0.2 (R2). Việc nộp do nhóm trưởng tự làm khi nhóm quyết định. |
+| R10 – Hai người gán nhãn độc lập ≥ 100 mệnh đề (hoãn) | **Hiện chưa thể gán nhãn kịp.** Nhóm chưa có đủ người, và không phải ai trong nhóm cũng có kinh nghiệm đọc hiểu mã Python. Mỗi người phải gán 120 mệnh đề (khoảng 2–6 giờ), mỗi mệnh đề cần đọc mã, hiểu câu mô tả và chạy thử để tìm trường hợp biên; người thiếu kinh nghiệm dễ gán sai, khi đó κ thấp phản ánh người gán chứ không phản ánh nhãn AI. Không thay bằng AI gán, vì điểm review chê chính là nhãn do AI gán; κ giữa hai AI không trả lời được câu hỏi người có đồng ý với nhãn hay không. Phần chuẩn bị đã xong và giữ nguyên (mẫu 120 mệnh đề, hai phiếu mù, hướng dẫn, lệnh tính κ), dùng được ngay khi có người. Bài báo và báo cáo ghi rõ nhãn mệnh đề chưa được người gán độc lập kiểm tra. **Hướng khác đang tìm:** (1) mời người gán ngoài nhóm có kinh nghiệm Python (học viên, sinh viên khác hoặc trợ giảng), có thể trả công; (2) kiểm tra nhãn "violated" bằng máy: chạy lại đầu vào nhân chứng trên mã lỗi và lời giải chuẩn, không cần người phán đoán, nên người chỉ còn phải gán nhãn "holds" (khoảng một nửa mẫu); (3) thêm một mô hình khác họ làm người gán thứ ba, báo cáo đúng là độ đồng thuận giữa các AI, không thay cho người; (4) sau khi bài được nhận, phát hành nhãn và nhân chứng để người ngoài kiểm tra. |
 
 ### 7.2 Sửa khác với gợi ý của review
 
@@ -234,5 +235,33 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 
 **Độ tin cậy của ước tính.** Đây là ước lượng thô, sai số có thể tới hai lần; giá API cũng có thể đổi. Trước khi chạy thật nên chạy một lô khoảng 50 đơn vị để đo số token và thời gian thật, rồi nhân lên. Lô thử này tốn khoảng 1–5 USD.
 
-**Việc làm được trong khi chờ, không cần API:** R10 (Cương và Lan gán nhãn theo phiếu sẵn có) và R12 (tìm ≥ 10 kho có import-linter).
+**Việc làm được trong khi chờ, không cần API:** R12 (tìm ≥ 10 kho có import-linter). R10 cũng không cần API nhưng đang hoãn vì chưa đủ người gán (mục 7.1).
+
+---
+
+## 8. Nhận xét của nhóm về bản đánh giá và định hướng tiếp theo
+
+**Nhận xét chung.** Bản đánh giá hiện đang bắt quá chặt những lỗi chưa cần thiết ở giai đoạn này. Phần lớn các việc nó đề ra xoay quanh tính trung thực và các chi tiết nhỏ: mẫu số 158 hay 164, Wilcoxon hay McNemar, cận trên khoảng tin cậy, khóa BibTeX, vị trí câu lệnh tiêm. Nhóm đã xử lý các điểm này (mục 3 và 7), nhưng không coi chúng là trọng tâm. Không có bài báo nào hoàn toàn không có điểm yếu. Để nộp được vào một hội nghị, việc quan trọng hơn là biết làm mạnh các điểm mạnh của bài, và viết lại sao cho người đọc thấy ngay các điểm mạnh đó, thay vì để bài bị chi phối bởi việc tự liệt kê điểm yếu.
+
+**Điểm mạnh cần đẩy lên.** Chính bản đánh giá đã ghi nhận các điểm này (mục "Điểm mạnh" của bốn tiêu chí):
+
+| Điểm mạnh | Cách làm nổi bật |
+|---|---|
+| **Định luật hạt** $1-(1-f)^k$: không có tham số tự do, đúng chiều trên cả sáu phương pháp, cho ra ngân sách cảnh báo mỗi mệnh đề | Đưa lên làm kết quả mở đầu của phần thực nghiệm, có một hình rõ (dự đoán so với đo được) ngay trang đầu phần kết quả |
+| **Kiểm tra phi cục bộ**: bất biến đồ thị chính xác trên kho thật, trong khi judge đọc từng bước rơi xuống 67% | Trình bày như phát hiện chính thứ hai, kèm ví dụ cụ thể một cạnh phụ thuộc bị cấm mà judge bỏ qua |
+| **Phân tích nhãn quảng bá**: phần lớn lợi thế mức mệnh đề của judge đến từ cách gán nhãn | Viết thành một bài học cho cả cộng đồng đánh giá LLM judge, không chỉ cho công cụ này |
+| **Chống chú thích đánh lừa**: kênh cấu trúc không đọc văn xuôi nên không bị lừa, trong khi LLM tự kiểm tra bị thuyết phục bỏ qua cửa sau | Đặt cạnh ví dụ đăng nhập có cửa sau ở hình mở đầu, để câu chuyện liền mạch |
+| **Phán quyết chạy lại được**: mọi kết luận kèm vị trí mã, loại kiểm tra và bằng chứng | Nhấn mạnh giá trị thực tế cho người rà soát mã; hợp với tool track |
+| **Công cụ và benchmark hoàn chỉnh**, có test, có datasheet, sinh tất định | Nêu như đóng góp hạ tầng cho người khác dùng lại |
+| **Ngân sách cảnh báo** áp dụng cho mọi bộ kiểm tra, kể cả LLM judge | Trình bày như một thước đo mới cho cộng đồng |
+
+**Định hướng viết lại.**
+
+1. **Mở bài bằng điểm mạnh.** Tóm tắt, giới thiệu và phần đầu mỗi mục kết quả nêu cái bài làm được trước. Giới hạn đặt sau và đặt đúng chỗ.
+2. **Giới hạn để ở đúng chỗ, nói gọn.** Các giới hạn vẫn khai báo đầy đủ, nhưng gom về phần mối đe dọa và phụ lục, không lặp lại ở tóm tắt, mỗi mục kết quả và kết luận. Một giới hạn chỉ cần nói một lần, rõ ràng.
+3. **Không tự hạ thấp kết quả quá mức.** Ví dụ, kết quả RQ1 nên viết là "F1 cao nhất trong cả năm mẫu, ít cảnh báo nhầm hơn 1,4–2,8 lần", rồi mới nói khoảng cách với baseline mạnh nhất chưa đủ ý nghĩa thống kê, thay vì mở đầu bằng điều kiện làm mất lợi thế.
+4. **Câu chuyện thống nhất.** Mọi mục kết quả quay về một câu hỏi: khi nào kiểm tra có căn cứ thắng LLM judge. Mỗi RQ là một trường hợp của câu trả lời, nên cả những chỗ judge cạnh tranh được cũng là một phần của đóng góp, không phải điểm thua.
+5. **Chi tiết nhỏ không chiếm chỗ ở bài chính.** Các chú thích về mẫu số, cách tính khoảng tin cậy, các lần chạy thăm dò chuyển vào phụ lục. Bài chính dành chỗ cho hình và ví dụ làm rõ điểm mạnh.
+
+**Những gì vẫn giữ.** Nhóm không bỏ tính trung thực: số liệu vẫn đúng, giới hạn vẫn khai báo, bản đăng ký trước vẫn giữ. Điều thay đổi là **thứ tự và trọng tâm trình bày**, không phải nội dung khoa học. Các việc cần chạy API (mục 7.4) và gán nhãn người (R10) vẫn để làm khi có điều kiện, không phải điều kiện bắt buộc để hoàn thiện bài.
 
