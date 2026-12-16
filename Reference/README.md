@@ -20,3 +20,5 @@ Bản PDF của 20 tài liệu khác trong `Paper/tex/ref.bib` có trên arXiv �
 | [`DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx`](DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) | Đánh giá lần 2 (15/12/2026) |
 
 Các việc cần làm theo hai tài liệu mới nhất: mục 9 của [`docs/ke-hoach-hoan-thien-theo-danh-gia.md`](../docs/ke-hoach-hoan-thien-theo-danh-gia.md).
+
+Đối chiếu tính mới, từ khóa và tiêu chí chọn tài liệu: [`novelty-matrix.md`](novelty-matrix.md).
