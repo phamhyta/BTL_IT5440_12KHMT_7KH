@@ -10,9 +10,12 @@ the logs are not in the public repository, so a fresh clone can rebuild only the
 whose inputs ship with it (``gate_truth.json`` today). With the logs in ``data/runs``,
 every table is rebuilt.
 
-After the emitters run, ``--check`` compares ``Paper/tables`` with the committed version
-(``git diff``). Any difference means a table in the paper no longer matches the logs, and
-the command exits 1. This is the consistency gate R4 asks for.
+``--check`` compares what the emitters write with the tables now in ``Paper/tables`` and
+then puts the original files back, so a check never changes the paper. A table counts as
+different only if a number in a data row differs: captions, row labels and layout may be
+edited by hand. Any
+difference means a number in the paper does not follow from the logs, and the command
+exits 1. This is the consistency gate R4 asks for.
 
   uv run python -m specmirror.harness.emit_all            # rebuild what the logs allow
   uv run python -m specmirror.harness.emit_all --check    # ... and fail on any drift
@@ -23,6 +26,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import difflib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -37,8 +42,9 @@ ORDER = [
     "emit_gate_truth", "emit_rq1_tables", "emit_rq1_methods", "emit_rq1_significance",
     "emit_rq1_arch", "emit_unit_tables", "emit_clause_gt", "emit_recall_law",
     "emit_grain_sweep", "emit_grain_dependence", "emit_judge_frontier",
-    "emit_generator_judge_matrix", "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels", "emit_rq3_channels",
-    "emit_rq3_realistic", "emit_rq3_defense", "emit_rq3_decouple", "emit_ksweep",
+    "emit_generator_judge_matrix", "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels",
+    "emit_rq3_channels", "emit_rq3_realistic", "emit_rq3_defense", "emit_rq3_decouple",
+    "emit_ksweep",
     "emit_rq4_shapley", "emit_rq4_ablation", "emit_rule_delta", "emit_gate_outcomes",
 ]
 _OUTPUT_NAMES = ("OUT", "TAB", "POINTS", "JSON_OUT")
@@ -68,7 +74,49 @@ def inputs(module: str) -> list[Path]:
     return out
 
 
+def data_rows(tex: str) -> list[str]:
+    """The numbers of each table row, row label excluded, whatever the formatting."""
+    body = re.split(r"\\(?:top|mid)rule", tex, maxsplit=1)[-1]
+    rows = []
+    for line in body.splitlines():
+        if "&" in line and re.search(r"\d", line) and not line.lstrip().startswith("%"):
+            label, _, cells = line.partition("&")
+            nums = re.findall(r"\d*\.\d+|\d+", re.sub(r"\{,\}", "", cells))
+            label = re.sub(r"\\[a-zA-Z]+|[{}$\\]", "", label).strip()
+            rows.append(f"{label}: " + " ".join(n.lstrip("0") if "." in n else n for n in nums))
+    return rows
+
+
+def compare(before: dict[str, str], after: dict[str, str]) -> dict[str, list[str]]:
+    """{table: changed rows} over the tables that existed before the run."""
+    out = {}
+    for name, old in before.items():
+        a, b = data_rows(old), data_rows(after.get(name, ""))
+        if [r.rpartition(": ")[2] for r in a] != [r.rpartition(": ")[2] for r in b]:
+            out[name] = [d for d in difflib.unified_diff(a, b, "paper", "logs", n=0, lineterm="")
+                         if not d.startswith(("---", "+++", "@@"))]
+    return out
+
+
+def _snapshot() -> dict[str, str]:
+    return {p.name: p.read_text(encoding="utf-8") for p in sorted(TABLES.glob("*.tex"))}
+
+
 def run(check: bool) -> int:
+    before = _snapshot()
+    try:
+        return _run(check, before)
+    finally:
+        if check:
+            for p in TABLES.glob("*.tex"):
+                if p.name not in before:
+                    p.unlink()
+            for name, text in before.items():
+                if (TABLES / name).read_text(encoding="utf-8") != text:
+                    (TABLES / name).write_text(text, encoding="utf-8")
+
+
+def _run(check: bool, before: dict[str, str]) -> int:
     ran, skipped, failed = [], [], []
     for m in emitters():
         missing = [str(p) for p in inputs(m) if not (CODE / p).exists()]
@@ -89,19 +137,22 @@ def run(check: bool) -> int:
 
     status = 1 if failed else 0
     if check:
-        diff = subprocess.run(["git", "diff", "--stat", "--", str(TABLES)], cwd=CODE,
-                              capture_output=True, text=True).stdout.strip()
+        after = _snapshot()
+        diff = compare(before, after)
+        for name, rows in diff.items():
+            print(f"DIFFERS {name} (- paper, + logs)")
+            for line in rows:
+                print(f"    {line}")
         if diff:
-            print("tables differ from the committed version:\n" + diff)
             status = 1
         else:
-            print(f"tables match the committed version ({len(ran)} emitters checked)")
+            print(f"every rebuilt table matches the paper ({len(ran)} emitters checked)")
     return status
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="fail if Paper/tables changes")
+    ap.add_argument("--check", action="store_true", help="compare with Paper/tables, then restore it")
     ap.add_argument("--list", action="store_true", help="list emitters and their inputs")
     a = ap.parse_args()
     if a.list:
