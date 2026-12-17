@@ -3,6 +3,8 @@
 Grounded, explainable auditing of LLM-generated code against reconstructed intent
 (IT5440 course essay, Hanoi University of Science and Technology).
 
+Start with [INSTALL.md](INSTALL.md) (Vietnamese) and [REPRODUCE.md](REPRODUCE.md): a small example, replay from logs, and the full live run.
+
 This directory contains the tool, its unit tests, configuration, and SpecDrift-Bench.
 Run logs are **not** included — the experiment scripts regenerate them under
 `data/runs/`. Some inputs are not distributed either; the table below says how to
@@ -16,7 +18,7 @@ obtain each one, and which of them cannot be rebuilt from this package alone.
 | `tests/` | unit tests — no real model calls needed |
 | `configs/` | `models.yaml` (backbones, regenerators), `corpus.yaml`, `default.yaml` |
 | `oracle/` | a small example oracle (4 records) exercising the calibration code path; the reported error rates (`tab_eps`) come from the HumanEval+ conformance run of `harness/run_measure_stats` |
-| `data/benchmark/` | SpecDrift-Bench: 1,351 units (1,147 injected and 204 clean references; HumanEval+ functions and synthesised layered modules), `specdrift_bench.jsonl` + `manifest.json` |
+| `data/benchmark/` | SpecDrift-Bench 0.2: 2,170 units, for the second round of experiments. `v0.1/` holds the 1,351 units (1,147 injected, 204 clean) the paper's numbers were measured on |
 | `pyproject.toml`, `uv.lock` | dependencies, locked |
 | `.env.example` | template for the API key |
 
@@ -83,16 +85,13 @@ property-based testing).
 ## 3. Quick check (no API key needed)
 
 ```bash
-uv run --extra dev --extra cpg --extra corpus pytest                    # 289 passed, 1 skipped (E_pbt tests need the harden extra)
+uv run --extra dev --extra cpg --extra corpus pytest                    # no failures; E_pbt tests are skipped without the harden extra
 uv run --extra dev --extra cpg python -m specmirror.harness.run_rq1 --thin   # RQ1 on a built-in toy corpus
 uv run --extra dev --extra cpg python -m specmirror.harness.run_rq3 --thin   # RQ3 on a built-in toy corpus
 ```
 
-Test results by installed extras (296 tests with every extra; a test module whose
-dependency is missing is skipped as a whole and counted once, except `test_store_guards`,
-which skips per script): `dev` only — 170 passed, 31 skipped (tests needing networkx,
-evalplus or hypothesis); `dev cpg` — 283 passed, 3 skipped; `dev cpg corpus` — 289 passed,
-1 skipped; `dev cpg corpus harden` — 296 passed.
+A test module whose dependency is not installed is skipped, so the number of skipped tests depends
+on the extras; no test should fail.
 
 The execution expert runs each clause through `pytest` in a subprocess, so every `run_*`
 command needs the `dev` extra (which provides pytest); without it the sandbox raises a
@@ -125,7 +124,7 @@ needs `--extra dev` (see section 3).
 | RQ1 real clause labels | `export_clause_witnesses` (labels not distributed, see section 1) | `emit_clause_gt --paper` (tab_clausegt) |
 | RQ1 architecture | `run_rq1_arch`, `run_rq1_arch_scale` | `emit_rq1_arch` (tab_arch) |
 | RQ1 real repositories | `run_rq1_realarch` | — (tab_realarch) |
-| RQ1 grain law | `run_rq1_full` | `emit_grain_sweep`, `emit_recall_law` (tab_aggregation) |
+| RQ1 grain law | `run_rq1_full` | `emit_grain_sweep`, `emit_recall_law` (tab_aggregation), `emit_grain_dependence` (tab_graindep) |
 | Expert error rates, efficiency | `run_measure_stats` | — (tab_eps, tab_eff) |
 | RQ2 | `run_rq2_riskcov` | `emit_rq2_clause_labels` (needs the labels) |
 | Judge frontier | `gen_llm_corpus`, `run_judge_frontier` | `emit_judge_frontier` (tab_frontier), `emit_generator_judge_matrix` (tab_genjudge) |
@@ -136,6 +135,12 @@ needs `--extra dev` (see section 3).
 | RQ4 | `run_rq4_shapley` | `emit_rq4_shapley` (writes `data/runs/tab_shapley.tex`; the paper's tab_rq4 is transcribed from it) |
 | Sensitivity to K | `run_rq3_seeds --no-static --emit-delta` | `emit_ksweep` (tab_sensitivity) |
 
+To recount the paper's headline numbers directly from the logs, independently of the table scripts:
+
+```bash
+uv run python -m specmirror.harness.verify_claims
+```
+
 To rebuild every table the stored logs allow and check it against the paper in one command:
 
 ```bash
@@ -144,7 +149,7 @@ uv run python -m specmirror.harness.emit_all --check
 
 It runs every `emit_*` script, lists the ones it skipped because their logs are missing (the
 logs are not in this repository, so a fresh copy rebuilds only the tables that need no log),
-and exits 1 if any rebuilt table differs from the committed `Paper/tables/`. `--list` shows the
+and exits 1 if a number in a rebuilt table differs from `Paper/tables/`, which it leaves unchanged. `--list` shows the
 inputs of each script.
 
 To rebuild SpecDrift-Bench and check that layout does not give its labels away:
@@ -152,6 +157,7 @@ To rebuild SpecDrift-Bench and check that layout does not give its labels away:
 ```bash
 uv run --extra corpus --extra cpg python -m specmirror.benchmark.build
 uv run python -m specmirror.benchmark.layout_check
+uv run python -m specmirror.benchmark.shape_check     # fails on 0.1 and 0.2: known limitation
 ```
 
 The tables in `Paper/tables/` are not all written by a script. Tables marked "—" above,
