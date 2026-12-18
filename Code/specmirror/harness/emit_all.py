@@ -36,8 +36,8 @@ TABLES = CODE.parent / "Paper" / "tables"
 ORDER = [
     "emit_gate_truth", "emit_rq1_tables", "emit_rq1_methods", "emit_rq1_significance",
     "emit_rq1_arch", "emit_unit_tables", "emit_clause_gt", "emit_recall_law",
-    "emit_grain_sweep", "emit_judge_frontier", "emit_generator_judge_matrix",
-    "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels", "emit_rq3_channels",
+    "emit_grain_sweep", "emit_grain_dependence", "emit_judge_frontier",
+    "emit_generator_judge_matrix", "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels", "emit_rq3_channels",
     "emit_rq3_realistic", "emit_rq3_defense", "emit_rq3_decouple", "emit_ksweep",
     "emit_rq4_shapley", "emit_rq4_ablation", "emit_rule_delta", "emit_gate_outcomes",
 ]
