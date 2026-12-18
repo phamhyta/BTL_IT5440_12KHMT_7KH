@@ -5,12 +5,12 @@ A reproducible benchmark of LLM-style code with **labelled, injected intent drif
 specification-free code auditors. See `DATASHEET.md` for composition, labels, and limits.
 
 ## Artifact
-The benchmark is included at `data/benchmark/specdrift_bench.jsonl` (**1,351 units**) with its
-`manifest.json`. It is derived from public HumanEval+ via pure-AST injectors (no model calls) and
+Version 0.2 is at `data/benchmark/specdrift_bench.jsonl` (**2,170 units**) with its `manifest.json`;
+version 0.1 (1,351 units), which the paper's numbers use, is in `data/benchmark/v0.1/`. It is derived from public HumanEval+ via pure-AST injectors (no model calls) and
 can be rebuilt deterministically (run from `Code/`):
 ```bash
 uv run --extra corpus --extra cpg python -m specmirror.benchmark.build --limit 164
-# -> data/benchmark/specdrift_bench.jsonl  (1,351 units)  +  manifest.json
+# -> data/benchmark/specdrift_bench.jsonl  (2,170 units)  +  manifest.json
 ```
 Each line:
 ```json
