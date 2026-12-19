@@ -6,15 +6,20 @@ Tiểu luận môn IT5440 – Nguyên lý và kỹ thuật phân tích chương 
 
 Nhóm: Trần Xuân Hương, Bùi Thị Hoàng Lan, Phạm Việt Dũng, Lê Văn Đức, Nguyễn Thành Đạt, Bùi Mạnh Cường, Lê Duy Cương.
 
-## Đọc repo theo thứ tự
+## Sản phẩm chính thức
 
-1. [`Reference/`](Reference/): **ba bài báo được giao** (P1–P3), lấy từ arXiv: [2605.30777](https://arxiv.org/abs/2605.30777), [2610.30725](https://arxiv.org/abs/2610.30725), [2610.32053](https://arxiv.org/abs/2610.32053). Các bản PDF được lưu trong [`Reference/papers/`](Reference/papers/). Thông báo lần 2 của môn ([`Reference/ThongbaoLan2.IT5440.20261.pdf`](Reference/ThongbaoLan2.IT5440.20261.pdf)) được lưu kèm làm căn cứ đánh giá; bản tự đánh giá theo thông báo ở [`docs/danh-gia-cham-diem.md`](docs/danh-gia-cham-diem.md).
-2. [`docs/`](docs/): các tài liệu về quá trình nghiên cứu, đọc bài báo, xây dựng ý tưởng, thiết kế và thực nghiệm, làm việc với AI, phản biện và sửa bài. Các tài liệu được đặt chung ở một cấp để dễ tra cứu.
-3. [`Paper/`](Paper/): báo cáo tóm tắt dạng bài báo (LaTeX) và phụ lục bổ sung.
-4. [`bao-cao/`](bao-cao/): báo cáo đầy đủ theo quy cách IT5440 (XeLaTeX).
-5. [`Presentation/`](Presentation/): slide trình bày cuối và slide báo cáo tiến độ.
-6. [`Code/`](Code/): mã nguồn SpecMirror, unit test, bộ dữ liệu SpecDrift-Bench.
-7. [`pdf/`](pdf/): bản PDF đã biên dịch của bài báo, phụ lục, báo cáo đầy đủ và hướng dẫn sử dụng.
+| Sản phẩm | Đường dẫn |
+|---|---|
+| **Bài báo** | [PDF](pdf/SpecMirror_paper.pdf) · [phụ lục](pdf/SpecMirror_supplement.pdf) · [LaTeX](Paper/) |
+| **Báo cáo đầy đủ** | [PDF](pdf/BaoCao_DayDu_SpecMirror.pdf) · [LaTeX](bao-cao/) |
+| **Slide** | [PPTX](Presentation/SpecMirror-HUST-VI.pptx) · [PDF](Presentation/SpecMirror-HUST-VI.pdf) · [bản tiến độ](Presentation/SpecMirror-KetQuaSoBo-VI.pptx) |
+| **Công cụ** | [Mã nguồn](Code/) · [cài đặt](Code/INSTALL.md) · [tái lập](Code/REPRODUCE.md) · [hướng dẫn sử dụng](pdf/HuongDan_SpecMirror.pdf) |
+| **Bằng chứng** | [Bảng khẳng định → dữ liệu → script](Evidence/README.md) |
+| **Tài liệu tham khảo** | [Ba bài được giao và tài liệu liên quan](Reference/) · [đối chiếu tính mới](Reference/novelty-matrix.md) |
+| **Giải trình nhận xét** | [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md) |
+| **Nghiên cứu tiếp theo** | [Research/blueprint.md](Research/blueprint.md) · [bản đăng ký trước](PREREGISTRATION.md) |
+| **Phân công, AI** | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · [AI_USAGE.md](AI_USAGE.md) |
+| **Quá trình làm việc** | [docs/](docs/): nhật ký, ghi chú đọc bài, [kế hoạch](docs/ke-hoach-hoan-thien-theo-danh-gia.md) |
 
 ## Biên dịch
 
@@ -35,7 +40,7 @@ uv sync --extra dev --extra cpg --extra corpus
 uv run pytest
 ```
 
-Thí nghiệm có gọi mô hình cần một khóa API: chép `Code/.env.example` thành `Code/.env` rồi điền khóa. File `.env`, log chạy thô (`Code/data/runs*/`) và lời giải do LLM sinh (`Code/data/corpus/llm_generated/`) **không** nằm trong repo; script trong `Code/specmirror/harness/` sinh lại chúng (cần khóa API). Nhãn mệnh đề (`Code/data/labels/`) cũng không được phân phối và **không thể** dựng lại chỉ từ gói này, vì các lượt gán nhãn có AI hỗ trợ không được kèm theo. Ba kho mã thật cho thí nghiệm kiến trúc (import-linter, cosmicpython `code`, wemake-python-styleguide) và `returns` cho đo độ trung thực CPG cần được clone vào `Code/data/realrepos/` (URL và commit đã dùng cho số liệu trong bài ghi ở `Code/README.md`). Tóm tắt kết quả các thí nghiệm kiểm chứng bổ sung E0–E9 ở [`Code/results/`](Code/results/).
+Thí nghiệm có gọi mô hình cần khóa API trong `Code/.env` (không commit). Log từng trường hợp và nhãn chưa nằm trong repo công khai; mã băm ở [`Evidence/SHA256SUMS`](Evidence/SHA256SUMS). Ba mức tái lập, cấu hình mô hình và các kho mã cần clone: [Code/REPRODUCE.md](Code/REPRODUCE.md).
 
 ## Lưu ý
 

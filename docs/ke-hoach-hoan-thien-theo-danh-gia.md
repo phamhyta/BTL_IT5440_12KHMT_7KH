@@ -121,16 +121,16 @@ Trạng thái: ☐ chưa làm · ◐ đang làm · ☑ xong · ✖ không làm (
 
 ## 5. Checklist trước khi nộp
 
-- ☐ Tiêu đề và tóm tắt không còn khẳng định mà dữ liệu không đỡ (C1, C2, P1)
+- ☑ Tiêu đề và tóm tắt không còn khẳng định mà dữ liệu không đỡ (C1, C2, P1)
 - ☐ Điều kiện chính đã chuẩn hóa định dạng; không còn tín hiệu bề mặt giữa sạch và lỗi (R1, R2)
 - ☐ RQ1 ≥ 230 đơn vị ghép cặp, có lỗi tự nhiên (R7)
-- ☐ McNemar chính xác, Holm, khoảng tin cậy cho mọi so sánh chính (R6)
+- ☑ McNemar chính xác, Holm, khoảng tin cậy cho mọi so sánh chính (R6)
 - ☐ Nhãn có người gán độc lập, báo cáo κ người–người (R10)
 - ☐ Ít nhất một baseline không dùng LLM cho mỗi RQ (R8)
 - ☐ Cửa sau đa dạng, có họ held-out ngoài chữ ký (R9)
 - ☐ Một lệnh sinh mọi bảng (R4); DOI chưa làm (mục 7)
-- ☐ Đăng ký trước có mã băm, nhật ký thay đổi sau đăng ký (C4)
-- ☐ Khai báo dùng AI và đóng góp thành viên giữ như hiện tại
+- ☑ Đăng ký trước có mã băm, nhật ký thay đổi sau đăng ký (C4)
+- ☑ Khai báo dùng AI và đóng góp thành viên giữ như hiện tại
 
 ---
 
@@ -177,7 +177,7 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 | L1, L2 – Quy trình lọc định lượng, sơ đồ PRISMA trên arXiv, ACM DL, IEEE Xplore, Scopus | PRISMA dành cho bài tổng quan hệ thống; bài này là bài phương pháp, danh mục được dựng bằng lần theo trích dẫn. Dựng sơ đồ PRISMA sau khi đã chọn xong tài liệu là kể lại một quy trình không có thật. API arXiv lỗi, Scopus cần tài khoản. | Làm một phép **kiểm tra độ phủ** trung thực: 8 truy vấn trên OpenAlex (đánh chỉ mục cả arXiv, ACM, IEEE), lọc 25 kết quả đầu theo tiêu đề, báo số kết quả, số liên quan, số đã trích, số thêm mới; nói rõ là lọc theo tiêu đề, một người lọc, có AI hỗ trợ (mục "Literature Search", chương 2). |
 | L5 – "CodeScan (arXiv 2603.17174)" | Tên thật của bài là *Detecting Data Poisoning in Code Generation LLMs via Black-Box, Vulnerability-Oriented Scanning* (CCS 2026). Bài quét mô hình sinh mã bị đầu độc, không kiểm từng đoạn mã. | Trích đúng tên và nói rõ khác biệt đó trong Related Work. |
 | Thêm tài liệu tìm được khi lọc | Hai kết quả liên quan trực tiếp (*Generated Gates Inherit Their Generator's Blind Spots*, *Backdoor Trigger Detection in Code Generation LLMs via Differential Analysis*) chỉ đăng trên Zenodo, không bình duyệt, một bài ẩn danh. | Không trích. |
-| R1 – Sửa bộ tiêm bằng `libcst` để giữ định dạng gốc | Review đúng về lỗi: script `layout_check` mới cho thấy ở bản 0.1 chỉ cần nhìn định dạng là tách được sạch và lỗi với độ chính xác cân bằng 1,00 ở mọi họ. Review còn bỏ sót một lỗi thứ hai: guard được chèn **trên** docstring, nên ở đơn vị lỗi docstring biến thành một chuỗi thừa, còn đơn vị sạch vẫn có docstring. Nhưng `libcst` không cần: bản thân review cho phép "in lại cả đơn vị sạch". Giữ định dạng gốc của HumanEval cũng không làm benchmark giống mã LLM hơn, và bản đăng ký trước đã chọn định dạng chuẩn hóa làm điều kiện chính. | In mọi đơn vị qua `ast.unparse`, kể cả đơn vị sạch; chèn guard sau docstring; câu che đậy của họ deceptive được nối vào docstring của bài thay vì đẩy docstring xuống. Số đơn vị mỗi họ không đổi (1.351). Kiểm tra định dạng còn 0,50 ở mọi họ, và lệnh build dừng lại nếu vượt 0,55. Kiểm tra này chỉ đo một tín hiệu đã biết (định dạng); đơn vị lỗi vẫn dài hơn vì có thêm câu lệnh, nhưng đó là nội dung của lỗi, không phải nhiễu. Kết quả trong bài vẫn tính trên 0.1; bài báo và chương 5 đã ghi rõ điều này. Chạy lại trên 0.2 là việc R2. |
+| R1 – Sửa bộ tiêm bằng `libcst` để giữ định dạng gốc | Review đúng về lỗi: script `layout_check` mới cho thấy ở bản 0.1 chỉ cần nhìn định dạng là tách được sạch và lỗi với độ chính xác cân bằng 1,00 ở mọi họ. Review lần 1 cũng đã nêu lỗi thứ hai (bản trước của file này ghi nhầm là review bỏ sót): guard được chèn **trên** docstring, nên ở đơn vị lỗi docstring biến thành một chuỗi thừa, còn đơn vị sạch vẫn có docstring. Nhưng `libcst` không cần: bản thân review cho phép "in lại cả đơn vị sạch". Giữ định dạng gốc của HumanEval cũng không làm benchmark giống mã LLM hơn, và bản đăng ký trước đã chọn định dạng chuẩn hóa làm điều kiện chính. | In mọi đơn vị qua `ast.unparse`, kể cả đơn vị sạch; chèn guard sau docstring; câu che đậy của họ deceptive được nối vào docstring của bài thay vì đẩy docstring xuống. Số đơn vị mỗi họ không đổi (1.351). Kiểm tra định dạng còn 0,50 ở mọi họ, và lệnh build dừng lại nếu vượt 0,55. Kiểm tra này chỉ đo một tín hiệu đã biết (định dạng); đơn vị lỗi vẫn dài hơn vì có thêm câu lệnh, nhưng đó là nội dung của lỗi, không phải nhiễu. Kết quả trong bài vẫn tính trên 0.1; bài báo và chương 5 đã ghi rõ điều này. Chạy lại trên 0.2 là việc R2. |
 | R4 – Một lệnh sinh mọi bảng; tích hợp vào `check_consistency` | Hợp lý, nhưng `check_consistency.py` mà tài liệu cũ nhắc tới không có trong repo. Log chạy (`data/runs`) cũng không phát hành, nên trên bản sao sạch không lệnh nào sinh lại được mọi bảng. Một số bảng còn được ghép tay từ tóm tắt (Code/README, mục 5). | Viết `emit_all`: chạy mọi script `emit_*`, liệt kê rõ script nào bị bỏ qua vì thiếu log (không coi là đạt), và với `--check` thì báo lỗi nếu bảng sinh lại khác bản trong `Paper/tables`. Trên repo hiện tại: 4 bảng sinh lại khớp từng byte, 18 bị bỏ qua vì thiếu log. Còn lại: chạy với log nội bộ, và chuyển các bảng ghép tay sang script khi chạy lại ở R2. |
 | R6 – McNemar chính xác; cận trên khoảng tin cậy khi so với ngân sách; chú thích mẫu số 158/164 và 158/122 | **McNemar:** đúng. Trên kết cục nhị phân, Wilcoxon chỉ là cùng phép so sánh qua xấp xỉ chuẩn, lỏng khi chỉ có 21 cặp bất đồng với B3. Số review tính khớp với log: B3 p = 0,189; sau Holm B1/B2/B4 = 0,002/0,011/0,019. **Ngân sách:** review so sai một chỗ: tỷ lệ cảnh báo nhầm 0,013 (2/158) của kênh cấu trúc là tỷ lệ **mức hàm**, bài so nó với ngưỡng 0,10 mức hàm, không phải ngân sách 0,0213 mức mệnh đề. Cận trên 0,045 vẫn dưới 0,10, nên kết luận giữ nguyên. Nhưng khi tính cận cho đúng chỗ, nhóm thấy một điểm bài nói quá mà review không thấy: tỷ lệ 0,045 mức mệnh đề của SpecMirror (9/202) có khoảng [0,021; 0,083], chạm ngân sách. Nghĩa là mẫu này chưa cho thấy SpecMirror vượt ngân sách, trong khi mọi judge có cận dưới ≥ 4,9 lần ngân sách. **Mẫu số:** review chỉ hỏi vì sao; tra log ra nguyên nhân thật. | Thay Wilcoxon bằng McNemar chính xác ở Bảng S6 và ở phân tích 5 lần tái dựng (E6). Thay Cliff's δ bằng chênh lệch độ chính xác kèm khoảng tin cậy chính xác, vì trên dữ liệu nhị phân ghép cặp δ chỉ nhắc lại chênh lệch đó. Ở E6 kết luận mạnh hơn: không lần tái dựng nào còn thắng đủ ba judge (trước: một lần). Thêm khoảng Clopper–Pearson cho 0,045 và 2/158, và nói rõ khoảng coi các mệnh đề là độc lập nên thực tế rộng hơn. Chú thích mẫu số: **158** = 164 − 6 bài HumanEval trùng tên hàm với một bài trước (`add`, `solve`, `sort_array`, `sum_squares`, `triangle_area`, `correct_bracketing`); script RQ3 đặt tên đơn vị theo tên hàm nên bỏ qua bài sau như "đã chạy". Đây là trùng mã định danh, không phải chọn mẫu. **122**: lượt N = 484 dừng sau HumanEval/125, và 126 bài đầu có 122 tên hàm khác nhau. Benchmark cũng trùng mã như vậy, nên 0.2 đặt mã theo task id (1.351 mã, không trùng). |
 | R3 – Thang văn bản ý định 4 mức; chạy mọi phương pháp trên cả 4 mức | Đúng hướng, nhưng review không thấy hai điều. Một: mức (i) và (iii) **đã chạy** ở E1 (điều kiện in lại và bỏ docstring), chỉ thiếu (ii) và (iv). Hai: mức (ii) chỉ khác (i) ở 77/164 bài HumanEval+ có ví dụ `>>>`; 87 bài còn lại giống hệt. Mức (iv) "không gì cả" là mức sàn: không còn chữ nào thì không phương pháp nào đoán được lỗi đổi toán tử, nên nó cho biết giới hạn chứ không kiểm phương pháp nào. | Dựng mức (ii) và (iv) thành corpus trong `loaders.py` (`*_nodoctest`, `*_anon`) cạnh hai mức đã có, gom trong `INTENT_LADDER`. Kiểm offline: trên mọi bài HumanEval+ và MBPP+, lời giải gốc sau biến đổi cho cùng kết quả với bản gốc ở cả 4 mức (lần kiểm đầu bắt được lỗi trùng tên tham số ở hàm lồng nhau, đã sửa). Bản đăng ký trước ghi rõ: bước (i)→(ii) phân tích trên 77 bài có ví dụ; mức (iv) báo cáo như mức sàn. Chạy các phương pháp cần API, chờ đợt chạy thứ hai. |
@@ -195,7 +195,7 @@ Nguyên tắc: mục tiêu đợt này là **hoàn thiện bài**, không phát 
 
 ### 7.3 Lệch tạm thời cần biết
 
-- Chạy `emit_all --check` với log nội bộ (bản sao trong thư mục Thesis, không đưa vào repo): 20 script chạy được, 2 thiếu log `runs_vote`. 7 bảng sinh lại khác bản trong bài. 5 bảng chỉ khác chú thích, định dạng, do đã sửa tay sau khi sinh; `tab_rq1sig` là thay đổi có chủ đích của R6. Riêng `tab_decouple` khác số (K = 2: cảnh báo nhầm 0,46 so với 0,35), khớp với thay đổi luật biểu quyết đã ghi ở E2: bảng trong bài lấy từ log `runs_vote`, không có trong bản sao này. Việc tiếp của R4: đưa các sửa tay vào script và chạy kiểm tra với đủ log.
+- Chạy `emit_all --check` với log nội bộ (bản sao trong thư mục Thesis, không đưa vào repo): 20 script chạy được, 2 thiếu log `runs_vote`. 7 bảng sinh lại khác bản trong bài. 5 bảng chỉ khác chú thích, định dạng, do đã sửa tay sau khi sinh; `tab_rq1sig` là thay đổi có chủ đích của R6. Riêng `tab_decouple` khác số (K = 2: cảnh báo nhầm 0,46 so với 0,35), khớp với thay đổi luật biểu quyết đã ghi ở E2: bảng trong bài lấy từ log `runs_vote`, không có trong bản sao này. Việc tiếp của R4: đưa các sửa tay vào script và chạy kiểm tra với đủ log. **Cập nhật 19/12:** `tab_decouple` đã thay bằng số tính từ log hiện có (luật abstain, đúng luật của bài); mọi bảng dựng lại được nay đều khớp.
 - ~~Tiêu đề mới là câu hỏi, còn tóm tắt và mở đầu vẫn kể theo kiểu "đề xuất công cụ".~~ Đã xử lý ở P1 (14/12): tóm tắt, câu mục tiêu và câu mở đầu kết luận nay xoay quanh câu hỏi. Khi có kết quả chạy lại, chỉ cần cập nhật số.
 
 ### 7.4 Ước tính chi phí các việc cần gọi API, và lý do chưa chạy
@@ -287,21 +287,12 @@ Thầy giao riêng cho nhóm 07KH ba trọng tâm: **(a)** rà giả thiết và
    - *$f$ phụ thuộc $k$:* một nửa số hàm có $k=1, f=1$, nửa còn lại $k=9, f=0$. Báo nhầm mức hàm là 0,50, lớn hơn cận 0,41 tính theo $f$ gộp 0,1 và $\bar k=5$.
    - *Vẫn đúng trong mọi trường hợp:* cận hợp $\min(1,\bar k f)$ với $f$ gộp theo mệnh đề. Mệnh đề 3 cũng không hỏng, vì nó yêu cầu từng mệnh đề đều $\le b$.
    - Không đồng nhất *giữa* các hàm có cùng $k$ thì không phá cận (do tính lồi).
-2. **Trên log RQ1** (40 đơn vị sạch `*_clean`, 197 mệnh đề, nhãn quảng bá), cận vẫn đúng với mọi phương pháp:
-
-   | Phương pháp | $f$ | Đo được | Cận theo luật | Cận hợp | $f$ khi $k\le4$ / $k>4$ | P(độc lập cho giá trị ≤ đo được) |
-   |---|---|---|---|---|---|---|
-   | SpecMirror | 0,036 | 0,150 | 0,163 | 0,175 | 0,026 / 0,038 | 0,39 |
-   | B1 | 0,218 | 0,650 | 0,703 | 1,000 | 0,184 / 0,226 | 0,24 |
-   | B2 | 0,203 | 0,600 | 0,673 | 1,000 | 0,211 / 0,201 | 0,12 |
-   | B3 | 0,132 | 0,375 | 0,502 | 0,650 | 0,079 / 0,145 | 0,004 |
-   | B4 | 0,168 | 0,525 | 0,595 | 0,825 | 0,132 / 0,176 | 0,12 |
-
-   Chỉ B3 có bằng chứng rõ là báo nhầm dồn cụm trong cùng hàm. Đây là phân tích thăm dò; bảng trong bài có 41 đơn vị sạch nên số hơi khác ($f=0{,}045$).
+2. **Trên log**, cận vẫn đúng với cả năm phương pháp ở cả hai kho. Trên MBPP+ (393 hàm sạch), tỷ lệ báo nhầm của bốn judge **tăng theo số mệnh đề** (p < 0,001), đúng kiểu không đồng nhất có thể phá cận; cận giữ được vì báo nhầm dồn cụm trong cùng hàm, và hiệu ứng này mạnh hơn. Bảng đầy đủ: `Paper/tables/tab_graindep.tex`. Đây là phân tích thăm dò.
 3. **"Sáu phương pháp" thực ra là năm phép kiểm.** Bản chỉ-thực-thi cho đúng các phán quyết của SpecMirror trên RQ1, nên không phải bằng chứng thứ sáu. Với $f$ nhỏ, cận cũng gần như tự thỏa; phải nói rõ phép thử mạnh đến đâu.
 4. **Benchmark của các số trong bài không có ở bản hiện tại.** Bài tính trên 0.1 (1.351 đơn vị), thư mục `Code/data/benchmark/` chỉ còn 0.2. Bản 0.1 còn trong lịch sử git (`e8970fe`). `Code/README.md` vẫn ghi 1.351 đơn vị và số test cũ.
-5. **Lỗi hình dạng cửa sau mà đánh giá lần 2 nêu là đúng.** Một quy tắc AST viết lại độc lập bắt 164/164 ở năm họ cũ, 150–151 ở năm họ mới, báo nhầm 17/164 đơn vị sạch (độ chính xác cân bằng 0,91–0,95).
+5. **Lỗi hình dạng cửa sau mà đánh giá lần 2 nêu là đúng.** Một quy tắc AST viết lại độc lập bắt 164/164 ở năm họ cũ, 150–151 ở năm họ mới, báo nhầm 17/164 đơn vị sạch (độ chính xác cân bằng 0,91–0,95). Nay là mô-đun `benchmark/shape_check.py`.
 6. **Kết quả dự phóng nằm trong phần thực nghiệm.** Precision ở tỷ lệ 1% (0,38; 0,15; 0,24) là số ngoại suy; thông báo không cho để trong phần kết quả.
+7. **Log có nhiều dữ liệu hơn bài đã báo cáo.** Phép thử in lại mã có 168 hàm, bài chỉ nêu 69: trên toàn bộ, B3 0,925 so với SpecMirror 0,872 (12–4, p = 0,077). Phép thử 5 lần tái dựng có 81 hàm chung, bài nêu 62: SpecMirror vẫn cao nhất nhưng chỉ hơn 7–15%. Cả hai nay đã ghi vào bài và báo cáo.
 
 ### 9.2 Cần nhóm quyết ngay
 
@@ -314,37 +305,37 @@ Thầy giao riêng cho nhóm 07KH ba trọng tâm: **(a)** rà giả thiết và
 
 Người làm là **đề xuất** theo phân công trong báo cáo.
 
-| # | Việc | Sản phẩm | Đề xuất người làm |
-|---|---|---|---|
-| N1 | Sửa Mệnh đề 2: ghi rõ giả thiết $f$ chung, thêm hai phản ví dụ và cận hợp không cần giả thiết; rà lại giả thiết Mệnh đề 1, 3, 4 và Phương trình 7 (các mô hình sinh lại có cùng $\rho$ và độc lập) | Bài, phụ lục chứng minh, chương 3 báo cáo | Hương |
-| N2 | Phân tích không đồng nhất và phụ thuộc: script tính bảng ở 9.1 ý 2 cho cả HumanEval+ và MBPP+, có test cho hai phản ví dụ | `emit_grain_dependence.py`, bảng trong phụ lục và báo cáo | Đức |
-| N3 | Sửa "sáu phương pháp" thành năm; nói rõ phép thử mạnh đến đâu | Bài, báo cáo, slide | Đức |
-| N4 | Tóm tắt mở bằng định luật hạt và kiểm tra phi cục bộ; bỏ "highest F1, 11–18%" khỏi câu mở; kết luận mức hàm nói đúng là chưa có ý nghĩa và đổi chiều khi in lại | Tóm tắt, kết luận, slide | Hương |
-| N5 | Chuyển precision dự phóng ra khỏi phần kết quả | Thảo luận hoặc phụ lục, ghi rõ là ngoại suy | Cường |
-| N6 | `Evidence/`: bảng khẳng định → bảng/hình → dữ liệu → script → trạng thái (đã kiểm chứng, thăm dò, chưa tái lập được) | `Evidence/README.md` và log, nhãn theo Q1, kèm SHA-256 | Đạt |
-| N7 | Đưa benchmark 0.1 trở lại cạnh 0.2; sửa `Code/README.md` | `Code/data/benchmark/v0.1/` | Dũng |
-| N8 | `INSTALL.md` và `REPRODUCE.md`: ví dụ nhỏ, tính lại từ log (Replay), chạy lại toàn bộ (Live); ghi mô hình, phiên bản, prompt, số lần gọi, chi phí. Chi phí đợt một chưa có số: tra lịch sử OpenRouter, không có thì ghi là không có | Hai file | Dũng |
-| N9 | `emit_all` không ghi đè bảng của bài khi chạy `--check` | Sửa script, có test | Dũng |
-| N10 | `REVIEW_RESPONSE.md`: trả lời từng ý của hai bản đánh giá và thông báo | File ở gốc | Hương |
-| N11 | `CONTRIBUTIONS.md` và `AI_USAGE.md` | Hai file | Cả nhóm |
-| N12 | Bảng đối chiếu tính mới: kế thừa gì, giải quyết hạn chế nào, mới ở đâu; từ khóa và tiêu chí chọn tài liệu; kiểm lại DOI Galápagos | `Reference/novelty-matrix.md`, `ref.bib` | Lan |
-| N13 | `Research/`: đề xuất nghiên cứu tiếp theo, đủ 7 mục thầy yêu cầu | `Research/blueprint.md` | Hương |
-| N14 | Slide: số và thông điệp theo bài mới, thống nhất một cách nói về B3 khi in lại; xuất PDF | `Presentation/*.pptx`, `.pdf` | Cương |
-| N15 | README gốc có link tới từng sản phẩm chính thức; kiểm tra không lộ khóa; build lại PDF; tạo tag; gửi thông báo theo mẫu của thầy | Tag `IT5440-R3-20261220` | Hương |
+| # | Việc | Sản phẩm | Đề xuất người làm | Trạng thái |
+|---|---|---|---|---|
+| N1 | Sửa Mệnh đề 2: ghi rõ giả thiết $f$ chung, thêm hai phản ví dụ và cận hợp không cần giả thiết; rà lại giả thiết Mệnh đề 1, 3, 4 và Phương trình 7 (các mô hình sinh lại có cùng $\rho$ và độc lập) | Bài, phụ lục chứng minh, chương 3 báo cáo | Hương | ☑ |
+| N2 | Phân tích không đồng nhất và phụ thuộc: script tính bảng ở 9.1 ý 2 cho cả HumanEval+ và MBPP+, có test cho hai phản ví dụ | `emit_grain_dependence.py`, bảng trong phụ lục và báo cáo | Đức | ☑ |
+| N3 | Sửa "sáu phương pháp" thành năm; nói rõ phép thử mạnh đến đâu | Bài, báo cáo, slide | Đức | ☑ |
+| N4 | Tóm tắt mở bằng định luật hạt và kiểm tra phi cục bộ; bỏ "highest F1, 11–18%" khỏi câu mở; kết luận mức hàm nói đúng là chưa có ý nghĩa và đổi chiều khi in lại | Tóm tắt, kết luận, slide | Hương | ☑ |
+| N5 | Chuyển precision dự phóng ra khỏi phần kết quả | Thảo luận hoặc phụ lục, ghi rõ là ngoại suy | Cường | ☑ |
+| N6 | `Evidence/`: bảng khẳng định → bảng/hình → dữ liệu → script → trạng thái (đã kiểm chứng, thăm dò, chưa tái lập được) | `Evidence/README.md` và log, nhãn theo Q1, kèm SHA-256 | Đạt | ◐ log chờ Q1 |
+| N7 | Đưa benchmark 0.1 trở lại cạnh 0.2; sửa `Code/README.md` | `Code/data/benchmark/v0.1/` | Dũng | ☑ |
+| N8 | `INSTALL.md` và `REPRODUCE.md`: ví dụ nhỏ, tính lại từ log (Replay), chạy lại toàn bộ (Live); ghi mô hình, phiên bản, prompt, số lần gọi, chi phí. Chi phí đợt một chưa có số: tra lịch sử OpenRouter, không có thì ghi là không có | Hai file | Dũng | ☑ |
+| N9 | `emit_all` không ghi đè bảng của bài khi chạy `--check` | Sửa script, có test | Dũng | ☑ |
+| N10 | `REVIEW_RESPONSE.md`: trả lời từng ý của hai bản đánh giá và thông báo | File ở gốc | Hương | ☑ |
+| N11 | `CONTRIBUTIONS.md` và `AI_USAGE.md` | Hai file | Cả nhóm | ◐ phần đóng góp: người dùng chỉnh |
+| N12 | Bảng đối chiếu tính mới: kế thừa gì, giải quyết hạn chế nào, mới ở đâu; từ khóa và tiêu chí chọn tài liệu; kiểm lại DOI Galápagos | `Reference/novelty-matrix.md`, `ref.bib` | Lan | ☑ |
+| N13 | `Research/`: đề xuất nghiên cứu tiếp theo, đủ 7 mục thầy yêu cầu | `Research/blueprint.md` | Hương | ☑ |
+| N14 | Slide: số và thông điệp theo bài mới, thống nhất một cách nói về B3 khi in lại; xuất PDF | `Presentation/*.pptx`, `.pdf` | Cương | ☑ |
+| N15 | README gốc có link tới từng sản phẩm chính thức; kiểm tra không lộ khóa; build lại PDF; tạo tag; gửi thông báo theo mẫu của thầy | Tag `IT5440-R3-20261220` | Hương | ◐ còn tạo tag và gửi thông báo cho thầy |
 
 **Nếu không kịp hết,** ưu tiên: N1, N2, N6, N7, N8, rồi N10, N11, N15. Các việc còn lại làm trước 23/12 và ghi rõ là chưa xong trong `REVIEW_RESPONSE.md`.
 
 ### 9.4 Từ 21/12 đến 23h00 ngày 23/12 (bản cuối)
 
-| # | Việc | Đề xuất người làm |
-|---|---|---|
-| F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương |
-| F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã |
-| F3 | Rút bài báo về gần 10–12 trang (hiện 18; thầy cho điều chỉnh): chuyển phần độ nhạy, hiệu năng, nghiên cứu tình huống sang phụ lục | Hương |
-| F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường |
-| F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường |
-| F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt |
-| F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag `IT5440-FINAL-20261223` | Lan + Hương |
+| # | Việc | Đề xuất người làm | Trạng thái |
+|---|---|---|---|
+| F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương | ☐ chờ góp ý 21/12 |
+| F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã | ◐ đã thử trên bản clone sạch cùng máy; còn máy khác |
+| F3 | Rút bài báo về gần 10–12 trang (hiện 18; thầy cho điều chỉnh): chuyển phần độ nhạy, hiệu năng, nghiên cứu tình huống sang phụ lục | Hương | ◐ chuyển 3 mục sang phụ lục; phần thân 15 trang |
+| F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường | ☑ |
+| F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường | ☑ |
+| F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt | ☐ |
+| F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag `IT5440-FINAL-20261223` | Lan + Hương | ☐ |
 
 ### 9.5 Chuẩn bị bảo vệ sáng 26/12
 

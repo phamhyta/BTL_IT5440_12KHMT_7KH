@@ -1128,3 +1128,12 @@
 
 *File:* Reference/, .gitignore, docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 142. Thực hiện các việc cho lần nộp 3
+
+*Yêu cầu:* Làm lần lượt các việc thầy giao.
+
+*Việc đã làm:* Trợ lý AI làm N1–N15 của mục 9 kế hoạch, trừ tag và thông báo nộp bài. Sửa Mệnh đề 2 và thêm phân tích không đồng nhất, phụ thuộc; viết lại tóm tắt; đưa số ngoại suy ra khỏi phần kết quả; đưa benchmark 0.1 trở lại; thêm `verify_claims`, `shape_check`, `Evidence/`, hướng dẫn cài đặt và tái lập, bảng giải trình, đối chiếu tính mới, đề xuất nghiên cứu; sửa slide và xuất PDF.
+
+*Phát hiện:* Trên MBPP+ tỷ lệ báo nhầm của judge tăng theo số mệnh đề, giả thiết của định luật hạt bị bác bỏ nhưng cận vẫn đúng. Log có nhiều đơn vị hơn bài đã báo cáo; trên toàn bộ 168 hàm in lại, B3 hơn SpecMirror (p = 0,077), đã ghi vào bài. Slide 13 còn ghi p = 0,13 của kiểm định cũ, đã sửa thành 0,19.
+
+*Chưa làm:* phát hành log và nhãn (chờ nhóm quyết), thử trên máy khác, các thí nghiệm cần API.
