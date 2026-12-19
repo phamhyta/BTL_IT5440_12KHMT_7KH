@@ -42,7 +42,9 @@ judges gain far more from resampling than \toolname{} does (B1: F1 $0.620\to0.74
 $0.667\to0.378$), so the temperature-$0$ sample shows the judges near their worst and overstates the
 gap. And the paired significance is not stable: with the exact test and Holm adjustment, \toolname{}
 significantly beats none of the judges in two seeds, one in two seeds, and two in the last; no seed
-reproduces the three of the reported sample.
+reproduces the three of the reported sample. Finally, the resampled runs cover units beyond the reported
+$69$. On all $81$ units the five samples share, \toolname{} again has the highest F1 in every seed, but by less:
+$7$--$15\%$ on average, with $1.3$--$2.8\times$ fewer false alarms, and B3 has the lower false alarm in one seed.
 
 \subsection{Source formatting and docstrings}
 \label{sec:supp-nodoc}
@@ -55,7 +57,11 @@ per unit), as reconstruction-limited checking predicts. The control is the large
 re-printing alone lifts the best judge (B3) from $0.761$ to $0.931$, against $0.833\to0.877$ for
 \toolname{}. Under either transformation no paired gap between \toolname{} and a judge excludes zero
 ($n{=}69$, paired bootstrap): the advantage that is significant in the reported condition is not
-robust to source formatting, though no judge is significantly ahead either.
+robust to source formatting, though no judge is significantly ahead either. Both re-runs also scored units outside the
+matched $69$. On all $168$ re-printed units the picture is the same and firmer for B3: F1 $0.925$ against $0.872$, with $12$ discordant units for B3 and
+$4$ for \toolname{} (exact McNemar $p{=}0.077$, unadjusted), while \toolname{} stays ahead of B1, B2 and B4
+($0.798$--$0.812$). On all $145$ units without docstrings, \toolname{} has the lowest F1 of the five ($0.667$ against
+$0.679$--$0.709$) and no pair differs ($p\ge0.18$).
 
 \subsection{The grain law, cell by cell}
 \label{sec:supp-grain}
@@ -192,9 +198,8 @@ each pair of channel verdicts triggers. The two $\bot$ rows are the outcomes whe
 Run end-to-end on the full HumanEval+ set ($158$ backdoor / $158$ clean units), free-form
 reconstruction \emph{alone}, with no pattern matcher, catches $0.56$ $[0.48,0.64]$ of injected
 backdoors at a $0.17$ false-alarm (recall $0.56\pm0.02$ and false alarm $0.17\pm0.01$ across five
-seeds; \autoref{tab:decouple} reports the single-seed run the intervals are drawn from, under the
-vote-on-error variant of \autoref{sec:supp-rulefix}, which is why its false-alarm column reads $0.19$). A static
-constant-branch surfacing raises this to $0.89$ at the same false-alarm; the main paper reports the
+seeds; \autoref{tab:decouple} reports the single-seed run the intervals are drawn from, with false alarm $0.18$). A static
+constant-branch surfacing raises recall to $0.89$; the main paper reports the
 free-form $0.56$ throughout, as the number that does not depend on the injector's shape.
 \input{../tables/tab_decouple}
 

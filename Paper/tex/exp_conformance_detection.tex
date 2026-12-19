@@ -31,7 +31,7 @@ inputs, yet all five of its clauses are induced \emph{violated}, though three ho
 false positives compound over a unit's $\approx\!5$ clauses into a unit false alarm of
 $0.39$--$0.66$ and an F1 of $0.66$--$0.76$, while \toolname{} holds the unit false alarm
 at $0.17$ for an F1 of $0.83$. Differential testing against the regenerations recovers its low unit recall ($0.93$--$0.96$ unioned with execution, at a $0.18$--$0.23$ false alarm).
-Across five reconstruction samples, \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means, with $1.4$--$2.8\times$ fewer false alarms. All five samples audit the code as written. Re-printing it through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, ahead of \toolname{}'s $0.877$ but not significantly (supplement).
+Across five reconstruction samples, \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means, with $1.4$--$2.8\times$ fewer false alarms ($7$--$15\%$ and $1.3$--$2.8\times$ on every unit the samples share). All five samples audit the code as written. Re-printing it through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, ahead of \toolname{}'s $0.877$ but not significantly; on all $168$ units re-run that way the order is the same ($0.925$ against $0.872$, $p{=}0.077$; supplement).
 \input{../tables/tab_unit}
 
 \sstitle{Test of the grain law}

@@ -1,6 +1,6 @@
 \section{Threats to Validity}
 \label{sec:threats}
-\sstitle{Construct validity} Injected anomalies are a proxy for field backdoors; we did not measure
+\sstitle{Construct validity} Injected anomalies are a proxy for field backdoors, and a narrow one: every injected family is a guard that compares an input with a literal and returns a constant, and a short syntax-tree rule for that shape finds each family at a balanced accuracy of $0.91$--$0.95$ ($17/164$ false alarms on clean units). RQ3 therefore measures detection of this shape. We did not measure
 organically generated defects, and leave real-fault corpora such as Defects4J~\cite{just2014defects4j}
 and organically insecure generated code~\cite{pearce2022copilot} to future work. Clause labels are
 induced from function-level outcomes, which we mitigate by relabelling against executable witnesses
