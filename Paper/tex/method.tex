@@ -180,16 +180,19 @@ quality turns into deployed quality.
 
 \begin{proposition}[Grain law]
 \label{thm:grain}
-Let a unit carry $k$ clauses with $\E[k]=\bar k$, let $f$ be the per-clause false alarm of
-\autoref{eq:fdecomp}, and let a unit be flagged if any clause is (OR-aggregation).
+Let a unit carry $k$ clauses with $\E[k]=\bar k$, let a unit be flagged if any clause is
+(OR-aggregation), and let every clause have the \emph{same} false-alarm probability $f$
+(\autoref{eq:fdecomp}), whatever the unit and its $k$.
 \begin{enumerate}
 \item[(a)] \emph{(False alarm.)} If clause errors within a unit are independent then
       $\uFA(k)=1-(1-f)^{k}$. If they are instead \emph{positively associated}, then
       $\uFA(k)\le 1-(1-f)^{k}$; and because $k\mapsto 1-(1-f)^{k}$ is concave,
       $\E_k[\uFA(k)]\le 1-(1-f)^{\bar k}$. Hence the independent, mean-$k$ expression is an
-      \emph{upper bound} for two separate reasons.
+      \emph{upper bound} for two separate reasons. If clause rates differ, it remains one with $f$ the
+      \emph{largest} rate, but not in general with $f$ the average rate $\bar f$ over clauses; what always holds, under any
+      heterogeneity and dependence, is the union bound $\E_k[\uFA(k)]\le\min(1,\bar k\bar f)$.
 \item[(b)] \emph{(Recall.)} If a violating unit carries $m\ge 1$ genuinely violated clauses, each
-      caught independently with probability $r$, then
+      caught with probability $r$, all clause verdicts independent, then
       $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$: unit recall compounds through \emph{two} channels, genuine
       detection and the checker's own false alarms on the unit's satisfied clauses.
 \item[(c)] \emph{(Half-life and precision.)} Under independence $\uFA=\tfrac12$ at
@@ -200,14 +203,17 @@ Let a unit carry $k$ clauses with $\E[k]=\bar k$, let $f$ be the per-clause fals
 
 \begin{proof}[Proof sketch]
 (a) Independence gives the product form; positive association and Jensen's inequality give the two
-upper bounds. (b) A violating unit escapes iff every violated clause is missed and no satisfied clause
+upper bounds; $\prod_i(1-f_i)\ge(1-\max_i f_i)^k$ and a union bound give the rest. (b) A violating unit escapes iff every violated clause is missed and no satisfied clause
 is flagged. (c) Solve for the half-life; Bayes' rule gives the precision.
 \end{proof}
 
 \smallskip\noindent Part (b) shows that unit recall compounds through a checker's own false alarms:
 when few of a buggy unit's clauses are genuinely violated, a spurious flag on a satisfied clause still
-flags the unit, so unit recall overstates detection for an imprecise checker. Part (a) is the one that
-constrains design.
+flags the unit, so unit recall overstates detection for an imprecise checker. Part (a) constrains
+design. Its common rate matters: two independent clauses with rates $0.1$ and $0$ flag $0.100$ of
+conforming units, above the $0.0975$ the law gives at their average. A \emph{measured} $f$ is such an average, so the
+law can fail on data, which is what makes \autoref{sec:exp-main} a test of it. \autoref{thm:budget} is
+unaffected, since it bounds every clause.
 
 \begin{proposition}[Alarm budget]
 \label{thm:budget}
@@ -296,7 +302,7 @@ $\repo_i$ with \repo{} \emph{behaviourally}, by replaying each clause's check \c
 $\sigma_R(\clause)$ is \textsf{repro} when a strict majority of the $\repo_i$ on which \clause{}'s check runs
 pass it, \textsf{not-repro} otherwise, and $\bot$ when no $\repo_i$ runs it. Behaviour specific to
 the audited generator, such as a backdoor, is reproduced only with some \emph{reproduction
-probability} \repro{}, and the expert's acceptance error is the probability that a majority rebuilds it,
+probability} \repro{}, and, if the $K$ models reproduce it independently and equally often, the expert's acceptance error is the probability that a majority rebuilds it,
 \begin{equation}
 \label{eq:regenmiss}
 \aerr{\textsc{reg}} \;=\; \Prob\!\left[\mathrm{Bin}(K,\repro)\ \ge\ \lfloor K/2\rfloor + 1\right],
@@ -308,7 +314,7 @@ $\lceil K/2\rceil$, and the two make opposite predictions there.
 demands a larger agreeing fraction than over the odd panel above it ($2$ of $2$ against $2$ of $3$),
 so the channel misses less often at even $K$. The same rule governs how often a clause of intended
 behaviour comes back \textsf{not-repro}; that rate is the only one this corpus samples, and
-\autoref{sec:exp-sensitivity} tests its ordering in $K$. The
+the supplement tests its ordering in $K$, and shows how unequal or dependent regenerators change \autoref{eq:regenmiss}. The
 regeneration expert thus grounds the prompt rung and supplies a
 \emph{second}, generator-independent verdict $\sigma_R$ for the spec rungs.
 

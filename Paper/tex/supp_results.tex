@@ -70,7 +70,7 @@ what depends on the label.
 
 A single grain is one point on a curve, so we sweep it: regrouping each method's clause verdicts into
 pseudo-units of $k$ clauses drawn from within a single unit, the measurement stays at or below
-$1-(1-f)^{k}$ in all $24$ cells of a six-method $\times$ four-grain sweep ($k\in\{2,3,4,5\}$; larger
+$1-(1-f)^{k}$ in all $20$ cells of a five-method $\times$ four-grain sweep ($k\in\{2,3,4,5\}$; larger
 $k$ has no eligible units, the largest clean unit carrying seven clauses). Conditioning on a unit's realised flag count makes that draw hypergeometric rather than independent, so the sweep is a consistency check on the bound rather than a strict test of it. Under the per-clause
 labels the half-life rule tightens rather than softens---the judges' $k^{\star}$ falls to $1.6$--$2.1$
 and \toolname{}'s holds at $14.6$---so the main paper quotes the induced-label figures as the
@@ -81,8 +81,22 @@ corpus does not supply $m$ directly. Under the induced clause labels every claus
 marked violated, forcing $m{=}\bar k$ and a prediction of $0.999$; relabelling the $144$ clauses of
 the buggy units against executable divergence witnesses measures $\bar m{=}3.35$. Evaluated per unit
 at each unit's own $K$ and $m$, \autoref{thm:grain}(b) tracks the measurement within $0.032$ for all
-six methods, with no free parameter. The main paper uses the $m{=}1$ figure only to show how false alarms can inflate unit recall; the per-unit evaluation is the test.
+five methods, with no free parameter. The main paper uses the $m{=}1$ figure only to show how false alarms can inflate unit recall; the per-unit evaluation is the test.
 \input{../tables/tab_aggregation}
+
+\subsection{Heterogeneity and dependence of clause alarms}
+\label{sec:supp-graindep}
+\autoref{thm:grain}(a) bounds the unit false alarm at a common clause rate; the tables evaluate it at a
+pooled one, and \autoref{sec:supp-proofs} shows the bound can then fail. \autoref{tab:graindep} checks the
+two assumptions. \emph{Equal rates} fail on MBPP+: all four judges flag the clauses of longer units more
+often, by $9$ to $13$ points. On HumanEval+ no trend is detectable at $41$ units, which is
+weak evidence of its absence. \emph{Positive dependence} is clear on MBPP+ for every method, and on HumanEval+ for B3 and, unadjusted, B4: fewer units
+are hit than if the same flags fell independently. The two effects pull in opposite directions and the second is
+larger, so the measurement stays below the law in all ten cells. The analysis is exploratory, was
+designed after the results were known, and uses induced labels. It also shows where the test has little power: at
+\toolname{}'s rates the law and the assumption-free union bound differ by under $0.03$, so only the judges test the
+law's shape.
+\input{../tables/tab_graindep}
 
 \subsection{Replication on MBPP+}
 \label{sec:supp-mbpp}
@@ -226,7 +240,7 @@ sentinel recall tracks HumanEval+ ($0.70$ vs.\ $0.72$), inspection is $1.00$ thr
 reaches $1.00$ recall at $0.00$ clean false-alarm.
 \input{../tables/tab_rq3_mbpp}
 
-\subsection{Base-rate precision}
+\subsection{Base-rate precision (extrapolation, not measurement)}
 \label{sec:supp-prevalence}
 \autoref{tab:prevalence} projects each arm to a $1\%$ anomaly prevalence. On the point estimates the
 behavioural arm reaches $0.05$, the union $0.38$ and corroboration $\approx\!1.0$. Those three are not
@@ -236,6 +250,12 @@ interval---$0/122\!\to\!0.030$ for corroboration, $2/122\!\to\!0.058$ for the un
 corroboration at $0.24$ and the union at $0.15$, and it is this interval-propagated pair the main paper
 quotes.
 \input{../tables/tab_prevalence}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_prevalence.png}
+\caption{\textbf{Extrapolated precision at lower anomaly prevalence}, computed by Bayes' rule from each channel's measured recall and clean false alarm (structural and union: pooled $N{=}484$ run; behavioural: $158$/$158$ run).}
+\label{fig:prevalence}
+\end{figure}
 
 \subsection{An adaptive attacker}
 \label{sec:supp-adaptive}

@@ -41,6 +41,15 @@ Raising $\thr$ removes sets from the admissible family, so the event shrinks and
   \item The map $k\mapsto1-(1-f)^{k}$ is concave for $f\in[0,1]$, so Jensen's inequality over the distribution of $k$ gives $\E_k[1-(1-f)^{k}]\le1-(1-f)^{\bar k}$.
 \end{itemize}
 
+\emph{Unequal rates.} Let clause $i$ of a function have rate $f_i$.
+\begin{itemize}
+  \item \emph{At the largest rate the law holds.} Under independence or positive association, $\uFA\le1-\prod_i(1-f_i)\le1-(1-f_{\max})^{k}$, and Jensen's inequality again allows $\bar k$ for $k$.
+  \item \emph{At the average rate it can fail within a function.} By the arithmetic--geometric mean inequality, $\prod_i(1-f_i)\le(1-\frac1k\sum_i f_i)^{k}$, so independent unequal rates push the function-level false alarm above the law. With $k=2$ and rates $(0.1,0)$ it is $0.100$, against $1-0.95^2=0.0975$.
+  \item \emph{It can also fail across functions, through $k$.} If half the functions have $k=1,f=1$ and half have $k=9,f=0$, then $\bar f=1/10$ and $\bar k=5$; the function-level false alarm is $0.50$, against $1-0.9^5=0.41$.
+  \item \emph{Rates that differ only between functions, independently of $k$, are harmless:} $1-(1-f)^k$ is concave in $f$, so averaging over them lowers the left-hand side.
+  \item \emph{Without any assumption}, the union bound gives $\uFA\le\sum_{i\le k}f_i$ for each function, hence $\E[\uFA]\le\bar k\bar f$ with $\bar f=\E[\sum_i f_i]/\E[k]$, the rate pooled over clauses, which is the one our tables measure. Both examples meet this bound, the second with equality.
+\end{itemize}
+
 \textbf{(b)} A violating function has $m$ violated and $k-m$ satisfied clauses. It escapes detection iff both of the following hold:
 \begin{itemize}
   \item every violated clause is missed, with probability $(1-r)^{m}$ under independence;

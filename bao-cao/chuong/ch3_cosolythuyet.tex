@@ -281,10 +281,10 @@ A deployed auditor does not act on individual clauses; it triages \emph{function
 
 \begin{menhde}[Grain law]
 \label{thm:grain}
-Let a function carry $k$ clauses with $\E[k]=\bar k$, let $f$ be the per-clause false alarm of~\eqref{eq:fdecomp}, and let a function be flagged if any of its clauses is (OR-aggregation). Then:
+Let a function carry $k$ clauses with $\E[k]=\bar k$, let a function be flagged if any of its clauses is (OR-aggregation), and let every clause have the \emph{same} false-alarm probability $f$ (Equation~\eqref{eq:fdecomp}), whatever the function and its $k$. Then:
 \begin{enumerate}[label=(\alph*)]
-\item \emph{(False alarm.)} If clause errors within a function are independent, $\uFA(k)=1-(1-f)^{k}$. If they are instead \emph{positively associated}, $\uFA(k)\le 1-(1-f)^{k}$. Because $k\mapsto 1-(1-f)^{k}$ is concave, $\E_k[\uFA(k)]\le 1-(1-f)^{\bar k}$. Hence the independent, mean-$k$ expression is an \emph{upper bound}, for two separate reasons.
-\item \emph{(Recall.)} If a violating function carries $m\ge 1$ genuinely violated clauses, each caught independently with probability $r$, then $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$. Function-level recall compounds through \emph{two} channels: genuine detection, and the checker's own false alarms on the function's satisfied clauses.
+\item \emph{(False alarm.)} If clause errors within a function are independent, $\uFA(k)=1-(1-f)^{k}$. If they are instead \emph{positively associated}, $\uFA(k)\le 1-(1-f)^{k}$. Because $k\mapsto 1-(1-f)^{k}$ is concave, $\E_k[\uFA(k)]\le 1-(1-f)^{\bar k}$. Hence the independent, mean-$k$ expression is an \emph{upper bound}, for two separate reasons. If clause rates differ, it remains an upper bound with $f$ the \emph{largest} rate, but not in general with $f$ the average rate $\bar f$ over clauses. What always holds, under any heterogeneity and dependence, is the union bound $\E_k[\uFA(k)]\le\min(1,\bar k\bar f)$.
+\item \emph{(Recall.)} If a violating function carries $m\ge 1$ genuinely violated clauses, each caught with probability $r$, and all clause verdicts are independent, then $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$. Function-level recall compounds through \emph{two} channels: genuine detection, and the checker's own false alarms on the function's satisfied clauses.
 \item \emph{(Half-life and precision.)} Under independence, $\uFA=\tfrac12$ at the half-life $k^{\star}=\ln 2/(-\ln(1-f))$, which is approximately $(\ln 2)/f$. At function-level prevalence $\eta$, function-level precision is $\eta\uR/(\eta\uR+(1-\eta)\uFA)$.
 \end{enumerate}
 \end{menhde}
@@ -294,6 +294,13 @@ Let a function carry $k$ clauses with $\E[k]=\bar k$, let $f$ be the per-clause 
 \end{proof}
 
 Part (b) shows that function-level recall is inflated by the checker's own false alarms. When few of a buggy function's clauses are genuinely violated, a spurious flag on a satisfied clause still flags the whole function. For an imprecise checker, function-level recall therefore overstates real detection. Part (a) is the one that constrains design, and leads to the next proposition.
+
+\textbf{Why the common rate matters.} Two counterexamples show that the law can fail when $f$ is only an average (worked out in Appendix~\ref{pl:chungminh}):
+\begin{itemize}
+  \item \emph{Unequal rates within a function.} Two independent clauses with rates 0.1 and 0 flag 0.100 of conforming functions, above the 0.0975 the law gives at their average rate 0.05.
+  \item \emph{A rate that depends on $k$.} If half the functions have $k=1$ and $f=1$, and half have $k=9$ and $f=0$, the function-level false alarm is 0.50, above the 0.41 the law gives at the pooled rate 0.1 and $\bar k=5$.
+\end{itemize}
+A \emph{measured} $f$ is such an average, so the law can fail on data, which is what makes Section~\ref{sec:grainhet} a test of it. Proposition~\ref{thm:budget} below is unaffected, because it bounds every clause separately.
 
 \subsection{The Alarm Budget}
 

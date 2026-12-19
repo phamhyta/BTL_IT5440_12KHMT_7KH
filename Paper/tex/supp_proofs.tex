@@ -32,6 +32,20 @@ $\Prob[\bigcap_i\{X_i=0\}]\ge(1-f)^{k}$ and $\uFA(k)\le1-(1-f)^{k}$. The map
 $k\mapsto1-(1-f)^{k}$ is concave for $f\in[0,1]$, so Jensen's inequality over the distribution of $k$
 gives $\E_k[1-(1-f)^{k}]\le1-(1-f)^{\bar k}$.
 
+\emph{Unequal rates.} Let clause $i$ of a unit have rate $f_i$. Under independence or positive
+association $\uFA\le1-\prod_i(1-f_i)\le1-(1-f_{\max})^{k}$, and Jensen's inequality again allows $\bar k$
+for $k$: the law holds at the largest rate. At the average rate it can fail in two ways.
+(1)~\emph{Within a unit:} by the arithmetic--geometric mean inequality
+$\prod_i(1-f_i)\le(1-\tfrac1k\sum_i f_i)^{k}$, so independent unequal rates push the unit false alarm
+\emph{above} the law; with $k{=}2$ and rates $(0.1,0)$ it is $0.100$ against $0.0975$.
+(2)~\emph{Across units, through $k$:} if half the units have $k{=}1$, $f{=}1$ and half $k{=}9$, $f{=}0$, the
+average over clauses is $\bar f{=}0.1$ at $\bar k{=}5$, and the unit false alarm is $0.50$ against
+$0.41$. Rates that vary only between units, independently of $k$, are harmless: $1-(1-f)^{k}$ is concave in
+$f$, so averaging over them lowers the left-hand side. Without any assumption, the union bound gives
+$\uFA\le\sum_{i\le k}f_i$ for each unit, hence $\E[\uFA]\le\E[\sum_{i\le k}f_i]=\bar k\bar f$, where
+$\bar f=\E[\sum_i f_i]/\E[k]$ is the rate pooled over clauses, the one our tables measure. Both examples meet this bound, the
+second with equality.
+
 (b) A violating unit with $m$ violated and $k-m$ satisfied clauses escapes iff every violated clause is
 missed, with probability $(1-r)^{m}$ under independence, and no satisfied clause is flagged, with
 probability $(1-f)^{k-m}$. Independence of the two groups gives $\uR(k)=1-(1-r)^{m}(1-f)^{k-m}$.
@@ -64,6 +78,8 @@ false alarm exceeds \budget{} too.
 Without the hypothesis of (ii) the sharper budget can fail. Take $k=2$ and two disjoint flag events of
 probability $f=0.0513$ each: $(1-f)^{2}\ge0.9$, so $f$ meets the budget of (ii) at $\budget=0.10$, yet
 the unit false alarm is $2f=0.1026>0.10$. The budget of (i), $b=0.05$, survives the same construction.
+Neither form assumes equal rates: the hypothesis bounds each clause separately, so heterogeneity below $b$
+only lowers the unit false alarm.
 
 \subsection{Judge's dilemma (Proposition~\ref{thm:dilemma})}
 (a) Let $I$ be the event that a violation is $\phi$-invisible. By total probability,
@@ -77,3 +93,38 @@ non-increasing and $\rerr{J}(t)=\Prob[s<t\mid\sat]$ non-decreasing in $t$, so mo
 rate for the other and no regime lowers both relative to another.
 
 (c) If $\rerr{J}\le b$, then by (a) $\aerr{J}\ge\pi_{\phi}(1-\rerr{J})\ge\pi_{\phi}(1-b)>\varepsilon^{\star}$.
+
+\subsection{Regeneration miss rate (Equation~\ref{eq:regenmiss})}
+\autoref{eq:regenmiss} assumes $K$ exchangeable, independent regenerators. Both assumptions can fail, in
+different directions. \emph{Unequal models.} With independent reproduction probabilities
+$\repro_1,\dots,\repro_K$ the number of reproductions is Poisson-binomial; at $K{=}3$ the miss rate is
+$\repro_1\repro_2+\repro_1\repro_3+\repro_2\repro_3-2\repro_1\repro_2\repro_3$. At the same mean, $(0.3,0.3,0.3)$ gives
+$0.216$ and $(0.9,0,0)$ gives $0$, while $(1,1,0.1)$ gives $1$ against $0.784$ for three models at
+$0.7$: inequality helps below one half and hurts above it here. \emph{Dependent models.} If the models share what makes an implant
+reproducible, so that given a clause-level $P$ they are independent at rate $P$ with $\E[P]=\repro$, the miss rate is
+$\E[3P^{2}-2P^{3}]$. It is $3\repro^{2}-2\repro^{3}$ if $P$ is constant, and \repro{} if $P$ is $0$ or $1$, that is, if
+the models always agree; for $\repro<\tfrac12$ the latter is larger, and full agreement removes the benefit of $K$ altogether. The sensitivity
+analysis finds reproduction close to this extreme on intended behaviour, so
+\autoref{eq:regenmiss} is an optimistic reference, not a guarantee, and no result in the paper relies on its value.
+
+\subsection{What each result assumes}
+\label{sec:supp-assumptions}
+\begin{table*}[tp]
+\centering
+\caption{\textbf{Assumptions behind each result, and their standing on our data.}}
+\label{tab:assumptions}
+\footnotesize
+\begin{tabular}{@{}p{2.9cm}p{5.2cm}p{7.6cm}@{}}
+\toprule
+Result & Needs & Standing \\
+\midrule
+Panel bounds (Prop.~\ref{thm:panel}) & nothing on dependence or equal rates; rates measured on the routed clauses & holds by union bound and monotonicity \\
+Grain law (Prop.~\ref{thm:grain}(a)) & one common rate; independence or positive association & common rate rejected for the four judges on MBPP+; the bound still holds in every cell (\autoref{tab:graindep}) \\
+Union bound & nothing & holds always; vacuous for the judges on MBPP+ \\
+Recall law (Prop.~\ref{thm:grain}(b)) & independence; common $r$ and $f$ & tested per unit, error at most $0.032$ \\
+Alarm budget (Prop.~\ref{thm:budget}) & (i) nothing; (ii) independence or positive association & each clause bounded separately; equal rates not needed \\
+Judge's dilemma (Prop.~\ref{thm:dilemma}) & a single score shared with the generator & a model; only part (b) is testable \\
+Regeneration miss (Eq.~\ref{eq:regenmiss}) & equal, independent regenerators & doubtful; optimistic under shared failures \\
+\bottomrule
+\end{tabular}
+\end{table*}
