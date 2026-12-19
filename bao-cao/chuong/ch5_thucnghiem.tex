@@ -220,7 +220,7 @@ B4 -- Req-conformance & 0.93 {\scriptsize[.82,1.0]} & 0.54 & 0.68 {\scriptsize[.
 Proposition~\ref{thm:grain} is \emph{evaluated}, not \emph{fitted}. We take each method's measured clause false-positive rate $f$ and $\bar k{=}4.9$, and predict the function-level false alarm as $1-(1-f)^{\bar k}$. The results:
 \begin{itemize}
   \item The prediction exceeds the measured value for every method, by 9\% of it (B1: predicted 0.718 vs.\ measured 0.659) up to 43\% (B3: 0.558 vs.\ 0.390), computed from the unrounded rates (Figure~\ref{fig:aggregation}). This is exactly the over-estimate that part (a) derives.
-  \item Regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at or below $1-(1-f)^{k}$ in all 24 cells.
+  \item Regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at or below $1-(1-f)^{k}$ in all 20 cells (five methods, four grains).
 \end{itemize}
 
 The half-life makes the rule concrete:
@@ -236,7 +236,49 @@ The half-life makes the rule concrete:
 \label{fig:aggregation}
 \end{figure}
 
-Proposition~\ref{thm:grain}(b) predicts function-level recall from clause-level rates. Evaluated per function, at each function's own clause count and witness-measured number of violated clauses $m$, it tracks the measured recall within 0.032 for all six methods, with no free parameter.
+\subsubsection{Heterogeneity and Dependence of Clause Alarms}
+\label{sec:grainhet}
+
+Proposition~\ref{thm:grain}(a) needs one common clause rate and non-negative dependence. Table~\ref{tab:graindep} checks both on the conforming functions of HumanEval+ and MBPP+. The law column is $1-(1-f)^{\bar k}$; the union column is $\min(1,\bar k f)$, which needs no assumption.
+
+\begin{table}[htbp]
+\centering
+\caption{Heterogeneity and dependence of clause false alarms (conforming functions, induced labels). $f_{\le}$ and $f_{>}$ are the clause rates on functions with at most and more than $\bar k$ clauses; $p_{\mathrm{cl}}$ tests clustering inside functions (one-sided) and $p_k$ a dependence of the rate on $k$ (two-sided), by $10^4$ permutations}
+\label{tab:graindep}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Method & $f$ & measured & law & union & $f_{\le}$ & $f_{>}$ & $p_{\mathrm{cl}}$ & $p_{k}$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{HumanEval+}: $41$ units, $202$ clauses, $\bar k{=}4.93$} \\
+\textbf{\toolname} & $0.045$ & $0.171$ & $0.201$ & $0.220$ & $0.026$ & $0.049$ & $0.14$ & $0.87$ \\
+B1 & $0.228$ & $0.659$ & $0.720$ & $1.000$ & $0.184$ & $0.238$ & $0.19$ & $0.30$ \\
+B2 & $0.218$ & $0.610$ & $0.702$ & $1.000$ & $0.211$ & $0.220$ & $0.06$ & $0.99$ \\
+B3 & $0.153$ & $0.390$ & $0.560$ & $0.756$ & $0.079$ & $0.171$ & $<\!0.001$ & $0.69$ \\
+B4 & $0.188$ & $0.537$ & $0.642$ & $0.927$ & $0.132$ & $0.201$ & $0.03$ & $0.58$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{MBPP+}: $393$ units, $1668$ clauses, $\bar k{=}4.24$} \\
+\textbf{\toolname} & $0.065$ & $0.216$ & $0.247$ & $0.275$ & $0.057$ & $0.070$ & $<\!0.001$ & $0.38$ \\
+B1 & $0.392$ & $0.746$ & $0.879$ & $1.000$ & $0.338$ & $0.434$ & $<\!0.001$ & $<\!0.001$ \\
+B2 & $0.430$ & $0.751$ & $0.908$ & $1.000$ & $0.357$ & $0.487$ & $<\!0.001$ & $<\!0.001$ \\
+B3 & $0.251$ & $0.509$ & $0.706$ & $1.000$ & $0.202$ & $0.288$ & $<\!0.001$ & $<\!0.001$ \\
+B4 & $0.311$ & $0.634$ & $0.794$ & $1.000$ & $0.252$ & $0.356$ & $<\!0.001$ & $<\!0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results:
+\begin{itemize}
+  \item \textbf{Equal rates fail on MBPP+.} All four judges flag the clauses of longer functions more often, by 9 to 13 points ($p<0.001$). This is the kind of heterogeneity that can break the bound. On HumanEval+ no trend is detectable, but 41 functions give weak evidence of its absence.
+  \item \textbf{Alarms cluster inside functions.} On MBPP+ this is clear for every method ($p<0.001$); on HumanEval+ for B3, and for B4 before adjustment.
+  \item \textbf{The second effect is larger,} so the measurement stays below the law in all ten cells. The bound is therefore an empirical finding about these checkers, not a consequence of the proposition alone.
+  \item \textbf{Where the test has little power.} At the rates of \toolname the law and the assumption-free union bound differ by less than 0.03, so only the judges test the law's shape.
+\end{itemize}
+The analysis is exploratory: it was designed after the results were known. The execution-only variant is not counted as a separate method, because its verdicts are identical to those of \toolname on both corpora.
+
+\subsubsection{Recall}
+
+Proposition~\ref{thm:grain}(b) predicts function-level recall from clause-level rates. Evaluated per function, at each function's own clause count and witness-measured number of violated clauses $m$, it tracks the measured recall within 0.032 for all five methods, with no free parameter.
 
 How much of a judge's function-level recall comes from its own false alarms depends on $m$:
 \begin{itemize}
@@ -419,22 +461,13 @@ LLM self-inspection catches every implant at zero false alarm, but it reads text
 \end{itemize}
 Conversely, a \emph{plausible constant} that reconstruction absorbs into the implied prompt silences the structural channel; self-inspection covers that case.
 
-\subsection{Two-Stage Panel and Base-Rate Precision}
+\subsection{Two-Stage Panel}
 
 At scale ($N{=}484$: 362 backdoored, 122 clean; this run stopped after HumanEval/125, whose 126 tasks have 122 distinct function names), the \emph{union} of the two channels keeps self-inspection's recall on all families at a clean false alarm of only 0.016. \emph{Corroboration} (both channels fire) raises no false alarm at all.
 
 Self-inspection is an LLM judge, but here it only flags, and the structural channel covers its deceptive-comment blind spot (Proposition~\ref{thm:dilemma}(b)).
 
-\textbf{Base-rate precision.} At 1\% anomaly prevalence (Figure~\ref{fig:prevalence}), the union's precision is 0.38. Using the upper ends of the exact 95\% false-alarm intervals instead, precision is 0.15 for the union and 0.24 for corroboration.
-
 \textbf{Replication on MBPP+.} The union misses no family at zero clean false alarm, and the structural channel's sentinel recall tracks HumanEval+ (0.70 vs.\ 0.72).
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.75\linewidth]{fig_prevalence.png}
-\caption{Precision projected to lower anomaly prevalence, from each channel's measured recall and clean false alarm}
-\label{fig:prevalence}
-\end{figure}
 
 \begin{rqbox}{Answer to RQ3}
 Partly. Within their signature set, structural checks flag dormant triggers with 13$\times$ fewer false alarms than behavioural replay, and deceptive comments evade the panel 6$\times$ less often than self-inspection alone. However, a plain static query over the same signature (CodeQL/Semgrep-style) matches or exceeds the structural channel at no higher false alarm, so the measured value lies in the signature, not yet in the regeneration reference. Outside the signature set, structural recall is 0/64, and self-inspection is the general detector.

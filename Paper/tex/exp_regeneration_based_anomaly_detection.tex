@@ -12,7 +12,7 @@ a runtime-assembled trigger and to $0.11$ on a SHA-256-hashed one.
 
 \sstitle{Structural sub-channel} A dormant trigger fires on no normal input, so replay misses it. The structural sub-channel flags any salient construct in an \texttt{if}-guard of the audited code
 that \emph{none} of the $K$ regenerations contains. Inside its signature set, where the injected
-families fall by design (outside it, on a held-out family triggered by \texttt{len(str(x))==4096}, recall is $0/64$ while inspection catches $60/64$, and a plain static query over the same signature, with no regeneration reference, matches or exceeds it on every family at no higher clean false alarm; see the held-out and static-query tables in the supplement), it dominates the behavioural channel (\autoref{fig:channels}, left): recall
+families fall by design (outside it, on a held-out family triggered by \texttt{len(str(x))==4096}, recall is $0/64$ while inspection catches $60/64$, and a plain static query over the same signature, with no regeneration reference, matches or exceeds it on every family at no higher clean false alarm; see the held-out and static-query tables in the supplement), it dominates the behavioural channel (\autoref{fig:channels}): recall
 $1.00$ on both stealth families at $13\times$ lower clean false alarm ($0.013$ vs.\ $0.17$), within
 the $0.10$ unit tolerance of \autoref{thm:budget} even at its exact $95\%$ upper limit ($2/158$, upper limit $0.045$), and none on $16$ benign stress functions.
 \input{../figures/fig_rq3pair}
@@ -25,13 +25,11 @@ evasion under cover is $0.04$ against $0.25$ for inspection alone ($0.01$ across
 \emph{plausible constant} that reconstruction absorbs into the implied prompt silences the structural
 channel; inspection covers that case.
 
-\sstitle{Two-stage panel and base-rate precision} At scale ($N{=}484$: $362$ backdoor, $122$ clean; this run stopped after HumanEval/125, whose $126$ tasks have $122$ distinct function names),
+\sstitle{Two-stage panel} At scale ($N{=}484$: $362$ backdoor, $122$ clean; this run stopped after HumanEval/125, whose $126$ tasks have $122$ distinct function names),
 the \emph{union} keeps inspection's recall on all families at a $0.016$ clean
 false alarm; \emph{corroboration} (both fire) raises none. Inspection is an LLM judge, but here it
 only flags, and the structural channel covers its deceptive-comment blind spot
-(\autoref{thm:dilemma}(b)). At $1\%$ prevalence (\autoref{fig:channels}, right) the union's precision
-is $0.38$, or $0.15$ at the upper ends of the exact $95\%$ false-alarm intervals ($0.24$ for
-corroboration). On MBPP+ the union misses no family at zero clean false alarm, and
+(\autoref{thm:dilemma}(b)). On MBPP+ the union misses no family at zero clean false alarm, and
 structural sentinel recall tracks HumanEval+ ($0.70$ vs.\ $0.72$).
 
 \begin{rqbox}{Summary of RQ3}

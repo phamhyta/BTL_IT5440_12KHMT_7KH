@@ -31,7 +31,7 @@ inputs, yet all five of its clauses are induced \emph{violated}, though three ho
 false positives compound over a unit's $\approx\!5$ clauses into a unit false alarm of
 $0.39$--$0.66$ and an F1 of $0.66$--$0.76$, while \toolname{} holds the unit false alarm
 at $0.17$ for an F1 of $0.83$. Differential testing against the regenerations recovers its low unit recall ($0.93$--$0.96$ unioned with execution, at a $0.18$--$0.23$ false alarm).
-Across five reconstruction samples, \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means, with $1.4$--$2.8\times$ fewer false alarms. All five samples audit the code as written. Re-printing it through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, past \toolname{}'s $0.877$ (supplement).
+Across five reconstruction samples, \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means, with $1.4$--$2.8\times$ fewer false alarms. All five samples audit the code as written. Re-printing it through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, ahead of \toolname{}'s $0.877$ but not significantly (supplement).
 \input{../tables/tab_unit}
 
 \sstitle{Test of the grain law}
@@ -39,12 +39,19 @@ Across five reconstruction samples, \toolname{} keeps the highest unit F1 in eac
 $f$ and $\bar k{=}4.9$, the predicted unit false alarm $1-(1-f)^{\bar k}$ exceeds the measured value
 for every method, by $9\%$ (B1) to $43\%$ (B3) of it at unrounded rates (\autoref{fig:aggregation}), the over-estimate part (a)
 derives; regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at
-or below $1-(1-f)^{k}$ in all $24$ cells. The half-life makes the rule concrete: a judge
+or below $1-(1-f)^{k}$ in all $20$ cells. The half-life makes the rule concrete: a judge
 ($f\approx0.23$, $k^{\star}\approx3$) is already past it, \toolname{} ($f{=}0.045$,
 $k^{\star}\approx15$) is not. These are induced-label figures; the labels of \autoref{tab:clausegt} tighten the rule.
 \input{../figures/fig_aggregation}
 
-\autoref{thm:grain}(b) predicts unit recall from clause-level rates. Evaluated per unit at each unit's own clause count and witness-measured $m$, it tracks the measured unit recall within $0.032$ for all six methods, with no free parameter. How much of a judge's unit recall comes from its own false alarms depends on $m$: with $m{=}1$, B1's measured $f{=}0.23$ and $r{=}0.88$ predict $0.957$ against a measured $0.964$, mostly through false alarms, whereas at the measured mean $\bar m{=}3.35$ genuine detection alone accounts for nearly all of it.
+The law needs one common clause rate, which data need not respect, so we test that too (supplement). On
+MBPP+ ($393$ conforming units) every judge's rate \emph{rises} with the clause count (permutation
+$p<0.001$; B1: $0.34$ to $0.43$), the kind of heterogeneity that can break the bound, yet the bound holds for all five methods there as well,
+because alarms cluster inside units ($p<0.001$ for each) and the clustering dominates. The bound is therefore an
+empirical finding about these checkers, not a consequence of the proposition alone, and it is easily met
+where $f$ is small.
+
+\autoref{thm:grain}(b) predicts unit recall from clause-level rates. Evaluated per unit at each unit's own clause count and witness-measured $m$, it tracks the measured unit recall within $0.032$ for all five methods, with no free parameter. How much of a judge's unit recall comes from its own false alarms depends on $m$: with $m{=}1$, B1's measured $f{=}0.23$ and $r{=}0.88$ predict $0.957$ against a measured $0.964$, mostly through false alarms, whereas at the measured mean $\bar m{=}3.35$ genuine detection alone accounts for nearly all of it.
 
 \sstitle{Replication across corpora and backbones} Re-running the unit-level protocol on MBPP+ with
 no retuning ($199$ bug / $393$ clean units) reproduces the inversion more sharply: \toolname{} again has the highest F1 ($0.76$, $[0.71,0.80]$) and the lowest unit false-alarm, and at this larger $N$ its interval separates from every judge's, the best reaching $[0.59,0.68]$. The ranking also survives a change of reconstructor: swapping DeepSeek-V3 for GPT-4o-mini on the same units of both corpora moves precision and unit false-alarm by at most $0.03$ and F1 by at most $0.04$.
@@ -64,5 +71,5 @@ reconstruction and harness faults rather than of the checks.
 \input{../tables/tab_eps}
 
 \begin{rqbox}{Summary of RQ1}
-Partly: execution grounding has the highest per-function F1 in every reconstruction sample ($+11$--$18\%$, $1.4$--$2.8\times$ fewer false alarms), but the paired gap to B3 is not significant ($p_{\mathrm{adj}}{=}0.19$, exact McNemar) and the significant advantage disappears when docstrings are stripped (supplement); graph invariants stay exact.
+Partly. Judges' clause-level false alarms compound per function as the grain law predicts, on two corpora, and graph invariants stay exact where a judge degrades. Execution grounding raises $1.4$--$2.8\times$ fewer false alarms and has the highest per-function F1 on the code as written, but the paired gap to B3 is not significant ($p_{\mathrm{adj}}{=}0.19$, exact McNemar), and no advantage is significant once the source is re-printed or docstrings are stripped (supplement).
 \end{rqbox}

@@ -2,8 +2,8 @@
 \label{sec:conclusion}
 
 Auditing generated code has been treated as a resemblance problem: one language model asks whether
-another's output looks like the intended code. Grounding beats such a judge under aggregation and on non-local
-properties, not on local clauses. \toolname{} separates what a checker certifies from what it flags, and composes procedures that are exact on one
+another's output looks like the intended code. A judge's false alarms compound when verdicts are aggregated to functions, and it degrades on non-local
+properties, where a graph check stays exact; on local clauses it is competitive. \toolname{} separates what a checker certifies from what it flags, and composes procedures that are exact on one
 verdict, by union over refutations and quorum over acceptances, on top of specification
 lifting~\cite{tian2025specine}, without assuming the written specification that specification--code
 checks such as fidelity probes~\cite{erata2026fidelity} require. Two findings reach beyond the headline comparison. Much of an LLM judge's apparent clause-level advantage comes from giving

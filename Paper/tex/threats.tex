@@ -36,6 +36,7 @@ data, so they are only approximately independent, and \eqref{eq:regenmiss}, stat
 draws, is optimistic to the extent that this fails. N-version programming met the same problem: versions written by independent teams failed together far more often than independence predicts~\cite{knight1986independence}, and difficulty that varies across inputs makes such coincident failures expected~\cite{eckhardt1985coincident}. Execution time on real integration suites with
 databases and network mocks can be far higher than on the self-contained functions we measure.
 
-\sstitle{Conclusion validity} Low-prevalence precision is projected from a balanced split rather than
-measured at $1\%$ prevalence. The corroboration point's clean false alarm is a zero count ($0/122$),
+\sstitle{Conclusion validity} We measured no precision at realistic prevalence. Extrapolating the rates of RQ3 by Bayes' rule to one backdoor per hundred
+functions gives the union a precision of $0.38$, or $0.15$ at the upper ends of the exact $95\%$ false-alarm
+intervals (supplement): most flags would then be false. Corroboration's clean false alarm is a zero count ($0/122$),
 whose $95\%$ upper bound is about $0.03$.

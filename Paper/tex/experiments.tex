@@ -8,7 +8,7 @@ We evaluate \toolname with four research questions:
   \item[(\textbf{RQ3})] \emph{Does regeneration catch injected backdoors that a forward checker misses?} (\autoref{sec:exp-regen})
   \item[(\textbf{RQ4})] \emph{What breaks when one expert is removed?} (\autoref{sec:exp-abl})
 \end{compactitem}
-The clauses and their acceptance tests are written by the same LLM backbone the judges use; only the verdict is taken out of the model's hands. Between RQ2 and RQ3, we also locate LLM judges on the trade-off of \autoref{thm:dilemma} (\autoref{sec:exp-frontier}). We then report efficiency (\autoref{sec:exp-eff}), sensitivity to the regeneration count and the abstention threshold (\autoref{sec:exp-sensitivity}), and three case studies (\autoref{sec:exp-qual}).
+The clauses and their acceptance tests are written by the same LLM backbone the judges use; only the verdict is taken out of the model's hands. Between RQ2 and RQ3, we also locate LLM judges on the trade-off of \autoref{thm:dilemma} (\autoref{sec:exp-frontier}). The supplement reports sensitivity to the regeneration count and the abstention threshold, and three case studies.
 
 \input{exp_setup}
 \input{exp_conformance_detection}
@@ -16,6 +16,9 @@ The clauses and their acceptance tests are written by the same LLM backbone the 
 \input{exp_the_judges_frontier}
 \input{exp_regeneration_based_anomaly_detection}
 \input{exp_grounding_expert_attribution}
-\input{exp_efficiency}
-\input{exp_sensitivity_analysis}
-\input{exp_qualitative_study}
+
+\subsection{Efficiency}
+\label{sec:exp-eff}
+The native checks make \emph{zero} LLM calls: a behavioural clause runs as a sandboxed test in about $0.08$\,s
+and an architecture clause as a sub-millisecond graph traversal. The model cost is one reconstruction call per unit, plus $K{=}3$
+regenerations for the security checks, against one call per clause, about five per unit, for an LLM judge (supplement).
