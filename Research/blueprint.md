@@ -37,23 +37,12 @@
 | Bước | Nội dung | Cần |
 |---|---|---|
 | 1 | Khớp mô hình phân cấp trên log HumanEval+, kiểm trên MBPP+ | Log hiện có, không cần API |
-| 2 | Lô thử 50 đơn vị để đo chi phí thật | API, ước vài USD |
-| 3 | RQ1, RQ2 trên 0.2, ≥ 230 hàm ghép cặp, có lỗi tự nhiên | API, ước 100–450 USD cho cả đợt |
+| 2 | Lô thử 50 đơn vị để đo chi phí thật | API, chưa tới 1 USD |
+| 3 | RQ1, RQ2 trên 0.2, ≥ 230 hàm ghép cặp, có lỗi tự nhiên | API, ước 35–95 USD cho cả đợt |
 | 4 | SpecDrift-Bench 0.3 với hình dạng cửa sau đa dạng, rồi RQ4 | Công sức dựng; API |
 | 5 | Hai người gán 120 mệnh đề | Hai người đọc được Python |
 | 6 | ≥ 10 kho có hợp đồng import-linter, vi phạm lấy từ lịch sử commit | Công sức thu thập |
 
-## 6. Dự kiến công bố
+## 6. Kế hoạch thực hiện và thành viên tiếp tục
 
-Nếu tiếp tục, nơi phù hợp là một hội nghị về kỹ thuật phần mềm, ví dụ ASE. Hiện nhóm chưa có kế hoạch gửi bài cụ thể, và **chưa** đăng arXiv hay gửi bài ở đâu; nội dung, tác giả và nơi gửi sẽ thống nhất với thầy trước.
-
-## 7. Kế hoạch thực hiện và thành viên tiếp tục
-
-Hiện tại nhóm không có thành viên nào đăng ký tiếp tục nghiên cứu. Nếu sau này có thời gian và mong muốn, nhóm sẽ tự hoàn thiện thêm. Lộ trình dưới đây là gợi ý về thứ tự công việc, không phải cam kết về thời hạn.
-
-| Giai đoạn | Việc |
-|---|---|
-| 1 | Bước 1 và 2; thống nhất phạm vi với thầy |
-| 2 | Bước 3, 5; bắt đầu bước 4 |
-| 3 | Viết bản thảo, phản biện ngoài nhóm, quyết định có gửi không |
-| 4 | Bước 4, 6 |
+Hiện tại nhóm không có thành viên nào đăng ký tiếp tục nghiên cứu. Nếu sau này có thời gian và mong muốn, nhóm sẽ tự hoàn thiện thêm.

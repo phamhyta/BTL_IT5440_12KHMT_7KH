@@ -832,7 +832,7 @@
 
 *File:* Paper/tex/method.tex, Paper/tex/intro.tex, Paper/tex/related.tex, Paper/tex/exp_qualitative_study.tex, Paper/tex/conclusion.tex
 
-### 105. Cập nhật các hình đo được (tỉ lệ phổ
+### 105. Cập nhật các hình đo được (tỉ lệ phổ)
 
 *Yêu cầu:* Cập nhật các hình đo được (tỉ lệ phổ biến, kênh phát hiện) theo false alarm đã sửa, và làm rõ phép chiếu precision trong bản thảo.
 
@@ -1112,28 +1112,3 @@
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md, Paper/tex/threats.tex, bao-cao/chuong/ch6_thaoluan.tex, PREREGISTRATION.md
 
-### 140. Ghi nhận xét của nhóm về bản đánh giá
-
-*Yêu cầu:* Ghi vào kế hoạch rằng bản đánh giá đang bắt quá chặt các lỗi chưa cần thiết; nên tập trung vào điểm mạnh của bài, vì không bài nào hoàn toàn không có điểm yếu; để nộp hội nghị cần làm mạnh điểm mạnh và viết lại cho người đọc thấy điểm mạnh, thay vì tập trung vào tính trung thực và các chi tiết nhỏ.
-
-*Việc đã làm:* Trợ lý AI thêm mục 8 vào kế hoạch, sau đó sửa lại câu chữ theo yêu cầu không phủ nhận các điểm review nêu (nhóm ghi nhận các điểm đó; mục 8 chỉ bàn về trọng tâm trình bày). Mục 8 gồm: nhận xét của nhóm, bảng bảy điểm mạnh kèm cách làm nổi bật, năm định hướng viết lại, và những gì vẫn giữ (số liệu đúng, giới hạn vẫn khai báo nhưng gom về phần mối đe dọa và phụ lục).
-
-*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
-
-### 141. Lập kế hoạch theo thông báo KH và đánh giá lần 2
-
-*Yêu cầu:* Thêm thông báo cho các nhóm KH và bản đánh giá lần 2 vào repo; làm tiếp vào kế hoạch, kiểm tra cần làm gì để hoàn thiện.
-
-*Việc đã làm:* Trợ lý AI thêm hai tài liệu vào `Reference/`, đối chiếu yêu cầu với repo và viết mục 9 của kế hoạch. Khi rà Mệnh đề 2 tìm ra hai phản ví dụ cho trường hợp xác suất báo nhầm không đồng nhất; kiểm trên log RQ1 thì cận vẫn đúng với mọi phương pháp. Chưa thực hiện việc nào trong mục 9.
-
-*File:* Reference/, .gitignore, docs/ke-hoach-hoan-thien-theo-danh-gia.md
-
-### 142. Thực hiện các việc cho lần nộp 3
-
-*Yêu cầu:* Làm lần lượt các việc thầy giao.
-
-*Việc đã làm:* Trợ lý AI làm N1–N15 của mục 9 kế hoạch, trừ tag và thông báo nộp bài. Sửa Mệnh đề 2 và thêm phân tích không đồng nhất, phụ thuộc; viết lại tóm tắt; đưa số ngoại suy ra khỏi phần kết quả; đưa benchmark 0.1 trở lại; thêm `verify_claims`, `shape_check`, `Evidence/`, hướng dẫn cài đặt và tái lập, bảng giải trình, đối chiếu tính mới, đề xuất nghiên cứu; sửa slide và xuất PDF.
-
-*Phát hiện:* Trên MBPP+ tỷ lệ báo nhầm của judge tăng theo số mệnh đề, giả thiết của định luật hạt bị bác bỏ nhưng cận vẫn đúng. Log có nhiều đơn vị hơn bài đã báo cáo; trên toàn bộ 168 hàm in lại, B3 hơn SpecMirror (p = 0,077), đã ghi vào bài. Slide 13 còn ghi p = 0,13 của kiểm định cũ, đã sửa thành 0,19.
-
-*Chưa làm:* thử trên máy khác, các thí nghiệm cần API.

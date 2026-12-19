@@ -48,7 +48,7 @@ Từng việc và lý do chi tiết: [kế hoạch, mục 3, 7 và 9](docs/ke-ho
 
 | Việc | Hiện trạng | Còn thiếu | Thời gian dự kiến |
 |---|---|---|---|
-| RQ1, RQ2 trên benchmark 0.2, ≥ 230 hàm ghép cặp | Benchmark, bản đăng ký trước và script đã có | Ngân sách API, ước 100–450 USD | 2–3 tuần từ khi có ngân sách |
+| RQ1, RQ2 trên benchmark 0.2, ≥ 230 hàm ghép cặp | Benchmark, bản đăng ký trước và script đã có | Thời gian chạy và viết lại kết quả; tiền API ước 35–95 USD cho cả đợt | 2–3 tuần từ khi bắt đầu |
 | RQ4 với cửa sau đa dạng | Có phép kiểm hình dạng và baseline | Benchmark 0.3 | 1–2 tuần dựng, rồi chạy |
 | Nhãn người, 120 mệnh đề | Có mẫu mù, hướng dẫn, script tính κ | Hai người đọc được Python | 1 tuần khi có người |
 
