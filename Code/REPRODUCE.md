@@ -22,7 +22,7 @@ Lệnh đầu tái tạo kết quả *truy vấn tĩnh ngang kênh cấu trúc*.
 
 ## Mức 2. Replay: tính lại số liệu từ log (không gọi mô hình, khoảng một phút)
 
-Cần log từng trường hợp (`data/runs/*.jsonl`) và nhãn (`data/labels/*.jsonl`). **Hai thư mục này chưa nằm trong repo công khai**; mã băm ở [`Evidence/SHA256SUMS`](../Evidence/SHA256SUMS). Khi có log, chép vào `Code/data/` rồi chạy:
+Cần log từng trường hợp (`data/runs/*.jsonl`) và nhãn (`data/labels/*.jsonl`). **Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy.** Mã băm để đối chiếu ở [`Evidence/SHA256SUMS`](../Evidence/SHA256SUMS). Khi có log, chép vào `Code/data/` rồi chạy:
 
 ```bash
 uv run python -m specmirror.harness.verify_claims --hashes

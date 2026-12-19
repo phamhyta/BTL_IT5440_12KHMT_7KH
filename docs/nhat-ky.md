@@ -1136,4 +1136,4 @@
 
 *Phát hiện:* Trên MBPP+ tỷ lệ báo nhầm của judge tăng theo số mệnh đề, giả thiết của định luật hạt bị bác bỏ nhưng cận vẫn đúng. Log có nhiều đơn vị hơn bài đã báo cáo; trên toàn bộ 168 hàm in lại, B3 hơn SpecMirror (p = 0,077), đã ghi vào bài. Slide 13 còn ghi p = 0,13 của kiểm định cũ, đã sửa thành 0,19.
 
-*Chưa làm:* phát hành log và nhãn (chờ nhóm quyết), thử trên máy khác, các thí nghiệm cần API.
+*Chưa làm:* thử trên máy khác, các thí nghiệm cần API.

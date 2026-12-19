@@ -40,7 +40,7 @@ uv sync --extra dev --extra cpg --extra corpus
 uv run pytest
 ```
 
-Thí nghiệm có gọi mô hình cần khóa API trong `Code/.env` (không commit). Log từng trường hợp và nhãn chưa nằm trong repo công khai; mã băm ở [`Evidence/SHA256SUMS`](Evidence/SHA256SUMS). Ba mức tái lập, cấu hình mô hình và các kho mã cần clone: [Code/REPRODUCE.md](Code/REPRODUCE.md).
+Thí nghiệm có gọi mô hình cần khóa API trong `Code/.env` (không commit). Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. Mã băm để đối chiếu ở [`Evidence/SHA256SUMS`](Evidence/SHA256SUMS). Ba mức tái lập, cấu hình mô hình và các kho mã cần clone: [Code/REPRODUCE.md](Code/REPRODUCE.md).
 
 ## Lưu ý
 

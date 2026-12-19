@@ -45,15 +45,15 @@
 
 ## 6. Dự kiến công bố
 
-Hướng tới một hội nghị về kỹ thuật phần mềm. Kế hoạch trước đây của nhóm nhắm ASE 2027 (tóm tắt 04/03, toàn văn 10/03/2027); cần kiểm lại hạn chính thức. Nhóm **chưa** đăng arXiv hay gửi bài; nội dung, tác giả và nơi gửi sẽ thống nhất với thầy trước.
+Nếu tiếp tục, nơi phù hợp là một hội nghị về kỹ thuật phần mềm, ví dụ ASE. Hiện nhóm chưa có kế hoạch gửi bài cụ thể, và **chưa** đăng arXiv hay gửi bài ở đâu; nội dung, tác giả và nơi gửi sẽ thống nhất với thầy trước.
 
-## 7. Kế hoạch và thành viên
+## 7. Kế hoạch thực hiện và thành viên tiếp tục
 
-| Thời gian | Việc |
+Hiện tại nhóm không có thành viên nào đăng ký tiếp tục nghiên cứu. Nếu sau này có thời gian và mong muốn, nhóm sẽ tự hoàn thiện thêm. Lộ trình dưới đây là gợi ý về thứ tự công việc, không phải cam kết về thời hạn.
+
+| Giai đoạn | Việc |
 |---|---|
-| Tháng 1/2027 | Bước 1 và 2; thống nhất phạm vi với thầy |
-| Tháng 2/2027 | Bước 3, 5; bắt đầu bước 4 |
-| Đầu tháng 3/2027 | Viết bản thảo, phản biện ngoài nhóm, quyết định có gửi không |
-| Sau đó | Bước 4, 6 |
-
-**Thành viên có nguyện vọng tiếp tục:** *chưa điền, từng người tự đăng ký.*
+| 1 | Bước 1 và 2; thống nhất phạm vi với thầy |
+| 2 | Bước 3, 5; bắt đầu bước 4 |
+| 3 | Viết bản thảo, phản biện ngoài nhóm, quyết định có gửi không |
+| 4 | Bước 4, 6 |

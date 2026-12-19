@@ -1,6 +1,6 @@
 # Giải trình tiếp thu nhận xét
 
-**Căn cứ:** [đánh giá lần 1](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx) (07/12/2026), [đánh giá lần 2](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (15/12/2026), [thông báo cho các nhóm KH](Reference/IT5440_Thong_bao_KH.pdf). **Cập nhật:** 19/12/2026.
+**Căn cứ:** [đánh giá lần 1](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx) (07/12/2026), [đánh giá lần 2](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (15/12/2026), thông báo cho các nhóm KH (không đưa lên repo công khai vì có nhận xét về các nhóm khác). **Cập nhật:** 19/12/2026.
 
 **Trạng thái:** ✅ đã làm · ◐ làm một phần · ⏸ chưa làm, có lý do · ✖ không làm, có lý do.
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Rà giả thiết và tính đúng của các mệnh đề xác suất | ✅ | Phát hiện Mệnh đề 2 ngầm dùng **một tỷ lệ báo nhầm chung**. Đã ghi rõ giả thiết, thêm hai phản ví dụ khi giả thiết sai, và cận hợp đúng trong mọi trường hợp. Mệnh đề 1 và 3 không cần giả thiết này. Phương trình 7 được ghi rõ là lạc quan khi các mô hình sinh lại sai cùng nhau. Bảng S1 liệt kê giả thiết của từng kết quả | Bài 4.4, phụ lục S1; báo cáo chương 3, phụ lục A |
 | Phân tích sai số không đồng nhất và phụ thuộc | ✅ | Trên MBPP+ (393 hàm sạch), tỷ lệ báo nhầm của cả bốn judge **tăng theo số mệnh đề** (p < 0,001), nên giả thiết tỷ lệ chung bị bác bỏ. Cận vẫn đúng ở cả 10 ô vì báo nhầm dồn cụm trong cùng hàm (p < 0,001). Đây là phân tích thăm dò | Bài 5.2, phụ lục bảng S9; báo cáo 5.2 |
-| Hoàn thiện dữ liệu để tái lập | ◐ | Bộ kiểm chứng đếm lại 19 nhóm số từ log, tất cả khớp; mọi bảng dựng lại được đều khớp; benchmark 0.1 đã trở lại repo; có mã băm của log và nhãn. **Còn thiếu:** log và nhãn chưa nằm trong repo công khai, nhóm đang quyết định hình thức cung cấp | [Evidence/](Evidence/), [Code/REPRODUCE.md](Code/REPRODUCE.md) |
+| Hoàn thiện dữ liệu để tái lập | ◐ | Bộ kiểm chứng đếm lại 19 nhóm số từ log, tất cả khớp; mọi bảng dựng lại được đều khớp; benchmark 0.1 đã trở lại repo; có mã băm của log và nhãn. **Chưa có trong repo:** log và nhãn. Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. | [Evidence/](Evidence/), [Code/REPRODUCE.md](Code/REPRODUCE.md) |
 
 ## 2. Đánh giá lần 2
 

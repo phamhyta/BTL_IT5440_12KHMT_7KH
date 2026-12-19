@@ -6,7 +6,7 @@ Mỗi khẳng định chính của bài báo được nối với bảng hoặc 
 uv run python -m specmirror.harness.verify_claims --hashes
 ```
 
-**Tình trạng dữ liệu:** log từng trường hợp và nhãn chưa công khai trong repo. [`SHA256SUMS`](SHA256SUMS) ghi mã băm của từng file, tính ngày 19/12/2026, để đối chiếu khi nhóm cung cấp. Không có log thì chỉ C17 và C20 chạy được.
+**Tình trạng dữ liệu:** vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. [`SHA256SUMS`](SHA256SUMS) ghi mã băm của từng file, tính ngày 19/12/2026, để đối chiếu với bản nhận được. Không có log thì chỉ C17 và C20 chạy được.
 
 **Trạng thái:** ✅ tính lại từ log, khớp · 🔶 khớp nhưng có giới hạn cần đọc kèm · ⚪ lý thuyết hoặc mô hình, không phải phép đo · ❌ không tính lại được.
 

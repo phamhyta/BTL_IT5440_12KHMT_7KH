@@ -269,7 +269,7 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 
 ## 9. Kế hoạch theo thông báo KH và đánh giá lần 2 (lập ngày 19/12/2026)
 
-**Căn cứ:** [thông báo cho các nhóm KH](../Reference/IT5440_Thong_bao_KH.pdf) và [đánh giá lần 2](../Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (≈ 8,4; lần 1 ≈ 8,0). Chỗ nào mục này khác các mục trên thì theo mục này.
+**Căn cứ:** thông báo cho các nhóm KH (không đưa lên repo) và [đánh giá lần 2](../Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (≈ 8,4; lần 1 ≈ 8,0). Chỗ nào mục này khác các mục trên thì theo mục này.
 
 | Hạn | Việc |
 |---|---|
@@ -298,7 +298,7 @@ Thầy giao riêng cho nhóm 07KH ba trọng tâm: **(a)** rà giả thiết và
 
 | # | Quyết định | Đề xuất |
 |---|---|---|
-| Q1 | Phát hành log và nhãn. Thông báo yêu cầu kết quả từng trường hợp và dữ liệu đủ để tính lại số liệu; nhóm đang giữ kín, và kho GitHub hiện **công khai** | Đưa `data/runs` (11 MB) và `data/labels` (1 MB) vào `Evidence/`. Muốn giữ kín thì chuyển kho sang riêng tư và cấp quyền cho thầy trước khi nộp. Không nộp thiếu, vì đây là trọng tâm (c) |
+| Q1 | Phát hành log và nhãn. Thông báo yêu cầu kết quả từng trường hợp và dữ liệu đủ để tính lại số liệu | **Đã quyết (19/12):** Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. Repo có mã băm, bảng truy xuất và script tính lại. Hệ quả: người chỉ có repo chưa tự tính lại được số của bài |
 | Q2 | Lô thử khoảng 50 đơn vị bằng API (ước 1–5 USD) | Nên chạy sau khi nộp lần 3, để có số token và chi phí thật. Không bắt buộc |
 
 ### 9.3 Trước 23h00 ngày 20/12 (nộp lần 3)
@@ -312,7 +312,7 @@ Người làm là **đề xuất** theo phân công trong báo cáo.
 | N3 | Sửa "sáu phương pháp" thành năm; nói rõ phép thử mạnh đến đâu | Bài, báo cáo, slide | Đức | ☑ |
 | N4 | Tóm tắt mở bằng định luật hạt và kiểm tra phi cục bộ; bỏ "highest F1, 11–18%" khỏi câu mở; kết luận mức hàm nói đúng là chưa có ý nghĩa và đổi chiều khi in lại | Tóm tắt, kết luận, slide | Hương | ☑ |
 | N5 | Chuyển precision dự phóng ra khỏi phần kết quả | Thảo luận hoặc phụ lục, ghi rõ là ngoại suy | Cường | ☑ |
-| N6 | `Evidence/`: bảng khẳng định → bảng/hình → dữ liệu → script → trạng thái (đã kiểm chứng, thăm dò, chưa tái lập được) | `Evidence/README.md` và log, nhãn theo Q1, kèm SHA-256 | Đạt | ◐ log chờ Q1 |
+| N6 | `Evidence/`: bảng khẳng định → bảng/hình → dữ liệu → script → trạng thái (đã kiểm chứng, thăm dò, chưa tái lập được) | `Evidence/README.md` và log, nhãn theo Q1, kèm SHA-256 | Đạt | ☑ log gửi riêng khi thầy cần (Q1) |
 | N7 | Đưa benchmark 0.1 trở lại cạnh 0.2; sửa `Code/README.md` | `Code/data/benchmark/v0.1/` | Dũng | ☑ |
 | N8 | `INSTALL.md` và `REPRODUCE.md`: ví dụ nhỏ, tính lại từ log (Replay), chạy lại toàn bộ (Live); ghi mô hình, phiên bản, prompt, số lần gọi, chi phí. Chi phí đợt một chưa có số: tra lịch sử OpenRouter, không có thì ghi là không có | Hai file | Dũng | ☑ |
 | N9 | `emit_all` không ghi đè bảng của bài khi chạy `--check` | Sửa script, có test | Dũng | ☑ |
