@@ -1,21 +1,19 @@
-\subsection{Expert Ablation}
-\label{sec:exp-abl}
-This experiment answers RQ4 by removing one expert at a time from the full panel and measuring what
-breaks, per slice of a combined corpus (functional clean and buggy, layered clean and bypass,
-backdoor; $62$ units). Regeneration enters as two experts, its behavioural check and its structural
-sub-channel, because they are separate interventions.
-
-The panel decides $0.94$ of the units, against $0.40$ with no expert, and each fault slice rests on
-one expert (\autoref{tab:rq4abl}): without execution, accuracy on functional bugs falls by $0.92$;
-without the graph invariant, on layering bypasses by $1.00$; without behavioural regeneration, on
-backdoors by $1.00$. Execution also costs: removing it \emph{raises} accuracy on clean units by
-$0.12$, the three clean units its tests wrongly fail. Removing the structural sub-channel or
-decomposition changes nothing. Decomposition decides no clause here; the structural sub-channel
-catches only backdoors that behavioural regeneration already catches on this corpus. Exact Shapley credit (supplement) splits the gain by slice size.
+\subsection{RQ4: Expert Ablation and Cost}
+\label{sec:exp-abl}\label{sec:exp-eff}
+We remove one expert at a time from the full panel and measure what breaks per slice of a combined corpus
+of $62$ units; regeneration enters as two experts, its behavioural check and its structural sub-channel.
+The panel decides $0.94$ of the units, against $0.40$ with no expert, and each fault slice rests on one
+expert (\autoref{tab:rq4abl}). Execution also costs: removing it \emph{raises} accuracy on clean units by
+$0.12$, the three clean units its tests wrongly fail. Removing the structural sub-channel or decomposition
+changes nothing: the first catches only backdoors that behavioural regeneration already catches here, and
+the second decides no clause.
 \input{../tables/tab_rq4abl}
 
+The native checks make \emph{zero} LLM calls: a behavioural clause runs as a sandboxed test in about
+$0.08$\,s and an architecture clause as a sub-millisecond graph traversal. The model cost is one
+reconstruction call per unit, plus $K{=}3$ regenerations for the security checks, against about five judge
+calls per unit.
+
 \begin{rqbox}{Summary of RQ4}
-Each fault slice is decided by exactly one expert, so removing it loses that slice; execution also
-causes the panel's clean false alarms. On this corpus the structural sub-channel and decomposition are
-redundant. How much each expert matters overall depends on the mix of faults, not on the expert.
+Each fault slice is decided by exactly one expert, so removing it loses that slice; execution also causes the panel's clean false alarms. On this corpus the structural sub-channel and decomposition are redundant, and how much each expert matters depends on the mix of faults.
 \end{rqbox}

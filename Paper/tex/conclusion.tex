@@ -1,14 +1,17 @@
-\section{Conclusion}
+\section{Discussion and Conclusion}
 \label{sec:conclusion}
 
 Auditing generated code has been treated as a resemblance problem: one language model asks whether
-another's output looks like the intended code. A judge's false alarms compound when verdicts are aggregated to functions, and it degrades on non-local
-properties, where a graph check stays exact; on local clauses it is competitive. \toolname{} separates what a checker certifies from what it flags, and composes procedures that are exact on one
-verdict, by union over refutations and quorum over acceptances, on top of specification
-lifting~\cite{tian2025specine}, without assuming the written specification that specification--code
-checks such as fidelity probes~\cite{erata2026fidelity} require. Two findings reach beyond the headline comparison. Much of an LLM judge's apparent clause-level advantage comes from giving
-every clause its function's label. And under the deceptive-comment attack we measured, what
-weakens one channel strengthens the other.
+another's output looks like the intended code. Our results give a rule of thumb for when to do otherwise.
+\emph{Use an LLM judge for local, single-shot checks; ground the audit when verdicts are aggregated to
+functions or the property is non-local.} A judge's false alarms compound under aggregation, and it degrades
+where a graph check stays exact; on local clauses it is competitive, and much of its apparent advantage
+there comes from giving every clause its function's label. For behaviour absent from intent, what weakens
+one channel strengthened the other under the attack we measured, but a static query already matches our
+structural check on known signatures.
 
-Several future directions follow. A novelty model learned over the regenerations would give the structural detector an open competence domain. Measuring how a shared teacher erodes the independence of
-regenerators would test the channel's premise. Exporting grounded clauses as ACSL or JML contracts would let a deductive verifier discharge them~\cite{wang2026nl2verifiedc}. Structural checks for dynamic dispatch, tested on multi-file real faults, would widen what the panel decides.
+Several directions follow. A novelty model learned over the regenerations would give the structural
+detector an open domain. Measuring how a shared teacher erodes the independence of regenerators would test
+that channel's premise. Exporting grounded clauses as ACSL or JML contracts would let a deductive verifier
+discharge them~\cite{wang2026nl2verifiedc}. Multi-file real faults and independent human labels would test
+the results beyond injected, single-function bugs.

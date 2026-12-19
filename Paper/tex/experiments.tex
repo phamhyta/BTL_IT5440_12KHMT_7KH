@@ -3,12 +3,12 @@
 
 We evaluate \toolname with four research questions:
 \begin{compactitem}
-  \item[(\textbf{RQ1})] \emph{When each reconstructed clause is decided by running a check (its acceptance test or a graph query) rather than by asking an LLM for a verdict, are non-conforming functions detected more reliably than by LLM-based checkers, without the prompt or a specification?} (\autoref{sec:exp-main})
+  \item[(\textbf{RQ1})] \emph{When each reconstructed clause is decided by running a check rather than by asking an LLM for a verdict, are non-conforming functions detected more reliably than by LLM-based checkers, without the prompt or a specification?} (\autoref{sec:exp-main})
   \item[(\textbf{RQ2})] \emph{Does abstaining on clauses that no native check can decide lower conformance risk?} (\autoref{sec:exp-sel})
   \item[(\textbf{RQ3})] \emph{Does regeneration catch injected backdoors that a forward checker misses?} (\autoref{sec:exp-regen})
   \item[(\textbf{RQ4})] \emph{What breaks when one expert is removed?} (\autoref{sec:exp-abl})
 \end{compactitem}
-The clauses and their acceptance tests are written by the same LLM backbone the judges use; only the verdict is taken out of the model's hands. Between RQ2 and RQ3, we also locate LLM judges on the trade-off of \autoref{thm:dilemma} (\autoref{sec:exp-frontier}). The supplement reports sensitivity to the regeneration count and the abstention threshold, and three case studies.
+The clauses and their acceptance tests are written by the same LLM backbone the judges use; only the verdict is taken out of the model's hands. \autoref{sec:exp-frontier} also locates LLM judges on the trade-off of \autoref{thm:dilemma}.
 
 \input{exp_setup}
 \input{exp_conformance_detection}
@@ -16,9 +16,3 @@ The clauses and their acceptance tests are written by the same LLM backbone the 
 \input{exp_the_judges_frontier}
 \input{exp_regeneration_based_anomaly_detection}
 \input{exp_grounding_expert_attribution}
-
-\subsection{Efficiency}
-\label{sec:exp-eff}
-The native checks make \emph{zero} LLM calls: a behavioural clause runs as a sandboxed test in about $0.08$\,s
-and an architecture clause as a sub-millisecond graph traversal. The model cost is one reconstruction call per unit, plus $K{=}3$
-regenerations for the security checks, against one call per clause, about five per unit, for an LLM judge (supplement).

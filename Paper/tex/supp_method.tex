@@ -1,0 +1,176 @@
+\section{Method Details}
+\label{sec:supp-method}
+This section gives the parts of the method the main paper states only briefly: the notation, the full
+procedure, and the design choices behind the routing, the gate and the overlay.
+\input{../tables/tab_notation}
+
+\subsection{Reconstruction and the clause schema}
+\label{sec:supp-recon}
+\comp{1} computes a reconstruction map $\lift(\repo)=(\dprompt,\dspec)$ that inverts generation,
+recovering the implied \emph{prompt} \dprompt{} and the de-facto \emph{specification} \dspec{} the
+code implies. From the code and its call graph, the reconstruction backbone states clauses at
+three altitudes: a de-facto \emph{product} requirement (the behaviour the code encodes, in natural
+language), a de-facto \emph{architecture} decision (a structural rule the code realises, such as ``all
+persistence flows through the repository layer'', read off the call and import graph), and de-facto
+\emph{behavioural} scenarios (the given/when/then the code satisfies). \dprompt{} is the higher-level
+request those clauses jointly answer.
+
+Each clause carries its altitude, a code \emph{anchor}, the deciding check, its evidence, the verdict,
+and a self-reported confidence $c\in[0,1]$ used only for abstention, as the tuple
+$\langle\alt,\,\text{anchor},\,\text{check type},\,\text{evidence},\,\text{verdict},\,c\rangle$. This schema makes the audit a re-runnable \emph{protocol}: anyone can
+re-execute a clause's check against its anchor without trusting the backbone, so each verdict doubles as
+an explanation. A \emph{clause ontology} fixes the router's domains: $\expert_{\textsc{exec}}$ takes
+executable input/output scenarios, $\expert_{\textsc{arch}}$ reachability or dependency constraints,
+and $\expert_{\textsc{dec}}$ product text decomposable into these, so routing does not depend on the
+backbone.
+
+\subsection{The native experts}
+\label{sec:supp-native}
+\emph{Execution} ($\expert_{\textsc{exec}}$)
+compiles a behavioural clause to an acceptance test and runs it~\cite{ferreira2025acceptance, jiang2024oracles}, hardened by mutation testing and fuzzing; its reach is bounded by LLM-driven test
+generation~\cite{ouedraogo2026prompt}. The \emph{graph invariant}
+($\expert_{\textsc{arch}}$) checks a forbidden edge or a required layering by traversing the call edges of a restricted code
+property graph~\cite{yamaguchi2014cpg} (containment, import and call edges only; no control or data
+dependence), as reflexion models do~\cite{murphy2001reflexion}; it is exact
+where the graph is complete, approximate under dynamic dispatch.
+\emph{Decomposition} ($\expert_{\textsc{dec}}$) reduces a product clause to sub-clauses for $\expert_{\textsc{exec}}$,
+leaving the rest \textsf{unverifiable}. In our runs it never reached a definite verdict: across all $164$ HumanEval+ tasks
+it received $246$ of $1{,}572$ clauses and returned \textsf{unverifiable} on all of them, so the product
+rung is grounded, if at all, only through regeneration.
+
+The native experts are refutation-sound \emph{by construction}: a failing test or a witnessed forbidden
+edge exhibits the violation in the code itself, so neither can come from satisfying code and $\rerr{}=0$ up to harness fidelity. Neither
+certifies satisfaction, since a test exercises only its inputs and a graph is only as complete as its
+analysis. An LLM judge is sound in \emph{neither} direction, emitting both verdicts from one resemblance
+judgement.
+
+A clause is \emph{mechanizable} ($\clause\in\mech$) if some routed expert returns a definite verdict, and
+\emph{residual} ($\clause\in\resid$) if every routed expert returns \textsf{unverifiable}: intent that no
+executed test or graph query decides, because it is irreducibly natural-language or its check could not be
+built or run.
+
+\subsection{Routing, the panel bounds and coverage}
+\label{sec:supp-routing}
+Routing is \emph{overlapping}: an executable behaviour that also constrains structure is
+decided by both $\expert_{\textsc{exec}}$ and $\expert_{\textsc{arch}}$. On the corpora of \autoref{sec:exp} this overlap does not occur: the clause ontology sends every clause to a single native expert, so groundedness is $0$ or $1$ and \thr{} has no effect; the overlap is exercised only by the additional property-based expert of \autoref{sec:supp-overlap}. \autoref{eq:route} includes $\expert_{\textsc{reg}}$: its competence domain is the
+clauses whose acceptance test can be replayed against a regeneration, so a clause it cannot witness
+leaves $\sigma_R$ undefined rather than \textsf{not\text{-}repro}.
+
+\smallskip\noindent\textbf{Trust, alarms, and coverage.} At a full quorum, a second routed expert
+tightens (a) only if its \aerr{} is below the incumbent's, and it adds its \rerr{} to (b). A
+refutation-sound expert adds nothing to (b), so for the native experts the price of another expert is
+coverage: every routed expert must accept before the clause is trusted, and \thr{} sets that price.
+
+\subsection{What the dilemma does and does not predict}
+\label{sec:supp-dilemma}
+The two measurable parts differ. Part (a) cannot be tested on a judge alone: any measured
+$(\aerr{J},\rerr{J})$ is consistent with every $\pi_{\phi}\le\aerr{J}/(1-\rerr{J})$, so a lower bound
+on $\pi_{\phi}$ needs a contrast the judge cannot supply, such as the same violations judged by a
+family the generator does not share. Part (b) is testable directly: no regime may lower both
+rates of the same judge (\autoref{sec:exp-frontier}).
+
+A permissive judge thus has a small \aerr{} and a large \rerr{}, which
+\autoref{thm:budget} cannot certify at the function grain, and a judge required to justify its verdict
+has the reverse. The pattern is visible elsewhere:
+prompt-level repair of perturbed code-generation inputs recovers only marginal ground and can make
+semantic cases worse~\cite{rabbi2026multilanguage}, and sweeping prompting strategies for
+security-relevant code generation moves the operating point along a curve rather than off
+it~\cite{deluca2026prompting}.
+
+\subsection{The regeneration expert}
+\label{sec:supp-regen}
+\autoref{eq:regenmiss} is \emph{not} monotone in $K$, because a strict majority over an even panel
+demands a larger agreeing fraction than over the odd panel above it ($2$ of $2$ against $2$ of $3$),
+so the channel misses less often at even $K$. The same rule governs how often a clause of intended
+behaviour comes back \textsf{not-repro}; that rate is the only one this corpus samples, and
+\autoref{sec:supp-more} tests its ordering in $K$, and \autoref{sec:supp-proofs} shows how unequal or dependent regenerators change \autoref{eq:regenmiss}. The
+regeneration expert thus grounds the prompt rung and supplies a
+\emph{second}, generator-independent verdict $\sigma_R$ for the spec rungs.
+
+\subsection{Why silence is not refutation}
+\label{sec:supp-silence}
+The $\bot$ cases of \autoref{eq:decide} matter: collapsing them onto \textsf{not\text{-}repro} reads
+\emph{silence as refutation}: a clause the channel cannot witness---an architecture invariant, which
+carries no acceptance test to replay---would become a flagged anomaly on conforming code, a false alarm
+manufactured by routing rather than by evidence, and exactly what \autoref{def:expert} forbids when it
+requires an expert to return \textsf{unverifiable} outside its domain.
+
+The gate unifies four decisions that prior auditors make separately and adds a fifth. Grounded,
+corroborated clauses are \emph{trusted} and form the \emph{grounded de-facto
+specification}
+\begin{equation}
+\label{eq:grounded}
+\dspec^{\,g} = \{\,\clause\in\dspec : \gate(\clause)=\text{trust}\,\},
+\end{equation}
+so trust on the spec rungs comes from the code, not from a written specification. A clause the code
+fails is a \emph{violation}. A clause no native check decides is \emph{abstained}, or \emph{rescued} when
+independent regenerations pass its check: reported as intended but never trusted, since its own check
+could not run on the code. Rescue is a designed outcome that our corpora never produce ($0$ of $346$
+clauses): the regeneration channel replays the clause's own acceptance test, so it falls silent
+exactly where the native check could not run. The fifth decision, \comp{5}, is the one forward checkers cannot make:
+behaviour the code grounds but no regeneration reproduces is an \anom{} (a backdoor, a hallucinated
+capability, scope creep), even when an authored specification \emph{licenses} it.
+
+\subsection{Prompt and specification overlay}
+\label{sec:overlay}
+\toolname{} is \emph{spec-optional}: \comp{6} runs only when the generation prompt \prompt{} or a written
+specification \aspec{} is supplied, and the grounding in \comp{2} and \comp{3} never depends on either.
+Given the prompt, it emits the generator-fidelity diff $D(\prompt,\dprompt)$: did the generator do
+more, or less, than it was told? Given \aspec{}, it diffs \aspec{} against $\dspec^{\,g}$ and
+arbitrates each mechanizable authored clause the code fails, with the regenerations as a third
+witness. If they fail it too ($\sigma_R=\textsf{not-repro}$), \aspec{} is \textsf{spec-stale}; if they
+pass it ($\sigma_R=\textsf{repro}$), the code is \textsf{code-stale}, including a required behaviour it
+never implemented. Commit history breaks ties, and a divergence neither side grounds is
+\textsf{residual}. A supplied artifact thus adds forward coverage, generator fidelity, and staleness
+arbitration, while the grounding stays independent of it.
+
+\subsection{Procedure, property, and cost}
+\label{sec:algo}
+\autoref{alg:specmirror} assembles the components: \comp{1} reconstructs (line 1), \comp{3}
+regenerates once with $K$ independent models (line 3), and for each clause \comp{2} records the
+reliability-weighted native verdict (lines 5--6), the regeneration expert $\sigma_R$ (line 7), and the
+gate \comp{4} decides (lines 8--14); \comp{6} adds the optional diffs (lines 16--19). The contribution
+is concentrated in lines 5--8: \autoref{thm:panel} bounds what the native channel trusts, and
+\autoref{thm:budget} sets how much false alarm reconstruction and every flagging channel may spend
+together. Trust is conferred by checks run against the code (the clause and its test are LLM-written, the verdict is not) \emph{and} by agreement across
+independent generators, so it survives the absence of a prompt or a written specification.
+
+\begin{figure}[!t]
+\vspace{-12pt}%
+  \begin{minipage}[t]{1.0\linewidth}
+    \removelatexerror
+    \captionsetup{type=algorithm}%
+\begin{algorithm}[H]
+\scriptsize
+\caption{\toolname{} selective grounded auditing}
+\label{alg:specmirror}
+\begin{algorithmic}[1]
+\Require repository \repo{}; optional prompt \prompt{}, written spec \aspec{}; threshold \thr{}; regenerations $K$
+\Ensure grounded de-facto spec, violations, anomalies, rescued clauses, (overlay)
+\State $(\dprompt,\dspec) \gets \lift(\repo)$ \Comment{\comp{1}: reconstruct implied prompt + clauses}
+\State $\dspec^{\,g}\gets\varnothing;\ V\gets\varnothing;\ A\gets\varnothing;\ U\gets\varnothing$
+\State $\{\repo_1,\dots,\repo_K\}\gets \regen(\dprompt)$ \Comment{\comp{3}: regeneration expert (once)}
+\For{each clause $\clause\in\dspec$ at altitude $\alt$}
+   \State $\route(\clause)\gets\{\expert\in\panel:\clause\in\mathrm{dom}(\expert)\}$ \Comment{\comp{2}: route to overlapping experts}   \State $\sigma_N \gets$ reliability-weighted native verdict over $\route(\clause)\cap\panel_N$ \Comment{\autoref{eq:sigman}}   \State $\sigma_R \gets$ strict-majority vote of the $\repo_i$ on which \chk{} runs; $\bot$ if none \Comment{\autoref{sec:regen}}
+   \State $g \gets \gate(\sigma_N,\sigma_R)$ \Comment{\comp{4}: interaction gate (\autoref{eq:decide})}
+   \If{$g$ is \textbf{trust}} $\dspec^{\,g}\gets\dspec^{\,g}\cup\{\clause\}$
+   \ElsIf{$g$ is \rescue{}} $U\gets U\cup\{\clause\}$ \Comment{intended, unverified}
+   \ElsIf{$g$ is \anom{}} $A\gets A\cup\{\clause\}$ \Comment{\comp{5}}
+   \ElsIf{$g$ is violation} $V\gets V\cup\{\clause\}$
+   \Else\ \textbf{abstain}
+   \EndIf
+\EndFor
+\If{\prompt{} provided} emit $D(\prompt,\dprompt)$ \Comment{\comp{6}: generator fidelity}
+\EndIf
+\If{\aspec{} provided} emit $D(\aspec,\dspec^{\,g})$ with staleness labels \Comment{\comp{6}}
+\EndIf
+\State \Return $\dspec^{\,g}, V, A, U$
+\end{algorithmic}
+\end{algorithm}
+  \end{minipage}
+\vspace{-14pt}%
+\end{figure}
+
+\noindent\textbf{Complexity.} Reconstruction is one pass with a graph slice, $\bO(|\repo|)$. Per clause the routed native experts dominate: an acceptance-test execution, a near-linear graph traversal, or a decomposition, with overlapping routing invoking at most two or three of them. The regeneration expert adds $K$ generations and $\bO(K\,|\dspec|)$ replays of the clauses' checks; we fix $K{=}3$ small
+open-weight regenerators, which a single commodity GPU can serve. The interaction gate is $\bO(1)$ per
+clause, and the optional overlay diff is $\bO(|\prompt|+|\aspec|+|\dspec|)$. An ungrounded judge spends one model call per clause; the native checks spend none.

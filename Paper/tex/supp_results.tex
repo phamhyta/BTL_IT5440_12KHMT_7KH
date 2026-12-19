@@ -16,6 +16,22 @@ verdict.
 \input{../tables/tab_rq1pair}
 \input{../tables/tab_schema}
 
+\autoref{tab:methods} compares the five methods under induced labels. The judges decide every clause and so score higher on raw catch and TF. A refutation-sound check keeps false alarms low (\autoref{thm:panel}(b)) and pays in coverage; \autoref{thm:grain} prices that trade per function.
+\input{../tables/tab_methods}
+
+For an instance of what relabelling changes, \texttt{is\_prime} with the guard \texttt{n < 1} for \texttt{n < 2} diverges on one of $154$
+inputs, yet all five of its clauses are induced \emph{violated}, though three hold.
+
+\subsection{Per-expert error rates}
+\label{sec:supp-eps}
+\autoref{tab:eps} reports both error rates of \autoref{def:expert}
+for each expert. The graph invariant is exact on the synthesised corpus; the execution check's
+per-clause acceptance error is an upper bound under unit-level labels, and its unit-level rate is
+$0.11$, falling to $0.04$ with differential testing. Both native experts have $\rerr{}{=}0$ by
+construction, so the panel's per-clause false alarm of $0.045$ is, by \autoref{eq:fdecomp}, the cost of
+reconstruction and harness faults rather than of the checks.
+\input{../tables/tab_eps}
+
 \subsection{Paired significance of the unit-level comparison}
 \label{sec:supp-paired}
 Every method scores the same $69$ units, so the comparison is paired. That pairing carries
@@ -104,6 +120,10 @@ designed after the results were known, and uses induced labels. It also shows wh
 law's shape.
 \input{../tables/tab_graindep}
 
+\subsection{The recall law, unit by unit}
+\label{sec:supp-recall}
+\autoref{thm:grain}(b) predicts unit recall from clause-level rates. Evaluated per unit at each unit's own clause count and witness-measured $m$, it tracks the measured unit recall within $0.032$ for all five methods, with no free parameter. How much of a judge's unit recall comes from its own false alarms depends on $m$: with $m{=}1$, B1's measured $f{=}0.23$ and $r{=}0.88$ predict $0.957$ against a measured $0.964$, mostly through false alarms, whereas at the measured mean $\bar m{=}3.35$ genuine detection alone accounts for nearly all of it.
+
 \subsection{Replication on MBPP+}
 \label{sec:supp-mbpp}
 Re-running the entire unit-level protocol on \textbf{MBPP+} with no retuning (\autoref{tab:unit_mbpp},
@@ -133,6 +153,7 @@ no handler-to-database path bypasses the repository is a global reachability que
 degrades monotonically as the graph grows, from $1.00$ to $0.67$ balanced accuracy at $120$
 functions, while $\expert_{\textsc{arch}}$ stays exact.
 \input{../tables/tab_arch}
+\autoref{fig:archscaling} (left) plots the degradation against graph size.
 
 \autoref{tab:realarch} repeats the measurement on three real codebases whose layer order is declared
 rather than invented by us. Each contract is the repository's own \texttt{import-linter} file, or for
@@ -171,13 +192,21 @@ tie-break that admits every error first within each tie would lift it above the 
 do so. A $10^4$-resample unit bootstrap puts the tie-averaged reduction at $[5\%,33\%]$ under unit labels, $[36\%,64\%]$ (narrow) and $[25\%,53\%]$
 (broad).
 
+Under unit labels, $95\%$ of random tie-breaks fall in $[0.169,0.222]$ and $0.2\%$ reach the unselective risk; under the per-clause labels none does. \autoref{fig:archscaling} (right) shows the curve.
+
+\subsection{Reading the judge's frontier}
+\label{sec:supp-frontier}
+The closest judge sits $2.8\times$ further
+from the budget than \toolname{}, and every judge's lower limit is at least $4.9\times$ the budget. Intervals treat clauses as
+independent; clauses of one function are correlated, so the true intervals are wider.
+
 \subsection{Overlapping routing and the quorum}
 \label{sec:supp-overlap}
 On the corpora of the main paper exactly one native expert is routed per clause, so groundedness is
 $0$ or $1$, \autoref{thm:panel} reduces to that expert's own rates and \thr{} is inert. To exercise
 the quorum we added a second behavioural expert that fuzzes a clause's declared input domain with
 property-based testing and refutes only on an exception a careful function would not raise. It is in
-domain for $359$ of $1{,}572$ clauses alongside $\expert_{\textsc{exec}}$, and both parts of \autoref{thm:panel} hold on every routing set, with equality. As the remark after the proposition predicts, the second expert's acceptance error
+domain for $359$ of $1{,}572$ clauses alongside $\expert_{\textsc{exec}}$, and both parts of \autoref{thm:panel} hold on every routing set, with equality. As \autoref{sec:supp-routing} predicts, the second expert's acceptance error
 ($0.969$ against $0.322$) does not tighten part (a), its refutation error ($0.000$) adds nothing to
 part (b), and it costs coverage ($0.685\to0.676$ as \thr{} rises from $0.25$ to $1$). The quorum
 binds, but \thr{} is a weak dial here: only $143$ of the $1{,}572$ clauses have an intermediate
@@ -229,6 +258,18 @@ regenerator lineages reproduce at different rates ($0.611$--$0.722$), so the Poi
 the right family; it moves the predicted $K{=}3$ \textsf{not-repro} rate from $0.266$ to $0.231$ and leaves the order
 of $K$ unchanged. The reproduction check itself is deterministic given fixed regenerations: three
 repeated passes over $41$ clauses with a warm cache flip no vote.
+
+\subsection{Run details}
+\label{sec:supp-rq3run}
+HumanEval+ has $164$ tasks, but six reuse the function name of an earlier task (\texttt{add},
+\texttt{solve}, \texttt{sort\_array}, \texttt{sum\_squares}, \texttt{triangle\_area},
+\texttt{correct\_bracketing}). The RQ3 runs keyed units by function name, so the later task of each pair
+was skipped as already audited, leaving $158$. The drop is an identifier collision, not a selection on
+difficulty; SpecDrift-Bench~0.2 keys units by task id. The two-stage run ($N{=}484$) stopped after
+HumanEval/125, whose $126$ tasks have $122$ distinct function names. \autoref{fig:channels} compares the
+channels by backdoor family; the structural channel raises no alarm on the $16$ benign stress functions,
+and joint evasion across all families under deceptive cover is $0.01$.
+\input{../figures/fig_rq3pair}
 
 \subsection{Recall by trigger stealth and by channel}
 \label{sec:supp-channels}

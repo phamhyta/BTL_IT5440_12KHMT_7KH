@@ -1,0 +1,19 @@
+\section{Further Notes on Threats to Validity}
+\label{sec:supp-threats}
+The short syntax-tree rule that recovers the injected shape raises $17/164$ false alarms on clean units.
+Organically insecure generated code~\cite{pearce2022copilot} is a further real-fault corpus left to future work.
+The per-expert error rates used as routing weights are measured only
+within this corpus, and the graph invariant's acceptance error is measured on a corpus where the call
+graph is complete by construction. The graph is a restricted CPG with containment, import and call
+edges only (no control or data dependence); on three real repositories ($317$ files, $5{,}340$ call
+sites) its call edges have recall $0.993$ and precision $0.764$ under static binding ($0.981$ if dynamic
+dispatch is credited). Its checks are static, so dynamic dispatch,
+reflection and runtime code generation can create edges the invariant never sees.
+
+Three mechanisms of
+the method are not exercised by the main evaluation, where one native expert decides each clause. The
+quorum \thr{} binds only once a second, property-based expert is added; there both bounds of
+\autoref{thm:panel} hold with equality on every routing set, but \thr{} is a weak dial (\autoref{sec:supp-overlap}).
+The rescue outcome is unreachable on these corpora by construction rather than merely unobserved,
+because the regeneration channel replays the clause's own acceptance test. The decomposition expert
+is never decisive, so its guarantee is proved but not measured.

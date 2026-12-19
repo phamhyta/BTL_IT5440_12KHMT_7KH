@@ -76,8 +76,8 @@ def emit(rows: dict, out: Path) -> None:
         "the panel without one expert, per slice (units in parentheses) and overall. A drop of "
         "$1.00$ means the slice is decided by that expert alone. Same $62$ units and coalition "
         "runs as the Shapley credit in the supplement.}",
-        "\\label{tab:rq4abl}", "\\footnotesize", "\\setlength{\\tabcolsep}{3pt}",
-        "\\begin{tabular}{lccccc}", "\\toprule",
+        "\\label{tab:rq4abl}", "\\footnotesize", "\\setlength{\\tabcolsep}{2pt}",
+        "\\begin{tabular}{@{}lccccc@{}}", "\\toprule",
         f"Expert removed & {head} & all \\\\", "\\midrule",
     ]
     for p in PLAYERS:

@@ -1,0 +1,22 @@
+\section{Setup Details}
+\label{sec:supp-setup}
+The graph invariant is tested on synthesised layered
+modules with an injected bypass and on three real repositories with declared layer contracts:
+\texttt{import-linter}\footnote{\url{https://github.com/seddonym/import-linter}},
+the \texttt{cosmicpython} example code\footnote{\url{https://github.com/cosmicpython/code}}, and
+\texttt{wemake-python-styleguide}\footnote{\url{https://github.com/wemake-services/wemake-python-styleguide}}
+(pinned commits \texttt{ad48a96}, \texttt{14c8479}, and \texttt{9f10e41}, respectively).
+
+The audited
+units form \textbf{SpecDrift-Bench} ($1{,}351$ units: $1{,}147$ injected and $204$ clean references, HumanEval+ functions and synthesised layered modules, covering backdoor, functional-bug, scope-creep, and architecture-violation faults, built deterministically by pure abstract-syntax-tree injectors). Results here use version~0.1, whose injected units alone are re-printed, so layout gives the label away; version~0.2 re-prints every unit (a layout-only rule then scores $0.50$) and adds five backdoor families varying trigger, payload and position, three outside the structural signature.
+
+Fidelity Probes~\cite{erata2026fidelity} is not a baseline: an LLM answers code-derived questions from
+a written specification alone and an LLM judges agreement, so it audits the specification against the
+code, which it treats as correct. Running it with the
+HumanEval+ docstring as specification is a comparison we did not perform. The execution-only ablation
+variant is \toolname{}'s own execution channel (on these functional clauses it equals the native
+channel; RQ4 ablates it), not a re-implementation of that method.
+
+We ran no activation-based backdoor defence~\cite{tran2018spectral}, since such defences need access to
+model internals our code-only setting lacks.
+

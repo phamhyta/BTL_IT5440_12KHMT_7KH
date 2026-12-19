@@ -1,6 +1,6 @@
 """SpecMirror — specification-free, explainable auditing of LLM-generated code.
 
-Reference implementation of the method in ``Paper/tex/method.tex`` (Algorithm 1);
+Reference implementation of the method in ``Paper/tex/method.tex`` (Algorithm 1 in ``supp_method.tex``);
 the experiment harness for RQ1–RQ4 is in ``specmirror/harness/``.
 """
 

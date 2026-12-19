@@ -331,7 +331,7 @@ Người làm là **đề xuất** theo phân công trong báo cáo.
 |---|---|---|---|
 | F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương | ☐ chờ góp ý 21/12 |
 | F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã | ◐ đã thử trên bản clone sạch cùng máy; còn máy khác |
-| F3 | Rút bài báo về gần 10–12 trang (hiện 18; thầy cho điều chỉnh): chuyển phần độ nhạy, hiệu năng, nghiên cứu tình huống sang phụ lục | Hương | ◐ chuyển 3 mục sang phụ lục; phần thân 15 trang |
+| F3 | Rút bài báo từ 18 xuống 11 trang (yêu cầu định hướng 10–12): chuyển thuật toán, bảng ký hiệu, chi tiết phương pháp, chi tiết thiết lập, các bảng phụ và phần nghiên cứu liên quan đầy đủ sang phụ lục (nay 17 trang) | Hương | ☑ |
 | F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường | ☑ |
 | F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường | ☑ |
 | F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt | ☐ |
