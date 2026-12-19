@@ -58,3 +58,4 @@ bao-cao/*.pdf
 # Tài liệu môn học không phân phối lại
 Reference/*.pdf
 !Reference/ThongbaoLan2.IT5440.20261.pdf
+!Reference/IT5440_Thong_bao_KH.pdf

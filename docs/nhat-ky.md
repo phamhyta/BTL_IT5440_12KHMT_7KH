@@ -1120,3 +1120,11 @@
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
 
+### 141. Lập kế hoạch theo thông báo KH và đánh giá lần 2
+
+*Yêu cầu:* Thêm thông báo cho các nhóm KH và bản đánh giá lần 2 vào repo; làm tiếp vào kế hoạch, kiểm tra cần làm gì để hoàn thiện.
+
+*Việc đã làm:* Trợ lý AI thêm hai tài liệu vào `Reference/`, đối chiếu yêu cầu với repo và viết mục 9 của kế hoạch. Khi rà Mệnh đề 2 tìm ra hai phản ví dụ cho trường hợp xác suất báo nhầm không đồng nhất; kiểm trên log RQ1 thì cận vẫn đúng với mọi phương pháp. Chưa thực hiện việc nào trong mục 9.
+
+*File:* Reference/, .gitignore, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+

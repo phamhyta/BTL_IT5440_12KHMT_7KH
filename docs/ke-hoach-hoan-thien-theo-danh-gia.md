@@ -265,3 +265,100 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 
 **Những gì vẫn giữ.** Mọi điểm review nêu vẫn được tôn trọng: các sửa chữa đã làm được giữ nguyên, các việc chưa làm vẫn nằm trong kế hoạch. Nhóm không bỏ tính trung thực: số liệu vẫn đúng, giới hạn vẫn khai báo, bản đăng ký trước vẫn giữ. Điều thay đổi là **thứ tự và trọng tâm trình bày**, không phải nội dung khoa học. Các việc cần chạy API (mục 7.4) và gán nhãn người (R10) vẫn để làm khi có điều kiện, không phải điều kiện bắt buộc để hoàn thiện bài.
 
+---
+
+## 9. Kế hoạch theo thông báo KH và đánh giá lần 2 (lập ngày 19/12/2026)
+
+**Căn cứ:** [thông báo cho các nhóm KH](../Reference/IT5440_Thong_bao_KH.pdf) và [đánh giá lần 2](../Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (≈ 8,4; lần 1 ≈ 8,0). Chỗ nào mục này khác các mục trên thì theo mục này.
+
+| Hạn | Việc |
+|---|---|
+| **23h00 Chủ nhật 20/12** | Nộp lần 3, tag `IT5440-R3-20261220` |
+| 21/12 | Thầy gửi góp ý |
+| **23h00 Thứ Tư 23/12** | Nộp bản cuối, tag `IT5440-FINAL-20261223` |
+| Sáng 26/12 | Bảo vệ, nghiệm thu công cụ |
+
+Thầy giao riêng cho nhóm 07KH ba trọng tâm: **(a)** rà giả thiết và tính đúng của các mệnh đề xác suất, **(b)** phân tích sai số không đồng nhất và phụ thuộc, **(c)** hoàn thiện dữ liệu để tái lập. Phần phương pháp và tính đúng nặng nhất trong thang điểm (2,5/10). Cả ba trọng tâm làm được mà không cần API.
+
+### 9.1 Kết quả rà nhanh ngày 19/12
+
+1. **Mệnh đề 2 (định luật hạt) thiếu giả thiết.** Phát biểu dùng một xác suất báo nhầm $f$ chung cho mọi mệnh đề. Nếu bỏ giả thiết đó, cận $1-(1-f)^{\bar k}$ có thể sai:
+   - *Không đồng nhất trong một hàm:* $k=2$, $f_1=0{,}1$, $f_2=0$, độc lập. Báo nhầm mức hàm là 0,100, lớn hơn cận 0,0975 tính theo $f$ trung bình.
+   - *$f$ phụ thuộc $k$:* một nửa số hàm có $k=1, f=1$, nửa còn lại $k=9, f=0$. Báo nhầm mức hàm là 0,50, lớn hơn cận 0,41 tính theo $f$ gộp 0,1 và $\bar k=5$.
+   - *Vẫn đúng trong mọi trường hợp:* cận hợp $\min(1,\bar k f)$ với $f$ gộp theo mệnh đề. Mệnh đề 3 cũng không hỏng, vì nó yêu cầu từng mệnh đề đều $\le b$.
+   - Không đồng nhất *giữa* các hàm có cùng $k$ thì không phá cận (do tính lồi).
+2. **Trên log RQ1** (40 đơn vị sạch `*_clean`, 197 mệnh đề, nhãn quảng bá), cận vẫn đúng với mọi phương pháp:
+
+   | Phương pháp | $f$ | Đo được | Cận theo luật | Cận hợp | $f$ khi $k\le4$ / $k>4$ | P(độc lập cho giá trị ≤ đo được) |
+   |---|---|---|---|---|---|---|
+   | SpecMirror | 0,036 | 0,150 | 0,163 | 0,175 | 0,026 / 0,038 | 0,39 |
+   | B1 | 0,218 | 0,650 | 0,703 | 1,000 | 0,184 / 0,226 | 0,24 |
+   | B2 | 0,203 | 0,600 | 0,673 | 1,000 | 0,211 / 0,201 | 0,12 |
+   | B3 | 0,132 | 0,375 | 0,502 | 0,650 | 0,079 / 0,145 | 0,004 |
+   | B4 | 0,168 | 0,525 | 0,595 | 0,825 | 0,132 / 0,176 | 0,12 |
+
+   Chỉ B3 có bằng chứng rõ là báo nhầm dồn cụm trong cùng hàm. Đây là phân tích thăm dò; bảng trong bài có 41 đơn vị sạch nên số hơi khác ($f=0{,}045$).
+3. **"Sáu phương pháp" thực ra là năm phép kiểm.** Bản chỉ-thực-thi cho đúng các phán quyết của SpecMirror trên RQ1, nên không phải bằng chứng thứ sáu. Với $f$ nhỏ, cận cũng gần như tự thỏa; phải nói rõ phép thử mạnh đến đâu.
+4. **Benchmark của các số trong bài không có ở bản hiện tại.** Bài tính trên 0.1 (1.351 đơn vị), thư mục `Code/data/benchmark/` chỉ còn 0.2. Bản 0.1 còn trong lịch sử git (`e8970fe`). `Code/README.md` vẫn ghi 1.351 đơn vị và số test cũ.
+5. **Lỗi hình dạng cửa sau mà đánh giá lần 2 nêu là đúng.** Một quy tắc AST viết lại độc lập bắt 164/164 ở năm họ cũ, 150–151 ở năm họ mới, báo nhầm 17/164 đơn vị sạch (độ chính xác cân bằng 0,91–0,95).
+6. **Kết quả dự phóng nằm trong phần thực nghiệm.** Precision ở tỷ lệ 1% (0,38; 0,15; 0,24) là số ngoại suy; thông báo không cho để trong phần kết quả.
+
+### 9.2 Cần nhóm quyết ngay
+
+| # | Quyết định | Đề xuất |
+|---|---|---|
+| Q1 | Phát hành log và nhãn. Thông báo yêu cầu kết quả từng trường hợp và dữ liệu đủ để tính lại số liệu; nhóm đang giữ kín, và kho GitHub hiện **công khai** | Đưa `data/runs` (11 MB) và `data/labels` (1 MB) vào `Evidence/`. Muốn giữ kín thì chuyển kho sang riêng tư và cấp quyền cho thầy trước khi nộp. Không nộp thiếu, vì đây là trọng tâm (c) |
+| Q2 | Lô thử khoảng 50 đơn vị bằng API (ước 1–5 USD) | Nên chạy sau khi nộp lần 3, để có số token và chi phí thật. Không bắt buộc |
+
+### 9.3 Trước 23h00 ngày 20/12 (nộp lần 3)
+
+Người làm là **đề xuất** theo phân công trong báo cáo.
+
+| # | Việc | Sản phẩm | Đề xuất người làm |
+|---|---|---|---|
+| N1 | Sửa Mệnh đề 2: ghi rõ giả thiết $f$ chung, thêm hai phản ví dụ và cận hợp không cần giả thiết; rà lại giả thiết Mệnh đề 1, 3, 4 và Phương trình 7 (các mô hình sinh lại có cùng $\rho$ và độc lập) | Bài, phụ lục chứng minh, chương 3 báo cáo | Hương |
+| N2 | Phân tích không đồng nhất và phụ thuộc: script tính bảng ở 9.1 ý 2 cho cả HumanEval+ và MBPP+, có test cho hai phản ví dụ | `emit_grain_dependence.py`, bảng trong phụ lục và báo cáo | Đức |
+| N3 | Sửa "sáu phương pháp" thành năm; nói rõ phép thử mạnh đến đâu | Bài, báo cáo, slide | Đức |
+| N4 | Tóm tắt mở bằng định luật hạt và kiểm tra phi cục bộ; bỏ "highest F1, 11–18%" khỏi câu mở; kết luận mức hàm nói đúng là chưa có ý nghĩa và đổi chiều khi in lại | Tóm tắt, kết luận, slide | Hương |
+| N5 | Chuyển precision dự phóng ra khỏi phần kết quả | Thảo luận hoặc phụ lục, ghi rõ là ngoại suy | Cường |
+| N6 | `Evidence/`: bảng khẳng định → bảng/hình → dữ liệu → script → trạng thái (đã kiểm chứng, thăm dò, chưa tái lập được) | `Evidence/README.md` và log, nhãn theo Q1, kèm SHA-256 | Đạt |
+| N7 | Đưa benchmark 0.1 trở lại cạnh 0.2; sửa `Code/README.md` | `Code/data/benchmark/v0.1/` | Dũng |
+| N8 | `INSTALL.md` và `REPRODUCE.md`: ví dụ nhỏ, tính lại từ log (Replay), chạy lại toàn bộ (Live); ghi mô hình, phiên bản, prompt, số lần gọi, chi phí. Chi phí đợt một chưa có số: tra lịch sử OpenRouter, không có thì ghi là không có | Hai file | Dũng |
+| N9 | `emit_all` không ghi đè bảng của bài khi chạy `--check` | Sửa script, có test | Dũng |
+| N10 | `REVIEW_RESPONSE.md`: trả lời từng ý của hai bản đánh giá và thông báo | File ở gốc | Hương |
+| N11 | `CONTRIBUTIONS.md` và `AI_USAGE.md` | Hai file | Cả nhóm |
+| N12 | Bảng đối chiếu tính mới: kế thừa gì, giải quyết hạn chế nào, mới ở đâu; từ khóa và tiêu chí chọn tài liệu; kiểm lại DOI Galápagos | `Reference/novelty-matrix.md`, `ref.bib` | Lan |
+| N13 | `Research/`: đề xuất nghiên cứu tiếp theo, đủ 7 mục thầy yêu cầu | `Research/blueprint.md` | Hương |
+| N14 | Slide: số và thông điệp theo bài mới, thống nhất một cách nói về B3 khi in lại; xuất PDF | `Presentation/*.pptx`, `.pdf` | Cương |
+| N15 | README gốc có link tới từng sản phẩm chính thức; kiểm tra không lộ khóa; build lại PDF; tạo tag; gửi thông báo theo mẫu của thầy | Tag `IT5440-R3-20261220` | Hương |
+
+**Nếu không kịp hết,** ưu tiên: N1, N2, N6, N7, N8, rồi N10, N11, N15. Các việc còn lại làm trước 23/12 và ghi rõ là chưa xong trong `REVIEW_RESPONSE.md`.
+
+### 9.4 Từ 21/12 đến 23h00 ngày 23/12 (bản cuối)
+
+| # | Việc | Đề xuất người làm |
+|---|---|---|
+| F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương |
+| F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã |
+| F3 | Rút bài báo về gần 10–12 trang (hiện 18; thầy cho điều chỉnh): chuyển phần độ nhạy, hiệu năng, nghiên cứu tình huống sang phụ lục | Hương |
+| F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường |
+| F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường |
+| F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt |
+| F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag `IT5440-FINAL-20261223` | Lan + Hương |
+
+### 9.5 Chuẩn bị bảo vệ sáng 26/12
+
+- Trình diễn công cụ và **tái tạo tại chỗ một kết quả chính từ log**. Đề xuất: bảng định luật hạt và bảng không đồng nhất (chạy vài giây, không cần mạng).
+- Kết quả bất lợi để giải trình: hai phản ví dụ của Mệnh đề 2; B3 vượt SpecMirror khi in lại mã; truy vấn tĩnh ngang kênh cấu trúc.
+- Mỗi người trình bày được bài toán, phương pháp, kết quả, giới hạn và **phần việc mình trực tiếp làm**, vì điểm từng người có thể khác nhau. Tập ít nhất một buổi trước 25/12.
+
+### 9.6 Sau học phần
+
+- Benchmark 0.3: cửa sau đa dạng về hình dạng câu lệnh, mã sạch có chú thích, nhiều câu che đậy. Làm trước khi chạy RQ4.
+- Chạy RQ1, RQ2 rồi RQ4, RQ5 theo bản đăng ký trước (mục 7.4); nhãn người (R10); ≥ 10 kho (R12); người thứ hai lọc lại 190 tiêu đề.
+- **arXiv và hội nghị (P4, P6): chỉ nộp sau khi thống nhất với thầy** về nội dung, danh sách tác giả và nơi công bố.
+
+### 9.7 Điều chỉnh mục 8
+
+Đánh giá lần 2 đồng ý với việc trình bày gọn và nêu điểm mạnh trước, nhưng không đồng ý dùng "F1 cao nhất" để mở bài, vì số đó lấy từ điều kiện mà Nguyên tắc 5 của nhóm đã loại. Nhóm tiếp thu: ví dụ RQ1 ở định hướng 3 của mục 8 **không áp dụng nữa**. Ba điểm mạnh để mở bài là định luật hạt, kiểm tra phi cục bộ và phân tích nhãn quảng bá.
+
