@@ -10,7 +10,7 @@
 | Mệnh đề và chứng minh | Soạn và rà soát; tìm ra hai phản ví dụ của định luật hạt (19/12) | Phản ví dụ có test tự động; chứng minh ở phụ lục để người đọc kiểm |
 | Mã nguồn, test | Viết phần lớn mã và test của đợt sửa sau đánh giá lần 1 và lần 2 | Bộ test; số liệu đếm lại bằng script độc lập với script sinh bảng |
 | Nhãn mệnh đề | Gán nhãn kèm nhân chứng chạy được | Nhân chứng chạy lại được; **chưa có người gán độc lập** |
-| Viết bài, báo cáo, slide, tài liệu trong repo | Soạn thảo và chỉnh sửa, gồm cả phần lớn nội dung của đợt sửa 07–19/12, bảng giải trình và file này | Đối chiếu số với log; phần diễn giải cần người đọc lại |
+| Viết bài, báo cáo, slide, tài liệu trong repo | Soạn thảo và chỉnh sửa, gồm cả phần lớn nội dung của đợt sửa 07–19/12, bảng giải trình và file này | Đối chiếu số với log |
 | Commit | Tạo commit cho phần việc AI thực hiện | |
 
 **Giới hạn cần biết**

@@ -6,6 +6,20 @@ Tiểu luận môn IT5440 – Nguyên lý và kỹ thuật phân tích chương 
 
 Nhóm: Trần Xuân Hương, Bùi Thị Hoàng Lan, Phạm Việt Dũng, Lê Văn Đức, Nguyễn Thành Đạt, Bùi Mạnh Cường, Lê Duy Cương.
 
+## Kết quả chính
+
+Câu hỏi của bài: khi nào nên chạy kiểm tra thật trên mã, thay vì hỏi một LLM xem mã có đúng không (LLM judge)? Mỗi hàm được tách thành khoảng 5 yêu cầu nhỏ (mệnh đề). Chỉ cần một yêu cầu bị báo lỗi là cả hàm bị báo lỗi.
+
+- **Báo nhầm nhỏ cộng dồn thành lớn (định luật hạt).** LLM judge báo nhầm 15–23% ở mỗi yêu cầu, nên báo nhầm tới 39–66% số hàm đúng; SpecMirror là 17%. Với f là tỷ lệ báo nhầm mỗi yêu cầu và k là số yêu cầu, cận trên 1 − (1 − f)^k đúng trong cả 10 phép đo (5 phương pháp, 2 bộ dữ liệu).
+- **Chưa cấu hình judge nào đạt mức cho phép.** Muốn báo nhầm không quá 10% số hàm thì mỗi yêu cầu chỉ được báo nhầm khoảng 2%. Cấu hình tốt nhất trong 6 cấu hình đã thử là 12,5%. SpecMirror là 4,5%, cũng chưa chắc đạt.
+- **Tính chất phải nhìn cả hệ thống**, ví dụ mọi truy cập cơ sở dữ liệu phải qua một tầng chung: kiểm tra trên đồ thị gọi hàm đúng 100%, judge còn 67% khi có 120 hàm.
+- **Điểm F1 mức hàm: chưa phân thắng bại.** SpecMirror đạt 0,83, các judge 0,66–0,76, nhưng chênh lệch với judge tốt nhất (B3) chưa có ý nghĩa thống kê (p = 0,19). Khi in lại mã nguồn, B3 cao hơn: 0,925 so với 0,872 trên 168 hàm (p = 0,077).
+- **Bỏ ngỏ yêu cầu không kiểm tra được** làm giảm rủi ro kết luận sai 13–18% theo nhãn mức hàm, 39–57% theo nhãn từng yêu cầu.
+- **Backdoor: có tác dụng trong phạm vi hẹp.** So cấu trúc mã với các bản do mô hình khác viết lại thì tìm được hết hai loại khó đã biết mẫu, nhưng 0/64 với mẫu mới. Một truy vấn tĩnh dùng cùng mẫu làm tốt bằng hoặc hơn.
+- **Mỗi loại lỗi chỉ do một bộ kiểm tra quyết định;** bỏ bộ đó là lọt lỗi.
+
+**Giới hạn:** lỗi và backdoor trong dữ liệu là do nhóm tiêm vào; nhãn từng yêu cầu có AI hỗ trợ, chưa có người kiểm độc lập. Từng con số kèm dữ liệu nguồn và script: [Evidence/](Evidence/README.md).
+
 ## Sản phẩm chính thức
 
 | Sản phẩm | Đường dẫn |

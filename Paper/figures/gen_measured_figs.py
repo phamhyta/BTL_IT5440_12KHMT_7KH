@@ -180,7 +180,7 @@ def fig_prevalence() -> None:
     ax.set_xscale("log"); ax.set_xlabel("anomaly prevalence"); ax.set_ylabel("precision")
     ax.set_ylim(0, 1.05)
     ax.axhspan(0, 0.1, color="#c0392b", alpha=0.05)
-    ax.annotate("triage only", xy=(0.0012, 0.04), fontsize=7, color="#8a3b30")
+    ax.annotate("triage only", xy=(0.13, 0.03), fontsize=7, color="#8a3b30")
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.01), ncol=3,
               fontsize=7, frameon=False, borderaxespad=0, handlelength=1.4,
               columnspacing=1.1, handletextpad=0.5)

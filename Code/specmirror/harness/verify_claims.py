@@ -80,6 +80,15 @@ def c_unit(d: Data, store: str) -> Values:
             for k, v in unit_scores(us[m]).items() if k != "recall"}
 
 
+def holm(p: Values) -> Values:
+    """Holm-adjusted p-values over one family of comparisons."""
+    out, worst = {}, 0.0
+    for i, (k, v) in enumerate(sorted(p.items(), key=lambda kv: kv[1])):
+        worst = max(worst, min(1.0, v * (len(p) - i)))
+        out[k] = worst
+    return out
+
+
 def c_mcnemar(d: Data) -> Values:
     us = units(d.rows("runs/rq1_full"))
     right = {m: {u: any(f) == b for u, (b, f) in us[m].items()} for m in ("specmirror", "b5")}
@@ -122,14 +131,16 @@ def c_format_all(d: Data) -> Values:
                        ("no docstring", "rq1_full_humaneval_plus_nodoc")):
         us = units(d.rows(f"runs/{store}"))
         shared = set.intersection(*(set(us[m]) for m in ("specmirror", *JUDGES)))
-        ok = {}
+        ok = {m: {u: any(us[m][u][1]) == us[m][u][0] for u in shared}
+              for m in ("specmirror", *JUDGES)}
+        p = {}
+        for j in JUDGES:
+            win = sum(ok["specmirror"][u] and not ok[j][u] for u in shared)
+            lose = sum(ok[j][u] and not ok["specmirror"][u] for u in shared)
+            p[j] = binomtest(win, win + lose, 0.5).pvalue
         for m in ("specmirror", "b5"):
-            sub = {u: us[m][u] for u in shared}
-            out[f"{m} {tag} F1"] = unit_scores(sub)["F1"]
-            ok[m] = {u: any(f) == b for u, (b, f) in sub.items()}
-        win = sum(ok["specmirror"][u] and not ok["b5"][u] for u in shared)
-        lose = sum(ok["b5"][u] and not ok["specmirror"][u] for u in shared)
-        out |= {f"{tag} units": len(shared), f"{tag} p": binomtest(win, win + lose, 0.5).pvalue}
+            out[f"{m} {tag} F1"] = unit_scores({u: us[m][u] for u in shared})["F1"]
+        out |= {f"{tag} units": len(shared), f"{tag} p": p["b5"], f"{tag} Holm p b1": holm(p)["b1"]}
     return out
 
 
@@ -242,7 +253,7 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
             {"specmirror measured": .216, "specmirror law": .247, "b1 measured": .746, "b1 law": .879,
              "b2 measured": .751, "b2 law": .908, "b5 measured": .509, "b5 law": .706,
              "b6 measured": .634, "b6 law": .794}, 3),
-    "C03": ("Unit F1 and false alarm, HumanEval+", "Tab. 6", ("runs/rq1_full",),
+    "C03": ("Unit F1 and false alarm, HumanEval+", "Tab. 4", ("runs/rq1_full",),
             lambda d: c_unit(d, "runs/rq1_full"),
             {"specmirror F1": .83, "specmirror FA": .17, "b1 F1": .66, "b1 FA": .66, "b5 F1": .76,
              "b5 FA": .39}, 2),
@@ -255,29 +266,30 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
             ("runs/rq1_full", *(f"runs/rq1_full_t0.2_s{s}" for s in range(1, 6))), c_seeds,
             {"shared units": 62, "specmirror F1": .87, "specmirror FA": .13, "min F1 ratio": 1.11,
              "max F1 ratio": 1.18, "min FA ratio": 1.37, "max FA ratio": 2.84}, 2),
-    "C06b": ("Five reconstruction samples, every unit they share", "S3.3",
+    "C06b": ("Five reconstruction samples, every unit they share", "S5.4",
              tuple(f"runs/rq1_full_t0.2_s{s}" for s in range(1, 6)), lambda d: c_seeds(d, False),
              {"shared units": 81, "specmirror F1": .89, "specmirror FA": .13, "min F1 ratio": 1.07,
               "max F1 ratio": 1.15, "min FA ratio": 1.28, "max FA ratio": 2.76}, 2),
-    "C07": ("Advantage not robust to formatting or docstrings", "Sec. 5.2, S3.4",
+    "C07": ("Advantage not robust to formatting or docstrings", "Sec. 5.2, S5.5",
             ("runs/rq1_full", "runs/rq1_full_humaneval_plus_reparsed",
              "runs/rq1_full_humaneval_plus_nodoc"), c_format,
             {"specmirror reprinted F1": .877, "b5 reprinted F1": .931,
              "specmirror no docstring F1": .724, "b5 no docstring F1": .807}, 3),
-    "C07b": ("The same two conditions on every unit re-run", "S3.4",
+    "C07b": ("The same two conditions on every unit re-run", "S5.5",
              ("runs/rq1_full_humaneval_plus_reparsed", "runs/rq1_full_humaneval_plus_nodoc"),
              c_format_all,
              {"reprinted units": 168, "specmirror reprinted F1": .872, "b5 reprinted F1": .925,
-              "reprinted p": .077, "no docstring units": 145, "specmirror no docstring F1": .667,
+              "reprinted p": .077, "reprinted Holm p b1": .045,
+              "no docstring units": 145, "specmirror no docstring F1": .667,
               "b5 no docstring F1": .701}, 3),
     "C08": ("Graph check exact, judge falls to 0.67", "Fig. 4", ("runs/rq1_arch",), c_arch,
             {"earch worst size": 1.0, "judge worst size": .67}, 2),
     "C09": ("Three real repositories", "Sec. 5.2", ("runs/rq1_realarch",), c_realarch,
             {"earch min": 1.0, "judge min": .58, "judge max": .72}, 2),
-    "C10": ("Clause labels flip the comparison", "Tab. 5",
+    "C10": ("Clause labels flip the comparison", "Tab. 3",
             ("runs/rq1_full", "labels/clause_gt", "labels/clause_gt_broad"), c_labels,
             {"specmirror narrow F1": .81, "b5 narrow F1": .67}, 2),
-    "C11": ("No judge configuration meets the budget", "Tab. 8", ("runs/judge_frontier",), c_frontier,
+    "C11": ("No judge configuration meets the budget", "Tab. 5", ("runs/judge_frontier",), c_frontier,
             {"configurations": 6, "lowest beta": .125, "times budget": 5.9}, 1),
     "C12": ("Behavioural channel, K=3", "Sec. 5.5", ("runs/rq3_seeds_nostatic",), c_behav,
             {"seeds": 5, "recall": .562, "clean FA": .172}, 3),

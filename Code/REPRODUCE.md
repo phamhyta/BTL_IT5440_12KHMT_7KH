@@ -70,11 +70,11 @@ Cấu hình đầy đủ ở [`configs/models.yaml`](configs/models.yaml).
 
 ### Số lần gọi và chi phí
 
-Đợt một **không ghi** số lần gọi, số token và chi phí vào log, nên nhóm không có số chính xác. Cache còn lưu 24.070 lần gọi; ước từ độ dài văn bản và giá ngày 19/12/2026, đợt một tốn khoảng 3–10 USD. Đợt hai ước tính 100–150 nghìn lần gọi, 35–95 USD ([kế hoạch, mục 7.4](../docs/ke-hoach-hoan-thien-theo-danh-gia.md)).
+Đợt một **không ghi** số lần gọi, số token và chi phí vào log, nên nhóm không có số chính xác. Cache câu trả lời của đợt một có 54.826 lần gọi; ước từ độ dài văn bản và giá ngày 19/12/2026, đợt một tốn khoảng 6 USD (3–10 USD nếu tính cả sai số). Đợt hai ước tính 100–150 nghìn lần gọi, 35–95 USD ([kế hoạch, mục 7.4](../docs/ke-hoach-hoan-thien-theo-danh-gia.md)).
 
 ### Vì sao số chạy lại có thể khác
 
-Định danh mô hình trên OpenRouter không gắn với một phiên bản cố định, và cùng seed không bảo đảm cùng đầu ra. Cache câu trả lời của đợt một không được lưu. Chạy Live vì vậy kiểm tra *kết luận*; chỉ Replay tái lập đúng *con số*.
+Định danh mô hình trên OpenRouter không gắn với một phiên bản cố định, và cùng seed không bảo đảm cùng đầu ra. Cache câu trả lời của đợt một không có trong repo. Chạy Live vì vậy kiểm tra *kết luận*; chỉ Replay tái lập đúng *con số*.
 
 ## Dữ liệu
 

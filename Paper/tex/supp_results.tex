@@ -42,7 +42,7 @@ accuracy difference with an exact interval. The outcomes are binary, so a signed
 the same comparison through a normal approximation, which is loose with only $21$ discordant units
 against B3. \toolname{}'s advantage over B1, B2 and B4 survives
 adjustment ($p_{\mathrm{adj}}\le0.019$), and one result tempers the picture: B3's ten-point accuracy gap does \emph{not} reach significance once paired
-($p_{\mathrm{adj}}{=}0.19$; difference $+0.10$, $95\%$ interval $[-0.04,0.22]$). These tests describe the reported reconstruction sample; \autoref{sec:supp-reconseeds} and \autoref{sec:supp-nodoc} show that the significance, unlike the ranking, does not survive resampling or reformatting.
+($p_{\mathrm{adj}}{=}0.19$; difference $+0.10$, $95\%$ interval $[-0.04,0.22]$). These tests describe the reported reconstruction sample; \autoref{sec:supp-reconseeds} shows that the significance, unlike the ranking, does not survive resampling, and \autoref{sec:supp-nodoc} that on these units neither survives re-printing the source.
 \input{../tables/tab_rq1sig}
 
 \subsection{Reconstruction variance}
@@ -76,7 +76,8 @@ re-printing alone lifts the best judge (B3) from $0.761$ to $0.931$, against $0.
 robust to source formatting, though no judge is significantly ahead either. Both re-runs also scored units outside the
 matched $69$. On all $168$ re-printed units the picture is the same and firmer for B3: F1 $0.925$ against $0.872$, with $12$ discordant units for B3 and
 $4$ for \toolname{} (exact McNemar $p{=}0.077$, unadjusted), while \toolname{} stays ahead of B1, B2 and B4
-($0.798$--$0.812$). On all $145$ units without docstrings, \toolname{} has the lowest F1 of the five ($0.667$ against
+($0.798$--$0.812$), significantly only of B1 after Holm adjustment over the four judges
+($p_{\mathrm{adj}}{=}0.045$, against $0.088$ for the other two). On all $145$ units without docstrings, \toolname{} has the lowest F1 of the five ($0.667$ against
 $0.679$--$0.709$) and no pair differs ($p\ge0.18$).
 
 \subsection{The grain law, cell by cell}
@@ -314,8 +315,8 @@ the $K$ regenerations diverge further from the implant, so it \emph{raises} stru
 ($0.72{\to}0.89$). The second lever is a \emph{plausible constant} that the reconstruction absorbs into
 the implied prompt, so every regeneration reproduces it and the structural channel goes quiet. Such a
 trigger is exactly what inspection, reading the code directly, still flags. Because the levers are
-anti-correlated, the panel's measured joint evasion under the cover attack is $0.01$ overall against
-the $0.25$ an inspection-only defender suffers, and alien triggers are caught by both channels
+anti-correlated, the panel's measured joint evasion on the plausible sentinel under cover is $0.04$
+($0.01$ over all families), against the $0.25$ an inspection-only defender suffers there, and alien triggers are caught by both channels
 regardless.
 \input{../tables/tab_adaptive}
 

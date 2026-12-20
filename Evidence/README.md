@@ -24,7 +24,7 @@ uv run python -m specmirror.harness.verify_claims --hashes
 | C06 | 5 lần tái dựng: F1 hơn 11–18%, báo nhầm ít hơn 1,4–2,8 lần | Mục 5.2 | `runs/rq1_full_t0.2_s*` | `emit_e6_seeds` | 🔶 62 hàm thuộc mẫu đã báo cáo |
 | C06b | Như trên, trên cả 81 hàm chung: 7–15%, 1,3–2,8 lần | Phụ lục | `runs/rq1_full_t0.2_s*` | `verify_claims` | ✅ |
 | C07 | In lại mã: B3 0,931, SpecMirror 0,877 | Mục 5.2 | `runs/rq1_full_*_reparsed`, `_nodoc` | `emit_e1_nodoc` | ✅ bất lợi |
-| C07b | Như trên, trên cả 168 hàm: 0,925 và 0,872, p = 0,077 | Phụ lục | như trên | `verify_claims` | ✅ bất lợi |
+| C07b | Như trên, trên cả 168 hàm: 0,925 và 0,872, p = 0,077; SpecMirror chỉ còn hơn B1 có ý nghĩa (p = 0,045 sau hiệu chỉnh) | Phụ lục | như trên | `verify_claims` | ✅ bất lợi |
 | C08 | Kiểm tra đồ thị chính xác, judge còn 0,67 ở 120 hàm | Hình 4 | `runs/rq1_arch` | `emit_rq1_arch` | ✅ đồ thị tổng hợp |
 | C09 | Ba kho thật: 1,00 so với 0,58–0,72 | Mục 5.2 | `runs/rq1_realarch` | `run_rq1_realarch` | 🔶 vi phạm do tiêm |
 | C10 | Nhãn từng mệnh đề đảo chiều so sánh | Bảng 3 | `runs/rq1_full`, `labels/clause_gt*` | `emit_clause_gt` | 🔶 nhãn có AI hỗ trợ, chưa có người kiểm |

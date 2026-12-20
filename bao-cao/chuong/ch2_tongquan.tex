@@ -181,7 +181,7 @@ Several techniques rely on agreement between multiple outputs:
   \item \textbf{Self-consistency} improves LLM reasoning~\cite{wang2023selfconsistency}.
   \item \textbf{Agreement with generated tests} selects better programs~\cite{chen2023codet}.
   \item \textbf{Differential testing} cross-checks independent implementations~\cite{mckeeman1998differential}.
-  \item \textbf{N-version programming} runs independently written versions and votes~\cite{avizienis1985nversion}; LLMs now automate it~\cite{ron2026galapagos}. Its history is a warning: versions from independent teams fail together more often than independence predicts~\cite{knight1986independence}, and inputs of varying difficulty make such coincident failures expected~\cite{eckhardt1985coincident}.
+  \item \textbf{N-version programming} runs independently written versions and votes on the result~\cite{avizienis1985nversion}; LLMs now automate it~\cite{ron2026galapagos}. Its history is a warning: versions from independent teams fail together more often than independence predicts~\cite{knight1986independence}, and inputs of varying difficulty make such coincident failures expected~\cite{eckhardt1985coincident}.
   \item \textbf{Differential prompting} closes the loop from code: an LLM infers a buggy program's intention, synthesises a reference implementation, and tests the two against each other~\cite{li2023nuances}.
 \end{itemize}
 In \toolname, model families independent of the audited generator regenerate the code from the reconstructed prompt. Their agreement both \emph{grounds} clauses and exposes behaviour that none of them reproduces, dormant behaviour included.
