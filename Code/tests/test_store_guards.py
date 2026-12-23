@@ -17,7 +17,7 @@ import pytest
 from specmirror.harness._stores import require_stores, skip_line
 
 CODE = Path(__file__).resolve().parents[1]
-FIGS = CODE.parent / "paper" / "figures" / "gen_measured_figs.py"
+FIGS = CODE.parent / "Paper" / "figures" / "gen_measured_figs.py"
 
 # (module, argv) -- argv is what main() would see on the command line.
 SCRIPTS = [

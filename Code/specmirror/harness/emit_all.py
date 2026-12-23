@@ -8,7 +8,11 @@ without ``--collect`` and only reads its store.
 An emitter whose input logs are missing is SKIPPED and listed, not treated as passing:
 the logs are not in the public repository, so a fresh clone can rebuild only the tables
 whose inputs ship with it (``gate_truth.json`` today). With the logs in ``data/runs``,
-every table is rebuilt.
+every table is rebuilt. Missing logs are recognised twice: before the run, from the
+store paths the emitter's source names (``inputs``), and after it, from the ``SKIP:``
+lines the emitter itself prints when a store is absent (``_stores.require_stores``). An
+emitter that printed one built nothing, so it is listed as skipped whatever ``inputs``
+found, and the closing line counts only the emitters that did rebuild their tables.
 
 ``--check`` compares what the emitters write with the tables now in ``Paper/tables`` and
 then puts the original files back, so a check never changes the paper. A table counts as
@@ -42,12 +46,13 @@ ORDER = [
     "emit_gate_truth", "emit_rq1_tables", "emit_rq1_methods", "emit_rq1_significance",
     "emit_rq1_arch", "emit_unit_tables", "emit_clause_gt", "emit_recall_law",
     "emit_grain_sweep", "emit_grain_dependence", "emit_judge_frontier",
-    "emit_generator_judge_matrix", "emit_e1_nodoc", "emit_e6_seeds", "emit_rq2_clause_labels",
+    "emit_generator_judge_matrix", "emit_e1_nodoc", "emit_format_fa", "emit_e6_seeds", "emit_rq2_clause_labels",
     "emit_rq3_channels", "emit_rq3_realistic", "emit_rq3_defense", "emit_rq3_decouple",
     "emit_ksweep",
     "emit_rq4_shapley", "emit_rq4_ablation", "emit_rule_delta", "emit_gate_outcomes",
 ]
 _OUTPUT_NAMES = ("OUT", "TAB", "POINTS", "JSON_OUT")
+_PACKAGE = "specmirror.harness."
 
 
 def emitters() -> list[str]:
@@ -55,10 +60,98 @@ def emitters() -> list[str]:
     return [m for m in ORDER if m in found] + [m for m in found if m not in ORDER]
 
 
+def _tree(module: str) -> ast.Module:
+    return ast.parse((HERE / f"{module}.py").read_text(encoding="utf-8"))
+
+
+def _data_path(node: ast.AST) -> Path | None:
+    """``Path("data/...")`` with a literal argument, else None."""
+    if (isinstance(node, ast.Call) and getattr(node.func, "id", "") == "Path"
+            and node.args and isinstance(node.args[0], ast.Constant)
+            and str(node.args[0].value).startswith("data/")):
+        return Path(node.args[0].value)
+    return None
+
+
+def _assigned(body: list[ast.stmt], name: str) -> ast.expr | None:
+    """The value of the last plain ``name = ...`` statement directly in ``body``."""
+    value = None
+    for node in body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and getattr(node.targets[0], "id", None) == name):
+            value = node.value
+    return value
+
+
+def _imported(tree: ast.Module, name: str) -> tuple[str, str] | None:
+    """(module, original name) when ``name`` comes from another module of this package."""
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith(_PACKAGE):
+            for alias in node.names:
+                if (alias.asname or alias.name) == name:
+                    return node.module[len(_PACKAGE):], alias.name
+    return None
+
+
+def _call(module: str, func: str, call: ast.Call) -> Path | None:
+    """Evaluate ``func(<literals>)`` from ``module`` when it only builds a path.
+
+    The function is compiled on its own, with nothing but ``Path`` in scope, so one that
+    needs anything else (another helper, a file, an import) raises and yields None.
+    """
+    if not (HERE / f"{module}.py").exists():
+        return None
+    try:
+        args = [ast.literal_eval(a) for a in call.args]
+        kwargs = {k.arg: ast.literal_eval(k.value) for k in call.keywords}
+        fn = next(n for n in _tree(module).body
+                  if isinstance(n, ast.FunctionDef) and n.name == func)
+        scope: dict = {"Path": Path}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), f"{module}.{func}", "exec"), scope)
+        value = scope[func](*args, **kwargs)
+    except Exception:
+        return None
+    return value if isinstance(value, Path) and str(value).startswith("data/") else None
+
+
+def _resolve(expr: ast.expr, module: str, local: list[ast.stmt], depth: int = 0) -> Path | None:
+    """The store path an argument of ``require_stores`` stands for, if it is static.
+
+    Follows a name to its assignment in the enclosing function, then in the module, then
+    through a ``from specmirror.harness.x import NAME`` to module ``x``; and a call to an
+    imported path-building function with literal arguments. Anything else (``a.store``
+    from argparse, a starred list, a glob string) is left to the emitter's own SKIP line.
+    """
+    if depth > 4:
+        return None
+    direct = _data_path(expr)
+    if direct is not None:
+        return direct
+    tree = _tree(module)
+    if isinstance(expr, ast.Name):
+        value = _assigned(local, expr.id) or _assigned(tree.body, expr.id)
+        if value is not None:
+            return _resolve(value, module, [], depth + 1)
+        src = _imported(tree, expr.id)
+        if src and (HERE / f"{src[0]}.py").exists():
+            return _resolve(ast.Name(id=src[1]), src[0], [], depth + 1)
+    elif isinstance(expr, ast.Call) and isinstance(expr.func, ast.Name):
+        src = _imported(tree, expr.func.id)
+        if src:
+            return _call(src[0], src[1], expr)
+    return None
+
+
 def inputs(module: str) -> list[Path]:
-    """Module-level ``NAME = Path("data/...")`` constants that are not outputs, plus the
-    values of a ``{...: Path(...)}`` dict of stores."""
-    tree = ast.parse((HERE / f"{module}.py").read_text(encoding="utf-8"))
+    """The stored inputs an emitter's source names.
+
+    Module-level ``NAME = Path("data/...")`` constants that are not outputs, plus the
+    values of a ``{...: Path(...)}`` dict of stores; then the arguments of every
+    ``require_stores(...)`` call, which reach stores named inside a function or taken
+    from another module (``_resolve``). A call with ``any_of=True`` adds nothing: one of
+    its stores is enough, so none of them is required on its own.
+    """
+    tree = _tree(module)
     out: list[Path] = []
     for node in tree.body:
         if not isinstance(node, ast.Assign) or len(node.targets) != 1:
@@ -67,11 +160,31 @@ def inputs(module: str) -> list[Path]:
         if name.startswith(_OUTPUT_NAMES):
             continue
         for call in ast.walk(node.value):
-            if (isinstance(call, ast.Call) and getattr(call.func, "id", "") == "Path"
-                    and call.args and isinstance(call.args[0], ast.Constant)
-                    and str(call.args[0].value).startswith("data/")):
-                out.append(Path(call.args[0].value))
+            p = _data_path(call)
+            if p is not None:
+                out.append(p)
+    scopes = [tree.body] + [n.body for n in ast.walk(tree)
+                            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    for body in scopes:
+        for stmt in body:
+            for call in ast.walk(stmt):
+                if not (isinstance(call, ast.Call)
+                        and getattr(call.func, "id", "") == "require_stores"):
+                    continue
+                if any(k.arg == "any_of" and getattr(k.value, "value", None) is not False
+                       for k in call.keywords):
+                    continue
+                for arg in call.args:
+                    p = _resolve(arg, module, body if body is not tree.body else [])
+                    if p is not None and p not in out:
+                        out.append(p)
     return out
+
+
+def skip_paths(stdout: str) -> list[str]:
+    """The stores named by the ``SKIP: <path> is not distributed ...`` lines of an emitter."""
+    return [line[len("SKIP: "):].split(" is not distributed", 1)[0]
+            for line in stdout.splitlines() if line.startswith("SKIP: ")]
 
 
 def data_rows(tex: str) -> list[str]:
@@ -125,6 +238,12 @@ def _run(check: bool, before: dict[str, str]) -> int:
             continue
         r = subprocess.run([sys.executable, "-m", f"specmirror.harness.{m}"], cwd=CODE,
                            capture_output=True, text=True)
+        # An emitter that finds a store missing prints SKIP and returns with exit code 0
+        # without writing anything: that is a skip, not a rebuilt table.
+        said_skip = skip_paths(r.stdout)
+        if r.returncode == 0 and said_skip:
+            skipped.append((m, said_skip))
+            continue
         (ran if r.returncode == 0 else failed).append((m, r.stderr.strip().splitlines()[-1:]))
 
     print(f"ran {len(ran)}, skipped {len(skipped)} (missing logs), failed {len(failed)}")
@@ -145,8 +264,11 @@ def _run(check: bool, before: dict[str, str]) -> int:
                 print(f"    {line}")
         if diff:
             status = 1
+        elif not ran:
+            print("no table was rebuilt, so nothing was checked against the paper")
         else:
-            print(f"every rebuilt table matches the paper ({len(ran)} emitters checked)")
+            print(f"every rebuilt table matches the paper ({len(ran)} emitters checked, "
+                  f"{len(skipped)} skipped and not checked)")
     return status
 
 
