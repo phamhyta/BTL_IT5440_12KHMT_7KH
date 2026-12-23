@@ -1,16 +1,21 @@
 \subsection{The Judge's Frontier}
 \label{sec:exp-frontier}
-At $\alpha^\star{=}0.10$ and $\bar k{=}4.9$ the per-clause budget of \autoref{thm:budget}(ii) is $0.0213$
-($0.0204$ under arbitrary dependence). We measure both error rates per clause on $292$ HumanEval+ units
-for two judge families (DeepSeek-V3, GPT-4o-mini) under three regimes: a one-word verdict,
-explain-then-verdict, and self-consistency ($K{=}3$). None of the six points in
+We measure both error rates per clause on the HumanEval+ conformance units, as written, for two judge
+families (DeepSeek-V3, GPT-4o-mini) under three regimes: a one-word verdict, explain-then-verdict, and
+self-consistency ($K{=}3$). The conforming functions judged average $\bar k{=}5.2$ clauses, so at
+$\alpha^\star{=}0.10$ the per-clause budget of \autoref{thm:budget}(ii) is $0.0202$ ($0.0193$ under
+arbitrary dependence). None of the six points in
 \autoref{tab:frontier} is admissible: the lowest
-\rerr{} is $0.125$, $5.9\times$ the budget ($4.9\times$ at its lower $95\%$ limit). It comes from
+\rerr{} is $0.125$, $6.2\times$ the budget ($5.2\times$ at its lower $95\%$ limit). It comes from
 explain-then-verdict, which also has the highest \aerr{} of its family ($0.356$), and, as
 \autoref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise. The budget
-measures \toolname{} too: its per-clause false alarm of $0.045$ ($9/202$) is $2.1\times$ the budget and
+measures \toolname{} too: on the $69$ units of \autoref{sec:exp-main} ($\bar k{=}4.9$, budget $0.0213$) its
+per-clause false alarm of $0.045$ ($9/202$) is $2.1\times$ the budget and
 entirely reconstruction (\autoref{eq:fdecomp}); its exact $95\%$ interval $[0.021,0.083]$ reaches down to
-the budget, so this sample does not show that \toolname{} exceeds it, nor that it meets it.
+the budget, so this sample does not show that \toolname{} exceeds it, nor that it meets it. The six
+configurations were measured on code as written only. On the re-printed units of \autoref{tab:formatfa}
+($\bar k{=}3.7$, budget $0.028$) the clause rates of B3 ($0.046$) and \toolname{} ($0.033$) both have exact
+intervals reaching below the budget, so whether a judge can meet it on re-printed code is open.
 \input{../tables/tab_frontier}
 
 The floor of \autoref{thm:dilemma}(a) needs violations the generator itself emitted. On $450$ failing

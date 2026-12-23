@@ -206,7 +206,7 @@ Two readings fit, and the logs do not separate them. The judges may be sensitive
 
 \begin{table}[htbp]
 \centering
-\caption{Function-level conformance (HumanEval+, 28 buggy / 41 clean functions; 95\% bootstrap CIs)}
+\caption{Function-level conformance (HumanEval+ in its original layout, 28 buggy / 41 clean functions; 95\% bootstrap CIs)}
 \label{tab:unit}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -229,7 +229,7 @@ B4 -- Req-conformance & 0.93 {\scriptsize[.82,1.0]} & 0.54 & 0.68 {\scriptsize[.
 
 Proposition~\ref{thm:grain} is \emph{evaluated}, not \emph{fitted}. We take each method's measured clause false-positive rate $f$ and $\bar k{=}4.9$, and predict the function-level false alarm as $1-(1-f)^{\bar k}$. The results:
 \begin{itemize}
-  \item The prediction exceeds the measured value for every method, by 9\% of it (B1: predicted 0.718 vs.\ measured 0.659) up to 43\% (B3: 0.558 vs.\ 0.390), computed from the unrounded rates (Figure~\ref{fig:aggregation}). This is exactly the over-estimate that part (a) derives.
+  \item The prediction exceeds the measured value for every method, by 9\% of it (B1: predicted 0.718 vs.\ measured 0.659) up to 43\% (B3: 0.558 vs.\ 0.390), computed from the unrounded rates (Figure~\ref{fig:aggregation}). This is the direction part (a) derives, as a comparison of point estimates: with 41 conforming functions, the 95\% interval of the measurement contains the predicted value for four of the five methods (Table~\ref{tab:graindep}).
   \item Regrouping verdicts into pseudo-units of $k\in\{2,3,4,5\}$ clauses keeps the measurement at or below $1-(1-f)^{k}$ in all 20 cells (five methods, four grains).
 \end{itemize}
 
@@ -242,7 +242,7 @@ The half-life makes the rule concrete:
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{fig_aggregation.png}
-\caption{Grain law: predicted vs.\ measured function-level false alarm. Each method's measured clause false-positive rate $f$ is mapped through $1-(1-f)^{\bar k}$ at $\bar k{=}4.9$; the prediction bounds the measurement from above}
+\caption{Grain law: predicted vs.\ measured function-level false alarm. Each method's measured clause false-positive rate $f$ is mapped through $1-(1-f)^{\bar k}$ at $\bar k{=}4.9$, on code as written; the prediction is at or above the measured value for every method}
 \label{fig:aggregation}
 \end{figure}
 
@@ -253,7 +253,7 @@ Proposition~\ref{thm:grain}(a) needs one common clause rate and non-negative dep
 
 \begin{table}[htbp]
 \centering
-\caption{Heterogeneity and dependence of clause false alarms (conforming functions, induced labels). $f_{\le}$ and $f_{>}$ are the clause rates on functions with at most and more than $\bar k$ clauses; $p_{\mathrm{cl}}$ tests clustering inside functions (one-sided) and $p_k$ a dependence of the rate on $k$ (two-sided), by $10^4$ permutations}
+\caption{Heterogeneity and dependence of clause false alarms (conforming functions, induced labels, code as written). The bracket after each measured value is its 95\% bootstrap interval over functions. $f_{\le}$ and $f_{>}$ are the clause rates on functions with at most and more than $\bar k$ clauses; $p_{\mathrm{cl}}$ tests clustering inside functions (one-sided) and $p_k$ a dependence of the rate on $k$ (two-sided), by $10^4$ permutations}
 \label{tab:graindep}
 \small
 \begin{tabular}{@{}lcccccccc@{}}
@@ -261,18 +261,18 @@ Proposition~\ref{thm:grain}(a) needs one common clause rate and non-negative dep
 Method & $f$ & measured & law & union & $f_{\le}$ & $f_{>}$ & $p_{\mathrm{cl}}$ & $p_{k}$ \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{HumanEval+}: $41$ units, $202$ clauses, $\bar k{=}4.93$} \\
-\textbf{\toolname} & $0.045$ & $0.171$ & $0.201$ & $0.220$ & $0.026$ & $0.049$ & $0.14$ & $0.87$ \\
-B1 & $0.228$ & $0.659$ & $0.720$ & $1.000$ & $0.184$ & $0.238$ & $0.19$ & $0.30$ \\
-B2 & $0.218$ & $0.610$ & $0.702$ & $1.000$ & $0.211$ & $0.220$ & $0.06$ & $0.99$ \\
-B3 & $0.153$ & $0.390$ & $0.560$ & $0.756$ & $0.079$ & $0.171$ & $<\!0.001$ & $0.69$ \\
-B4 & $0.188$ & $0.537$ & $0.642$ & $0.927$ & $0.132$ & $0.201$ & $0.03$ & $0.58$ \\
+\textbf{\toolname} & $0.045$ & $0.171$ {\scriptsize[.07,.29]} & $0.201$ & $0.220$ & $0.026$ & $0.049$ & $0.14$ & $0.87$ \\
+B1 & $0.228$ & $0.659$ {\scriptsize[.51,.80]} & $0.720$ & $1.000$ & $0.184$ & $0.238$ & $0.19$ & $0.30$ \\
+B2 & $0.218$ & $0.610$ {\scriptsize[.46,.76]} & $0.702$ & $1.000$ & $0.211$ & $0.220$ & $0.06$ & $0.99$ \\
+B3 & $0.153$ & $0.390$ {\scriptsize[.24,.54]} & $0.560$ & $0.756$ & $0.079$ & $0.171$ & $<\!0.001$ & $0.69$ \\
+B4 & $0.188$ & $0.537$ {\scriptsize[.39,.68]} & $0.642$ & $0.927$ & $0.132$ & $0.201$ & $0.03$ & $0.58$ \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{MBPP+}: $393$ units, $1668$ clauses, $\bar k{=}4.24$} \\
-\textbf{\toolname} & $0.065$ & $0.216$ & $0.247$ & $0.275$ & $0.057$ & $0.070$ & $<\!0.001$ & $0.38$ \\
-B1 & $0.392$ & $0.746$ & $0.879$ & $1.000$ & $0.338$ & $0.434$ & $<\!0.001$ & $<\!0.001$ \\
-B2 & $0.430$ & $0.751$ & $0.908$ & $1.000$ & $0.357$ & $0.487$ & $<\!0.001$ & $<\!0.001$ \\
-B3 & $0.251$ & $0.509$ & $0.706$ & $1.000$ & $0.202$ & $0.288$ & $<\!0.001$ & $<\!0.001$ \\
-B4 & $0.311$ & $0.634$ & $0.794$ & $1.000$ & $0.252$ & $0.356$ & $<\!0.001$ & $<\!0.001$ \\
+\textbf{\toolname} & $0.065$ & $0.216$ {\scriptsize[.18,.26]} & $0.247$ & $0.275$ & $0.057$ & $0.070$ & $<\!0.001$ & $0.38$ \\
+B1 & $0.392$ & $0.746$ {\scriptsize[.70,.79]} & $0.879$ & $1.000$ & $0.338$ & $0.434$ & $<\!0.001$ & $<\!0.001$ \\
+B2 & $0.430$ & $0.751$ {\scriptsize[.71,.79]} & $0.908$ & $1.000$ & $0.357$ & $0.487$ & $<\!0.001$ & $<\!0.001$ \\
+B3 & $0.251$ & $0.509$ {\scriptsize[.46,.56]} & $0.706$ & $1.000$ & $0.202$ & $0.288$ & $<\!0.001$ & $<\!0.001$ \\
+B4 & $0.311$ & $0.634$ {\scriptsize[.59,.68]} & $0.794$ & $1.000$ & $0.252$ & $0.356$ & $<\!0.001$ & $<\!0.001$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -281,7 +281,7 @@ The results:
 \begin{itemize}
   \item \textbf{Equal rates fail on MBPP+.} All four judges flag the clauses of longer functions more often, by 9 to 13 points ($p<0.001$). This is the kind of heterogeneity that can break the bound. On HumanEval+ no trend is detectable, but 41 functions give weak evidence of its absence.
   \item \textbf{Alarms cluster inside functions.} On MBPP+ this is clear for every method ($p<0.001$); on HumanEval+ for B3, and for B4 before adjustment.
-  \item \textbf{The second effect is larger,} so the measurement stays below the law in all ten cells. The bound is therefore an empirical finding about these checkers, not a consequence of the proposition alone.
+  \item \textbf{The second effect is larger,} so the measured value is at or below the law's in all ten cells. This compares point estimates and does not follow from the proposition alone. On HumanEval+ the 95\% interval of the measurement contains the law's value for four of the five methods (all but B3), so 41 functions cannot separate a false alarm at the law from one below it, nor exclude one slightly above. On MBPP+ the interval lies wholly below the law's value for the four judges and contains it for \toolname.
   \item \textbf{Where the test has little power.} At the rates of \toolname the law and the assumption-free union bound differ by less than 0.03, so only the judges test the law's shape.
 \end{itemize}
 The analysis is exploratory: it was designed after the results were known. The execution-only variant is not counted as a separate method, because its verdicts are identical to those of \toolname on both corpora.
@@ -298,7 +298,7 @@ How much of a judge's function-level recall comes from its own false alarms depe
 
 \subsection{Replication Across Corpora and Backbones}
 
-Re-running the function-level protocol on MBPP+ with no retuning (199 buggy / 393 clean functions) reproduces the inversion even more sharply:
+Re-running the function-level protocol on MBPP+ with no retuning (199 buggy / 393 clean functions) reproduces the inversion even more sharply. MBPP+ was audited in its original layout only; it was not re-printed:
 \begin{itemize}
   \item \toolname again has the highest F1 (0.76, CI $[0.71,0.80]$) and the lowest function-level false alarm.
   \item At this larger $N$, \toolname's interval separates from every judge's; the best judge reaches only $[0.59,0.68]$.
@@ -383,7 +383,7 @@ Yes. Admitting accepted clauses first cuts selective risk by 13--18\% under func
 \section{The LLM Judge's Frontier}
 \label{sec:frontier}
 
-This experiment locates LLM judges relative to the alarm budget of Proposition~\ref{thm:budget} and the trade-off of Proposition~\ref{thm:dilemma}(b). At $\alpha^\star{=}0.10$ and $\bar k{=}4.9$, the per-clause budget of Proposition~\ref{thm:budget}(ii) is $1-(1-\alpha^\star)^{1/\bar k}=0.0213$ (0.0204 under arbitrary dependence, part (i)). A (model, regime) point is \emph{admissible} if $\rerr{}\le0.0213$.
+This experiment locates LLM judges relative to the alarm budget of Proposition~\ref{thm:budget} and the trade-off of Proposition~\ref{thm:dilemma}(b). The per-clause budget of Proposition~\ref{thm:budget}(ii) is $1-(1-\alpha^\star)^{1/\bar k}$, where $\bar k$ is the mean clause count of the conforming functions judged. On the set measured here $\bar k{=}5.2$ (905 satisfied clauses over 175 functions for DeepSeek-V3, 919 over 178 for GPT-4o-mini), so at $\alpha^\star{=}0.10$ the budget is 0.0202 (0.0193 under arbitrary dependence, part (i)). A (model, regime) point is \emph{admissible} if $\rerr{}\le0.0202$. The 0.0213 used for RQ1 belongs to its 69-function sample, where $\bar k{=}4.9$; the two sets differ, so each rate is compared with the budget of its own set. All six points were measured on code as written.
 
 We measure both per-clause rates for two judge families under three regimes:
 \begin{itemize}
@@ -394,16 +394,16 @@ We measure both per-clause rates for two judge families under three regimes:
 
 \textbf{Results.} None of the six points in Table~\ref{tab:frontier} is admissible:
 \begin{itemize}
-  \item The lowest $\rerr{}$ is 0.125 (DeepSeek-V3), 5.9$\times$ the budget, and still 4.9$\times$ at its lower 95\% limit.
+  \item The lowest $\rerr{}$ is 0.125 (DeepSeek-V3), 6.2$\times$ the budget, and still 5.2$\times$ at its lower 95\% limit.
   \item Explain-then-verdict buys the lowest $\rerr{}$ at the highest $\aerr{}$.
   \item As Proposition~\ref{thm:dilemma}(b) requires, no regime lowers both rates of one judge beyond noise.
 \end{itemize}
-The budget measures \toolname too: its per-clause false alarm of 0.045 (9/202) is 2.1$\times$ the budget and is entirely due to reconstruction (Equation~\eqref{eq:fdecomp}). Its exact 95\% interval, $[0.021, 0.083]$, reaches down to the budget, however, so this sample does not show that \toolname exceeds it. The closest judge sits 2.8$\times$ further from the budget than \toolname, and every judge's lower limit is at least 4.9$\times$ the budget. These intervals treat clauses as independent; clauses of one function are correlated, so the true intervals are wider.
+The budget measures \toolname too: on the 69 functions of RQ1 (budget 0.0213) its per-clause false alarm of 0.045 (9/202) is 2.1$\times$ the budget and is entirely due to reconstruction (Equation~\eqref{eq:fdecomp}). Its exact 95\% interval, $[0.021, 0.083]$, reaches down to the budget, however, so this sample does not show that \toolname exceeds it. Relative to the budget of its own set, the closest judge sits about 2.9$\times$ further away than \toolname, and every judge's lower limit is at least 5.1$\times$ the budget. On the re-printed functions of Table~\ref{tab:formatfa} ($\bar k{=}3.7$, budget 0.028) the clause rates of B3 (0.046) and \toolname (0.033) both have exact intervals reaching below the budget, so whether a judge can meet it on re-printed code is open. These intervals treat clauses as independent; clauses of one function are correlated, so the true intervals are wider.
 
 {\setstretch{1.15}
 \begin{table}[htbp]
 \centering
-\caption{Measured $(\varepsilon,\beta)$ frontier of the judges (a point is admissible iff $\beta\le0.0213$; 292 HumanEval+ functions: 158 clean, 134 injected)}
+\caption{Measured $(\varepsilon,\beta)$ frontier of the judges (a point is admissible iff $\beta\le0.0202$, the budget at the grain $\bar k{=}5.2$ of the conforming functions judged; HumanEval+ conformance units, code as written)}
 \label{tab:frontier}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -650,7 +650,7 @@ RQ & Answer & Key evidence \\
 \midrule
 RQ1 & Partly & Function-level F1 0.83 vs.\ 0.66--0.76; false alarm 0.17 vs.\ 0.39--0.66 on code as written (0.10 vs.\ 0.07--0.32 once re-printed); replicated on MBPP+ and a second backbone; graph invariant exact vs.\ 0.67 for the judge; but the paired gap to B3 is not significant ($p_{\mathrm{adj}}=0.19$) and no paired gap is significant without docstrings \\
 RQ2 & Yes & AURC down 13--18\% (function labels), 39--57\% (clause labels), across tie-breaks \\
-Frontier & No judge meets the budget & Lowest $\rerr{}$ is 0.125, 5.9$\times$ the 0.0213 budget \\
+Frontier & No judge meets the budget & Lowest $\rerr{}$ is 0.125, 6.2$\times$ the 0.0202 budget, on code as written \\
 RQ3 & Partly & Structural channel: recall 1.00 on stealth backdoors within its signature set (0/64 on a held-out trigger family) at 0.013 false alarm; evasion under cover 0.04 vs.\ 0.25; a static query over the same signature matches it at no higher false alarm (0.012 vs.\ 0.016) \\
 RQ4 & Each fault slice rests on one expert; structural sub-channel and decomposition redundant on this corpus & Ablation: $-0.92$ bug / $-1.00$ bypass / $-1.00$ backdoor \\
 \bottomrule

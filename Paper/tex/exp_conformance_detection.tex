@@ -63,13 +63,15 @@ $k^{\star}\approx15$) is not.
 
 The law needs one common clause rate, which data need not respect. On MBPP+ ($393$ conforming units) every
 judge's rate \emph{rises} with the clause count (permutation $p<0.001$), the kind of heterogeneity that can
-break the bound, yet the bound holds for all five methods there too, because alarms cluster inside units.
-It is therefore an empirical finding about these checkers, not a consequence of the proposition alone.
+break the bound, yet the measured value stays below the law's for all five methods there too, because
+alarms cluster inside units. This compares measured values and does not follow from the proposition: on
+HumanEval+ the $95\%$ interval of the measurement contains the law's value for four of the five methods
+(supplement).
 \autoref{thm:grain}(b), evaluated at each unit's own clause count and witness-measured $m$, tracks the
 measured unit recall within $0.032$ for all five methods.
 
 \sstitle{Replication}
-On MBPP+ with no retuning ($199$ bug / $393$ clean units), \toolname{} again has the highest F1 ($0.76$,
+On MBPP+ with no retuning ($199$ bug / $393$ clean units, audited as written only), \toolname{} again has the highest F1 ($0.76$,
 $[0.71,0.80]$) and the lowest unit false alarm, and its interval separates from every judge's, the best
 reaching $[0.59,0.68]$. Swapping DeepSeek-V3 for GPT-4o-mini as reconstructor moves precision and unit
 false alarm by at most $0.03$ and F1 by at most $0.04$.

@@ -38,15 +38,17 @@ soundness argument.
 Our contributions are:
 \begin{itemize}
   \item \emph{A grain law with an empirical test.} Aggregating clause verdicts to functions amplifies
-  false alarms as $1-(1-f)^{k}$. With no free parameter, the law bounds the measured function-level false
-  alarm of all five methods we run on two corpora, although its equal-rate assumption fails for the
-  judges, and it yields a per-clause alarm budget any checker can be measured against.
+  false alarms as $1-(1-f)^{k}$. With no free parameter, its prediction is at or above the measured
+  function-level false alarm of all five methods we run on two corpora, although its equal-rate assumption
+  fails for the judges, and it yields a per-clause alarm budget any checker can be measured against.
   \item \emph{An analytical frame for correlated judges.} Under a single-score model of the judge
   (\autoref{asm:shared}), a judge whose errors correlate with the generator's cannot meet a trust target
   within that budget by prompting. The result follows from the model; empirically, none of six judge
-  configurations meets the budget.
-  \item \emph{A map of when grounding beats a judge.} Grounded checks lead when verdicts are aggregated to
-  functions and when the property is non-local, such as a layering rule over a dependency graph. For
+  configurations meets the budget on code as written.
+  \item \emph{A map of when grounding beats a judge.} Grounded checks lead when the property is non-local,
+  such as a layering rule over a dependency graph. When verdicts are aggregated to functions the outcome
+  depends on source layout: execution grounding raises the fewest false alarms on code as written, and the
+  strongest judge matches it once the code is re-printed. For
   behaviour defined by its absence from intent, they resist deceptive comments, but a static query matches
   them and an LLM inspector generalises further. On local clause checks, judges are competitive, and most
   of their apparent lead comes from labelling every clause of a buggy function as violated.

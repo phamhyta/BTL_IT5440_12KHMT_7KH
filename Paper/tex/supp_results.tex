@@ -101,8 +101,8 @@ is at or below the law.
 false-alarm the grain law predicts at $\bar k{=}4.9$, the measured unit false-alarm, and the half-life
 $k^{\star}$. The $f$ used there is the induced-label rate, and the rebuilt labels of
 \autoref{tab:clausegt} show that label overcounts violations, so it is worth asking what the
-corrected labels do to the test. They leave the \emph{bound} intact---the prediction still exceeds the
-measurement for every method---but they loosen it, and asymmetrically: \toolname{}'s $f$ barely moves
+corrected labels do to the test. They leave the ordering intact---the prediction still exceeds the
+measurement for every method---but they widen the gap, and asymmetrically: \toolname{}'s $f$ barely moves
 ($0.045\!\to\!0.046$) while every judge's rises by half or more ($0.23\!\to\!0.36$ for B1), so the overestimate widens from $9$--$43\%$ (unrounded rates) to $34$--$108\%$ on the judges and changes little for \toolname{}. \autoref{thm:grain}(a) is a one-sided claim and survives either way; the tightness is
 what depends on the label.
 
@@ -130,7 +130,11 @@ two assumptions. \emph{Equal rates} fail on MBPP+: all four judges flag the clau
 often, by $9$ to $13$ points. On HumanEval+ no trend is detectable at $41$ units, which is
 weak evidence of its absence. \emph{Positive dependence} is clear on MBPP+ for every method, and on HumanEval+ for B3 and, unadjusted, B4: fewer units
 are hit than if the same flags fell independently. The two effects pull in opposite directions and the second is
-larger, so the measurement stays below the law in all ten cells. The analysis is exploratory, was
+larger, so the measured value is at or below the law's in all ten cells. That compares point estimates. On
+HumanEval+ the $95\%$ interval of the measurement contains the law's value for four of the five methods (all
+but B3), so at $41$ units the data do not separate a unit false alarm at the law from one below it, and could
+not exclude one slightly above. On MBPP+ the interval lies wholly below the law's value for the four judges
+and contains it for \toolname{}. The analysis is exploratory, was
 designed after the results were known, and uses induced labels. It also shows where the test has little power: at
 \toolname{}'s rates the law and the assumption-free union bound differ by under $0.03$, so only the judges test the
 law's shape.

@@ -100,7 +100,14 @@ different directions. \emph{Unequal models.} With independent reproduction proba
 $\repro_1,\dots,\repro_K$ the number of reproductions is Poisson-binomial; at $K{=}3$ the miss rate is
 $\repro_1\repro_2+\repro_1\repro_3+\repro_2\repro_3-2\repro_1\repro_2\repro_3$. At the same mean, $(0.3,0.3,0.3)$ gives
 $0.216$ and $(0.9,0,0)$ gives $0$, while $(1,1,0.1)$ gives $1$ against $0.784$ for three models at
-$0.7$: inequality helps below one half and hurts above it here. \emph{Dependent models.} If the models share what makes an implant
+$0.7$: in these two examples inequality helps below one half and hurts above it. That is not a rule: at a
+mean of $0.4$, $(0.6,0.6,0)$ gives $0.360$ against $0.352$ for three equal models. Writing
+$\repro_i=\mu+d_i$ with $\sum_i d_i=0$, the miss rate equals
+$3\mu^{2}-2\mu^{3}-(\tfrac12-\mu)\sum_i d_i^{2}-2d_1d_2d_3$. For $\mu<\tfrac12$ the last term can raise it only
+when two of the $d_i$ are positive; their sum $t$ is then at most $\mu$ and their product at most $t^{2}/4$,
+so the two correction terms sum to at most $-\tfrac{t^{2}}{2}(\tfrac32-3\mu-t)$. Hence at $K{=}3$ unequal
+models cannot raise the miss rate when $\mu\le\tfrac38$; by the symmetry $\repro_i\mapsto1-\repro_i$ they
+cannot lower it when $\mu\ge\tfrac58$; in between they can do either. \emph{Dependent models.} If the models share what makes an implant
 reproducible, so that given a clause-level $P$ they are independent at rate $P$ with $\E[P]=\repro$, the miss rate is
 $\E[3P^{2}-2P^{3}]$. It is $3\repro^{2}-2\repro^{3}$ if $P$ is constant, and \repro{} if $P$ is $0$ or $1$, that is, if
 the models always agree; for $\repro<\tfrac12$ the latter is larger, and full agreement removes the benefit of $K$ altogether. The sensitivity
@@ -119,7 +126,7 @@ analysis finds reproduction close to this extreme on intended behaviour, so
 Result & Needs & Standing \\
 \midrule
 Panel bounds (Prop.~\ref{thm:panel}) & nothing on dependence or equal rates; rates measured on the routed clauses & holds by union bound and monotonicity \\
-Grain law (Prop.~\ref{thm:grain}(a)) & one common rate; independence or positive association & common rate rejected for the four judges on MBPP+; the bound still holds in every cell (\autoref{tab:graindep}) \\
+Grain law (Prop.~\ref{thm:grain}(a)) & one common rate; independence or positive association & common rate rejected for the four judges on MBPP+; the measured value is still at or below the law's in every cell (\autoref{tab:graindep}) \\
 Union bound & nothing & holds always; vacuous for the judges on MBPP+ \\
 Recall law (Prop.~\ref{thm:grain}(b)) & independence; common $r$ and $f$ & tested per unit, error at most $0.032$ \\
 Alarm budget (Prop.~\ref{thm:budget}) & (i) nothing; (ii) independence or positive association & each clause bounded separately; equal rates not needed \\
