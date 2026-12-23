@@ -259,7 +259,7 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 
 1. **Mở bài bằng điểm mạnh.** Tóm tắt, giới thiệu và phần đầu mỗi mục kết quả nêu cái bài làm được trước. Giới hạn đặt sau và đặt đúng chỗ.
 2. **Giới hạn để ở đúng chỗ, nói gọn.** Các giới hạn vẫn khai báo đầy đủ, nhưng gom về phần mối đe dọa và phụ lục, không lặp lại ở tóm tắt, mỗi mục kết quả và kết luận. Một giới hạn chỉ cần nói một lần, rõ ràng.
-3. **Không tự hạ thấp kết quả quá mức.** Ví dụ, kết quả RQ1 nên viết là "F1 cao nhất trong cả năm mẫu, ít cảnh báo nhầm hơn 1,4–2,8 lần", rồi mới nói khoảng cách với baseline mạnh nhất chưa đủ ý nghĩa thống kê, thay vì mở đầu bằng điều kiện làm mất lợi thế.
+3. **Không tự hạ thấp kết quả quá mức.** Ví dụ, kết quả RQ1 nên viết là "F1 cao nhất trong cả năm mẫu, ít cảnh báo nhầm hơn 1,4–2,8 lần", rồi mới nói khoảng cách với baseline mạnh nhất chưa đủ ý nghĩa thống kê, thay vì mở đầu bằng điều kiện làm mất lợi thế. *(Ghi chú 23/12: con số 1,4–2,8 lần chỉ đúng với mã giữ định dạng gốc. Theo góp ý trên bản nộp 20/12, mọi câu kết luận về báo nhầm mức hàm nay phải nêu điều kiện này; xem [kế hoạch bản cuối](ke-hoach-ban-cuoi.md).)*
 4. **Câu chuyện thống nhất.** Mọi mục kết quả quay về một câu hỏi: khi nào kiểm tra có căn cứ thắng LLM judge. Mỗi RQ là một trường hợp của câu trả lời, nên cả những chỗ judge cạnh tranh được cũng là một phần của đóng góp, không phải điểm thua.
 5. **Chi tiết nhỏ không chiếm chỗ ở bài chính.** Các chú thích về mẫu số, cách tính khoảng tin cậy, các lần chạy thăm dò chuyển vào phụ lục. Bài chính dành chỗ cho hình và ví dụ làm rõ điểm mạnh.
 
@@ -274,8 +274,8 @@ Các việc bị chặn: R2, R7, phần chạy của R3, R8, R9, RQ5, và P2 (c�
 | Hạn | Việc |
 |---|---|
 | **23h00 Chủ nhật 20/12** | Nộp lần 3, tag `IT5440-R3-20261220` |
-| 21/12 | Thầy gửi góp ý |
-| **23h00 Thứ Tư 23/12** | Nộp bản cuối, tag `IT5440-FINAL-20261223` |
+| Sau 20/12 | Thầy gửi góp ý trên bản nộp 20/12 |
+| **23h00 Thứ Năm 24/12** | Nộp bản cuối. Hạn này theo góp ý của thầy trên bản nộp 20/12; thông báo trước ghi 23/12. Tag mới đặt theo tên thầy xác nhận (đề xuất `IT5440-FINAL-20261224`); tag `IT5440-R3-20261220` giữ nguyên |
 | Sáng 26/12 | Bảo vệ, nghiệm thu công cụ |
 
 Thầy giao riêng cho nhóm 07KH ba trọng tâm: **(a)** rà giả thiết và tính đúng của các mệnh đề xác suất, **(b)** phân tích sai số không đồng nhất và phụ thuộc, **(c)** hoàn thiện dữ liệu để tái lập. Phần phương pháp và tính đúng nặng nhất trong thang điểm (2,5/10). Cả ba trọng tâm làm được mà không cần API.
@@ -319,23 +319,25 @@ Người làm là **đề xuất** theo phân công trong báo cáo.
 | N10 | `REVIEW_RESPONSE.md`: trả lời từng ý của hai bản đánh giá và thông báo | File ở gốc | Hương | ☑ |
 | N11 | `CONTRIBUTIONS.md` và `AI_USAGE.md` | Hai file | Cả nhóm | ◐ phần đóng góp: người dùng chỉnh |
 | N12 | Bảng đối chiếu tính mới: kế thừa gì, giải quyết hạn chế nào, mới ở đâu; từ khóa và tiêu chí chọn tài liệu; kiểm lại DOI Galápagos | `Reference/novelty-matrix.md`, `ref.bib` | Lan | ☑ |
-| N13 | `Research/`: đề xuất nghiên cứu tiếp theo, theo 7 mục thầy yêu cầu, trừ mục dự kiến công bố | `Research/blueprint.md` | Hương | ☑ |
+| N13 | `Research/`: đề xuất nghiên cứu tiếp theo, theo 7 mục thầy yêu cầu; mục dự kiến công bố và các mốc được bổ sung ngày 23/12 theo góp ý của thầy | `Research/blueprint.md` | Hương | ☑ |
 | N14 | Slide: số và thông điệp theo bài mới, thống nhất một cách nói về B3 khi in lại; xuất PDF | `Presentation/*.pptx`, `.pdf` | Cương | ☑ |
-| N15 | README gốc có link tới từng sản phẩm chính thức; kiểm tra không lộ khóa; build lại PDF; tạo tag; gửi thông báo theo mẫu của thầy | Tag `IT5440-R3-20261220` | Hương | ◐ còn tạo tag và gửi thông báo cho thầy |
+| N15 | README gốc có link tới từng sản phẩm chính thức; kiểm tra không lộ khóa; build lại PDF; tạo tag; gửi thông báo theo mẫu của thầy | Tag `IT5440-R3-20261220` | Hương | ☑ tag tạo ngày 20/12 tại commit `c9059de`; thầy đã gửi góp ý trên bản này |
 
-**Nếu không kịp hết,** ưu tiên: N1, N2, N6, N7, N8, rồi N10, N11, N15. Các việc còn lại làm trước 23/12 và ghi rõ là chưa xong trong `REVIEW_RESPONSE.md`.
+**Nếu không kịp hết,** ưu tiên: N1, N2, N6, N7, N8, rồi N10, N11, N15. Các việc còn lại làm trước hạn bản cuối (24/12) và ghi rõ là chưa xong trong `REVIEW_RESPONSE.md`.
 
-### 9.4 Từ 21/12 đến 23h00 ngày 23/12 (bản cuối)
+### 9.4 Từ 21/12 đến 23h00 ngày 24/12 (bản cuối)
+
+Việc cho bản cuối nay theo [kế hoạch bản cuối](ke-hoach-ban-cuoi.md), lập tối 23/12 theo góp ý của thầy trên bản nộp 20/12. Bảng dưới đây giữ lại để đối chiếu.
 
 | # | Việc | Đề xuất người làm | Trạng thái |
 |---|---|---|---|
-| F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương | ☐ chờ góp ý 21/12 |
-| F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã | ◐ đã thử trên bản clone sạch cùng máy; còn máy khác |
+| F1 | Xử lý góp ý ngày 21/12, cập nhật `REVIEW_RESPONSE.md` | Hương | ☑ đã nhận góp ý; việc cần làm ở [kế hoạch bản cuối](ke-hoach-ban-cuoi.md), giải trình ở mục 5 của `REVIEW_RESPONSE.md` |
+| F2 | Cài đặt và chạy `REPRODUCE.md` trên **máy khác**, từ bản clone mới | Dũng + một người không viết mã | ◐ ngày 23/12 đã chạy toàn bộ test trên Linux (container) từ bản clone mới, kết quả ghi trong `Code/INSTALL.md`; Windows chưa chạy |
 | F3 | Rút bài báo từ 18 xuống 11 trang (yêu cầu định hướng 10–12): chuyển thuật toán, bảng ký hiệu, chi tiết phương pháp, chi tiết thiết lập, các bảng phụ và phần nghiên cứu liên quan đầy đủ sang phụ lục (nay 17 trang) | Hương | ☑ |
 | F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường | ☑ |
 | F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường | ☑ |
 | F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt | ☐ |
-| F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag `IT5440-FINAL-20261223` | Lan + Hương | ☐ |
+| F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag bản cuối theo tên thầy xác nhận (đề xuất `IT5440-FINAL-20261224`) | Lan + Hương | ☐ |
 
 ### 9.5 Chuẩn bị bảo vệ sáng 26/12
 
