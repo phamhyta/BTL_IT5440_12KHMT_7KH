@@ -199,6 +199,28 @@ def c_labels(d: Data) -> Values:
     return out
 
 
+def c_witness(d: Data) -> Values:
+    """The witnesses behind the violated labels have no log: both programs are run again.
+
+    ``verify_witnesses`` extracts the inputs and runs them; the verdicts are counted here
+    from its per-input results, not read from its summary.
+    """
+    from specmirror.harness import verify_witnesses as vw
+    res = vw.verify(vw.load(d.root / "labels" / "clause_witnesses.jsonl"),
+                    {"narrow": d.rows("labels/clause_gt"), "broad": d.rows("labels/clause_gt_broad")})
+    out = {"units": len({r["unit_id"] for r in res["recorded"]}),
+           "recorded inputs": len(res["recorded"]),
+           "recorded reproduced": sum(r["reproduced"] for r in res["recorded"])}
+    for rule, labels in res["labels"].items():
+        ran = [any(i["confirms"] for i in r["inputs"]) for r in labels if r["inputs"]]
+        stated = [ok for r in labels for i in r["inputs"] for ok in i["said"].values()]
+        out |= {f"{rule} violated": len(labels), f"{rule} confirmed": sum(ran),
+                f"{rule} not confirmed": len(ran) - sum(ran),
+                f"{rule} not runnable": len(labels) - len(ran),
+                f"{rule} stated": len(stated), f"{rule} stated reproduced": sum(stated)}
+    return out
+
+
 def c_frontier(d: Data) -> Values:
     """Lowest clause false alarm of a judge, against the budget at the grain of its own units.
 
@@ -340,6 +362,13 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
     "C10": ("Clause labels flip the comparison", "Tab. 3",
             ("runs/rq1_full", "labels/clause_gt", "labels/clause_gt_broad"), c_labels,
             {"specmirror narrow F1": .81, "b5 narrow F1": .67}, 2),
+    "C23": ("Witnesses of the violated clause labels, re-run by machine", "Sec. 5.2, S5.1",
+            ("labels/clause_gt", "labels/clause_gt_broad", "labels/clause_witnesses"), c_witness,
+            {"units": 28, "recorded inputs": 159, "recorded reproduced": 159,
+             "narrow violated": 87, "narrow confirmed": 79, "narrow not confirmed": 0,
+             "narrow not runnable": 8, "narrow stated": 142, "narrow stated reproduced": 142,
+             "broad violated": 112, "broad confirmed": 97, "broad not confirmed": 0,
+             "broad not runnable": 15, "broad stated": 214, "broad stated reproduced": 210}, 0),
     "C11": ("No judge configuration meets the budget", "Tab. 6", ("runs/judge_frontier",), c_frontier,
             {"configurations": 6, "lowest beta": .125, "conforming functions": 175, "kbar": 5.2,
              "times budget": 6.2}, 1),
