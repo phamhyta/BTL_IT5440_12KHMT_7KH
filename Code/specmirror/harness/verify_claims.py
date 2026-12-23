@@ -200,13 +200,27 @@ def c_labels(d: Data) -> Values:
 
 
 def c_frontier(d: Data) -> Values:
-    cell = defaultdict(list)
+    """Lowest clause false alarm of a judge, against the budget at the grain of its own units.
+
+    A unit is stored under its function name and six HumanEval+ names stand for two tasks,
+    so functions are counted, not names: a clause id seen again under a name starts the
+    second function.
+    """
+    cell, seen, units = defaultdict(list), {}, defaultdict(int)
     for r in d.rows("runs/judge_frontier"):
         if r["gt_holds"]:
-            cell[(r["model"], r["regime"])].append(r["flagged_violated"])
-    best = min(mean(v) for v in cell.values())
-    return {"configurations": len(cell), "lowest beta": best,
-            "times budget": best / (1 - 0.9 ** (1 / 4.9))}
+            key = (r["model"], r["regime"])
+            cell[key].append(r["flagged_violated"])
+            ids = seen.get((key, r["unit_id"]))
+            if ids is None or r["clause_id"] in ids:
+                ids = seen[(key, r["unit_id"])] = set()
+                units[key] += 1
+            ids.add(r["clause_id"])
+    best = min(cell, key=lambda c: mean(cell[c]))
+    kbar = len(cell[best]) / units[best]
+    return {"configurations": len(cell), "lowest beta": mean(cell[best]),
+            "conforming functions": units[best], "kbar": kbar,
+            "times budget": mean(cell[best]) / (1 - 0.9 ** (1 / kbar))}
 
 
 def c_behav(d: Data) -> Values:
@@ -263,12 +277,12 @@ def c_static(d: Data) -> Values:
 
 # id: (claim, where in the paper, inputs, function, {value: paper}, decimals)
 CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Values, int]] = {
-    "C01": ("Grain law bounds unit false alarm, HumanEval+", "tab_graindep, Fig. 3", ("runs/rq1_full",),
+    "C01": ("Measured unit false alarm against the grain law's value, HumanEval+", "tab_graindep, Fig. 3", ("runs/rq1_full",),
             lambda d: grain(d, "runs/rq1_full"),
             {"specmirror measured": .171, "specmirror law": .201, "b1 measured": .659, "b1 law": .720,
              "b2 measured": .610, "b2 law": .702, "b5 measured": .390, "b5 law": .560,
              "b6 measured": .537, "b6 law": .642}, 3),
-    "C02": ("Grain law bounds unit false alarm, MBPP+", "tab_graindep", ("runs/rq1_full_mbpp_plus",),
+    "C02": ("Measured unit false alarm against the grain law's value, MBPP+", "tab_graindep", ("runs/rq1_full_mbpp_plus",),
             lambda d: grain(d, "runs/rq1_full_mbpp_plus"),
             {"specmirror measured": .216, "specmirror law": .247, "b1 measured": .746, "b1 law": .879,
              "b2 measured": .751, "b2 law": .908, "b5 measured": .509, "b5 law": .706,
@@ -327,7 +341,8 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
             ("runs/rq1_full", "labels/clause_gt", "labels/clause_gt_broad"), c_labels,
             {"specmirror narrow F1": .81, "b5 narrow F1": .67}, 2),
     "C11": ("No judge configuration meets the budget", "Tab. 6", ("runs/judge_frontier",), c_frontier,
-            {"configurations": 6, "lowest beta": .125, "times budget": 5.9}, 1),
+            {"configurations": 6, "lowest beta": .125, "conforming functions": 175, "kbar": 5.2,
+             "times budget": 6.2}, 1),
     "C12": ("Behavioural channel, K=3", "Sec. 5.5", ("runs/rq3_seeds_nostatic",), c_behav,
             {"seeds": 5, "recall": .562, "clean FA": .172}, 3),
     "C13": ("Structural channel by family", "Sec. 5.5", ("runs/rq3_structural",), c_struct,

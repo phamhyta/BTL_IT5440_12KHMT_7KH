@@ -123,6 +123,43 @@ def test_poisson_binomial_edges():
     assert spread < mean, "Jensen: the product is convex-dominated by the equal-rate case"
 
 
+def test_unequal_regenerators_at_k3_follow_the_supplement():
+    """S2.5: unequal models cannot raise the K=3 miss rate at a mean of 3/8 or less, and can above."""
+    from itertools import product
+
+    from specmirror.harness.emit_ksweep import poisson_binomial_tail
+
+    def miss(ps):
+        return poisson_binomial_tail(list(ps), 2)  # a strict majority of three reproduces
+
+    def equal(m):
+        return 3 * m * m - 2 * m ** 3
+
+    # the examples of the text, and the counterexample to "inequality helps below one half"
+    assert miss((0.3, 0.3, 0.3)) == pytest.approx(0.216)
+    assert miss((0.9, 0.0, 0.0)) == pytest.approx(0.0)
+    assert miss((1.0, 1.0, 0.1)) == pytest.approx(1.0)
+    assert miss((0.7, 0.7, 0.7)) == pytest.approx(0.784)
+    assert miss((0.6, 0.6, 0.0)) == pytest.approx(0.360)
+    assert miss((0.4, 0.4, 0.4)) == pytest.approx(0.352)
+    assert miss((0.6, 0.6, 0.0)) > miss((0.4, 0.4, 0.4))
+
+    grid = [i / 40 for i in range(41)]
+    for p in product(grid, repeat=3):
+        m = sum(p) / 3
+        d = [x - m for x in p]
+        # the identity the supplement states
+        assert miss(p) == pytest.approx(
+            equal(m) - (0.5 - m) * sum(x * x for x in d) - 2 * d[0] * d[1] * d[2], abs=1e-12)
+        if m <= 3 / 8 + 1e-12:
+            assert miss(p) <= equal(m) + 1e-12, p
+        if m >= 5 / 8 - 1e-12:
+            assert miss(p) >= equal(m) - 1e-12, p
+    # 3/8 is sharp, and between 3/8 and 5/8 inequality goes either way
+    assert miss((0.57, 0.57, 0.0)) > equal(0.38)
+    assert miss((1.0, 0.2, 0.0)) < equal(0.4) < miss((0.6, 0.6, 0.0))
+
+
 def test_per_lineage_rates_ignore_pooled_remeasurements():
     """A key measured twice concatenates two panels; slot i >= K names no lineage."""
     from specmirror.harness.emit_ksweep import per_lineage_rates

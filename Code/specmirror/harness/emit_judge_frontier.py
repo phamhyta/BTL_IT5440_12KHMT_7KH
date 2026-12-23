@@ -7,9 +7,14 @@ harness that produced the data:
   eps  = P[judge says holds    | clause NOT satisfied]   (acceptance error)
   beta = P[judge says violated | clause satisfied]       (refutation error / false alarm)
 
-A (model, regime) point is admissible iff ``beta <= BUDGET`` (no target is placed on eps),
-where ``BUDGET = 1 - (1 - alpha*)**(1/kbar)`` is Theorem 3's per-panel refutation budget
-at the deployment grain. One admissible point falsifies Theorem 4(c) on this corpus.
+A (model, regime) point is admissible iff ``beta <= budget`` (no target is placed on eps),
+where ``budget = 1 - (1 - alpha*)**(1/kbar)`` is Proposition 3's per-clause refutation budget.
+One admissible point falsifies Proposition 4(c) on this corpus.
+
+The grain kbar is measured, not assumed: it is the mean clause count of the conforming
+functions this store holds (``conforming_units``), about 5.2. The harness was designed with
+the 4.9 of the 69-unit RQ1 sample (``run_judge_frontier.KBAR``), which is a different and
+smaller set; comparing this table's beta with that set's budget understated the gap.
 
 Output location: the fragment lands next to its source data in ``data/runs/``, not in
 ``Paper/tables/``, as ``emit_rq4_shapley --per-slice`` does.
@@ -38,12 +43,7 @@ from pathlib import Path
 
 from scipy import stats
 
-from specmirror.harness.run_judge_frontier import (
-    ALPHA_STAR,
-    BUDGET,
-    KBAR,
-    STORE,
-)
+from specmirror.harness.run_judge_frontier import ALPHA_STAR, STORE
 from specmirror.metrics.bootstrap import bootstrap_ci
 from specmirror.harness._stores import require_stores
 
@@ -76,6 +76,32 @@ def _load(store: Path = STORE) -> dict:
     if not rows:
         raise SystemExit(f"{store} is empty -- run run_judge_frontier first")
     return rows
+
+
+def conforming_units(rs: list[dict]) -> int:
+    """Functions behind the satisfied-clause rows of one (model, regime) cell.
+
+    The store names a unit by its function name, and six HumanEval+ names belong to two
+    tasks each, so counting names undercounts functions. Rows are appended one function at
+    a time, so a clause id that comes round again under a name starts the second function;
+    a clause added later by a resumed run carries a new id and stays with its function.
+    """
+    seen: dict[str, set[str]] = {}
+    n = 0
+    for r in rs:
+        if not r["gt_holds"]:
+            continue
+        ids = seen.get(r["unit_id"])
+        if ids is None or r["clause_id"] in ids:
+            ids = seen[r["unit_id"]] = set()
+            n += 1
+        ids.add(r["clause_id"])
+    return n
+
+
+def budget(kbar: float, alpha: float = ALPHA_STAR) -> float:
+    """Proposition 3(ii): the clause rate that keeps a unit of ``kbar`` clauses within alpha."""
+    return 1.0 - (1.0 - alpha) ** (1.0 / kbar)
 
 
 def beta_interval(flags: list[int]) -> tuple[float, float, str]:
@@ -113,17 +139,34 @@ def frontier(rows: dict) -> list[dict]:
             flags = [1 if r["flagged_violated"] else 0 for r in pos]
             beta = sum(flags) / len(flags) if flags else float("nan")
             lo, hi, ci = beta_interval(flags)
+            units = conforming_units(rs)
+            kbar = len(pos) / units if units else float("nan")
             points.append({
                 "model": model, "regime": regime, "eps": eps, "beta": beta,
                 "beta_lo": lo, "beta_hi": hi, "ci": ci,
                 "n_pos": len(pos), "n_neg": len(neg), "n": len(rs),
-                "admissible": bool(beta <= BUDGET),  # admissibility uses the beta budget only
+                "units_sat": units, "kbar": kbar, "budget": budget(kbar),
+                "admissible": bool(beta <= budget(kbar)),  # the beta budget only
             })
     return points
 
 
+def grains(points: list[dict]) -> dict[str, dict]:
+    """One grain per judge: the regimes of a judge score the same clauses."""
+    return {p["model"]: p for p in reversed(points)}
+
+
+def _span(values: list[float], digits: int) -> str:
+    """``0.0202``, or ``0.0198$--$0.0202`` when the judges' values differ at that precision."""
+    shown = sorted({f"{v:.{digits}f}" for v in values})
+    return shown[0] if len(shown) == 1 else f"{shown[0]}$--${shown[-1]}"
+
+
 def _tex(points: list[dict]) -> str:
     has_exact = any(p["ci"] == "clopper-pearson" for p in points)
+    g = [grains(points)[m] for m in MODEL_ORDER if m in grains(points)]
+    counts = ", ".join(f"${p['n_pos']}$ over ${p['units_sat']}$ for {MODEL_LABEL[p['model']]}"
+                       for p in g)
 
     caption = (
         "\\textbf{The judge's $(\\varepsilon,\\beta)$ frontier (measured).} "
@@ -133,10 +176,11 @@ def _tex(points: list[dict]) -> str:
            "marked $\\dagger$, where $\\beta=0/n$). "
            if has_exact else
            "with $95\\%$ bootstrap intervals on $\\beta$. ")
-        + f"A point is \\emph{{admissible}} iff $\\beta\\le{BUDGET:.4f}$, the budget of "
-        f"\\autoref{{thm:budget}}(ii) at $\\alpha^\\star{{=}}{ALPHA_STAR:.2f}$, "
-        f"$\\bar k{{=}}{KBAR}$. The corpus is the $292$ HumanEval+ conformance units "
-        "($158$ clean, $134$ injected). Unit-level labels make $\\varepsilon$ an upper bound on the "
+        + f"A point is \\emph{{admissible}} iff $\\beta\\le{_span([p['budget'] for p in g], 4)}$, "
+        f"the budget of \\autoref{{thm:budget}}(ii) at $\\alpha^\\star{{=}}{ALPHA_STAR:.2f}$ and the "
+        f"grain of the conforming functions judged here, $\\bar k{{=}}{_span([p['kbar'] for p in g], 1)}$ "
+        f"(satisfied clauses over functions: {counts}). The corpus is the HumanEval+ conformance "
+        "units, audited as written. Unit-level labels make $\\varepsilon$ an upper bound on the "
         "true acceptance error, and mean these rates are not comparable clause-for-clause with the "
         "per-clause label regimes of \\autoref{tab:clausegt}."
     )
@@ -184,22 +228,27 @@ def main() -> None:
     OUT.write_text(_tex(points), encoding="utf-8")
     n_records = sum(len(v) for v in rows.values())
     POINTS.write_text(
-        json.dumps({"budget": BUDGET,
-                    "alpha_star": ALPHA_STAR, "kbar": KBAR,
+        json.dumps({"alpha_star": ALPHA_STAR,
+                    "grain": {m: {"n_sat": p["n_pos"], "units_sat": p["units_sat"],
+                                  "kbar": p["kbar"], "budget": p["budget"]}
+                              for m, p in grains(points).items()},
                     "n_records": n_records, "points": points}, indent=1),
         encoding="utf-8",
     )
     print(f"wrote {OUT}  ({n_records} store records)")
 
-    print(f"\nadmissible region (Prop. 3): beta <= {BUDGET:.4f}   [alpha*={ALPHA_STAR}, kbar={KBAR}]\n")
-    print(f"{'model':<12}{'regime':<18}{'n_sat':>7}{'n_neg':>7}{'eps':>8}{'beta':>8}"
-          f"{'beta 95% CI':>18}{'interval':>17}{'admissible?':>13}")
-    print("-" * 108)
+    print(f"\nadmissible region (Prop. 3): beta <= budget at alpha*={ALPHA_STAR} and the measured grain")
+    for m, p in grains(points).items():
+        print(f"  {m:<12}{p['n_pos']} satisfied clauses / {p['units_sat']} conforming functions: "
+              f"kbar={p['kbar']:.3f}, budget={p['budget']:.4f}")
+    print(f"\n{'model':<12}{'regime':<18}{'n_sat':>7}{'n_neg':>7}{'eps':>8}{'beta':>8}"
+          f"{'beta 95% CI':>18}{'interval':>17}{'x budget':>10}{'admissible?':>13}")
+    print("-" * 118)
     for p in points:
         ci = f"[{p['beta_lo']:.3f},{p['beta_hi']:.3f}]"
         print(f"{p['model']:<12}{p['regime']:<18}{p['n_pos']:>7}{p['n_neg']:>7}"
               f"{p['eps']:>8.3f}{p['beta']:>8.3f}{ci:>18}{p['ci']:>17}"
-              f"{('YES' if p['admissible'] else 'no'):>13}")
+              f"{p['beta'] / p['budget']:>10.2f}{('YES' if p['admissible'] else 'no'):>13}")
     print("\nVERDICT:", VERDICT_FALSIFIED if any(p["admissible"] for p in points)
           else VERDICT_CONSISTENT)
 

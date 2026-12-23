@@ -49,6 +49,10 @@ from specmirror.harness._stores import require_stores
 STORE = Path("data/runs/judge_frontier.jsonl")
 
 # Theorem 3: the admissible refutation-error budget at the deployment grain.
+# KBAR is the grain of the 69-unit RQ1 sample, fixed when this run was designed; ``report``
+# below still uses it as a quick look. The table of the paper is built by
+# emit_judge_frontier, which measures the grain of the units judged here (about 5.2) and
+# so compares each beta with a slightly tighter budget.
 ALPHA_STAR = 0.10
 KBAR = 4.9
 BUDGET = 1.0 - (1.0 - ALPHA_STAR) ** (1.0 / KBAR)
