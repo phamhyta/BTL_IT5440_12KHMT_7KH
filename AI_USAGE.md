@@ -9,7 +9,7 @@
 | Ý tưởng, câu hỏi nghiên cứu | Đề xuất phương án | Nhóm chọn |
 | Mệnh đề và chứng minh | Soạn và rà soát; tìm ra hai phản ví dụ của định luật hạt (19/12); sửa mục S2.5 theo phản ví dụ thầy nêu và tìm ngưỡng chính xác (23/12) | Phản ví dụ và ngưỡng có test tự động; chứng minh ở phụ lục để người đọc kiểm |
 | Mã nguồn, test | Viết phần lớn mã và test của các đợt sửa sau đánh giá lần 1, lần 2 và sau góp ý trên bản nộp 20/12 | Bộ test; số liệu đếm lại bằng `verify_claims`, không dùng script sinh bảng |
-| Nhãn mệnh đề | Gán nhãn kèm nhân chứng chạy được | Nhân chứng chạy lại được; **chưa có người gán độc lập** |
+| Nhãn mệnh đề | Gán nhãn kèm nhân chứng chạy được | Nhân chứng của nhãn "violated" đã chạy lại bằng máy (bảng dưới); **chưa có người gán độc lập** |
 | Viết bài, báo cáo, slide, tài liệu trong repo | Soạn thảo và chỉnh sửa, gồm cả phần lớn nội dung của các đợt sửa 07–24/12, kế hoạch, bảng giải trình, nhật ký và file này | Đối chiếu số với log |
 | Commit | Tạo commit cho phần việc AI thực hiện | |
 
@@ -19,13 +19,13 @@ Bảng này chỉ ghi việc kiểm đã làm thật. Cột cuối do chính ng�
 
 | Phần do AI viết | Kiểm bằng máy, đã chạy | Người kiểm, ngày, cách kiểm |
 |---|---|---|
-| Số liệu trong bài, báo cáo, README, slide | `verify_claims --hashes` tính lại 21 nhóm số từ log và so với số ghi trong bài | |
+| Số liệu trong bài, báo cáo, README, slide | `verify_claims --hashes` tính lại 22 nhóm số từ log và so với số ghi trong bài | |
 | Bảng sinh từ log | `emit_all --check` dựng lại từng bảng và so số với bảng trong bài | |
 | Mã nguồn và test | Toàn bộ test, trên macOS và trên Linux (kết quả ở [Code/INSTALL.md](Code/INSTALL.md)) | |
 | Mệnh đề và chứng minh | Hai phản ví dụ của định luật hạt và ngưỡng của mục S2.5 có test | |
 | Phần diễn giải của bản nộp 20/12 | | Trần Xuân Hương đọc lại trước khi nộp ngày 20/12 |
 | Câu chữ của đợt sửa 23–24/12 | | |
-| Nhãn mệnh đề | Nhân chứng chạy lại được | Chưa có người gán độc lập |
+| Nhãn mệnh đề | `verify_witnesses` chạy lại nhân chứng của các nhãn "violated" trên mã lỗi và lời giải chuẩn (23/12). Luật hẹp: 79/87 nhãn xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Phép kiểm chỉ xét phần chạy, không xét việc chỗ lệch có thuộc mệnh đề hay không | Chưa có người gán độc lập |
 | Đếm tay một bảng nhỏ từ log: số hàm đúng bị báo nhầm của SpecMirror và B3, trên mã gốc và mã in lại (Bảng 5 của bài) | Phiếu đếm được tạo bằng một script riêng, không dùng mã của SpecMirror | Chưa đếm |
 
 **Giới hạn cần biết**

@@ -74,22 +74,32 @@ Một so sánh thăm dò: SpecMirror không đọc cách trình bày, nên mức
 
 ### Câu 4. Nhãn mệnh đề do AI gán được kiểm tra đến đâu?
 
-**Trả lời ngắn.** Nhãn có nhân chứng chạy được và qua hai lượt gán có AI hỗ trợ, nhưng chưa có người gán độc lập. Kết luận ở mức hàm không dùng các nhãn này.
+**Trả lời ngắn.** Nhãn có nhân chứng chạy được và qua hai lượt gán có AI hỗ trợ. Nhân chứng của các nhãn "violated" đã được chạy lại bằng máy: 79/87 nhãn theo luật hẹp và 97/112 nhãn theo luật rộng xác nhận được, không nhãn nào bị bác. Nhưng chưa có người gán độc lập. Kết luận ở mức hàm không dùng các nhãn này.
 
 **Đã làm.**
 
 - 144 mệnh đề của 28 hàm lỗi được gán nhãn dựa trên chỗ khác nhau khi chạy hàm lỗi và lời giải chuẩn trên khoảng 900 đầu vào của HumanEval+. Mỗi nhãn "violated" kèm đầu vào nhân chứng (`clause_witnesses.jsonl`).
 - Hai quy tắc gán: hẹp (chỉ vi phạm khi bằng chứng phá đúng điều mệnh đề nêu) và rộng (lỗi chạm tới mệnh đề). Bài báo cáo cả hai (Bảng 3).
 - Hai lượt gán có AI hỗ trợ đồng thuận κ = 0,94; 4 mệnh đề còn tranh chấp được ghi riêng.
+- Chạy lại nhân chứng bằng máy (việc F6, tối 23/12), không gọi mô hình. Script `verify_witnesses` chạy mã lỗi và lời giải chuẩn trong tiến trình con có giới hạn thời gian, rồi so kết quả:
+  - 159/159 nhân chứng ghi sẵn của 28 hàm lỗi cho lại đúng kết quả đã ghi, trên cả hai chương trình.
+  - Luật hẹp, 87 nhãn "violated": 79 (90,8%) xác nhận được, 0 không xác nhận, 8 (9,2%) không chạy được bằng máy.
+  - Luật rộng, 112 nhãn "violated": 97 (86,6%) xác nhận được, 0 không xác nhận, 15 (13,4%) không chạy được bằng máy.
+  - "Xác nhận được": ghi chú của nhãn nêu một đầu vào mà máy trích được chắc chắn; trên đầu vào đó mã lỗi và lời giải chuẩn cho kết quả khác nhau, và đúng như kết quả ghi chú nêu.
+  - "Không chạy được bằng máy": ghi chú không nêu đầu vào ở dạng máy trích được chắc chắn. Ví dụ: chỉ nêu một lượt quét nhiều đầu vào, gọi hàm bằng tên viết tắt, nêu đầu vào nhưng chỉ kèm một kết quả, hoặc lập luận từ việc đọc mã. Script cố ý không đoán các trường hợp này.
+  - Cạnh các đầu vào trích được, ghi chú nêu 142 kết quả (luật hẹp) và 214 kết quả (luật rộng); máy tái lập được 142 và 210. Bốn kết quả không tái lập được thuộc hai đầu vào của một nhãn luật rộng, do ghi chú viết thừa một lớp ngoặc; nhãn đó vẫn xác nhận được nhờ một đầu vào khác.
 
 **Chưa làm.**
 
 - Chưa có người gán độc lập. Phiếu gán mù cho hai người (120 mệnh đề), hướng dẫn và script tính κ đã sẵn, nhưng nhóm chưa đủ người đọc tốt Python để gán kịp.
-- Việc chạy lại nhân chứng bằng máy trên mã lỗi và lời giải chuẩn, rồi báo tỷ lệ xác nhận (việc F6): *điền kết quả nếu làm kịp trước buổi bảo vệ; nếu chưa thì nói rõ là chưa làm.*
+- Phép chạy lại bằng máy chỉ kiểm phần chạy: đầu vào có thật, và hai chương trình lệch nhau đúng như ghi chú. Nó không kiểm việc chỗ lệch đó có thuộc đúng mệnh đề hay không; phần này vẫn là phán đoán của lượt gán nhãn.
+- 8 nhãn (luật hẹp) và 15 nhãn (luật rộng) chưa kiểm được bằng máy; muốn kiểm phải có người đọc ghi chú.
+- Con số 0 nhãn "không xác nhận" cần đọc đúng: ở phần lớn hàm lỗi, hầu hết đầu vào đều cho kết quả khác lời giải chuẩn, nên riêng điều kiện "hai chương trình lệch nhau" là dễ đạt. Phần chặt hơn là kết quả ghi chú nêu phải trùng kết quả máy chạy ra (142/142 và 210/214).
+- Chưa có thành viên nào đọc lại kết quả của phép chạy lại này.
 
 **Phần nào của bài phụ thuộc nhãn này.** Bảng 3 (so sánh mức mệnh đề), mức giảm rủi ro 39–57% của RQ2 theo nhãn mệnh đề, và phép kiểm định luật hạt cho độ phủ. Kết quả mức hàm (Bảng 4, Bảng 5, định luật hạt cho báo nhầm) dùng nhãn theo bản ghi tiêm lỗi, không dùng nhãn AI gán.
 
-**Bằng chứng.** Mục 5.2, đoạn "Clause level, and what its labels hide" và Bảng 3; mục 6 của bài (construct validity); `docs/huong-dan-gan-nhan.md`; `AI_USAGE.md`.
+**Bằng chứng.** Mục 5.2, đoạn "Clause level, and what its labels hide" và Bảng 3 (kết quả chạy lại nằm ở cuối đoạn); đoạn "Machine re-run of the witnesses" ở mục S5.1 của phụ lục; mục 5.2.2 của báo cáo; nhóm số C23 ở `Evidence/README.md`; mục 6 của bài (construct validity); `docs/huong-dan-gan-nhan.md`; `AI_USAGE.md`. Lệnh chạy lại, từ `Code/`, cần có `data/labels/`: `uv run python -m specmirror.harness.verify_witnesses` (vài giây, không cần mạng); thêm `--details` để xem từng nhãn.
 
 ### Câu 5. Nếu bỏ mọi kết quả trên mã gốc, bài còn lại những kết luận nào?
 
@@ -142,4 +152,4 @@ Lệnh đầu chạy công cụ trên vài hàm mẫu bằng mô hình giả l�
 - [ ] Mang một bản gói log và nhãn (file zip và hướng dẫn một trang) cho thầy.
 - [ ] Một thành viên đếm tay bảng nhỏ từ log và ghi kết quả vào `AI_USAGE.md`.
 - [ ] Mỗi người đọc lại mục của mình ở bảng trên và tập nói mục 1 trong hai phút.
-- [ ] Cập nhật câu 4 nếu việc chạy lại nhân chứng (F6) làm kịp.
+- [x] Cập nhật câu 4 theo kết quả chạy lại nhân chứng (F6): đã cập nhật tối 23/12.

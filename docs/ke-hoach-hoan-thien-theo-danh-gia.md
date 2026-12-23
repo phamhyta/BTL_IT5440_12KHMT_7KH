@@ -336,7 +336,7 @@ Việc cho bản cuối nay theo [kế hoạch bản cuối](ke-hoach-ban-cuoi.m
 | F3 | Rút bài báo từ 18 xuống 11 trang (yêu cầu định hướng 10–12): chuyển thuật toán, bảng ký hiệu, chi tiết phương pháp, chi tiết thiết lập, các bảng phụ và phần nghiên cứu liên quan đầy đủ sang phụ lục (nay 17 trang) | Hương | ☑ |
 | F4 | Bản đăng ký trước, ghi vào nhật ký thay đổi: điều kiện tương đương cho RQ1 (khoảng nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm); truy vấn tĩnh rộng làm baseline thứ hai của RQ4 | Đức, Cường | ☑ |
 | F5 | Thêm cổng kiểm tra hình dạng cửa sau vào `layout_check`. Với 0.2 cổng này sẽ báo không đạt; ghi rõ là hạn chế đã biết | Cường | ☑ |
-| F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt | ☐ |
+| F6 | Chạy lại nhân chứng của các nhãn "violated" bằng máy, báo tỷ lệ xác nhận được | Đạt | ☑ trợ lý AI đã chạy tối 23/12 bằng script `verify_witnesses` (nhóm số C23 ở Evidence). Luật hẹp: 79/87 nhãn xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Chưa có thành viên đọc lại kết quả |
 | F7 | Đối chiếu mọi con số giữa bài, báo cáo, slide, README; tạo tag bản cuối theo tên thầy xác nhận (đề xuất `IT5440-FINAL-20261224`) | Lan + Hương | ☐ |
 
 ### 9.5 Chuẩn bị bảo vệ sáng 26/12

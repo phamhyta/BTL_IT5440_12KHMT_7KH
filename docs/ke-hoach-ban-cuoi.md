@@ -22,8 +22,8 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 | 10. Hạn và tag | Hạn đã sửa | Thầy xác nhận tên tag; đặt tag; gửi mã commit |
 | Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi F6, đếm tay và xác nhận có kết quả |
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
-| Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 18 trang | |
-| Mục 8: chạy lại nhân chứng (F6) | Đang làm ở một phiên riêng, bắt đầu tối 23/12 | Đạt kiểm kết quả |
+| Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
+| Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình | Đạt kiểm kết quả |
 | Mục 8: nhật ký | Xong tới mục 159 | |
 | Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có; phiếu đếm tay đã có ngoài repo | Một thành viên đếm và ghi tên; nhóm trưởng đọc lại phần sửa 23–24/12 và ghi vào bảng |
 | Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md) | Cả nhóm đọc và tập |
