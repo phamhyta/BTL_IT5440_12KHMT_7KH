@@ -26,7 +26,7 @@ Câu hỏi của bài: khi nào nên chạy kiểm tra thật trên mã, thay v�
 |---|---|
 | **Bài báo** | [PDF](pdf/SpecMirror_paper.pdf) · [phụ lục](pdf/SpecMirror_supplement.pdf) · [LaTeX](Paper/) |
 | **Báo cáo đầy đủ** | [PDF](pdf/BaoCao_DayDu_SpecMirror.pdf) · [LaTeX](bao-cao/) |
-| **Slide** | [PPTX](Presentation/SpecMirror-HUST-VI.pptx) · [PDF](Presentation/SpecMirror-HUST-VI.pdf) · [bản tiến độ](Presentation/SpecMirror-KetQuaSoBo-VI.pptx) |
+| **Slide** | [PPTX](Presentation/SpecMirror-HUST-VI.pptx) · [PDF](Presentation/SpecMirror-HUST-VI.pdf) · [bản tiến độ](Presentation/SpecMirror-KetQuaSoBo-VI.pptx) · [ghi chú thuyết trình](Presentation/ghi-chu-thuyet-trinh.md) |
 | **Công cụ** | [Mã nguồn](Code/) · [cài đặt](Code/INSTALL.md) · [tái lập](Code/REPRODUCE.md) · [hướng dẫn sử dụng](pdf/HuongDan_SpecMirror.pdf) |
 | **Bằng chứng** | [Bảng khẳng định → dữ liệu → script](Evidence/README.md) |
 | **Tài liệu tham khảo** | [Ba bài được giao và tài liệu liên quan](Reference/) · [đối chiếu tính mới](Reference/novelty-matrix.md) |

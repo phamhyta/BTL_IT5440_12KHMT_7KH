@@ -146,10 +146,13 @@ uv run python -m specmirror.harness.verify_claims --only C01 C05 C22
 
 Lệnh đầu chạy công cụ trên vài hàm mẫu bằng mô hình giả lập, chỉ để xem luồng xử lý. Lệnh sau tính lại từ log ba kết quả: định luật hạt (đo được 0,171, định luật cho 0,201), phép so với B3 (hơn ở 14 hàm, kém ở 7 hàm, p = 0,19), và số hàm bị báo nhầm ở hai cách trình bày (B3: 16 rồi 3 trên 41).
 
+Slide 14 có sẵn ảnh kết quả của hai lệnh, chạy lúc 23:58 ngày 23/12/2026. Thông báo của học phần yêu cầu trình diễn công cụ, nên vẫn chuẩn bị để chạy trực tiếp hai lệnh trên khi thầy yêu cầu. Trong kết quả in ra, `b5` là B3 và `b6` là B4 của bài.
+
 ## 5. Việc phải xong trước buổi bảo vệ
 
 - [ ] Chép `Code/data/runs/` và `Code/data/labels/` vào máy trình chiếu; chạy thử hai lệnh ở mục 4 khi tắt mạng.
 - [ ] Mang một bản gói log và nhãn (file zip và hướng dẫn một trang) cho thầy.
 - [x] Kiểm lại bảng nhỏ từ log (Bảng 5): ngày 23/12 nhóm trưởng đã kiểm bảng tính có sẵn công thức và đối chiếu lại một số trường hợp; đã ghi vào `AI_USAGE.md`. Bảng tính do trợ lý AI tạo; nếu thầy hỏi thì nói rõ đây chưa phải lượt đếm tay độc lập.
 - [ ] Mỗi người đọc lại mục của mình ở bảng trên và tập nói mục 1 trong hai phút.
+- [ ] Năm bạn trình bày slide đọc [ghi chú thuyết trình](../Presentation/ghi-chu-thuyet-trinh.md), sửa lời cho hợp cách nói của mình, rồi tập và bấm giờ phần của mình.
 - [x] Cập nhật câu 4 theo kết quả chạy lại nhân chứng (F6): đã cập nhật tối 23/12.

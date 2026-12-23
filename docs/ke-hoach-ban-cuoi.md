@@ -24,9 +24,9 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
 | Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
 | Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình. Đạt đã đọc lại kết quả (nhóm trưởng báo ngày 23/12) | 8 và 15 nhãn máy không chạy được vẫn cần người đọc; chưa có người gán nhãn độc lập |
-| Mục 8: nhật ký | Xong tới mục 161 | |
+| Mục 8: nhật ký | Xong tới mục 162 | |
 | Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có. Ngày 23/12 nhóm trưởng kiểm bảng tính của Bảng 5 (công thức, đối chiếu lại một số trường hợp) và báo mỗi thành viên đã đọc lại phần của mình trong đợt sửa 23–24/12 | Chưa có lượt đếm tay độc lập, vì bảng tính do trợ lý AI tạo. Bốn ô người kiểm còn trống: số liệu, bảng, mã và test, mệnh đề |
-| Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md) | Cả nhóm đọc và tập |
+| Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md). Lời nói từng slide và tên người nói ở [ghi-chu-thuyet-trinh.md](../Presentation/ghi-chu-thuyet-trinh.md) | Cả nhóm đọc và tập |
 | Mục 9: sau học phần | Đã ghi vào `Research/blueprint.md` | |
 
 ## 1. Tóm tắt
