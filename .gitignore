@@ -58,3 +58,18 @@ bao-cao/*.pdf
 # Tài liệu môn học không phân phối lại
 Reference/*.pdf
 !Reference/ThongbaoLan2.IT5440.20261.pdf
+
+# PDF theo giấy phép mặc định của arXiv: giữ trên máy, không đưa vào repo (xem Reference/README.md)
+Reference/papers/2610.30725v1.pdf
+Reference/related/austin2021mbpp_2108.07732.pdf
+Reference/related/chen2021humaneval_2107.03374.pdf
+Reference/related/chen2023codet_2207.10397.pdf
+Reference/related/erata2026fidelity_2605.17246.pdf
+Reference/related/ferreira2025acceptance_2504.07244.pdf
+Reference/related/geifman2017selective_1705.08500.pdf
+Reference/related/jiang2024oracles_2411.01789.pdf
+Reference/related/liu2023evalplus_2305.01210.pdf
+Reference/related/pearce2022copilot_2108.09293.pdf
+Reference/related/schuster2021autocomplete_2007.02220.pdf
+Reference/related/tian2025specine_2509.01313.pdf
+Reference/related/tran2018spectral_1811.00636.pdf

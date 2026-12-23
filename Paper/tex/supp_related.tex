@@ -28,7 +28,7 @@ regeneration by independent models, grounds it.
 
 \sstitle{Conformance checking with LLMs}
 Forward checkers ask whether code satisfies a written artifact. LLM judges are unreliable on
-code~\cite{crupi2025effectiveness, jiang2026codejudgebench}, favour their own generations~\cite{panickssery2024evaluators} and those of related models~\cite{li2026preference, awuni2026whojudges}, over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, and their compliance checks still need an executable ground
+code~\cite{crupi2025effectiveness, jiang2026codejudgebench}, favour their own generations~\cite{panickssery2024evaluators} and those of related models~\cite{li2026preference, awuni2026whojudges}, over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}, change their verdict on functionally equivalent code when variables are renamed or comments and uncalled functions are added~\cite{moon2026cover} and when the prompt carries presentation cues~\cite{zhao2026biasloop}, and their compliance checks still need an executable ground
 truth~\cite{lopezgil2026compliance}. For architecture, retrieval-augmented judges miss structural
 violations~\cite{su2026adrviolation} and embedding-based mapping follows documentation, not
 code~\cite{johansson2026mapping}; reflexion models~\cite{murphy2001reflexion} and conformance checkers~\cite{lima2020archpython} check structure directly, and static query engines~\cite{codeql, semgrep} match code patterns without a model.

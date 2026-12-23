@@ -17,7 +17,8 @@ verify~\cite{wang2026faithfulspecs}; \toolname{} treats this as the reconstructi
 \sstitle{Conformance checking with LLMs}
 LLM judges are unreliable on code~\cite{crupi2025effectiveness, jiang2026codejudgebench}, favour their own
 generations~\cite{panickssery2024evaluators} and those of related models~\cite{li2026preference}, and
-over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}. For architecture,
+over-flag conforming code~\cite{jin2026overcorrection, jin2025verify}. Their verdicts also move with
+names, comments and dead code~\cite{moon2026cover}. For architecture,
 retrieval-augmented judges miss structural violations~\cite{su2026adrviolation}, while reflexion
 models~\cite{murphy2001reflexion} and query engines~\cite{codeql, semgrep} check structure without a
 model.
