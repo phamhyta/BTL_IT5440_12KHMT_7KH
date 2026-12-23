@@ -16,17 +16,90 @@ Mục 1 là bảng phân công, giống bảng trong báo cáo đầy đủ. M�
 
 ## 2. Việc đã làm
 
-Tổng hợp từ `git log` đến commit `79697a0` (23/12/2026) trên nhánh `main`, 211 commit. Cột "Phần AI viết và cách kiểm" do từng người tự ghi và xác nhận trước 12h00 ngày 24/12; ô còn trống nghĩa là chưa ghi.
+Tổng hợp từ `git log` đến commit `79697a0` (23/12/2026) trên nhánh `main`, 211 commit. Hai dòng "Phần AI viết và cách kiểm" và "Xác nhận" do từng người tự ghi trước 12h00 ngày 24/12; dòng còn trống nghĩa là chưa ghi.
 
-| Thành viên | Commit | Thời gian | Việc đã làm | File hoặc commit chính | Phần AI viết và cách kiểm | Xác nhận |
-|---|---|---|---|---|---|---|
-| Trần Xuân Hương (`huongtx`) | 69 | 04/11–20/12 | Khung bài báo: tóm tắt, giới thiệu, phát biểu bài toán, chứng minh, hạn chế, kết luận. Báo cáo chương 1, 3, 7 và phụ lục A, C. Kế hoạch và nhật ký thực nghiệm. Bản đăng ký trước và việc đóng băng ngày 14/12. Giả thiết của Mệnh đề 2, phản ví dụ, cận hợp. Rút bài báo còn 11 trang. Giải trình góp ý, tự đánh giá, README, dựng PDF. | `Paper/tex/{abstract,intro,formulation,supp_proofs,threats,conclusion}.tex`; `PREREGISTRATION.md`; `REVIEW_RESPONSE.md`; `docs/`. Commit `5170b62`, `6574653`, `d30fe35`, `4582049`, `c9059de` | | ☐ |
-| Bùi Thị Hoàng Lan | 19 | 04/11–23/12 | Ghi chú đọc ba bài báo gốc, so sánh và từ khóa, tìm hiểu mở rộng, brainstorm. Phần công trình liên quan, `ref.bib`, bảng so sánh. Báo cáo chương 2 và kiểm quy cách. Kiểm độ phủ tìm kiếm tài liệu. Ma trận tính mới và đề xuất nghiên cứu. Trích dẫn về judge nhạy với bề ngoài mã; gỡ 13 PDF không được phân phối lại. | `docs/P1…P3-*.md`; `Paper/tex/related.tex`; `ref.bib`; `Reference/novelty-matrix.md`; `Research/blueprint.md`. Commit `6687186`, `1799b06`, `f8c5050`, `3336b4e` | | ☐ |
-| Phạm Việt Dũng | 37 | 05/11–23/12 | Cài đặt lõi SpecMirror: pipeline, router, gate, các expert, CPG, tái dựng đặc tả, sandbox, độ đo, baseline B1, B2, B4, B5. Bộ test nền. Báo cáo chương 4. SpecDrift-Bench 0.2. Lệnh `emit_all` dựng lại và kiểm mọi bảng. `INSTALL` và `REPRODUCE`. Sửa `emit_all` về script bị bỏ qua, sửa test hỏng trên Linux, ghi kết quả chạy trên Linux. | `Code/specmirror/`; `Code/tests/`; `emit_all`; `Code/INSTALL.md`. Commit `453ce10`, `30639df`, `bd11ceb`, `5d28672`, `6b9a91a`, `79697a0` | | ☐ |
-| Lê Văn Đức | 27 | 09/11–23/12 | Harness và bảng của RQ1, backbone LLM, mệnh đề tĩnh. Mục thiết lập và mục phát hiện sai lệch của bài báo, báo cáo chương 5. McNemar chính xác và khoảng tin cậy chính xác. Kiểm giả thiết của định luật hạt trên HumanEval+ và MBPP+. Đếm lại các kết luận từ log, bảng truy vết, mã băm. Bảng báo nhầm ở hai định dạng (C22, C22b) và điều kiện mã gốc cho 39–66% và 1,4–2,8 lần. | `run_rq1_*`, `emit_rq1_*`, `emit_grain_dependence`; `exp_conformance_detection.tex`; `Evidence/`. Commit `e30edf3`, `8f4d631`, `799225f`, `3b0b0d8`, `177c707` | | ☐ |
-| Nguyễn Thành Đạt | 19 | 10/11–11/12 | Harness RQ2 (rủi ro và độ phủ), đường biên của judge, ma trận mô hình sinh và judge, quét K, baseline `arch_judge`. Các mục đường biên, độ nhạy, rủi ro và độ phủ của bài báo. Thang bốn mức văn bản ý định cho RQ2. E4 lấy mẫu lại theo bài, so sánh cùng họ mô hình báo cáo ở mức thăm dò. | `run_rq2_riskcov`, `run_judge_frontier`, `emit_judge_frontier`; `exp_the_judges_frontier.tex`, `exp_risk_coverage_trade_off.tex`. Commit `3f69dd4`, `8f3ecfe` | | ☐ |
-| Bùi Mạnh Cường | 21 | 11/11–18/12 | Bộ tiêm lỗi: cửa sau, vượt phạm vi, lỗi tinh vi, chú thích đánh lừa. Expert sinh lại theo cấu trúc và bộ phát hiện lai. Harness RQ3 và các bảng, hình. Mục sinh lại và nghiên cứu tình huống của bài báo. Năm họ cửa sau của benchmark 0.2. Khôi phục benchmark 0.1, `shape_check`, nhật ký thay đổi của bản đăng ký trước. | `Code/specmirror/corpus/inject/`; `run_rq3_*`; `exp_regeneration_based_anomaly_detection.tex`; `shape_check`. Commit `9bfa66e`, `88b8b36`, `5353d94` | | ☐ |
-| Lê Duy Cương | 19 | 13/11–19/12 | Harness RQ4 (Shapley, định tuyến chồng lấn) và test. Các mục hiệu năng, đóng góp của từng expert, thảo luận của bài báo. Báo cáo chương 6, phụ lục B và tài liệu hướng dẫn. Thay Shapley bằng bỏ từng expert theo lát dữ liệu. Mẫu gán nhãn mù hai người, hướng dẫn gán nhãn, script kappa. Slide và bản PDF. | `run_rq4_shapley`; `exp_efficiency.tex`, `discussion.tex`; `Presentation/SpecMirror-HUST-VI.pptx`; `docs/huong-dan-gan-nhan.md`. Commit `c1269fa`, `0c91286`, `0e465f9`, `71bf846` | | ☐ |
+### Trần Xuân Hương (`huongtx`), nhóm trưởng: 69 commit, 04/11–20/12
+
+- **Định hướng và kế hoạch (04–14/11):** câu hỏi nghiên cứu và đóng góp, kế hoạch thực nghiệm, danh sách thí nghiệm, kiểm toán mã và số liệu, danh sách ý tưởng bị loại, bug và bẫy.
+- **Khung bài báo (14–15/11):** tóm tắt, giới thiệu, phát biểu bài toán, khung mục thực nghiệm, hạn chế, kết luận, phụ lục chứng minh và phụ lục kết quả.
+- **Báo cáo (22–24/11):** bìa, cam đoan, chương 1, 3, 7, tóm tắt, phụ lục A (chứng minh) và C (AI), bảng phân công.
+- **Nhật ký và hồ sơ (26–27/11):** nhật ký thực nghiệm, nhật ký prompt, sắp lại thư mục theo hướng dẫn học phần, tự đánh giá hai vòng, tổng hợp kết quả E0–E9, đưa PDF tài liệu tham khảo vào `Reference/`.
+- **Sửa theo đánh giá 07/12 (C1–C4):** đổi tên bài, viết lại đóng góp quanh định luật hạt, mở rộng phần triết lý khoa học, soạn bản đăng ký trước và đóng băng ngày 14/12 sau khi năm người phụ trách RQ xác nhận.
+- **Sửa theo đánh giá lần hai (N1, N3–N5, 19/12):** nêu giả thiết tỷ lệ chung của Mệnh đề 2, hai phản ví dụ và cận hợp; đưa bài về năm phương pháp; rút bài còn 11 trang, chuyển chi tiết sang phụ lục.
+- **Tích hợp bản nộp 20/12:** giải trình góp ý, `AI_USAGE.md`, README có kết quả chính, slide rút gọn, dựng lại PDF.
+- **File và commit chính:** `Paper/tex/{abstract,intro,formulation,supp_proofs,threats,conclusion}.tex`; `PREREGISTRATION.md`; `REVIEW_RESPONSE.md`; `docs/`. Commit `8f4f58d`, `d30fe35`, `5170b62`, `6574653`, `4582049`, `c9059de`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Bùi Thị Hoàng Lan: 19 commit, 04/11–23/12
+
+- **Đọc tài liệu (04–05/11):** ghi chú đọc ba bài báo gốc P1, P2, P3; bảng so sánh và từ khóa; tìm hiểu mở rộng; brainstorm; chỉ mục `Reference/`.
+- **Bài báo (15–16/11):** mục công trình liên quan, bảng so sánh `tab_related`, danh mục `ref.bib`.
+- **Báo cáo (24/11):** chương 2 (tổng quan), kiểu trích dẫn, script kiểm quy cách `check_format`.
+- **Sửa theo đánh giá 07/12 (L1–L5):** kiểm độ phủ tìm kiếm tài liệu có số truy vấn và lọc tiêu đề; thêm các công trình về N-version, suy diễn hậu điều kiện, thiên lệch của judge; sửa hai khóa BibTeX.
+- **Sửa theo đánh giá lần hai (N12, N13):** ma trận tính mới, tiêu chí tìm kiếm, đề xuất nghiên cứu `Research/blueprint.md`.
+- **Sửa theo góp ý 20/12 (việc 7, 8):** trích dẫn công trình về judge nhạy với bề ngoài của mã; gỡ 13 PDF không được phân phối lại, thay bằng liên kết arXiv.
+- **File và commit chính:** `docs/P1…P3-*.md`; `Paper/tex/related.tex`; `ref.bib`; `Reference/novelty-matrix.md`; `Research/blueprint.md`. Commit `6687186`, `1799b06`, `f8c5050`, `3336b4e`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Phạm Việt Dũng: 37 commit, 05/11–23/12
+
+- **Lõi SpecMirror (05–07/11):** cấu hình, pipeline, router, gate, auditor; các expert ADR, BDD, PRD, PBT, differential, regeneration; CPG và bất biến; tái dựng đặc tả; sandbox; độ đo và bootstrap; bộ dựng và chấm benchmark.
+- **Baseline và harness nền:** B1, B2, B4, B5; cache, kho log, kiểm tính tất định khi tái lập, `verify_experiments`.
+- **Bộ test nền (07–09/11):** khoảng 30 file test cho các mô-đun trên.
+- **Bài báo và báo cáo:** mục phương pháp, hình tổng quan, script dựng bài; báo cáo chương 4 và bảng mô-đun.
+- **Sửa theo đánh giá 07/12 (R1, R4):** phát hành SpecDrift-Bench 0.2 không còn tín hiệu định dạng; một lệnh dựng lại mọi bảng từ log và so với bài báo.
+- **Sửa theo đánh giá lần hai (N8, N9):** `INSTALL` và `REPRODUCE` với ba chế độ chạy; phép kiểm bảng so số và không sửa bài báo.
+- **Sửa theo góp ý 20/12 (việc 4, 5):** `emit_all` tính dòng `SKIP` là bỏ qua và nhận đường dẫn log khai báo ở mô-đun khác; sửa chữ hoa đường dẫn `Paper` trong test; ghi kết quả chạy test trên Linux từ bản clone mới.
+- **File và commit chính:** `Code/specmirror/`; `Code/tests/`; `emit_all`; `Code/INSTALL.md`. Commit `453ce10`, `30639df`, `bd11ceb`, `5d28672`, `6b9a91a`, `79697a0`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Lê Văn Đức: 27 commit, 09/11–23/12
+
+- **Harness RQ1 (09–10/11):** các lần chạy `run_rq1_*` (đầy đủ, kiến trúc, backbone thứ hai, kiểm thử vi sai), các script sinh bảng, xuất nhân chứng và gộp nhãn mệnh đề; backbone LLM có cache; mệnh đề tĩnh; test đi kèm.
+- **Bài báo (16–17/11):** khoảng 25 bảng và hình của RQ1; mục thiết lập thực nghiệm và mục phát hiện sai lệch.
+- **Báo cáo (25/11):** chương 5 (thực nghiệm), bảng mệnh đề đã gán nhãn.
+- **Sửa theo đánh giá 07/12 (R6):** McNemar chính xác và khoảng tin cậy chính xác cho so sánh ghép cặp; benchmark 0.2 đánh khóa theo mã bài HumanEval.
+- **Sửa theo đánh giá lần hai (N2, N6):** kiểm giả thiết tỷ lệ bằng nhau và độc lập của định luật hạt trên HumanEval+ và MBPP+; đếm lại các kết luận chính từ log thô, bảng truy vết, mã băm của log và nhãn.
+- **Sửa theo góp ý 20/12 (việc 1, 2):** bảng báo nhầm trên mã gốc và mã in lại cho năm phương pháp, 69 và 168 hàm (C22, C22b); nêu điều kiện mã gốc ở mọi chỗ ghi 39–66% và 1,4–2,8 lần.
+- **File và commit chính:** `run_rq1_*`, `emit_rq1_*`, `emit_grain_dependence`; `exp_conformance_detection.tex`; `Evidence/`. Commit `e30edf3`, `8f4d631`, `799225f`, `3b0b0d8`, `177c707`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Nguyễn Thành Đạt: 19 commit, 10/11–11/12
+
+- **Harness RQ2 và judge (10–11/11):** rủi ro và độ phủ, đường biên của judge, ma trận mô hình sinh và judge, quét K, kết quả của gate, nhãn mệnh đề RQ2; baseline `arch_judge`; test đi kèm.
+- **Bài báo (17–19/11):** bảng đường biên, bảng mô hình sinh và judge, bảng độ nhạy, hình rủi ro và độ phủ; ba mục đường biên của judge, phân tích độ nhạy, đánh đổi rủi ro và độ phủ.
+- **Sửa theo đánh giá 07/12 (R3):** thang bốn mức văn bản ý định cho RQ2; xác nhận dòng RQ2 và RQ5 của bản đăng ký trước.
+- **RQ5:** E4 lấy mẫu lại theo bài; so sánh judge cùng họ với mô hình sinh báo cáo ở mức thăm dò.
+- **File và commit chính:** `run_rq2_riskcov`, `run_judge_frontier`, `emit_judge_frontier`; `exp_the_judges_frontier.tex`, `exp_risk_coverage_trade_off.tex`. Commit `3f69dd4`, `8f3ecfe`, `d5d512c`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Bùi Mạnh Cường: 21 commit, 11/11–18/12
+
+- **Bộ tiêm lỗi (11/11):** cửa sau, vượt phạm vi, lỗi tinh vi, lỗi sát thực tế; chú thích đánh lừa và baseline phòng thủ cửa sau.
+- **Expert và harness RQ3 (12–13/11):** sinh lại theo cấu trúc, bộ phát hiện lai; các lần chạy RQ3 (đánh lừa, phòng thủ, họ giữ lại, quy mô, nhiều seed, truy vấn tĩnh, tỷ lệ xuất hiện); 12 file test.
+- **Bài báo (19–20/11):** hình mở đầu, các bảng và hình RQ3; mục phát hiện bất thường bằng sinh lại và mục nghiên cứu tình huống.
+- **Sửa theo đánh giá 07/12 (R9):** năm họ cửa sau đa dạng và chú thích đánh lừa trung tính theo ngữ cảnh cho benchmark 0.2; truy vấn tĩnh trên các họ mới; xác nhận dòng RQ4 của bản đăng ký trước.
+- **Sửa theo đánh giá lần hai (N7, F4, F5):** khôi phục benchmark 0.1 mà bài báo dùng; `shape_check` cho dạng cửa sau được tiêm; nhật ký thay đổi của bản đăng ký trước.
+- **File và commit chính:** `Code/specmirror/corpus/inject/`; `run_rq3_*`; `exp_regeneration_based_anomaly_detection.tex`; `shape_check`. Commit `9bfa66e`, `88b8b36`, `5353d94`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
+
+### Lê Duy Cương: 19 commit, 13/11–19/12
+
+- **Harness RQ4 (13/11):** phân bổ Shapley, định tuyến chồng lấn, test đi kèm.
+- **Bài báo (21–22/11):** bảng và hình RQ4; các mục hiệu năng, đóng góp của từng expert, thảo luận.
+- **Báo cáo và hướng dẫn (25–27/11):** chương 6 (thảo luận), phụ lục B, tài liệu hướng dẫn sử dụng và bản PDF.
+- **Slide (26/11, 13/12, 19/12):** bản trình bày chính và bản kết quả sơ bộ; cập nhật giả thiết định luật hạt, kết luận RQ1, giá trị p đã sửa; xuất PDF.
+- **Sửa theo đánh giá 07/12 (R10, R11):** thay Shapley bằng phép bỏ từng expert theo lát dữ liệu; mẫu gán nhãn mù hai người, hướng dẫn gán nhãn, script tính kappa.
+- **Sửa theo đánh giá lần hai:** công bố kết quả trên mọi hàm đã lưu và việc chỉ có một dạng cửa sau.
+- **File và commit chính:** `run_rq4_shapley`; `exp_efficiency.tex`, `discussion.tex`; `Presentation/SpecMirror-HUST-VI.pptx`; `docs/huong-dan-gan-nhan.md`. Commit `c1269fa`, `0c91286`, `0e465f9`, `71bf846`.
+- **Phần AI viết và cách kiểm:**
+- **Xác nhận:** ☐
 
 ## 3. Đối chiếu số RQ
 
