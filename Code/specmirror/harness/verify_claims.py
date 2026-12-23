@@ -144,6 +144,26 @@ def c_format_all(d: Data) -> Values:
     return out
 
 
+def c_layout(d: Data, matched: bool = True) -> Values:
+    """Conforming units with at least one flag, and the clause rate, as written and re-printed."""
+    base = units(d.rows("runs/rq1_full"))
+    out = {}
+    for tag, us in (("original", base),
+                    ("reprinted", units(d.rows("runs/rq1_full_humaneval_plus_reparsed")))):
+        if tag == "original" and not matched:
+            continue
+        keep = set.intersection(*(set(us[m]) for m in ("specmirror", *JUDGES)))
+        if matched:
+            keep &= set(base["specmirror"])
+        for m in ("specmirror", *JUDGES):
+            clean = [f for u, (b, f) in us[m].items() if u in keep and not b]
+            out[f"{m} {tag} alarms"] = sum(any(c) for c in clean)
+            out[f"{m} {tag} f"] = sum(map(sum, clean)) / sum(map(len, clean))
+        out[f"{tag} clean units"] = len(clean)
+        out[f"{tag} kbar"] = sum(map(len, clean)) / len(clean)
+    return out
+
+
 def c_arch(d: Data) -> Values:
     out = {}
     for who in ("earch", "judge"):
@@ -282,6 +302,23 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
               "reprinted p": .077, "reprinted Holm p b1": .045,
               "no docstring units": 145, "specmirror no docstring F1": .667,
               "b5 no docstring F1": .701}, 3),
+    "C22": ("Unit false alarm on the same 69 units, as written and re-printed", "Tab. 5, S5.5",
+            ("runs/rq1_full", "runs/rq1_full_humaneval_plus_reparsed"), c_layout,
+            {"original clean units": 41, "original kbar": 4.927, "reprinted clean units": 41,
+             "reprinted kbar": 3.683,
+             "specmirror original alarms": 7, "b1 original alarms": 27, "b2 original alarms": 25,
+             "b5 original alarms": 16, "b6 original alarms": 22,
+             "specmirror reprinted alarms": 4, "b1 reprinted alarms": 13,
+             "b2 reprinted alarms": 12, "b5 reprinted alarms": 3, "b6 reprinted alarms": 13,
+             "specmirror original f": .045, "b5 original f": .153, "b1 original f": .228,
+             "specmirror reprinted f": .033, "b5 reprinted f": .046, "b1 reprinted f": .152}, 3),
+    "C22b": ("Unit false alarm on all 168 re-printed units", "S5.5",
+             ("runs/rq1_full", "runs/rq1_full_humaneval_plus_reparsed"),
+             lambda d: c_layout(d, matched=False),
+             {"reprinted clean units": 97, "reprinted kbar": 4.258,
+              "specmirror reprinted alarms": 13, "b1 reprinted alarms": 33,
+              "b2 reprinted alarms": 30, "b5 reprinted alarms": 8, "b6 reprinted alarms": 29,
+              "specmirror reprinted f": .041, "b5 reprinted f": .046, "b1 reprinted f": .153}, 3),
     "C08": ("Graph check exact, judge falls to 0.67", "Fig. 4", ("runs/rq1_arch",), c_arch,
             {"earch worst size": 1.0, "judge worst size": .67}, 2),
     "C09": ("Three real repositories", "Sec. 5.2", ("runs/rq1_realarch",), c_realarch,
@@ -289,7 +326,7 @@ CLAIMS: dict[str, tuple[str, str, tuple[str, ...], Callable[[Data], Values], Val
     "C10": ("Clause labels flip the comparison", "Tab. 3",
             ("runs/rq1_full", "labels/clause_gt", "labels/clause_gt_broad"), c_labels,
             {"specmirror narrow F1": .81, "b5 narrow F1": .67}, 2),
-    "C11": ("No judge configuration meets the budget", "Tab. 5", ("runs/judge_frontier",), c_frontier,
+    "C11": ("No judge configuration meets the budget", "Tab. 6", ("runs/judge_frontier",), c_frontier,
             {"configurations": 6, "lowest beta": .125, "times budget": 5.9}, 1),
     "C12": ("Behavioural channel, K=3", "Sec. 5.5", ("runs/rq3_seeds_nostatic",), c_behav,
             {"seeds": 5, "recall": .562, "clean FA": .172}, 3),
