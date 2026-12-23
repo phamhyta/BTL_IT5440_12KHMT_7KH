@@ -88,6 +88,7 @@ Một so sánh thăm dò: SpecMirror không đọc cách trình bày, nên mức
   - "Xác nhận được": ghi chú của nhãn nêu một đầu vào mà máy trích được chắc chắn; trên đầu vào đó mã lỗi và lời giải chuẩn cho kết quả khác nhau, và đúng như kết quả ghi chú nêu.
   - "Không chạy được bằng máy": ghi chú không nêu đầu vào ở dạng máy trích được chắc chắn. Ví dụ: chỉ nêu một lượt quét nhiều đầu vào, gọi hàm bằng tên viết tắt, nêu đầu vào nhưng chỉ kèm một kết quả, hoặc lập luận từ việc đọc mã. Script cố ý không đoán các trường hợp này.
   - Cạnh các đầu vào trích được, ghi chú nêu 142 kết quả (luật hẹp) và 214 kết quả (luật rộng); máy tái lập được 142 và 210. Bốn kết quả không tái lập được thuộc hai đầu vào của một nhãn luật rộng, do ghi chú viết thừa một lớp ngoặc; nhãn đó vẫn xác nhận được nhờ một đầu vào khác.
+- Đạt đã đọc lại kết quả của phép chạy lại này (nhóm trưởng báo ngày 23/12). Việc đọc lại này không thay cho người gán nhãn độc lập.
 
 **Chưa làm.**
 
@@ -95,7 +96,6 @@ Một so sánh thăm dò: SpecMirror không đọc cách trình bày, nên mức
 - Phép chạy lại bằng máy chỉ kiểm phần chạy: đầu vào có thật, và hai chương trình lệch nhau đúng như ghi chú. Nó không kiểm việc chỗ lệch đó có thuộc đúng mệnh đề hay không; phần này vẫn là phán đoán của lượt gán nhãn.
 - 8 nhãn (luật hẹp) và 15 nhãn (luật rộng) chưa kiểm được bằng máy; muốn kiểm phải có người đọc ghi chú.
 - Con số 0 nhãn "không xác nhận" cần đọc đúng: ở phần lớn hàm lỗi, hầu hết đầu vào đều cho kết quả khác lời giải chuẩn, nên riêng điều kiện "hai chương trình lệch nhau" là dễ đạt. Phần chặt hơn là kết quả ghi chú nêu phải trùng kết quả máy chạy ra (142/142 và 210/214).
-- Chưa có thành viên nào đọc lại kết quả của phép chạy lại này.
 
 **Phần nào của bài phụ thuộc nhãn này.** Bảng 3 (so sánh mức mệnh đề), mức giảm rủi ro 39–57% của RQ2 theo nhãn mệnh đề, và phép kiểm định luật hạt cho độ phủ. Kết quả mức hàm (Bảng 4, Bảng 5, định luật hạt cho báo nhầm) dùng nhãn theo bản ghi tiêm lỗi, không dùng nhãn AI gán.
 
