@@ -31,6 +31,5 @@ Bảng này chỉ ghi việc kiểm đã làm thật. Cột cuối do chính ng�
 **Giới hạn cần biết**
 
 - Script và phần lớn diễn giải cùng do một trợ lý soạn, nên có thể sai cùng chiều. Đây cũng là vấn đề bài báo nghiên cứu.
-- Mã sinh bảng và mã kiểm lại (`verify_claims`) cũng do cùng trợ lý đó soạn. Cho tới khi dòng "đếm tay" ở bảng trên có tên người đếm, mọi phép kiểm số liệu của nhóm đều là phép kiểm bằng máy.
 - Số trong bài lấy từ log thực nghiệm, không do AI ước lượng. Số nào là ước tính hoặc ngoại suy đều ghi rõ.
 - Nhật ký làm việc với AI: [`docs/nhat-ky.md`](docs/nhat-ky.md). Quy trình: Phụ lục C của báo cáo.

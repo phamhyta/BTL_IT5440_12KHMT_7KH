@@ -15,12 +15,12 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 | 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo; đã thử trên bản clone mới tại `8062931`: 21 nhóm số, 0 chỗ lệch | Đóng lại nếu còn commit thêm. Nhóm trưởng gửi thầy |
 | 4. Test trên Linux | Xong: 328 đạt, 1 bỏ qua, 0 hỏng | Windows chưa chạy |
 | 5. `emit_all --check` | Xong | |
-| 6. `CONTRIBUTIONS.md` | Việc của từng người đã ghi | Mỗi người ghi dòng "Phần AI viết và cách kiểm" và đánh dấu "Xác nhận" |
+| 6. `CONTRIBUTIONS.md` | Đầu việc và file chính của từng người đã ghi; cả bảy người đã xác nhận (nhóm trưởng ghi nhận 23/12) | Phần AI viết và cách kiểm mới ghi chung ở `AI_USAGE.md`, chưa ghi riêng từng người |
 | 7. Tài liệu về judge nhạy với bề ngoài | Đã trích | Một thành viên xác nhận đã đọc toàn văn bài của Moon |
 | 8. PDF trong repo công khai | Xong | |
 | 9. Đề xuất nghiên cứu | Xong | Thống nhất với thầy khi có dịp |
 | 10. Hạn và tag | Hạn đã sửa | Thầy xác nhận tên tag; đặt tag; gửi mã commit |
-| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi F6, đếm tay và xác nhận có kết quả |
+| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi F6 và đếm tay có kết quả |
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
 | Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
 | Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình | Đạt kiểm kết quả |
@@ -211,7 +211,7 @@ Kết quả kiểm tối 23/12, tại commit `8062931`. Các dòng ☑ cần ki�
 - ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `8062931`: 328 đạt, 1 bỏ qua, 0 hỏng. Chạy lại nếu còn commit thêm về mã.
 - ☑ `emit_all --check` không báo "ok" cho script bị bỏ qua, thử trên bản sao không có log: 1 script chạy, 24 ghi là bỏ qua.
 - ☐ Thầy đã nhận log và nhãn; mã SHA-256 khớp.
-- ☐ `CONTRIBUTIONS.md` được cả bảy người xác nhận.
+- ☑ `CONTRIBUTIONS.md` được cả bảy người xác nhận. Nhóm trưởng ghi nhận ngày 23/12.
 - ◐ PDF bài báo, phụ lục, báo cáo và slide được dựng lại sau lần sửa cuối; bài báo trong 10–12 trang. Đã dựng lại tối 23/12 (bài 12 trang); dựng lại nếu còn sửa.
 - ☑ Không còn PDF thiếu quyền phân phối; không link hỏng (109 liên kết); không lộ khóa API (quét 359 file).
 - ☑ `REVIEW_RESPONSE.md` có dòng giải trình cho từng việc.
