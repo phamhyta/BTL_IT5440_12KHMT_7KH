@@ -27,8 +27,9 @@ Tổng hợp từ `git log` đến commit `79697a0` (23/12/2026) trên nhánh `m
 - **Sửa theo đánh giá 07/12 (C1–C4):** đổi tên bài, viết lại đóng góp quanh định luật hạt, mở rộng phần triết lý khoa học, soạn bản đăng ký trước và đóng băng ngày 14/12 sau khi năm người phụ trách RQ xác nhận.
 - **Sửa theo đánh giá lần hai (N1, N3–N5, 19/12):** nêu giả thiết tỷ lệ chung của Mệnh đề 2, hai phản ví dụ và cận hợp; đưa bài về năm phương pháp; rút bài còn 11 trang, chuyển chi tiết sang phụ lục.
 - **Tích hợp bản nộp 20/12:** giải trình góp ý, `AI_USAGE.md`, README có kết quả chính, slide rút gọn, dựng lại PDF.
+- **Sửa theo góp ý 20/12 (việc 3, 9, 10 và các mục 3–5 của bản góp ý, 23–24/12):** kế hoạch bản cuối; tính lại bảng đường biên của judge theo số mệnh đề đo được (5,2 mệnh đề mỗi hàm, ngân sách 0,0202); khoảng tin cậy cho Bảng S13 của phụ lục (Bảng S12 ở bản nộp 20/12); sửa mục S2.5; rút tóm tắt còn 248 từ; nơi công bố dự kiến và các mốc trong đề xuất nghiên cứu; gói log và nhãn để gửi riêng cho thầy; nhật ký mục 140–159; slide 4, 9, 10, 13, 14, 15, 18; bảng giải trình; tài liệu chuẩn bị bảo vệ; rà điều kiện mã gốc theo danh sách tự kiểm của thầy; chạy lại test trên Linux và sửa số ghi trong `Code/INSTALL.md`.
 - **File và commit chính:** `Paper/tex/{abstract,intro,formulation,supp_proofs,threats,conclusion}.tex`; `PREREGISTRATION.md`; `REVIEW_RESPONSE.md`; `docs/`. Commit `8f4f58d`, `d30fe35`, `5170b62`, `6574653`, `4582049`, `c9059de`.
-- **Phần AI viết và cách kiểm:**
+- **Phần AI viết và cách kiểm:** Trợ lý AI soạn phần lớn câu chữ và mã của các đợt sửa từ 07/12 đến 24/12 thuộc phần này, cùng hai bản kế hoạch, bảng giải trình, `AI_USAGE.md` và nhật ký. Kiểm bằng máy sau mỗi đợt sửa: `verify_claims`, `emit_all --check`, toàn bộ test, dựng lại PDF. Nhóm trưởng đọc lại phần diễn giải trước khi nộp ngày 20/12. Phần sửa ngày 23–24/12: nhóm trưởng ghi sau khi đọc lại.
 - **Xác nhận:** ☐
 
 ### Bùi Thị Hoàng Lan: 19 commit, 04/11–23/12

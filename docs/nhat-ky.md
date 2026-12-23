@@ -1,5 +1,7 @@
 # Nhật ký 
 
+*Lưu ý khi đọc:* mỗi mục ghi số liệu và câu chữ như lúc viết. Các con số báo nhầm mức hàm 0,39–0,66 của judge và "ít hơn 1,4–2,8 lần" ở các mục cũ chỉ đúng với mã giữ định dạng gốc; kết quả sau khi in lại mã được ghi từ mục 153.
+
 ### 1. Dựng khung bài báo LaTeX cho SpecMirror, một bộ
 
 *Yêu cầu:* Dựng khung bài báo LaTeX cho SpecMirror, một bộ kiểm toán mã do LLM sinh ra, gồm phần phương pháp với các thành phần chính, phần công trình liên quan, thư mục tham khảo cùng bảng và hình minh hoạ; kèm script kiểm tra tính nhất quán của số liệu.
@@ -1112,3 +1114,194 @@
 
 *File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md, Paper/tex/threats.tex, bao-cao/chuong/ch6_thaoluan.tex, PREREGISTRATION.md
 
+*Từ đây: các mục 140–151 ghi đợt sửa cho lần nộp 3 (14–20/12/2026), các mục từ 152 ghi đợt sửa bản cuối (23–24/12/2026). Mục 140–142 từng bị gỡ khỏi file trong một commit ngày 19/12 và được khôi phục ngày 23/12 từ lịch sử git.*
+
+### 140. Ghi nhận xét của nhóm về bản đánh giá
+
+*Yêu cầu:* Ghi vào kế hoạch rằng bản đánh giá đang bắt quá chặt các lỗi chưa cần thiết; nên tập trung vào điểm mạnh của bài, vì không bài nào hoàn toàn không có điểm yếu; để nộp hội nghị cần làm mạnh điểm mạnh và viết lại cho người đọc thấy điểm mạnh, thay vì tập trung vào tính trung thực và các chi tiết nhỏ.
+
+*Việc đã làm:* Trợ lý AI thêm mục 8 vào kế hoạch, sau đó sửa lại câu chữ theo yêu cầu không phủ nhận các điểm review nêu (nhóm ghi nhận các điểm đó; mục 8 chỉ bàn về trọng tâm trình bày). Mục 8 gồm: nhận xét của nhóm, bảng bảy điểm mạnh kèm cách làm nổi bật, năm định hướng viết lại, và những gì vẫn giữ (số liệu đúng, giới hạn vẫn khai báo nhưng gom về phần mối đe dọa và phụ lục).
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 141. Lập kế hoạch theo thông báo KH và đánh giá lần 2
+
+*Yêu cầu:* Thêm thông báo cho các nhóm KH và bản đánh giá lần 2 vào repo; làm tiếp vào kế hoạch, kiểm tra cần làm gì để hoàn thiện.
+
+*Việc đã làm:* Trợ lý AI thêm hai tài liệu vào `Reference/`, đối chiếu yêu cầu với repo và viết mục 9 của kế hoạch. Khi rà Mệnh đề 2 tìm ra hai phản ví dụ cho trường hợp xác suất báo nhầm không đồng nhất; kiểm trên log RQ1 thì cận vẫn đúng với mọi phương pháp. Chưa thực hiện việc nào trong mục 9.
+
+*File:* Reference/, .gitignore, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 142. Thực hiện các việc cho lần nộp 3
+
+*Yêu cầu:* Làm lần lượt các việc thầy giao.
+
+*Việc đã làm:* Trợ lý AI làm N1–N15 của mục 9 kế hoạch, trừ tag và thông báo nộp bài. Sửa Mệnh đề 2 và thêm phân tích không đồng nhất, phụ thuộc; viết lại tóm tắt; đưa số ngoại suy ra khỏi phần kết quả; đưa benchmark 0.1 trở lại; thêm `verify_claims`, `shape_check`, `Evidence/`, hướng dẫn cài đặt và tái lập, bảng giải trình, đối chiếu tính mới, đề xuất nghiên cứu; sửa slide và xuất PDF.
+
+*Phát hiện:* Trên MBPP+ tỷ lệ báo nhầm của judge tăng theo số mệnh đề, giả thiết của định luật hạt bị bác bỏ nhưng cận vẫn đúng. Log có nhiều đơn vị hơn bài đã báo cáo; trên toàn bộ 168 hàm in lại, B3 hơn SpecMirror (p = 0,077), đã ghi vào bài. Slide 13 còn ghi p = 0,13 của kiểm định cũ, đã sửa thành 0,19.
+
+*Chưa làm:* thử trên máy khác, các thí nghiệm cần API.
+
+### 143. Rà giả thiết của định luật hạt và kiểm trên log (việc N1, N2)
+
+*Yêu cầu:* Thầy giao riêng cho nhóm rà giả thiết và tính đúng của các mệnh đề xác suất, phân tích sai số không đồng nhất và phụ thuộc. Mục này ghi chi tiết phần đó của mục 142.
+
+*Việc đã làm:* Trợ lý AI viết lại Mệnh đề 2 với giả thiết nêu rõ: các mệnh đề có chung một tỷ lệ báo nhầm, và các phán quyết độc lập hoặc phụ thuộc dương. Thêm hai phản ví dụ cho trường hợp tỷ lệ không đều. Trong một hàm: hai mệnh đề với tỷ lệ 0,1 và 0 cho 0,100, cao hơn 0,0975 của định luật. Giữa các hàm: nửa số hàm có 1 mệnh đề luôn bị báo nhầm, nửa còn lại có 9 mệnh đề không bao giờ bị báo nhầm, cho 0,50 so với 0,41. Thêm cận hợp, không cần giả thiết nào, và một bảng ghi từng mệnh đề cần giả thiết gì, đã kiểm ra sao. Viết `emit_grain_dependence` để kiểm hai giả thiết trên log RQ1 của HumanEval+ và MBPP+, kèm test; kết quả là Bảng S12 của phụ lục.
+
+*Phát hiện:* Trên MBPP+, cả bốn judge báo nhầm nhiều hơn 9–13 điểm ở các hàm có nhiều mệnh đề, nên giả thiết tỷ lệ chung bị bác bỏ. Ở đó các lần báo nhầm cũng phụ thuộc dương: số hàm bị báo nhầm ít hơn so với khi các lần báo nhầm rơi độc lập. Hai hiệu ứng kéo ngược chiều và hiệu ứng thứ hai lớn hơn, nên số đo không vượt giá trị của định luật ở cả 10 ô. Trên HumanEval+ chỉ có 41 hàm đúng, chưa thấy xu hướng; đây là bằng chứng yếu.
+
+*File:* Paper/tex/method.tex, Paper/tex/supp_proofs.tex, Paper/tex/supp_results.tex, Paper/tables/tab_graindep.tex, bao-cao/chuong/ch3_cosolythuyet.tex, bao-cao/chuong/phuluc_a_chungminh.tex, Code/specmirror/harness/emit_grain_dependence.py, Code/tests/test_grain_dependence.py
+
+### 144. Tính lại các con số chính từ log: `verify_claims` và thư mục Evidence (việc N6)
+
+*Yêu cầu:* Thầy yêu cầu hoàn thiện dữ liệu để tái lập. Mục này ghi chi tiết phần đó của mục 142.
+
+*Việc đã làm:* Trợ lý AI viết `verify_claims`: với mỗi nhóm số chính của bài, lệnh đọc log gốc, tính lại và so với số ghi trong bài; thiếu log thì in SKIP, không báo khớp. Tùy chọn `--hashes` so mã SHA-256 của log và nhãn với `Evidence/SHA256SUMS` (43 file). Lập `Evidence/README.md`: mỗi nhận định chính ứng với bảng hoặc hình nào, file log nào và lệnh nào.
+
+*Kết quả:* Tại bản nộp 20/12, lệnh tính lại 19 nhóm số, không nhóm nào lệch. Trên bản clone không có log thì chỉ nhóm C17 chạy được, vì log và nhãn không nằm trong repo công khai.
+
+*File:* Code/specmirror/harness/verify_claims.py, Evidence/README.md, Evidence/SHA256SUMS
+
+### 145. Đưa benchmark 0.1 trở lại, thêm `shape_check`, ghi thay đổi vào bản đăng ký trước (việc N7, F4, F5)
+
+*Yêu cầu:* Như mục 142. Đánh giá lần hai chỉ ra rằng mọi cửa sau được tiêm theo cùng một hình dạng câu lệnh; số liệu của bài dùng benchmark 0.1 trong khi repo chỉ có bản 0.2.
+
+*Việc đã làm:* Trợ lý AI đưa SpecDrift-Bench 0.1 (1.351 đơn vị) trở lại `Code/data/benchmark/v0.1/` kèm manifest. Viết `shape_check`: đo xem một luật cú pháp duy nhất (lệnh `if` không có `else`, so sánh với hằng rồi trả về hằng) nhận ra được bao nhiêu cửa sau theo từng họ; kèm test. Ghi hai thay đổi vào nhật ký thay đổi của bản đăng ký trước: điều kiện tương đương cho RQ1 (khoảng tin cậy nằm trọn trong ±5 điểm thì bỏ khẳng định thắng ở mức hàm) và truy vấn tĩnh rộng làm baseline thứ hai của RQ4.
+
+*Phát hiện:* Trên bản 0.2, luật đó đạt độ chính xác cân bằng tới 0,948, cao hơn ngưỡng 0,55 của cổng kiểm tra. Cả 0.1 và 0.2 không qua cổng này. Nhóm ghi đây là hạn chế đã biết; bản 0.3 cần cửa sau có hình dạng đa dạng hơn.
+
+*File:* Code/data/benchmark/v0.1/, Code/specmirror/benchmark/shape_check.py, Code/tests/test_shape_check.py, Code/specmirror/benchmark/README.md, PREREGISTRATION.md
+
+### 146. Lệnh kiểm tra bảng; hướng dẫn cài đặt và tái lập (việc N8, N9)
+
+*Yêu cầu:* Như mục 142.
+
+*Việc đã làm:* Trợ lý AI sửa `emit_all --check`: lệnh so các con số trong bảng trước và sau khi sinh lại, và không còn ghi đè bảng của bài; thêm test. Bảng `tab_decouple` nay sinh từ log đã lưu. Viết `Code/INSTALL.md` và `Code/REPRODUCE.md` với ba chế độ chạy: ví dụ nhỏ, phát lại từ log, gọi mô hình thật.
+
+*File:* Code/specmirror/harness/emit_all.py, Code/tests/test_emit_all_check.py, Paper/tables/tab_arch.tex, Paper/tables/tab_decouple.tex, Paper/tables/tab_domain.tex, Code/INSTALL.md, Code/REPRODUCE.md, Code/README.md
+
+### 147. Quyết định về log, nhãn, thành viên tiếp tục và thông báo của thầy
+
+*Yêu cầu:* Ghi rõ: vì đây là repo công khai nên nhóm không đưa log từng trường hợp và nhãn lên; nếu thầy cần, nhóm sẽ gửi riêng. Phần thành viên tiếp tục nghiên cứu không ghi tên ai: hiện nhóm không có thành viên đăng ký tiếp tục, sau này có thời gian thì nhóm tự hoàn thiện. Không đưa thông báo của thầy lên repo.
+
+*Việc đã làm:* Trợ lý AI ghi các quyết định này vào README, `Code/REPRODUCE.md`, `Evidence/README.md`, bảng giải trình, đề xuất nghiên cứu và kế hoạch. File thông báo cho các nhóm chỉ giữ ở máy của nhóm; bỏ dòng tương ứng trong danh mục `Reference/`.
+
+*File:* README.md, Code/REPRODUCE.md, Evidence/README.md, REVIEW_RESPONSE.md, Research/blueprint.md, Reference/README.md, .gitignore, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 148. Rút gọn slide, dùng từ dễ hiểu
+
+*Yêu cầu:* Sửa slide theo các nội dung cần báo cáo, lấy mã mới nhất về trước. Tiêu đề slide bằng tiếng Anh; ngắn gọn, tập trung vào ý chính; dùng từ để người chưa biết đề tài vẫn hiểu; bỏ slide "A Motivating Example"; giữ nguyên từ "backdoor".
+
+*Việc đã làm:* Trợ lý AI dựng lại bộ slide 20 trang: tiêu đề tiếng Anh, nội dung tiếng Việt ngắn; thêm slide về giả thiết của định luật hạt, slide hạn chế và slide trình diễn công cụ; sửa các cột bảng bị trống; xuất lại PDF và xem lại từng trang.
+
+*File:* Presentation/SpecMirror-HUST-VI.pptx, Presentation/SpecMirror-HUST-VI.pdf
+
+### 149. Sửa ước tính chi phí; rút gọn đề xuất nghiên cứu
+
+*Yêu cầu:* Sửa ước tính chi phí đợt hai thành 35–95 USD. Trong đề xuất nghiên cứu, bỏ câu về việc chưa đăng arXiv hay gửi bài, bỏ mục "Dự kiến công bố", bỏ đoạn lộ trình và bảng các giai đoạn.
+
+*Việc đã làm:* Trợ lý AI sửa ước tính ở kế hoạch, `Code/REPRODUCE.md`, bảng giải trình và đề xuất nghiên cứu; bỏ các phần được yêu cầu khỏi `Research/blueprint.md`. Cũng trong commit này, các mục 140–142 của nhật ký bị gỡ.
+
+*Ghi chú:* Góp ý của thầy trên bản nộp 20/12 yêu cầu có nơi công bố dự kiến và các mốc. Phần này được viết lại ngày 23/12, xem mục 158.
+
+*File:* docs/ke-hoach-hoan-thien-theo-danh-gia.md, Code/REPRODUCE.md, REVIEW_RESPONSE.md, Research/blueprint.md, docs/nhat-ky.md
+
+### 150. Rút bài báo còn 11 trang
+
+*Yêu cầu:* Sửa số trang bài báo theo yêu cầu của thầy (định hướng 10–12 trang).
+
+*Việc đã làm:* Trợ lý AI rút bài từ 18 xuống 11 trang: chuyển thuật toán, bảng ký hiệu, chi tiết phương pháp, chi tiết thiết lập, các bảng phụ và phần nghiên cứu liên quan đầy đủ sang phụ lục (17 trang). Các kết quả bất lợi vẫn ở bài chính. Sửa số bảng và số mục trong `Evidence/README.md` cho khớp.
+
+*File:* Paper/tex/ (20 file, trong đó có các file phụ lục supp_method.tex, supp_setup.tex, supp_related.tex, supp_threats.tex), Paper/tables/tab_rq4abl.tex, Paper/tables/tab_unit.tex, Evidence/README.md, pdf/SpecMirror_paper.pdf, pdf/SpecMirror_supplement.pdf
+
+### 151. Tự rà trước khi nộp lần 3; gắn tag
+
+*Yêu cầu:* Tự kiểm tra kỹ lại một lượt xem còn gì cần sửa; sửa và giữ PDF trong repo. Bỏ ý "phần diễn giải cần người đọc lại" trong `AI_USAGE.md` vì nhóm trưởng đã đọc lại. Commit, push và tạo tag.
+
+*Việc đã làm:* Trợ lý AI thêm mục kết quả chính vào README. Sửa các chỗ còn sót sau khi rút bài: số bảng và số mục đã cũ trong bài, báo cáo và `verify_claims`; số lần gọi mô hình của đợt một (cache có 54.826 lần gọi, bản trước ghi 24.070); câu chữ của vài nhận định. `verify_claims` tính thêm giá trị p đã hiệu chỉnh Holm. Bảng nhãn mệnh đề in đậm F1 cao nhất ở từng cách gán nhãn. Dựng lại bốn file PDF. Tạo tag `IT5440-R3-20261220` tại commit `c9059de`.
+
+*File:* README.md, AI_USAGE.md, REVIEW_RESPONSE.md, Code/REPRODUCE.md, Code/specmirror/harness/verify_claims.py, Code/specmirror/harness/emit_clause_gt.py, Paper/tables/tab_clausegt.tex, Paper/tex/related.tex, Paper/tex/supp_results.tex, bao-cao/chuong/, pdf/
+
+### 152. Lập kế hoạch bản cuối theo góp ý của thầy trên bản nộp 20/12
+
+*Yêu cầu:* Lập kế hoạch hoàn thiện theo bản góp ý của thầy trên bản nộp 20/12, ghi vào một file md.
+
+*Việc đã làm:* Trợ lý AI đối chiếu từng góp ý với repo, kiểm các con số thầy nêu trên log, rồi viết `docs/ke-hoach-ban-cuoi.md`: 10 việc phải làm, các câu chữ và số liệu cần sửa, việc trước buổi bảo vệ, phân công và lịch đến 23h00 ngày 24/12. Bốn quyết định trước đây phải đổi theo góp ý: gỡ PDF không được phép phân phối lại, thêm nơi công bố dự kiến vào đề xuất nghiên cứu, khôi phục nhật ký, ghi việc thực tế vào `CONTRIBUTIONS.md`.
+
+*Phát hiện:* Số hàm bị báo nhầm sau khi in lại mà thầy suy ra từ F1 (B3 3 trên 41, SpecMirror 4 trên 41) khớp log. Trên 41 hàm đúng, số mệnh đề mỗi hàm là 4,93 ở mã gốc và 3,68 sau khi in lại; thầy ước khoảng 5,0 và 4,3.
+
+*File:* docs/ke-hoach-ban-cuoi.md
+
+### 153. Bảng báo nhầm ở hai cách trình bày mã; ghi điều kiện mã gốc (việc 1, 2)
+
+*Yêu cầu:* Việc 1 và việc 2 của kế hoạch bản cuối, làm trong một phiên riêng cho phần của người phụ trách RQ1.
+
+*Việc đã làm:* Trợ lý AI viết `emit_format_fa`, đếm lại từ log cho cả năm phương pháp trên 69 hàm ghép cặp và trên 168 hàm in lại: tỷ lệ báo nhầm mức mệnh đề, số mệnh đề mỗi hàm, tỷ lệ mức hàm, khoảng tin cậy. Kết quả thành Bảng 5 của bài chính và một bảng đầy đủ ở phụ lục; thêm hai nhóm số C22, C22b vào `verify_claims`. Ghi điều kiện "mã giữ định dạng gốc" vào tóm tắt, tổng kết RQ1, thảo luận, kết luận, README, báo cáo và các dòng C01, C03, C06, C11 của Evidence. Bài chính có đoạn riêng về kết quả sau khi in lại, với hai cách giải thích.
+
+*Kết quả:* Trên 41 hàm đúng, số hàm bị báo nhầm ở mã gốc là SpecMirror 7, B1 27, B2 25, B3 16, B4 22; sau khi in lại là 4, 13, 12, 3, 13.
+
+*File:* Code/specmirror/harness/emit_format_fa.py, Code/specmirror/harness/verify_claims.py, Code/tests/test_format_fa.py, Paper/tables/tab_formatfa.tex, Paper/tables/tab_formatfa_full.tex, Paper/tex/abstract.tex, Paper/tex/conclusion.tex, Paper/tex/discussion.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/supp_results.tex, README.md, Evidence/README.md, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/ch7_ketluan.tex, bao-cao/chuong/tomtat.tex, docs/tu-3-paper-den-specmirror.md, docs/vong-lap.md
+
+### 154. Trích tài liệu về judge nhạy với bề ngoài của mã; gỡ PDF không được phân phối lại (việc 7, 8)
+
+*Yêu cầu:* Việc 7 và việc 8 của kế hoạch bản cuối, làm trong một phiên riêng cho phần của người phụ trách tài liệu tham khảo.
+
+*Việc đã làm:* Trợ lý AI đọc và trích hai bài: Moon và cộng sự, "Don't Judge Code by Its Cover" (arXiv 2505.16222) và "Bias in the Loop" (arXiv 2604.16790); dùng để bàn về phép thử in lại mã trong bài báo, phụ lục và chương 2 của báo cáo; ghi chú đọc ở `docs/ghi-chu-doc-moon2026.md`. Kiểm giấy phép từng bài trong `Reference/`: gỡ 13 PDF không có quyền phân phối lại, thay bằng liên kết arXiv và DOI trong các file README.
+
+*Ghi chú:* Bài của Moon và cộng sự không thử cách trình bày mã, nên chỉ là bằng chứng rằng judge nhạy với bề ngoài của mã nói chung. Ghi chú đọc ghi rõ phần nào đã đọc trực tiếp và việc một thành viên đọc toàn văn còn chờ xác nhận. 13 PDF đã gỡ vẫn còn trong lịch sử git và trong bản gắn tag ngày 20/12.
+
+*File:* Paper/tex/ref.bib, Paper/tex/related.tex, Paper/tex/supp_related.tex, Paper/tex/supp_results.tex, Paper/tex/exp_conformance_detection.tex, bao-cao/chuong/ch2_tongquan.tex, Reference/README.md, Reference/related/README.md, Reference/novelty-matrix.md, .gitignore, docs/ghi-chu-doc-moon2026.md, docs/tim-hieu-mo-rong.md
+
+### 155. `emit_all` coi dòng SKIP là bỏ qua; chạy test trên Linux (việc 4, 5)
+
+*Yêu cầu:* Việc 4 và việc 5 của kế hoạch bản cuối, làm trong một phiên riêng cho phần của người phụ trách mã nguồn.
+
+*Việc đã làm:* Trợ lý AI sửa `emit_all`: script in dòng SKIP vì thiếu log được tính là bỏ qua, không còn báo "ok"; lệnh cũng nhận ra các file log được khai báo ở mô-đun khác; thêm test chạy không có log. Sửa `tests/test_store_guards.py` (thư mục `paper` thành `Paper`). Chạy toàn bộ test trong container Linux từ bản clone mới và ghi kết quả vào `Code/INSTALL.md`. Sửa câu về số bảng sinh lại được khi không có log ở mục 7.2 của kế hoạch trước.
+
+*Kết quả:* Debian 13, Python 3.12.16, tại commit `6b9a91a`: 317 test đạt, 0 hỏng. Số bỏ qua lúc đó ghi là 0; chạy lại cho thấy có 1 mục bị bỏ qua (mục 159). Trên bản clone không có log, `emit_all --check` báo 1 script chạy và 23 script bị bỏ qua. Chưa chạy trên Windows.
+
+*File:* Code/specmirror/harness/emit_all.py, Code/tests/test_emit_all_check.py, Code/tests/test_store_guards.py, Code/INSTALL.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 156. `CONTRIBUTIONS.md` ghi việc đã làm (việc 6)
+
+*Yêu cầu:* Việc 6 của kế hoạch bản cuối: ghi việc thực tế của từng người, kèm file hoặc commit chính, và ghi chú về cách đánh số RQ.
+
+*Việc đã làm:* Trợ lý AI tổng hợp từ lịch sử commit việc của từng thành viên theo từng giai đoạn, kèm file và commit chính; thêm bảng đối chiếu cách đánh số RQ giữa bản đăng ký trước và bài hiện tại. Hai dòng "Phần AI viết và cách kiểm" và "Xác nhận" để trống cho từng người tự ghi.
+
+*Chưa làm:* Từng thành viên tự ghi hai dòng đó. Trợ lý AI không ghi thay.
+
+*File:* CONTRIBUTIONS.md
+
+### 157. Tính lại bảng đường biên của judge; khoảng tin cậy cho Bảng S13; sửa mục S2.5; rút tóm tắt
+
+*Yêu cầu:* Làm các việc của nhóm trưởng trong kế hoạch bản cuối, và cả các việc chưa giao cho ai.
+
+*Việc đã làm:* Trợ lý AI sửa `emit_judge_frontier` để tính số mệnh đề mỗi hàm và ngân sách cảnh báo từ chính tập được đo, thay cho hằng số 4,9 lấy từ tập 69 hàm của RQ1; sửa nhóm số C11 của `verify_claims`; thêm 5 test. Thêm khoảng tin cậy 95% (bootstrap theo hàm) vào cột số đo của Bảng S13 (ở bản nộp 20/12 là Bảng S12) và đổi cách nói "định luật là cận" thành so sánh số đo với giá trị của định luật. Sửa mục S2.5 của phụ lục: nhận định về ba mô hình sinh lại không đều chỉ đúng trong hai ví dụ; thêm phản ví dụ, một đẳng thức và ngưỡng chính xác, kèm test quét lưới. Viết lại tóm tắt còn 248 từ. Sửa các chỗ tương ứng ở phần giới thiệu, mục 5.4, báo cáo (chương 1, chương 5, tóm tắt), README, Evidence và năm file trong `docs/`. Sửa "44–57%" thành "39–57%" ở `Evidence/README.md` và `Code/results/README.md`.
+
+*Phát hiện:* (1) Log của thí nghiệm đường biên đặt tên đơn vị theo tên hàm, và sáu tên hàm của HumanEval+ được hai bài dùng chung. Vì vậy 292 tên ứng với nhiều hàm hơn; số hàm đúng thực được chấm là 175 (DeepSeek-V3, 905 mệnh đề) và 178 (GPT-4o-mini, 919 mệnh đề), trung bình 5,2 mệnh đề mỗi hàm, ngân sách 0,0202. Cấu hình tốt nhất (0,125) vượt ngân sách 6,2 lần; thầy ước khoảng 6,3 lần. (2) Với K = 3, mô hình không đều không thể làm tăng tỷ lệ bỏ sót khi trung bình không quá 3/8, và không thể làm giảm khi trung bình từ 5/8 trở lên; điều kiện 1/3 thầy nêu nằm trong khoảng này. (3) Trên HumanEval+, khoảng tin cậy của số đo chứa giá trị của định luật ở bốn trên năm phương pháp (trừ B3). Trên MBPP+, khoảng của bốn judge nằm hẳn dưới giá trị của định luật.
+
+*File:* Code/specmirror/harness/emit_judge_frontier.py, Code/specmirror/harness/run_judge_frontier.py, Code/specmirror/harness/emit_grain_dependence.py, Code/specmirror/harness/verify_claims.py, Code/tests/test_judge_frontier_grain.py, Code/tests/test_metrics.py, Paper/tables/tab_frontier.tex, Paper/tables/tab_graindep.tex, Paper/figures/fig_aggregation.tex, Paper/tex/abstract.tex, Paper/tex/intro.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/exp_the_judges_frontier.tex, Paper/tex/supp_proofs.tex, Paper/tex/supp_results.tex, bao-cao/chuong/ch1_gioithieu.tex, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/tomtat.tex, README.md, Evidence/README.md, Reference/novelty-matrix.md, Code/results/README.md, docs/
+
+### 158. Đề xuất nghiên cứu, hạn nộp, gói log và nhãn (việc 3, 9, 10)
+
+*Yêu cầu:* Như mục 157.
+
+*Việc đã làm:* Trợ lý AI thêm vào `Research/blueprint.md` mục "Dự kiến bài báo và nơi công bố" (loại nơi công bố, điều kiện cần có trước khi nộp) và bảng các mốc, đều ghi là dự kiến và chờ thống nhất với thầy; phần thành viên tiếp tục giữ nguyên, không ghi tên ai. Ghi thêm các việc thầy gợi ý cho sau học phần: bổ sung bản đăng ký trước, điều kiện định dạng thứ hai, hình dạng cửa sau cho bản 0.3. Sửa hạn nộp bản cuối thành 23h00 ngày 24/12 và tên tag trong kế hoạch trước. Viết script đóng gói `Code/data/runs/` và `Code/data/labels/` thành một file zip nằm ngoài repo, kèm hướng dẫn một trang.
+
+*Kết quả:* Thử gói trên một bản clone mới tại tag `IT5440-R3-20261220`: giải nén xong `git status` vẫn sạch; `verify_claims --hashes` báo 0 file đổi mã băm, 19 nhóm số tính lại, 0 chỗ lệch; `emit_all --check` chạy 21 script, bỏ qua 3 vì thiếu log, mọi bảng dựng lại khớp bài.
+
+*Chưa làm:* Nhóm trưởng gửi gói cho thầy. Gói được đóng lại sau commit cuối.
+
+*File:* Research/blueprint.md, docs/ke-hoach-hoan-thien-theo-danh-gia.md
+
+### 159. Slide, bảng giải trình, phần "ai đã kiểm"; rà điều kiện mã gốc; dựng lại PDF và kiểm tra cuối
+
+*Yêu cầu:* Như mục 157.
+
+*Việc đã làm:* Trợ lý AI sửa slide 4, 9, 10, 13, 14, 15, 18 (thêm kết quả sau khi in lại mã; 39–57%; "tái lập được khi có log và nhãn") và xuất lại PDF 20 trang. Thêm vào `AI_USAGE.md` bảng "Ai đã kiểm phần nào do AI viết"; cột người kiểm chỉ ghi điều đã biết, ô còn lại để người kiểm tự ghi. Tạo phiếu đếm tay cho Bảng 5 bằng một script riêng, để ngoài repo. Soạn `docs/chuan-bi-bao-ve.md` cho năm câu hỏi thầy gợi ý. Viết mục 5 của `REVIEW_RESPONSE.md` và đưa file góp ý vào `Reference/`. Rà theo danh sách tự kiểm của thầy: thêm điều kiện mã gốc vào chú thích Bảng 4, đoạn tái lập trên MBPP+ và mục hạn chế của bài và báo cáo; viết lại chú thích bảng định luật hạt ở phụ lục thành so sánh số đo; đổi tên hai nhóm số C01, C02 trong `verify_claims`; sửa câu khai báo dùng AI trong bài để trỏ tới `AI_USAGE.md`; sửa dòng E1 của `Code/results/README.md`; ghi ba hình dạng cửa sau thầy nêu vào bước 6 của đề xuất nghiên cứu. Sửa `Code/INSTALL.md`: lệnh kiểm tra là `uv run pytest`, và số bỏ qua của lần chạy tại `6b9a91a` là 1 chứ không phải 0.
+
+*Kết quả:* Tối 23/12, trên máy có đủ log và nhãn: `verify_claims --hashes` báo 0 file đổi mã băm, 21 nhóm số tính lại, 0 chỗ lệch; `emit_all --check` chạy 23 script, bỏ qua 2 vì log `runs_vote` không còn, mọi bảng dựng lại khớp bài. Test trên macOS: 328 đạt, 1 bỏ qua, 0 hỏng. Test trên Linux (container Debian 13, bản sao sạch của cây làm việc, không có log): 328 đạt, 1 bỏ qua, 0 hỏng; `emit_all --check` ở đó chạy 1 script và ghi 24 script là bỏ qua. Mục bị bỏ qua ở cả hai máy là `tests/test_pbt_expert.py`, cần nhóm gói `harden`. Bài báo 12 trang, phụ lục 18 trang, báo cáo 107 trang; không lỗi biên dịch, không trích dẫn hay tham chiếu thiếu; `check_format.py` đạt. 109 liên kết tương đối trong 59 file Markdown, không liên kết hỏng. Quét 359 file văn bản, không thấy khóa API. Ba PDF trong `pdf/` được chép lại từ bản dựng mới; hướng dẫn sử dụng không đổi.
+
+*Chưa làm:* Chạy lại nhân chứng bằng máy (F6). Đếm tay Bảng 5: đã có phiếu, chưa có người đếm. Các thành viên ghi và xác nhận phần của mình trong `CONTRIBUTIONS.md`. Nhóm trưởng đọc lại phần sửa ngày 23–24/12. Chạy trên Windows. Chạy lại test Linux trên commit cuối. Gửi gói log và nhãn; đặt tag.
+
+*File:* Presentation/SpecMirror-HUST-VI.pptx, Presentation/SpecMirror-HUST-VI.pdf, AI_USAGE.md, CONTRIBUTIONS.md, REVIEW_RESPONSE.md, Reference/README.md, Reference/GopY_Nhom12KHMT_7KH_SpecMirror.docx, docs/chuan-bi-bao-ve.md, Paper/tables/tab_unit.tex, Paper/tables/tab_aggregation.tex, Paper/tex/exp_conformance_detection.tex, Paper/tex/threats.tex, Paper/tex/main_specmirror.tex, bao-cao/chuong/ch5_thucnghiem.tex, bao-cao/chuong/ch6_thaoluan.tex, bao-cao/chuong/phuluc_c_ai.tex, Code/specmirror/harness/verify_claims.py, Code/results/README.md, Code/REPRODUCE.md, Code/INSTALL.md, Research/blueprint.md, pdf/
