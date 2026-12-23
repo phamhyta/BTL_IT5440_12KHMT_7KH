@@ -20,7 +20,7 @@ Mỗi người có một danh sách đầu việc và các file chính. Mã tron
 
 Phần nào do AI viết và đã kiểm bằng cách nào được ghi chung cho cả nhóm ở [AI_USAGE.md](AI_USAGE.md).
 
-**Xác nhận.** Cả bảy thành viên đã xác nhận nội dung file này và `AI_USAGE.md`. Nhóm trưởng ghi nhận ngày 23/12/2026.
+**Xác nhận.** Cả bảy thành viên đã xác nhận nội dung file này và `AI_USAGE.md`. Nhóm trưởng ghi nhận ngày 23/12/2026. Dòng về việc F6 ở phần của Nguyễn Thành Đạt được thêm sau đó, tối 23/12, theo yêu cầu của nhóm trưởng.
 
 ### Trần Xuân Hương (nhóm trưởng)
 
@@ -33,7 +33,7 @@ Phần nào do AI viết và đã kiểm bằng cách nào được ghi chung ch
 - Tích hợp bản nộp 20/12: bảng giải trình, `AI_USAGE.md`, README, slide rút gọn, dựng lại PDF.
 - Sửa theo góp ý 20/12 (việc 3, 9, 10 và các mục 3–5 của bản góp ý): kế hoạch bản cuối; tính lại bảng đường biên của judge theo số mệnh đề đo được; khoảng tin cậy cho Bảng S13 của phụ lục; sửa mục S2.5; rút tóm tắt; nơi công bố dự kiến trong đề xuất nghiên cứu; gói log và nhãn gửi riêng cho thầy; nhật ký, slide, bảng giải trình, tài liệu chuẩn bị bảo vệ; rà theo danh sách tự kiểm của thầy và chạy lại test trên Linux.
 - **File chính:** `Paper/tex/{abstract,intro,formulation,supp_proofs,threats,conclusion}.tex`; `PREREGISTRATION.md`; `REVIEW_RESPONSE.md`; `docs/`.
-- **Phần AI viết và cách kiểm:** Trợ lý AI soạn phần lớn câu chữ và mã của các đợt sửa từ 07/12 đến 24/12 thuộc phần này, cùng hai bản kế hoạch, bảng giải trình, `AI_USAGE.md` và nhật ký. Kiểm bằng máy sau mỗi đợt sửa: `verify_claims`, `emit_all --check`, toàn bộ test, dựng lại PDF. Nhóm trưởng đọc lại phần diễn giải trước khi nộp ngày 20/12. Phần sửa ngày 23–24/12: nhóm trưởng ghi sau khi đọc lại.
+- **Phần AI viết và cách kiểm:** Trợ lý AI soạn phần lớn câu chữ và mã của các đợt sửa từ 07/12 đến 24/12 thuộc phần này, cùng hai bản kế hoạch, bảng giải trình, `AI_USAGE.md` và nhật ký. Kiểm bằng máy sau mỗi đợt sửa: `verify_claims`, `emit_all --check`, toàn bộ test, dựng lại PDF. Nhóm trưởng đọc lại phần diễn giải trước khi nộp ngày 20/12. Phần sửa ngày 23–24/12: nhóm trưởng đã đọc lại phần của mình (23/12). Bảng 5: nhóm trưởng kiểm lại bảng tính có sẵn công thức do trợ lý AI tạo và đối chiếu lại một số trường hợp (23/12).
 - **Xác nhận:** ☑
 
 ### Bùi Thị Hoàng Lan
@@ -76,7 +76,8 @@ Phần nào do AI viết và đã kiểm bằng cách nào được ghi chung ch
 - Bài báo: bảng đường biên, bảng mô hình sinh và judge, bảng độ nhạy, hình rủi ro và độ phủ; ba mục đường biên của judge, phân tích độ nhạy, đánh đổi rủi ro và độ phủ.
 - Sửa theo đánh giá 07/12 (R3): thang bốn mức văn bản ý định cho RQ2; xác nhận dòng RQ2 và RQ5 của bản đăng ký trước.
 - RQ5: thí nghiệm E4 lấy mẫu lại theo bài; so sánh judge cùng họ với mô hình sinh, báo cáo ở mức thăm dò.
-- **File chính:** `run_rq2_riskcov`, `run_judge_frontier`, `emit_judge_frontier`; `exp_the_judges_frontier.tex`, `exp_risk_coverage_trade_off.tex`.
+- Sửa theo góp ý 20/12 (mục 5 của bản góp ý, việc F6): chạy lại bằng máy nhân chứng của các nhãn "violated", không gọi mô hình; thêm nhóm số C23; ghi kết quả cạnh Bảng 3 của bài, ở mục S5.1 của phụ lục và mục 5.2.2 của báo cáo.
+- **File chính:** `run_rq2_riskcov`, `run_judge_frontier`, `emit_judge_frontier`, `verify_witnesses`; `exp_the_judges_frontier.tex`, `exp_risk_coverage_trade_off.tex`.
 - **Xác nhận:** ☑
 
 ### Bùi Mạnh Cường

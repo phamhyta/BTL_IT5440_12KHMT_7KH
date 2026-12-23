@@ -150,6 +150,6 @@ Lệnh đầu chạy công cụ trên vài hàm mẫu bằng mô hình giả l�
 
 - [ ] Chép `Code/data/runs/` và `Code/data/labels/` vào máy trình chiếu; chạy thử hai lệnh ở mục 4 khi tắt mạng.
 - [ ] Mang một bản gói log và nhãn (file zip và hướng dẫn một trang) cho thầy.
-- [ ] Một thành viên đếm tay bảng nhỏ từ log và ghi kết quả vào `AI_USAGE.md`.
+- [x] Kiểm lại bảng nhỏ từ log (Bảng 5): ngày 23/12 nhóm trưởng đã kiểm bảng tính có sẵn công thức và đối chiếu lại một số trường hợp; đã ghi vào `AI_USAGE.md`. Bảng tính do trợ lý AI tạo; nếu thầy hỏi thì nói rõ đây chưa phải lượt đếm tay độc lập.
 - [ ] Mỗi người đọc lại mục của mình ở bảng trên và tập nói mục 1 trong hai phút.
 - [x] Cập nhật câu 4 theo kết quả chạy lại nhân chứng (F6): đã cập nhật tối 23/12.

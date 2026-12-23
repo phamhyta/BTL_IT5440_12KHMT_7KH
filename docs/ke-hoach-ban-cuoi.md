@@ -20,12 +20,12 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 | 8. PDF trong repo công khai | Xong | |
 | 9. Đề xuất nghiên cứu | Xong | Thống nhất với thầy khi có dịp |
 | 10. Hạn và tag | Hạn đã sửa | Đặt tag; gửi mã commit. Nhóm trưởng hỏi thầy về tên tag ngay trong thư nộp bài |
-| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi việc kiểm lại Bảng 5 có kết quả |
+| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | |
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
 | Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
 | Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình | Đạt kiểm kết quả |
 | Mục 8: nhật ký | Xong tới mục 161 | |
-| Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có; phiếu đếm tay đã có ngoài repo, kèm một bảng tính có sẵn công thức do trợ lý AI tạo | Nhóm trưởng kiểm bảng tính rồi ghi đúng việc đã làm vào `AI_USAGE.md`; đọc lại phần sửa 23–24/12 và ghi vào bảng |
+| Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có. Ngày 23/12 nhóm trưởng kiểm bảng tính của Bảng 5 (công thức, đối chiếu lại một số trường hợp) và báo mỗi thành viên đã đọc lại phần của mình trong đợt sửa 23–24/12 | Chưa có lượt đếm tay độc lập, vì bảng tính do trợ lý AI tạo. Bốn ô người kiểm còn trống: số liệu, bảng, mã và test, mệnh đề |
 | Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md) | Cả nhóm đọc và tập |
 | Mục 9: sau học phần | Đã ghi vào `Research/blueprint.md` | |
 
@@ -87,7 +87,7 @@ Những việc dưới đây không ai làm thay được, và có việc phải
 | Đọc lại bài báo và slide sau khi sửa | Cả nhóm | 17h00–19h00 ngày 24/12 |
 | Tập trình bày và trả lời năm câu hỏi ở mục 8 | Cả nhóm | Trước 26/12 |
 
-Tình trạng tối 23/12: cả bảy người đã xác nhận `CONTRIBUTIONS.md`, và test trên Linux đã chạy. Nhóm trưởng quyết định hỏi thầy về tên tag và gửi gói log và nhãn trong cùng thư nộp bài ngày 24/12. Về việc đếm tay: theo yêu cầu của nhóm trưởng, trợ lý AI đã tạo một bảng tính có sẵn công thức để nhóm trưởng kiểm lại. Bảng tính do AI tạo, nên kết quả sẽ được ghi là kiểm lại bảng tính, không ghi là đếm tay.
+Tình trạng tối 23/12: cả bảy người đã xác nhận `CONTRIBUTIONS.md`, và test trên Linux đã chạy. Nhóm trưởng quyết định hỏi thầy về tên tag và gửi gói log và nhãn trong cùng thư nộp bài ngày 24/12. Về việc đếm tay: theo yêu cầu của nhóm trưởng, trợ lý AI đã tạo một bảng tính có sẵn công thức; nhóm trưởng đã kiểm công thức và đối chiếu lại một số trường hợp, thấy đều đúng. Bảng tính do AI tạo, nên kết quả được ghi là kiểm lại bảng tính, không ghi là đếm tay. Nhóm trưởng cũng báo mỗi thành viên đã đọc lại phần của mình trong đợt sửa 23–24/12.
 
 ## 4. Điểm khác với quyết định trước của nhóm
 
