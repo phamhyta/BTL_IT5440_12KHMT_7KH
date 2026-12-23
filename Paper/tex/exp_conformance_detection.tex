@@ -15,7 +15,13 @@ divergences, under a \emph{narrow} rule (violated only where the evidence breaks
 and a \emph{broad} one (wherever the bug touches it). The strongest baseline's F1 lead falls from $+0.20$
 to $+0.02$ under the broad rule and reverses under the narrow one: the judges' surplus ``true positives''
 were flags on clauses that hold, so their precision falls by about a third while \toolname{}'s barely
-moves.
+moves. Because the labels are AI-assigned, we re-ran their witnesses by machine, with no model call
+(supplement): all $159$ recorded witness inputs reproduce on both programs, and of the
+$87$ narrow and $112$ broad \emph{violated} labels, $79$ and $97$ cite an input a script can extract and
+run. For each of these labels the mutant and the canonical solution differ on a cited input as the note
+states; none is contradicted. The other $8$ and $15$ cite their evidence in a form the script cannot run, such as a sweep
+or a reading of the code, and stay unchecked. The re-run confirms the cited executions, not the judgement
+that a divergence falls under a clause.
 \input{../tables/tab_clausegt}
 
 \sstitle{Unit level}

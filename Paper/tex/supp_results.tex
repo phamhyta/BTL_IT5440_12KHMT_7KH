@@ -22,6 +22,23 @@ verdict.
 For an instance of what relabelling changes, \texttt{is\_prime} with the guard \texttt{n < 1} for \texttt{n < 2} diverges on one of $154$
 inputs, yet all five of its clauses are induced \emph{violated}, though three hold.
 
+\sstitle{Machine re-run of the witnesses}
+Each AI-assigned label carries a free-text note naming the executions it rests on. A script
+(\texttt{verify\_witnesses}, no model call) re-runs what a machine can check of these notes, on the mutant
+and the canonical solution, in a child process with a time limit. The $159$ witness inputs recorded for
+the $28$ buggy units all return the recorded outputs on both programs. From the note of each
+\emph{violated} label the script then extracts only inputs written unambiguously: a call with literal
+arguments to a function both programs define, the parameter of a one-parameter function given a value by
+name, or a literal followed by both outputs. A label is \emph{confirmed} if on some cited input the
+programs differ and return every result the note states for it, \emph{not confirmed} if inputs were
+extracted and none does so, and \emph{not machine-runnable} if none could be extracted (the note cites a
+sweep, an abbreviated call, a single output or the code). Under the narrow rule the counts are $79$, $0$
+and $8$ of $87$ violated labels; under the broad rule, $97$, $0$ and $15$ of $112$. The notes state $142$
+and $214$ results next to the extracted inputs, of which $142$ and $210$ are reproduced; the other four
+belong to two inputs written with one bracket level too many, in a label confirmed through another input.
+The re-run shows that the cited executions are real, not that a divergence falls under the clause: that
+judgement still awaits independent human annotators (\autoref{sec:threats}).
+
 \subsection{Per-expert error rates}
 \label{sec:supp-eps}
 \autoref{tab:eps} reports both error rates of \autoref{def:expert}

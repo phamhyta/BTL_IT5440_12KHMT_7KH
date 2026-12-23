@@ -161,6 +161,8 @@ The judges' surplus ``true positives'' were in fact flags on clauses that hold. 
 
 For instance, \texttt{is\_prime} with the guard \texttt{n < 1} instead of \texttt{n < 2} diverges on only 1 of 154 inputs. Yet all five of its clauses are induced \emph{violated}, although three of them hold. Two independent narrow labelling passes, carried out with AI assistance and with every label citing its executable witness, agree on 140/144 clauses (Cohen's $\kappa{=}0.94$); the four disputed clauses keep their induced label.
 
+Because these labels are AI-assigned, their witnesses were re-run by machine, with no model call (script \texttt{verify\_witnesses}). All 159 witness inputs recorded for the 28 buggy functions reproduce on both the mutant and the canonical solution. For each \emph{violated} label, the script then extracts from the label's note the inputs written in a form that leaves no doubt about what to run, and runs them on both programs. Under the narrow rule, 79 of the 87 violated labels are confirmed: on an input the note cites, the two programs differ and return what the note states. None is contradicted, and 8 cite their evidence in a form the script cannot run, such as a sweep, a call through an abbreviated name, or a reading of the code. Under the broad rule the counts are 97 of 112 confirmed, none contradicted, and 15 not machine-runnable. This re-run confirms the cited executions only. Whether a divergence falls under a clause remains the labeller's judgement, which an independent human labeller has not yet checked.
+
 \begin{table}[htbp]
 \centering
 \caption{Clause-level comparison under induced and real labels; best F1 in bold}
