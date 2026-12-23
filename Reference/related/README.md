@@ -21,7 +21,7 @@ Nguồn: arXiv. Giấy phép: [CC BY 4.0](https://creativecommons.org/licenses/b
 
 ## Chỉ dẫn liên kết (12 bài, giấy phép mặc định của arXiv)
 
-Giấy phép mặc định của arXiv không cho bên thứ ba phân phối lại, nên PDF của 12 bài này đã được gỡ khỏi repo ngày 24/12/2026. Các file vẫn còn trong lịch sử git và trong bản gắn tag `IT5440-R3-20261220`.
+Giấy phép mặc định của arXiv không cho bên thứ ba phân phối lại, nên PDF của 12 bài này đã được gỡ khỏi repo ngày 23/12/2026. Các file vẫn còn trong lịch sử git và trong bản gắn tag `IT5440-R3-20261220`.
 
 | Khóa bib | Tiêu đề | arXiv | Bản đọc |
 |---|---|---|---|

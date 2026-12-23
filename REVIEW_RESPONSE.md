@@ -1,6 +1,8 @@
 # Giải trình tiếp thu nhận xét
 
-**Căn cứ:** [đánh giá lần 1](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx) (07/12/2026), [đánh giá lần 2](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (15/12/2026), thông báo cho các nhóm KH (không đưa lên repo công khai vì có nhận xét về các nhóm khác). **Cập nhật:** 19/12/2026.
+**Căn cứ:** [đánh giá lần 1](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror.docx) (07/12/2026), [đánh giá lần 2](Reference/DanhGia_Nhom12KHMT_7KH_SpecMirror_Lan2.docx) (15/12/2026), thông báo cho các nhóm KH (không đưa lên repo công khai vì có nhận xét về các nhóm khác), [góp ý trên bản nộp 20/12](Reference/GopY_Nhom12KHMT_7KH_SpecMirror.docx). **Cập nhật:** 23/12/2026.
+
+**Mới nhất:** phần giải trình cho góp ý trên bản nộp 20/12 nằm ở [mục 5](#5-góp-ý-trên-bản-nộp-20122026). Các mục 1–4 được viết cho bản nộp 20/12; chỗ nào đã đổi sau đó thì có ghi.
 
 **Trạng thái:** ✅ đã làm · ◐ làm một phần · ⏸ chưa làm, có lý do · ✖ không làm, có lý do.
 
@@ -9,8 +11,8 @@
 | Yêu cầu | Trạng thái | Nhóm đã làm | Xem ở |
 |---|---|---|---|
 | Rà giả thiết và tính đúng của các mệnh đề xác suất | ✅ | Phát hiện Mệnh đề 2 ngầm dùng **một tỷ lệ báo nhầm chung**. Đã ghi rõ giả thiết, thêm hai phản ví dụ khi giả thiết sai, và cận hợp đúng trong mọi trường hợp. Mệnh đề 1 và 3 không cần giả thiết này. Phương trình 7 được ghi rõ là lạc quan khi các mô hình sinh lại sai cùng nhau. Bảng S2 liệt kê giả thiết của từng kết quả | Bài 4.3, phụ lục S2; báo cáo chương 3, phụ lục A |
-| Phân tích sai số không đồng nhất và phụ thuộc | ✅ | Trên MBPP+ (393 hàm sạch), tỷ lệ báo nhầm của cả bốn judge **tăng theo số mệnh đề** (p < 0,001), nên giả thiết tỷ lệ chung bị bác bỏ. Cận vẫn đúng ở cả 10 ô vì báo nhầm dồn cụm trong cùng hàm (p < 0,001). Đây là phân tích thăm dò | Bài 5.2, phụ lục bảng S12; báo cáo 5.2 |
-| Hoàn thiện dữ liệu để tái lập | ◐ | Bộ kiểm chứng đếm lại 19 nhóm số từ log, tất cả khớp; mọi bảng dựng lại được đều khớp; benchmark 0.1 đã trở lại repo; có mã băm của log và nhãn. **Chưa có trong repo:** log và nhãn. Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. | [Evidence/](Evidence/), [Code/REPRODUCE.md](Code/REPRODUCE.md) |
+| Phân tích sai số không đồng nhất và phụ thuộc | ✅ | Trên MBPP+ (393 hàm sạch), tỷ lệ báo nhầm của cả bốn judge **tăng theo số mệnh đề** (p < 0,001), nên giả thiết tỷ lệ chung bị bác bỏ. Số đo vẫn không vượt giá trị của định luật ở cả 10 ô vì báo nhầm dồn cụm trong cùng hàm (p < 0,001). Đây là phân tích thăm dò và là so sánh số đo: bản cuối thêm khoảng tin cậy cho số đo (mục 5.2 dưới đây) | Bài 5.2, phụ lục bảng S13 (ở bản nộp 20/12 là S12); báo cáo 5.2 |
+| Hoàn thiện dữ liệu để tái lập | ◐ | Bộ kiểm chứng đếm lại 21 nhóm số từ log (19 ở bản nộp 20/12), tất cả khớp; mọi bảng dựng lại được đều khớp; benchmark 0.1 đã trở lại repo; có mã băm của log và nhãn. **Chưa có trong repo:** log và nhãn. Vì đây là repo công khai, nhóm không đưa log từng trường hợp và nhãn lên. Nếu thầy cần, nhóm sẽ gửi riêng cho thầy. | [Evidence/](Evidence/), [Code/REPRODUCE.md](Code/REPRODUCE.md) |
 
 ## 2. Đánh giá lần 2
 
@@ -53,3 +55,68 @@ Từng việc và lý do chi tiết: [kế hoạch, mục 3, 7 và 9](docs/ke-ho
 | Nhãn người, 120 mệnh đề | Có mẫu mù, hướng dẫn, script tính κ | Hai người đọc được Python | 1 tuần khi có người |
 
 Trong khi chờ, phạm vi khẳng định của bài đã được thu hẹp theo bằng chứng hiện có.
+
+## 5. Góp ý trên bản nộp 20/12/2026
+
+**Căn cứ:** [góp ý của thầy](Reference/GopY_Nhom12KHMT_7KH_SpecMirror.docx) trên commit `c9059de` (tag `IT5440-R3-20261220`). Việc cần làm và phân công: [kế hoạch bản cuối](docs/ke-hoach-ban-cuoi.md). Số bảng và số mục dưới đây theo bản cuối.
+
+### 5.1 Mười việc phải làm
+
+| TT | Góp ý | Trạng thái | Nhóm đã làm | Xem ở |
+|---|---|---|---|---|
+| 1 | Bài báo cáo F1 sau khi in lại mã nhưng không báo cáo tỷ lệ báo nhầm | ✅ | Đếm lại từ log cho năm phương pháp, trên 69 hàm ghép cặp và 168 hàm in lại: tỷ lệ mức mệnh đề, số mệnh đề mỗi hàm, tỷ lệ mức hàm, khoảng tin cậy. Số thầy suy ra từ F1 khớp log: trên 41 hàm đúng, B3 báo nhầm 16 hàm ở mã gốc và 3 hàm sau khi in lại; SpecMirror 7 và 4. Chỗ lệch: số mệnh đề mỗi hàm là 4,93 và 3,68, thầy ước khoảng 5,0 và 4,3 | Bài: Bảng 5, mục 5.2. Phụ lục: Bảng S11. `emit_format_fa`; Evidence C22, C22b |
+| 2 | Nói judge thất bại khi gộp mà không nêu điều kiện mã giữ định dạng gốc | ✅ | Điều kiện được ghi ở tóm tắt, mục 5.2 và tổng kết RQ1, kết luận, phần thảo luận của phụ lục, README, báo cáo (tóm tắt, chương 1, 5, 7), slide 4, 9, 13, 15 và các dòng C01, C03, C06, C11 của Evidence. Bài có đoạn riêng về kết quả in lại, với hai cách giải thích | Bài: mục 5.2, mục 7. [Evidence/](Evidence/) |
+| 3 | Người chấm không có log và nhãn | ◐ | Đã đóng gói `runs/` và `labels/` thành một file zip kèm hướng dẫn một trang, và thử trên một bản clone mới: mã băm khớp, các nhóm số tính lại không lệch. Nhóm trưởng gửi riêng cho thầy cùng thư nộp bài và mang một bản đến buổi bảo vệ. Repo công khai vẫn chỉ có mã băm | [Evidence/SHA256SUMS](Evidence/SHA256SUMS) |
+| 4 | Test hỏng trên Linux | ✅ | Sửa chữ hoa của đường dẫn `Paper`. Chạy toàn bộ test trong container Linux (Debian 13) từ bản sao sạch, không có log: 328 đạt, 1 mục bỏ qua vì cần nhóm gói `harden`, 0 hỏng. Lệnh kiểm tra trong hướng dẫn nay in dòng tổng kết. Chưa chạy trên Windows | [Code/INSTALL.md](Code/INSTALL.md) |
+| 5 | `emit_all --check` báo "ok" cho script bị bỏ qua | ✅ | Dòng SKIP được tính là bỏ qua; lệnh nhận cả file log khai báo ở mô-đun khác; có test chạy không có log. Trên bản clone không có log, lệnh báo đúng số script bị bỏ qua. Đã sửa câu về số bảng sinh lại ở kế hoạch trước | `emit_all.py`, `tests/test_emit_all_check.py` |
+| 6 | `CONTRIBUTIONS.md` chưa ghi việc đã làm | ◐ | Ghi việc của từng người theo giai đoạn, kèm file và commit chính; thêm bảng đối chiếu số RQ giữa bản đăng ký trước và bài. Dòng "Phần AI viết và cách kiểm" và "Xác nhận" do từng người tự ghi; dòng nào còn trống là chưa ghi | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
+| 7 | Thiếu tài liệu về LLM judge nhạy với bề ngoài của mã | ◐ | Trích Moon và cộng sự và "Bias in the Loop" ở mục 5.2, phần công trình liên quan, phụ lục và chương 2, chương 5 của báo cáo. Bài của Moon không thử cách trình bày mã, nên chỉ được dùng làm bằng chứng về độ nhạy với bề ngoài nói chung. Ghi chú đọc nêu phần nào đã đọc trực tiếp; việc một thành viên đọc toàn văn còn chờ xác nhận | [ghi chú đọc](docs/ghi-chu-doc-moon2026.md) |
+| 8 | Repo công khai chứa toàn văn 23 bài báo | ✅ | Tra giấy phép từng bài. Giữ PDF của 10 bài theo CC BY 4.0; gỡ 13 PDF theo giấy phép mặc định của arXiv, thay bằng liên kết và DOI. 13 file này vẫn còn trong lịch sử git và trong bản gắn tag 20/12, vì bản đã nộp phải giữ nguyên | [Reference/README.md](Reference/README.md) |
+| 9 | Đề xuất nghiên cứu thiếu nơi công bố dự kiến và mốc thời gian | ✅ | Thêm mục "Dự kiến bài báo và nơi công bố" (loại nơi công bố, điều kiện cần có trước khi nộp) và bảng mốc, đều ghi là dự kiến và chờ thống nhất với thầy. Hiện nhóm chưa có thành viên đăng ký tiếp tục nên không ghi tên | [Research/blueprint.md](Research/blueprint.md) |
+| 10 | Kế hoạch ghi hạn 23/12 và tên tag khác thông báo | ◐ | Kế hoạch nay dùng hạn 23h00 ngày 24/12. Tag `IT5440-R3-20261220` giữ nguyên. Tag mới đặt sau lần sửa cuối, theo tên thầy xác nhận; nhóm đề xuất `IT5440-FINAL-20261224` | [kế hoạch bản cuối](docs/ke-hoach-ban-cuoi.md) |
+
+### 5.2 Câu chữ và số liệu (mục 3 và mục 4 của góp ý)
+
+| Vị trí | Trạng thái | Đã sửa thế nào |
+|---|---|---|
+| Tóm tắt: "39–66%" | ✅ | Dùng câu thầy gợi ý sau khi kiểm số trên log: 15–23% thành 39–66% trên mã gốc; in lại thì B3 còn 3 trên 41, SpecMirror 4 trên 41 |
+| Tóm tắt và tổng kết RQ1: "1,4–2,8 lần" | ✅ | Mục 5.2 và tổng kết RQ1 ghi "on code in its original layout"; mục 5.2 nêu cả số trên 81 hàm chung (1,3–2,8 lần). Tóm tắt sau khi rút gọn không còn con số này |
+| Kết luận | ✅ | Tách hai lời khuyên có độ chắc khác nhau. Tính chất phi cục bộ là bằng chứng chắc nhất. Với phán quyết được gộp: đo tỷ lệ báo nhầm mức mệnh đề ở một định dạng cố định rồi so với ngân sách |
+| Mục 5.4 và bảng đường biên của judge (nay là Bảng 6) | ✅ | Tính lại từ chính tập được đo: 5,2 mệnh đề mỗi hàm, ngân sách 0,0202; cấu hình tốt nhất (0,125) vượt 6,2 lần. Số này thấp hơn mức 6,3 thầy ước vì log đặt tên đơn vị theo tên hàm, và sáu tên hàm của HumanEval+ được hai bài dùng chung: 292 tên ứng với nhiều hàm hơn. Trên các hàm đúng thực được chấm có 905 mệnh đề trên 175 hàm (DeepSeek-V3) và 919 trên 178 (GPT-4o-mini). So sánh với SpecMirror vẫn dùng tập 69 hàm của RQ1 (4,9 mệnh đề, ngân sách 0,0213), bài ghi rõ điều đó. Bài cũng ghi sáu cấu hình chỉ được đo trên mã gốc, nên việc một judge có đạt ngân sách trên mã in lại hay không còn để ngỏ |
+| Phụ lục, mục S2.5 | ✅ | Giới hạn nhận định ở hai ví dụ và thêm phản ví dụ (0,6; 0,6; 0). Nhóm tìm được ngưỡng chính xác cho K = 3: mô hình không đều không làm tăng tỷ lệ bỏ sót khi trung bình không quá 3/8, và không làm giảm khi trung bình từ 5/8 trở lên. Điều kiện 1/3 thầy nêu nằm trong đó. Có test quét lưới |
+| Phụ lục, Bảng S12 (nay là Bảng S13) | ✅ | Thêm khoảng tin cậy 95% cho cột số đo. Trên HumanEval+ khoảng này chứa giá trị của định luật ở 4 trên 5 phương pháp (trừ B3); trên MBPP+ khoảng của bốn judge nằm hẳn dưới giá trị đó. Các câu "bounds" ở tóm tắt, giới thiệu, mục 5.2, chú thích Hình 3, README, Evidence và báo cáo được viết lại thành so sánh số đo |
+| README, mục Kết quả chính | ✅ | Có điều kiện mã gốc và số sau khi in lại |
+| Slide 4, 9, 15 và slide 13 | ✅ | Thêm dòng về kết quả in lại; slide 13 có số hàm bị báo nhầm (3 và 4 trên 41) |
+| Slide 10 | ✅ | 39–57%. Sửa cùng chỗ ở Evidence C18 và `Code/results/README.md` |
+| Slide 18 | ✅ | "Tái lập được khi có log và nhãn"; ghi rõ log và nhãn chưa công khai |
+| Tóm tắt dài khoảng 330 từ | ✅ | Còn 248 từ: câu hỏi, định luật và giả thiết, kết quả ở hai điều kiện định dạng, kết quả phi cục bộ, giới hạn chính |
+| Coi thay đổi của B3 sau khi in lại là một kết quả | ✅ | Đoạn riêng có bảng ở mục 5.2, bàn hai cách giải thích. Định luật hạt được trình bày như công cụ đo, dùng được ở mọi định dạng |
+| Chưa gửi arXiv hay nơi khác | ✅ | Giữ nguyên: chưa gửi đâu trước khi thống nhất với thầy |
+
+### 5.3 Việc trước buổi bảo vệ (mục 5 của góp ý)
+
+| Việc | Trạng thái | Ghi chú |
+|---|---|---|
+| Chạy lại bằng máy các nhân chứng của nhãn "violated" (F6) | ⏸ | Chưa làm tại thời điểm cập nhật. Việc này không cần API; nếu làm kịp, kết quả ghi cạnh Bảng 3 và thêm vào Evidence |
+| Nhật ký cho giai đoạn 15–20/12 | ✅ | Khôi phục mục 140–142 và viết tiếp tới mục 159: phân tích không đồng nhất, `verify_claims`, `shape_check`, rút bài còn 11 trang, đợt tự rà ngày 20/12 và đợt sửa này. [docs/nhat-ky.md](docs/nhat-ky.md) |
+| Ai đã kiểm phần nào do AI viết; đếm tay một bảng nhỏ | ◐ | [AI_USAGE.md](AI_USAGE.md) có bảng ghi phép kiểm bằng máy và người kiểm. Phiếu đếm tay cho Bảng 5 (SpecMirror và B3, mã gốc và mã in lại) đã chuẩn bị; chưa có người đếm |
+| Tập trình bày; năm câu hỏi | ◐ | Bản nháp trả lời kèm nơi chỉ ra bằng chứng: [docs/chuan-bi-bao-ve.md](docs/chuan-bi-bao-ve.md) |
+
+### 5.4 Hướng sau học phần (mục 6 của góp ý)
+
+Chưa làm. Đã ghi vào mục 5 của [đề xuất nghiên cứu](Research/blueprint.md): bổ sung bản đăng ký trước với tỷ lệ báo nhầm mức hàm là một chỉ số chính của RQ1; lô thử 50 đơn vị; RQ1 trên benchmark 0.2; điều kiện định dạng thứ hai; benchmark 0.3 với cửa sau nhiều hình dạng; khớp mô hình Beta trên log hiện có.
+
+### 5.5 Tự kiểm trước khi nộp (mục 7 của góp ý)
+
+Kết quả kiểm tối 23/12/2026, trên bản đã sửa xong các mục trên.
+
+| Mục tự kiểm | Trạng thái | Kết quả |
+|---|---|---|
+| Bảng báo nhầm ở hai định dạng có trong bài, báo cáo và Evidence, số trùng nhau | ✅ | `verify_claims --hashes`: 21 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng dựng lại khớp bài |
+| Tìm "39–66", "39--66", "0.39", "1.4–2.8": chỗ nào cũng kèm điều kiện mã gốc | ✅ | Lần rà này thêm điều kiện vào chú thích Bảng 4, đoạn tái lập trên MBPP+ và mục hạn chế của bài và báo cáo. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file |
+| Toàn bộ test đạt trên Linux từ bản clone mới | ✅ | Bản clone mới tại commit `6b9a91a`: 317 đạt, 1 bỏ qua, 0 hỏng. Bản sao sạch của bản đã sửa xong, không có log: 328 đạt, 1 bỏ qua, 0 hỏng. Ghi ở [Code/INSTALL.md](Code/INSTALL.md) |
+| `emit_all --check` không báo "ok" cho script bị bỏ qua | ✅ | Trên bản không có log: 1 script chạy, 24 ghi là bỏ qua |
+| Thầy đã nhận log và nhãn; mã SHA-256 khớp | ⏸ | Gửi riêng cùng thư nộp bài; thư ghi mã SHA-256 của file zip |
+| `CONTRIBUTIONS.md` được cả bảy người xác nhận | ◐ | Xem ô "Xác nhận" của từng người |
+| PDF bài báo, phụ lục, báo cáo và slide được dựng lại | ✅ | Bài 12 trang, phụ lục 18 trang, báo cáo 107 trang, slide 20 trang |
+| Đặt tag và gửi mã commit | ⏸ | Làm sau commit cuối |

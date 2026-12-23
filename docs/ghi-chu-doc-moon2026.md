@@ -1,6 +1,6 @@
 # Ghi chú đọc: LLM judge nhạy với bề ngoài của mã
 
-**Lập:** 24/12/2026, cho việc 7 của [kế hoạch bản cuối](ke-hoach-ban-cuoi.md). **Người phụ trách:** Lan.
+**Lập:** 23/12/2026, cho việc 7 của [kế hoạch bản cuối](ke-hoach-ban-cuoi.md). **Người phụ trách:** Lan.
 
 **Tình trạng đọc.** Ghi chú này được soạn với trợ lý AI từ trang arXiv và bản HTML v2 của bài thứ nhất (đọc trực tiếp phần thân bài tới hết mục 6 và phần Hạn chế; chưa đọc phụ lục F) và từ trang arXiv cùng phần đầu bản HTML của bài thứ hai. Việc một thành viên đọc toàn văn và ký xác nhận **chưa được ghi ở đây**; khi đọc xong, ghi tên và ngày vào dòng cuối file.
 
