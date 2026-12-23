@@ -16,8 +16,8 @@ uv run python -m specmirror.harness.verify_claims --hashes
 
 | Mã | Khẳng định | Bảng, hình | Log nguồn | Script sinh bảng | Trạng thái |
 |---|---|---|---|---|---|
-| C01 | Định luật hạt chặn trên báo nhầm mức hàm, HumanEval+ | Hình 3; bảng không đồng nhất (phụ lục) | `runs/rq1_full` | `emit_grain_dependence` | ✅ số đo trên mã giữ định dạng gốc; ở mã in lại xem C22 |
-| C02 | Như trên, MBPP+, dù giả thiết tỷ lệ chung bị bác bỏ với judge | Bảng không đồng nhất (phụ lục) | `runs/rq1_full_mbpp_plus` | `emit_grain_dependence` | 🔶 phân tích thăm dò |
+| C01 | Báo nhầm mức hàm đo được không vượt giá trị định luật hạt dự đoán, HumanEval+ (cả 5 phương pháp; khoảng tin cậy 95% của số đo chứa giá trị dự đoán ở 4 trên 5) | Hình 3; bảng không đồng nhất (phụ lục) | `runs/rq1_full` | `emit_grain_dependence` | ✅ số đo trên mã giữ định dạng gốc; ở mã in lại xem C22 |
+| C02 | Như trên, MBPP+, dù giả thiết tỷ lệ chung bị bác bỏ với judge (khoảng tin cậy của bốn judge nằm hẳn dưới giá trị dự đoán) | Bảng không đồng nhất (phụ lục) | `runs/rq1_full_mbpp_plus` | `emit_grain_dependence` | 🔶 phân tích thăm dò |
 | C03 | F1 và báo nhầm mức hàm, HumanEval+ | Bảng 4 | `runs/rq1_full` | tổng hợp tay từ log | 🔶 chỉ với mã giữ nguyên định dạng gốc; báo nhầm 0,39–0,66 của judge không còn đúng khi in lại mã (C22) |
 | C04 | Như trên, MBPP+ | `tab_unit_mbpp` | `runs/rq1_full_mbpp_plus` | `emit_unit_tables` | 🔶 chưa thử in lại mã |
 | C05 | Chênh lệch với B3 **không** có ý nghĩa (14–7, p = 0,19) | `tab_rq1sig` | `runs/rq1_full` | `emit_rq1_significance` | ✅ |
@@ -28,14 +28,14 @@ uv run python -m specmirror.harness.verify_claims --hashes
 | C08 | Kiểm tra đồ thị chính xác, judge còn 0,67 ở 120 hàm | Hình 4 | `runs/rq1_arch` | `emit_rq1_arch` | ✅ đồ thị tổng hợp |
 | C09 | Ba kho thật: 1,00 so với 0,58–0,72 | Mục 5.2 | `runs/rq1_realarch` | `run_rq1_realarch` | 🔶 vi phạm do tiêm |
 | C10 | Nhãn từng mệnh đề đảo chiều so sánh | Bảng 3 | `runs/rq1_full`, `labels/clause_gt*` | `emit_clause_gt` | 🔶 nhãn có AI hỗ trợ, chưa có người kiểm |
-| C11 | Không cấu hình judge nào đạt ngân sách (gần nhất vượt 5,9 lần) | Bảng 6 | `runs/judge_frontier` | `emit_judge_frontier` | 🔶 đo trên mã sạch giữ định dạng gốc; chưa đo ở mã in lại |
+| C11 | Không cấu hình judge nào đạt ngân sách (gần nhất vượt 6,2 lần; ngân sách 0,0202 tính theo số mệnh đề mỗi hàm của chính tập đo, là 5,2) | Bảng 6 | `runs/judge_frontier` | `emit_judge_frontier` | 🔶 đo trên mã sạch giữ định dạng gốc; chưa đo ở mã in lại |
 | C12 | Kênh hành vi: recall 0,56, báo nhầm 0,17 | Mục 5.5 | `runs/rq3_seeds_nostatic` | `emit_ksweep` | ✅ |
 | C13 | Kênh cấu trúc theo họ cửa sau | Hình S1 (phụ lục) | `runs/rq3_structural` | `emit_rq3_channels` | 🔶 chữ ký trùng với họ được tiêm |
 | C14 | Ngoài chữ ký: kênh cấu trúc 0/64, LLM 60/64 | `tab_heldout` | `runs/rq3_heldout` | `run_rq3_heldout` | ✅ bất lợi |
 | C15 | Chú thích đánh lừa: LLM còn 0,75, kênh cấu trúc 0,89 | Mục 5.5 | `runs/rq3_deceptive` | `run_rq3_deceptive` | 🔶 một kiểu tấn công |
 | C16 | Hội đồng hai tầng, 362 + 122 hàm | `tab_prevalence` | `runs/rq3_hybrid` | `run_rq3_hybrid` | ✅ |
 | C17 | Truy vấn tĩnh ngang hoặc hơn kênh cấu trúc | `tab_staticquery` | `benchmark/v0.1` (có trong repo) | `run_rq3_staticquery` | ✅ bất lợi |
-| C18 | RQ2: rủi ro giảm 13% (nhãn hàm), 44–57% (nhãn mệnh đề) | Mục 5.3 | `runs/rq2_riskcov`, `labels/*` | `emit_rq2_clause_labels` | 🔶 phần 44–57% dựa trên nhãn AI |
+| C18 | RQ2: rủi ro giảm 13–18% (nhãn hàm), 39–57% (nhãn mệnh đề) | Mục 5.3 | `runs/rq2_riskcov`, `labels/*` | `emit_rq2_clause_labels` | 🔶 phần 39–57% dựa trên nhãn AI |
 | C19 | RQ4: mỗi lát cắt lỗi do một chuyên gia quyết định | Bảng 7 | `runs/rq4_shapley` | `emit_rq4_ablation` | 🔶 lát cắt do nhóm thiết kế |
 | C20 | Một quy tắc AST tìm được mọi họ cửa sau (0,91–0,95) | Mục 6 | `benchmark/` (có trong repo) | `benchmark.shape_check` | ✅ bất lợi |
 | C21 | Judge cùng họ chấp nhận nhầm lỗi của họ mình nhiều hơn | `tab_genjudge` | `runs/generator_judge_matrix` | `emit_generator_judge_matrix` | 🔶 thăm dò; khoảng tin cậy chứa 0 |

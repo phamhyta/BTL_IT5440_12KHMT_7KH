@@ -28,7 +28,7 @@ Cần log từng trường hợp (`data/runs/*.jsonl`) và nhãn (`data/labels/*
 uv run python -m specmirror.harness.verify_claims --hashes
 ```
 
-Lệnh này kiểm mã băm, đếm lại 19 nhóm số chính thẳng từ log (không dùng script sinh bảng) và so với số trong bài. Muốn tái tạo một kết quả, ví dụ định luật hạt:
+Lệnh này kiểm mã băm, đếm lại 21 nhóm số chính thẳng từ log (không dùng script sinh bảng) và so với số trong bài. Muốn tái tạo một kết quả, ví dụ định luật hạt:
 
 ```bash
 uv run python -m specmirror.harness.verify_claims --only C01 C02
@@ -40,7 +40,7 @@ Dựng lại mọi bảng và so với `Paper/tables/` (không sửa bảng củ
 uv run python -m specmirror.harness.emit_all --check
 ```
 
-Kết quả ngày 19/12/2026: 19/19 nhóm số khớp; 22 script chạy, mọi bảng dựng lại được đều khớp; 2 script bị bỏ qua vì log `runs_vote` (luật biểu quyết cũ) không còn.
+Kết quả ngày 23/12/2026, trên máy có đủ log và nhãn: mã băm không đổi; 21/21 nhóm số khớp; 23 script chạy, mọi bảng dựng lại được đều khớp; 2 script bị bỏ qua vì log `runs_vote` (luật biểu quyết cũ) không còn. Lệnh ghi rõ số script bị bỏ qua và không tính chúng là đã kiểm.
 
 ## Mức 3. Live: chạy lại toàn bộ (cần khóa API)
 

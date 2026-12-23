@@ -159,7 +159,7 @@ Thang: **Đạt tốt / Đạt / Đạt một phần / Chưa đạt**. Nội dun
 
 1. **(1–2 giờ)** Sửa README (đường dẫn, câu về tài liệu hướng dẫn), cập nhật trạng thái trong `kiem-toan-ma-va-so-lieu.md`, bổ sung PDF TLTK chính vào `Reference/`, đặt slide tiến độ các tuần vào `Presentation/`.
 2. **(nửa ngày)** Ghi lại commit hash của 3 kho thật (clone lại, ghi hash đang dùng) và công bố nhãn mệnh đề hoặc script dựng lại.
-3. **(nửa ngày)** Viết lại câu khẳng định chính ở abstract/intro thành "*đáng tin cậy hơn về false alarm*" thay vì "*F1 cao nhất*", vì phần chắc chắn nhất là FA thấp hơn 1,4–2,8× và định luật gộp, không phải F1.
+3. **(nửa ngày)** Viết lại câu khẳng định chính ở abstract/intro thành "*đáng tin cậy hơn về false alarm*" thay vì "*F1 cao nhất*", vì phần chắc chắn nhất là FA thấp hơn 1,4–2,8× và định luật gộp, không phải F1. *(Ghi chú 23/12: con số 1,4–2,8× chỉ đúng với mã giữ định dạng gốc; khi in lại mã, B3 báo nhầm ít hàm đúng hơn SpecMirror.)*
 4. **(1–2 ngày, tuỳ chọn)** Một thí nghiệm nhỏ trên lỗi tự nhiên (ví dụ 30–50 lời giải sai thật do LLM sinh cho HumanEval+, không tiêm) — đây là điểm reviewer arXiv/hội nghị sẽ hỏi đầu tiên.
 5. **(chuẩn bị thi)** Mỗi thành viên nắm: định luật gộp và $k^\star$; vì sao judge tương quan với generator không đạt ngân sách; lý do RQ1 chỉ "Partly"; vai trò cá nhân theo `bao-cao/chuong/phancong.tex`; và một câu trả lời về đạo đức/trách nhiệm dùng AI tại Việt Nam liên hệ với việc dùng AI trong chính tiểu luận (Phụ lục C, `docs/prompts.md`).
 

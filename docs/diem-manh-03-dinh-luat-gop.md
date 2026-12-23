@@ -11,7 +11,7 @@ với $f$ là tỷ lệ cảnh báo nhầm mỗi mệnh đề và $k$ là số m
 ## Bằng chứng trong bài
 
 - Định lý grain (`method.tex`) có chứng minh đầy đủ ở phụ lục, dùng positive association và bất đẳng thức Jensen.
-- **Định luật được kiểm chứng, không được khớp theo dữ liệu**: dự đoán $1-(1-f)^{\bar k}$ luôn là cận trên của giá trị đo được, cho mọi phương pháp, và đúng ở **cả 24/24 ô** khi gom lại thành các nhóm giả có $k \in \{2,3,4,5\}$.
+- **Định luật được kiểm chứng, không được khớp theo dữ liệu**: dự đoán $1-(1-f)^{\bar k}$ không thấp hơn giá trị đo được ở mọi phương pháp (so sánh ước lượng điểm; trên HumanEval+ khoảng tin cậy 95% của số đo chứa giá trị dự đoán ở 4 trên 5 phương pháp), và đúng ở **cả 24/24 ô** khi gom lại thành các nhóm giả có $k \in \{2,3,4,5\}$.
 - Phần (b) của định lý dự đoán **recall mức hàm** từ các tỷ lệ mức mệnh đề, sai lệch **không quá 0,032** cho cả sáu phương pháp, **không có tham số tự do nào**.
 - Ví dụ cụ thể: một LLM judge ($f \approx 0{,}23$, $k^\star \approx 3$) đã vượt quá nửa-đời ở một hàm khoảng 5 mệnh đề, còn SpecMirror ($f = 0{,}045$, $k^\star \approx 15$) thì chưa.
 

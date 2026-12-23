@@ -25,7 +25,7 @@
 
 | Mã | Câu hỏi | Dự đoán | Kết quả |
 |---|---|---|---|
-| T1 | Có cấu hình judge nào đạt ngân sách cảnh báo không? | Không | **Xác nhận** trên 2 họ mô hình × 3 chế độ prompt; tốt nhất vẫn vượt ngân sách 5,9 lần (4,9 lần ở cận dưới 95%) |
+| T1 | Có cấu hình judge nào đạt ngân sách cảnh báo không? | Không | **Xác nhận** trên 2 họ mô hình × 3 chế độ prompt; tốt nhất vẫn vượt ngân sách 6,2 lần (5,2 lần ở cận dưới 95%), đo trên mã giữ định dạng gốc |
 | T2 | Quét K với luật đa số nghiêm ngặt | Recall giảm từ K = 1 sang K = 2 | Dự đoán ghi trong mô tả task **bị bác bỏ**; dự đoán nhị thức K2 > K1 > K3 **khớp** |
 | T3 | β của các expert gốc có bằng 0 không? | β = 0 | **Một phần**: tìm ra bug pytest ERROR; phần còn lại là lỗi tái dựng |
 | T4 | Grain law qua nhiều k | Đường cong ≤ 1 − (1 − f)^k | **Xác nhận** ở 24 ô (k = 2–5) |

@@ -22,7 +22,7 @@ Khóa trong ngoặc là khóa BibTeX ở [`Paper/tex/ref.bib`](../Paper/tex/ref.
 
 | Điểm mới | Giải quyết hạn chế nào | Bằng chứng | Mức chắc chắn |
 |---|---|---|---|
-| Định luật hạt: nối báo nhầm mức mệnh đề với mức hàm, có giả thiết, phản ví dụ và ngân sách cảnh báo | Các đánh giá LLM judge thường chỉ báo ở một mức | Chặn trên đúng ở cả 10 ô, hai kho dữ liệu | Cao với các phương pháp đã đo; phép xác suất bên dưới là cơ bản |
+| Định luật hạt: nối báo nhầm mức mệnh đề với mức hàm, có giả thiết, phản ví dụ và ngân sách cảnh báo | Các đánh giá LLM judge thường chỉ báo ở một mức | Số đo không vượt giá trị dự đoán ở cả 10 ô, hai kho dữ liệu (so sánh ước lượng điểm; trên HumanEval+ khoảng tin cậy của số đo chứa giá trị dự đoán ở 4 trên 5 phương pháp) | Cao với các phương pháp đã đo; phép xác suất bên dưới là cơ bản |
 | Nhãn quảng bá làm judge trông tốt hơn thực tế | Nhãn mức hàm bị gán cho mọi mệnh đề | Đảo chiều so sánh trên 144 mệnh đề | Trung bình: nhãn có AI hỗ trợ |
 | Bản đồ khi nào căn cứ thắng judge | Chưa có ranh giới đo được | RQ1–RQ4, gồm cả kết quả bất lợi | Cao với phi cục bộ; còn mở với F1 mức hàm |
 | SpecMirror và SpecDrift-Bench | Công cụ một mức, cần đặc tả | Mã, test, benchmark trong repo | Nguyên mẫu nghiên cứu |

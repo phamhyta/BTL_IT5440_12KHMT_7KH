@@ -7,7 +7,7 @@ Bài chứng minh **Mệnh đề Judge's dilemma**: một LLM judge có sai số
 ## Bằng chứng trong bài
 
 - Ba phần của mệnh đề: (a) sàn sai số do tương quan, (b) đường biên đánh đổi, (c) không có điểm chấp nhận được khi vi phạm "vô hình với judge" đủ phổ biến.
-- **Kiểm chứng thực nghiệm (judge frontier)**: đo hai họ judge ở ba chế độ (kết luận một từ, giải thích rồi kết luận, self-consistency). **Không có cấu hình nào trong sáu cấu hình** đạt ngân sách; gần nhất vẫn vượt **5,9 lần**, trong khi pipeline của SpecMirror vượt 2,1 lần (do giới hạn của bước tái dựng chứ không phải của phép kiểm tra).
+- **Kiểm chứng thực nghiệm (judge frontier)**: đo hai họ judge ở ba chế độ (kết luận một từ, giải thích rồi kết luận, self-consistency). **Không có cấu hình nào trong sáu cấu hình** đạt ngân sách; gần nhất vẫn vượt **6,2 lần** (đo trên mã giữ định dạng gốc; ngân sách 0,0202 tính theo số mệnh đề mỗi hàm của chính tập đo), trong khi pipeline của SpecMirror vượt 2,1 lần ngân sách của tập 69 hàm ở RQ1 (do giới hạn của bước tái dựng chứ không phải của phép kiểm tra).
 - **Kiểm chứng trên lỗi thật**: nhóm dựng bộ **450 lỗi thật do chính các mô hình sinh mã tạo ra** (không phải lỗi tiêm). Ở chế độ giải thích, judge cùng họ chấp nhận nhầm lỗi của họ mình nhiều hơn ở **cả ba** mô hình sinh mã, đúng chiều phần (a) dự đoán.
 
 ## Vì sao có giá trị

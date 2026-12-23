@@ -123,7 +123,7 @@ Bảng tóm tắt:
 
 - Lý thuyết được viết lại quanh **hai loại sai số** của mỗi expert: chấp nhận sai ε và bác bỏ sai β.
 - **Grain law**: tỷ lệ cảnh báo sai mức hàm ≈ 1 − (1 − f)^k.
-- **Ngân sách cảnh báo**: khoảng 0,0213 cho mỗi mệnh đề khi α⋆ = 0,10 và k̄ = 4,9.
+- **Ngân sách cảnh báo**: khoảng 0,0213 cho mỗi mệnh đề khi α⋆ = 0,10 và k̄ = 4,9 (tập 69 hàm của RQ1). Trên tập đo judge frontier, k̄ = 5,2 nên ngân sách là 0,0202.
 - Mệnh đề "thế lưỡng nan của judge".
 - Luật biểu quyết đổi thành **đa số nghiêm ngặt** (`sum*2 > k`).
 - Lập danh sách việc T1–T8, mỗi việc ghi **dự đoán và điều kiện bác bỏ trước khi chạy**.
@@ -133,7 +133,7 @@ Bảng tóm tắt:
 **Trạng thái trước.** Mô tả ban đầu của T1–T8 chưa đủ chi tiết để chạy trực tiếp; nhóm viết lại từng task kèm dự đoán (xem [ke-hoach-thuc-nghiem.md](ke-hoach-thuc-nghiem.md), đợt C).
 
 **Phát hiện chính.** Chi tiết trong [ke-hoach-thuc-nghiem.md](ke-hoach-thuc-nghiem.md).
-- **T1:** không cấu hình judge nào đạt ngân sách; cấu hình tốt nhất vẫn vượt ngân sách 5,9 lần (4,9 lần ở cận dưới 95%).
+- **T1:** không cấu hình judge nào đạt ngân sách; cấu hình tốt nhất vẫn vượt ngân sách 6,2 lần (5,2 lần ở cận dưới 95%), đo trên mã giữ định dạng gốc.
 - **T2:** **hướng dự đoán ghi trong mô tả task bị bác bỏ**, nhưng dự đoán nhị thức không tham số (K = 2 > K = 1 > K = 3) thì khớp.
 - **T3:** tìm ra bug pytest ERROR bị tính là bác bỏ (β_exec 0,073 → 0,057 sau khi sửa).
 - **T5:** gán nhãn lại 144 mệnh đề theo nhân chứng thực thi (hai lượt độc lập có AI hỗ trợ, đồng thuận 140/144, κ = 0,94). Chỉ 40% (hẹp) / 22% (rộng) số mệnh đề của hàm lỗi thật sự bị vi phạm, nên phần lớn lợi thế của judge ở mức mệnh đề biến mất.

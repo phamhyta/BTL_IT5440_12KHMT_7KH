@@ -190,7 +190,7 @@ So với ba bài: SpecMirror có **kiểm định thống kê và khoảng tin c
 ### 6.3 Kiểm chứng phần lý thuyết
 
 - **Định luật gộp** đúng ở cả 24/24 ô khi gom thành nhóm $k \in \{2,3,4,5\}$; dự đoán recall mức hàm sai lệch không quá 0,032 cho cả sáu phương pháp, không có tham số tự do.
-- **Thế khó của judge**: không cấu hình nào trong 6 cấu hình (2 họ × 3 chế độ prompt) đạt ngân sách, gần nhất vẫn vượt 5,9 lần. Trên 450 lỗi thật, judge cùng họ bỏ qua lỗi của họ mình nhiều hơn ở cả 3 mô hình sinh mã.
+- **Thế khó của judge**: không cấu hình nào trong 6 cấu hình (2 họ × 3 chế độ prompt) đạt ngân sách, gần nhất vẫn vượt 6,2 lần (đo trên mã giữ định dạng gốc). Trên 450 lỗi thật, judge cùng họ bỏ qua lỗi của họ mình nhiều hơn ở cả 3 mô hình sinh mã.
 - **Nhãn dựng lại từ nhân chứng thực thi**: lợi thế F1 của baseline mạnh nhất giảm từ +0,20 xuống +0,02 hoặc đảo chiều, vì nhiều "true positive" của judge thực ra là gắn cờ mệnh đề vẫn đúng.
 - **Chi phí**: các phép kiểm tra không tốn lời gọi LLM nào (test khoảng 0,08 giây, duyệt đồ thị dưới 1 mili giây).
 
