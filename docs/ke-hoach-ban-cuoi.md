@@ -12,20 +12,20 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 |---|---|---|
 | 1. Bảng báo nhầm ở hai định dạng | Xong | |
 | 2. Điều kiện định dạng ở mọi câu kết luận | Xong. Tối 23/12 rà thêm theo danh sách tự kiểm: chú thích Bảng 4, đoạn MBPP+, mục hạn chế của bài và báo cáo | |
-| 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo; đã thử trên bản clone mới tại `8062931`: 21 nhóm số, 0 chỗ lệch | Đóng lại nếu còn commit thêm. Nhóm trưởng gửi thầy |
-| 4. Test trên Linux | Xong: 328 đạt, 1 bỏ qua, 0 hỏng | Windows chưa chạy |
+| 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo; đóng lại và thử trên bản clone mới tại `15a6c91`: mã băm không đổi, 22 nhóm số, 0 chỗ lệch; `emit_all --check` chạy 22 script, bỏ qua 3 (lý do ở `Code/REPRODUCE.md`) | Đóng lại lần cuối sau khi đặt tag. Nhóm trưởng gửi thầy cùng thư nộp bài |
+| 4. Test trên Linux | Xong: 349 đạt, 1 bỏ qua, 0 hỏng, trên bản clone mới tại `15a6c91` | Windows chưa chạy |
 | 5. `emit_all --check` | Xong | |
 | 6. `CONTRIBUTIONS.md` | Đầu việc và file chính của từng người đã ghi; cả bảy người đã xác nhận (nhóm trưởng ghi nhận 23/12) | Phần AI viết và cách kiểm mới ghi chung ở `AI_USAGE.md`, chưa ghi riêng từng người |
 | 7. Tài liệu về judge nhạy với bề ngoài | Đã trích | Một thành viên xác nhận đã đọc toàn văn bài của Moon |
 | 8. PDF trong repo công khai | Xong | |
 | 9. Đề xuất nghiên cứu | Xong | Thống nhất với thầy khi có dịp |
-| 10. Hạn và tag | Hạn đã sửa | Thầy xác nhận tên tag; đặt tag; gửi mã commit |
-| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi F6 và đếm tay có kết quả |
+| 10. Hạn và tag | Hạn đã sửa | Đặt tag; gửi mã commit. Nhóm trưởng hỏi thầy về tên tag ngay trong thư nộp bài |
+| Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | Cập nhật khi việc kiểm lại Bảng 5 có kết quả |
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
 | Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
 | Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình | Đạt kiểm kết quả |
-| Mục 8: nhật ký | Xong tới mục 159 | |
-| Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có; phiếu đếm tay đã có ngoài repo | Một thành viên đếm và ghi tên; nhóm trưởng đọc lại phần sửa 23–24/12 và ghi vào bảng |
+| Mục 8: nhật ký | Xong tới mục 161 | |
+| Mục 8: ai đã kiểm phần nào; đếm tay | Bảng trong `AI_USAGE.md` đã có; phiếu đếm tay đã có ngoài repo, kèm một bảng tính có sẵn công thức do trợ lý AI tạo | Nhóm trưởng kiểm bảng tính rồi ghi đúng việc đã làm vào `AI_USAGE.md`; đọc lại phần sửa 23–24/12 và ghi vào bảng |
 | Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md) | Cả nhóm đọc và tập |
 | Mục 9: sau học phần | Đã ghi vào `Research/blueprint.md` | |
 
@@ -86,6 +86,8 @@ Những việc dưới đây không ai làm thay được, và có việc phải
 | Đọc toàn văn bài của Moon và cộng sự (việc 7) | Lan | Trong ngày 24/12 |
 | Đọc lại bài báo và slide sau khi sửa | Cả nhóm | 17h00–19h00 ngày 24/12 |
 | Tập trình bày và trả lời năm câu hỏi ở mục 8 | Cả nhóm | Trước 26/12 |
+
+Tình trạng tối 23/12: cả bảy người đã xác nhận `CONTRIBUTIONS.md`, và test trên Linux đã chạy. Nhóm trưởng quyết định hỏi thầy về tên tag và gửi gói log và nhãn trong cùng thư nộp bài ngày 24/12. Về việc đếm tay: theo yêu cầu của nhóm trưởng, trợ lý AI đã tạo một bảng tính có sẵn công thức để nhóm trưởng kiểm lại. Bảng tính do AI tạo, nên kết quả sẽ được ghi là kiểm lại bảng tính, không ghi là đếm tay.
 
 ## 4. Điểm khác với quyết định trước của nhóm
 
@@ -204,15 +206,15 @@ Nếu thầy chưa trả lời về tên tag trước 20h30 ngày 24/12, dùng `
 
 ## 12. Tự kiểm trước khi nộp (mục 7 của góp ý)
 
-Kết quả kiểm tối 23/12, tại commit `8062931`. Các dòng ☑ cần kiểm lại nếu còn sửa sau thời điểm này.
+Kết quả kiểm tối 23/12, tại commit `15a6c91`, sau khi thêm phần chạy lại nhân chứng (F6). Các dòng ☑ cần kiểm lại nếu còn sửa sau thời điểm này.
 
-- ☑ Bảng tỷ lệ báo nhầm ở hai định dạng có trong bài báo, báo cáo và Evidence, số trùng nhau. `verify_claims --hashes`: 21 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng khớp.
+- ☑ Bảng tỷ lệ báo nhầm ở hai định dạng có trong bài báo, báo cáo và Evidence, số trùng nhau. `verify_claims --hashes`: 22 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng khớp.
 - ☑ Tìm "39–66", "39--66", "0.39", "1.4–2.8" trong toàn repo: chỗ nào cũng kèm điều kiện mã gốc. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file.
-- ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `8062931`: 328 đạt, 1 bỏ qua, 0 hỏng. Chạy lại nếu còn commit thêm về mã.
+- ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `15a6c91`: 349 đạt, 1 bỏ qua, 0 hỏng. Chạy lại nếu còn commit thêm về mã.
 - ☑ `emit_all --check` không báo "ok" cho script bị bỏ qua, thử trên bản sao không có log: 1 script chạy, 24 ghi là bỏ qua.
 - ☐ Thầy đã nhận log và nhãn; mã SHA-256 khớp.
 - ☑ `CONTRIBUTIONS.md` được cả bảy người xác nhận. Nhóm trưởng ghi nhận ngày 23/12.
-- ◐ PDF bài báo, phụ lục, báo cáo và slide được dựng lại sau lần sửa cuối; bài báo trong 10–12 trang. Đã dựng lại tối 23/12 (bài 12 trang); dựng lại nếu còn sửa.
-- ☑ Không còn PDF thiếu quyền phân phối; không link hỏng (109 liên kết); không lộ khóa API (quét 359 file).
+- ◐ PDF bài báo, phụ lục, báo cáo và slide được dựng lại sau lần sửa cuối; bài báo trong 10–12 trang. Đã dựng lại tối 23/12 sau phần F6 (bài 12 trang, phụ lục 19 trang, báo cáo 107 trang, slide 20 trang); dựng lại nếu còn sửa.
+- ☑ Không còn PDF thiếu quyền phân phối; không link hỏng (115 liên kết); không lộ khóa API (quét 362 file văn bản).
 - ☑ `REVIEW_RESPONSE.md` có dòng giải trình cho từng việc.
 - ☐ Đã đặt tag và gửi mã commit cho thầy trước 23h00 ngày 24/12.

@@ -67,7 +67,7 @@ Trong khi chờ, phạm vi khẳng định của bài đã được thu hẹp th
 | 1 | Bài báo cáo F1 sau khi in lại mã nhưng không báo cáo tỷ lệ báo nhầm | ✅ | Đếm lại từ log cho năm phương pháp, trên 69 hàm ghép cặp và 168 hàm in lại: tỷ lệ mức mệnh đề, số mệnh đề mỗi hàm, tỷ lệ mức hàm, khoảng tin cậy. Số thầy suy ra từ F1 khớp log: trên 41 hàm đúng, B3 báo nhầm 16 hàm ở mã gốc và 3 hàm sau khi in lại; SpecMirror 7 và 4. Chỗ lệch: số mệnh đề mỗi hàm là 4,93 và 3,68, thầy ước khoảng 5,0 và 4,3 | Bài: Bảng 5, mục 5.2. Phụ lục: Bảng S11. `emit_format_fa`; Evidence C22, C22b |
 | 2 | Nói judge thất bại khi gộp mà không nêu điều kiện mã giữ định dạng gốc | ✅ | Điều kiện được ghi ở tóm tắt, mục 5.2 và tổng kết RQ1, kết luận, phần thảo luận của phụ lục, README, báo cáo (tóm tắt, chương 1, 5, 7), slide 4, 9, 13, 15 và các dòng C01, C03, C06, C11 của Evidence. Bài có đoạn riêng về kết quả in lại, với hai cách giải thích | Bài: mục 5.2, mục 7. [Evidence/](Evidence/) |
 | 3 | Người chấm không có log và nhãn | ◐ | Đã đóng gói `runs/` và `labels/` thành một file zip kèm hướng dẫn một trang, và thử trên một bản clone mới: mã băm khớp, các nhóm số tính lại không lệch. Nhóm trưởng gửi riêng cho thầy cùng thư nộp bài và mang một bản đến buổi bảo vệ. Repo công khai vẫn chỉ có mã băm | [Evidence/SHA256SUMS](Evidence/SHA256SUMS) |
-| 4 | Test hỏng trên Linux | ✅ | Sửa chữ hoa của đường dẫn `Paper`. Chạy toàn bộ test trong container Linux (Debian 13) từ bản clone mới lấy từ GitHub (commit `8062931`): 328 đạt, 1 mục bỏ qua vì cần nhóm gói `harden`, 0 hỏng. Lệnh kiểm tra trong hướng dẫn nay in dòng tổng kết. Chưa chạy trên Windows | [Code/INSTALL.md](Code/INSTALL.md) |
+| 4 | Test hỏng trên Linux | ✅ | Sửa chữ hoa của đường dẫn `Paper`. Chạy toàn bộ test trong container Linux (Debian 13) từ bản clone mới lấy từ GitHub (commit `15a6c91`): 349 đạt, 1 mục bỏ qua vì cần nhóm gói `harden`, 0 hỏng. Lệnh kiểm tra trong hướng dẫn nay in dòng tổng kết. Chưa chạy trên Windows | [Code/INSTALL.md](Code/INSTALL.md) |
 | 5 | `emit_all --check` báo "ok" cho script bị bỏ qua | ✅ | Dòng SKIP được tính là bỏ qua; lệnh nhận cả file log khai báo ở mô-đun khác; có test chạy không có log. Trên bản clone không có log, lệnh báo đúng số script bị bỏ qua. Đã sửa câu về số bảng sinh lại ở kế hoạch trước | `emit_all.py`, `tests/test_emit_all_check.py` |
 | 6 | `CONTRIBUTIONS.md` chưa ghi việc đã làm | ◐ | Ghi các đầu việc của từng người, kèm file chính; thêm bảng đối chiếu số RQ giữa bản đăng ký trước và bài. Cả bảy người đã xác nhận file này và `AI_USAGE.md`; nhóm trưởng ghi nhận ngày 23/12/2026. Phần AI viết và cách kiểm ghi chung cho cả nhóm ở `AI_USAGE.md`; ghi riêng từng người thì mới có dòng của nhóm trưởng | [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | 7 | Thiếu tài liệu về LLM judge nhạy với bề ngoài của mã | ◐ | Trích Moon và cộng sự và "Bias in the Loop" ở mục 5.2, phần công trình liên quan, phụ lục và chương 2, chương 5 của báo cáo. Bài của Moon không thử cách trình bày mã, nên chỉ được dùng làm bằng chứng về độ nhạy với bề ngoài nói chung. Ghi chú đọc nêu phần nào đã đọc trực tiếp; việc một thành viên đọc toàn văn còn chờ xác nhận | [ghi chú đọc](docs/ghi-chu-doc-moon2026.md) |
@@ -98,7 +98,7 @@ Trong khi chờ, phạm vi khẳng định của bài đã được thu hẹp th
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
 | Chạy lại bằng máy các nhân chứng của nhãn "violated" (F6) | ✅ | Đã chạy tối 23/12, không gọi mô hình. Script `verify_witnesses` chạy mã lỗi và lời giải chuẩn trong tiến trình con có giới hạn thời gian. 159/159 nhân chứng ghi sẵn của 28 hàm lỗi cho lại đúng kết quả đã ghi. Luật hẹp, 87 nhãn "violated": 79 (90,8%) xác nhận được, 0 không xác nhận, 8 (9,2%) không chạy được bằng máy. Luật rộng, 112 nhãn: 97 (86,6%), 0 và 15 (13,4%). "Xác nhận được" nghĩa là ghi chú của nhãn nêu một đầu vào máy trích được chắc chắn, và trên đầu vào đó hai chương trình lệch nhau đúng như ghi chú. **Giới hạn:** phép kiểm chỉ xét phần chạy, không xét việc chỗ lệch có thuộc mệnh đề hay không; 8 và 15 nhãn còn lại vẫn cần người đọc; chưa có người gán nhãn độc lập. Kết quả ghi cạnh Bảng 3 (mục 5.2 của bài), mục S5.1 của phụ lục, mục 5.2.2 của báo cáo và nhóm số C23 ở [Evidence](Evidence/README.md). Sau việc này `verify_claims` có 22 nhóm số và phụ lục dài 19 trang |
-| Nhật ký cho giai đoạn 15–20/12 | ✅ | Khôi phục mục 140–142 và viết tiếp tới mục 159: phân tích không đồng nhất, `verify_claims`, `shape_check`, rút bài còn 11 trang, đợt tự rà ngày 20/12 và đợt sửa này. [docs/nhat-ky.md](docs/nhat-ky.md) |
+| Nhật ký cho giai đoạn 15–20/12 | ✅ | Khôi phục mục 140–142 và viết tiếp tới mục 161: phân tích không đồng nhất, `verify_claims`, `shape_check`, rút bài còn 11 trang, đợt tự rà ngày 20/12 và đợt sửa này. [docs/nhat-ky.md](docs/nhat-ky.md) |
 | Ai đã kiểm phần nào do AI viết; đếm tay một bảng nhỏ | ◐ | [AI_USAGE.md](AI_USAGE.md) có bảng ghi phép kiểm bằng máy và người kiểm. Phiếu đếm tay cho Bảng 5 (SpecMirror và B3, mã gốc và mã in lại) đã chuẩn bị; chưa có người đếm |
 | Tập trình bày; năm câu hỏi | ◐ | Bản nháp trả lời kèm nơi chỉ ra bằng chứng: [docs/chuan-bi-bao-ve.md](docs/chuan-bi-bao-ve.md) |
 
@@ -108,15 +108,15 @@ Chưa làm. Đã ghi vào mục 5 của [đề xuất nghiên cứu](Research/bl
 
 ### 5.5 Tự kiểm trước khi nộp (mục 7 của góp ý)
 
-Kết quả kiểm tối 23/12/2026, tại commit `8062931`.
+Kết quả kiểm tối 23/12/2026, tại commit `15a6c91`, sau khi thêm phần chạy lại nhân chứng (F6).
 
 | Mục tự kiểm | Trạng thái | Kết quả |
 |---|---|---|
-| Bảng báo nhầm ở hai định dạng có trong bài, báo cáo và Evidence, số trùng nhau | ✅ | `verify_claims --hashes`: 21 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng dựng lại khớp bài |
+| Bảng báo nhầm ở hai định dạng có trong bài, báo cáo và Evidence, số trùng nhau | ✅ | `verify_claims --hashes`: 22 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng dựng lại khớp bài |
 | Tìm "39–66", "39--66", "0.39", "1.4–2.8": chỗ nào cũng kèm điều kiện mã gốc | ✅ | Lần rà này thêm điều kiện vào chú thích Bảng 4, đoạn tái lập trên MBPP+ và mục hạn chế của bài và báo cáo. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file |
-| Toàn bộ test đạt trên Linux từ bản clone mới | ✅ | Bản clone mới từ GitHub tại commit `8062931`: 328 đạt, 1 bỏ qua, 0 hỏng. Ghi ở [Code/INSTALL.md](Code/INSTALL.md) |
+| Toàn bộ test đạt trên Linux từ bản clone mới | ✅ | Bản clone mới từ GitHub tại commit `15a6c91`: 349 đạt, 1 bỏ qua, 0 hỏng. Ghi ở [Code/INSTALL.md](Code/INSTALL.md) |
 | `emit_all --check` không báo "ok" cho script bị bỏ qua | ✅ | Trên bản không có log: 1 script chạy, 24 ghi là bỏ qua |
 | Thầy đã nhận log và nhãn; mã SHA-256 khớp | ⏸ | Gửi riêng cùng thư nộp bài; thư ghi mã SHA-256 của file zip |
 | `CONTRIBUTIONS.md` được cả bảy người xác nhận | ✅ | Cả bảy người đã xác nhận; nhóm trưởng ghi nhận ngày 23/12/2026 |
-| PDF bài báo, phụ lục, báo cáo và slide được dựng lại | ✅ | Bài 12 trang, phụ lục 18 trang, báo cáo 107 trang, slide 20 trang |
+| PDF bài báo, phụ lục, báo cáo và slide được dựng lại | ✅ | Bài 12 trang, phụ lục 19 trang, báo cáo 107 trang, slide 20 trang |
 | Đặt tag và gửi mã commit | ⏸ | Làm sau commit cuối |

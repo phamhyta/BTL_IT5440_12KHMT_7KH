@@ -28,7 +28,7 @@ Cần log từng trường hợp (`data/runs/*.jsonl`) và nhãn (`data/labels/*
 uv run python -m specmirror.harness.verify_claims --hashes
 ```
 
-Lệnh này kiểm mã băm, đếm lại 21 nhóm số chính thẳng từ log (không dùng script sinh bảng) và so với số trong bài. Muốn tái tạo một kết quả, ví dụ định luật hạt:
+Lệnh này kiểm mã băm, đếm lại 22 nhóm số chính thẳng từ log (không dùng script sinh bảng) và so với số trong bài. Muốn tái tạo một kết quả, ví dụ định luật hạt:
 
 ```bash
 uv run python -m specmirror.harness.verify_claims --only C01 C02
@@ -40,7 +40,15 @@ Dựng lại mọi bảng và so với `Paper/tables/` (không sửa bảng củ
 uv run python -m specmirror.harness.emit_all --check
 ```
 
-Kết quả ngày 23/12/2026, trên máy có đủ log và nhãn: mã băm không đổi; 21/21 nhóm số khớp; 23 script chạy, mọi bảng dựng lại được đều khớp; 2 script bị bỏ qua vì log `runs_vote` (luật biểu quyết cũ) không còn. Lệnh ghi rõ số script bị bỏ qua và không tính chúng là đã kiểm.
+Chạy lại bằng máy các đầu vào mà ghi chú của nhãn "violated" nêu, trên mã lỗi và lời giải chuẩn (nhóm số C23, không gọi mô hình):
+
+```bash
+uv run python -m specmirror.harness.verify_witnesses
+```
+
+Kết quả ngày 23/12/2026, tại commit `15a6c91`, trên máy có đủ log và nhãn: mã băm không đổi; 22/22 nhóm số khớp; 23 script chạy, mọi bảng dựng lại được đều khớp; 2 script bị bỏ qua vì log `runs_vote` (luật biểu quyết cũ) không còn. Lệnh ghi rõ số script bị bỏ qua và không tính chúng là đã kiểm. Chạy lại nhân chứng: 159/159 đầu vào ghi sẵn cho lại đúng kết quả đã ghi; luật hẹp, 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy; luật rộng, 97/112, 0 và 15. Phép kiểm này chỉ xét phần chạy, không xét việc chỗ lệch có thuộc mệnh đề hay không.
+
+Nếu chỉ có gói log và nhãn (`data/runs/` và `data/labels/`), `emit_all --check` chạy 22 script và bỏ qua 3. Ngoài hai script cần `runs_vote`, script `emit_generator_judge_matrix` cần `data/corpus/llm_generated/` (lời giải do ba mô hình sinh); thư mục này không nằm trong repo và không nằm trong gói. `verify_claims --hashes` vẫn tính lại đủ 22 nhóm số.
 
 ## Mức 3. Live: chạy lại toàn bộ (cần khóa API)
 
