@@ -12,7 +12,7 @@ Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23
 |---|---|---|
 | 1. Bảng báo nhầm ở hai định dạng | Xong | |
 | 2. Điều kiện định dạng ở mọi câu kết luận | Xong. Tối 23/12 rà thêm theo danh sách tự kiểm: chú thích Bảng 4, đoạn MBPP+, mục hạn chế của bài và báo cáo | |
-| 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo | Đóng lại trên commit cuối. Nhóm trưởng gửi thầy |
+| 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo; đã thử trên bản clone mới tại `8062931`: 21 nhóm số, 0 chỗ lệch | Đóng lại nếu còn commit thêm. Nhóm trưởng gửi thầy |
 | 4. Test trên Linux | Xong: 328 đạt, 1 bỏ qua, 0 hỏng | Windows chưa chạy |
 | 5. `emit_all --check` | Xong | |
 | 6. `CONTRIBUTIONS.md` | Việc của từng người đã ghi | Mỗi người ghi dòng "Phần AI viết và cách kiểm" và đánh dấu "Xác nhận" |
@@ -204,11 +204,11 @@ Nếu thầy chưa trả lời về tên tag trước 20h30 ngày 24/12, dùng `
 
 ## 12. Tự kiểm trước khi nộp (mục 7 của góp ý)
 
-Kết quả kiểm tối 23/12 trên bản làm việc. Các dòng ☑ cần kiểm lại nếu còn sửa sau thời điểm này.
+Kết quả kiểm tối 23/12, tại commit `8062931`. Các dòng ☑ cần kiểm lại nếu còn sửa sau thời điểm này.
 
 - ☑ Bảng tỷ lệ báo nhầm ở hai định dạng có trong bài báo, báo cáo và Evidence, số trùng nhau. `verify_claims --hashes`: 21 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng khớp.
 - ☑ Tìm "39–66", "39--66", "0.39", "1.4–2.8" trong toàn repo: chỗ nào cũng kèm điều kiện mã gốc. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file.
-- ◐ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Đã đạt trên bản làm việc (328 đạt, 1 bỏ qua); cần chạy lại trên commit cuối.
+- ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `8062931`: 328 đạt, 1 bỏ qua, 0 hỏng. Chạy lại nếu còn commit thêm về mã.
 - ☑ `emit_all --check` không báo "ok" cho script bị bỏ qua, thử trên bản sao không có log: 1 script chạy, 24 ghi là bỏ qua.
 - ☐ Thầy đã nhận log và nhãn; mã SHA-256 khớp.
 - ☐ `CONTRIBUTIONS.md` được cả bảy người xác nhận.
