@@ -10,8 +10,8 @@ Nhóm: Trần Xuân Hương, Bùi Thị Hoàng Lan, Phạm Việt Dũng, Lê Vă
 
 Câu hỏi của bài: khi nào nên chạy kiểm tra thật trên mã, thay vì hỏi một LLM xem mã có đúng không (LLM judge)? Mỗi hàm được tách thành khoảng 5 yêu cầu nhỏ (mệnh đề). Chỉ cần một yêu cầu bị báo lỗi là cả hàm bị báo lỗi.
 
-- **Báo nhầm nhỏ cộng dồn thành lớn (định luật hạt).** LLM judge báo nhầm 15–23% ở mỗi yêu cầu, nên báo nhầm tới 39–66% số hàm đúng; SpecMirror là 17%. Với f là tỷ lệ báo nhầm mỗi yêu cầu và k là số yêu cầu, cận trên 1 − (1 − f)^k đúng trong cả 10 phép đo (5 phương pháp, 2 bộ dữ liệu).
-- **Chưa cấu hình judge nào đạt mức cho phép.** Muốn báo nhầm không quá 10% số hàm thì mỗi yêu cầu chỉ được báo nhầm khoảng 2%. Cấu hình tốt nhất trong 6 cấu hình đã thử là 12,5%. SpecMirror là 4,5%, cũng chưa chắc đạt.
+- **Báo nhầm nhỏ cộng dồn thành lớn (định luật hạt).** Trên mã giữ nguyên định dạng gốc, LLM judge báo nhầm 15–23% ở mỗi yêu cầu, nên báo nhầm tới 39–66% số hàm đúng; SpecMirror là 17%. Con số này phụ thuộc cách trình bày mã: khi in lại chính các hàm đó theo một định dạng thống nhất, judge mạnh nhất (B3) chỉ báo nhầm 3 trên 41 hàm đúng, SpecMirror 4 trên 41, ba judge còn lại vẫn khoảng 30%. Với f là tỷ lệ báo nhầm mỗi yêu cầu và k là số yêu cầu, cận trên 1 − (1 − f)^k đúng trong cả 10 phép đo (5 phương pháp, 2 bộ dữ liệu).
+- **Chưa cấu hình judge nào đạt mức cho phép (đo trên mã giữ định dạng gốc).** Muốn báo nhầm không quá 10% số hàm thì mỗi yêu cầu chỉ được báo nhầm khoảng 2%. Cấu hình tốt nhất trong 6 cấu hình đã thử là 12,5%. SpecMirror là 4,5%, cũng chưa chắc đạt.
 - **Tính chất phải nhìn cả hệ thống**, ví dụ mọi truy cập cơ sở dữ liệu phải qua một tầng chung: kiểm tra trên đồ thị gọi hàm đúng 100%, judge còn 67% khi có 120 hàm.
 - **Điểm F1 mức hàm: chưa phân thắng bại.** SpecMirror đạt 0,83, các judge 0,66–0,76, nhưng chênh lệch với judge tốt nhất (B3) chưa có ý nghĩa thống kê (p = 0,19). Khi in lại mã nguồn, B3 cao hơn: 0,925 so với 0,872 trên 168 hàm (p = 0,077).
 - **Bỏ ngỏ yêu cầu không kiểm tra được** làm giảm rủi ro kết luận sai 13–18% theo nhãn mức hàm, 39–57% theo nhãn từng yêu cầu.

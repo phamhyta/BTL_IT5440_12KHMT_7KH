@@ -16,7 +16,7 @@ Against the objectives set out in Chapter~\ref{ch:gioithieu}, the essay has deli
   \item \textbf{Tool:} \toolname, with six components, working without a prompt or specification and emitting every verdict in re-runnable form.
   \item \textbf{Experiments:}
   \begin{itemize}
-    \item answers to all four research questions, two of them (RQ1, RQ3) qualified: judges' false alarms compound per function as the grain law predicts, on two corpora; \toolname raises 1.4--2.8$\times$ fewer, but its F1 lead over the strongest judge is not significant ($p_{\mathrm{adj}}=0.19$), and that judge is ahead once the source is re-printed;
+    \item answers to all four research questions, two of them (RQ1, RQ3) qualified: judges' false alarms compound per function as the grain law predicts, on two corpora; on code in its original layout \toolname raises 1.4--2.8$\times$ fewer, but its F1 lead over the strongest judge is not significant ($p_{\mathrm{adj}}=0.19$), and once the source is re-printed that judge is ahead and flags fewer conforming functions (3 against 4 of 41);
     \item selective risk reduced by 13--57\%;
     \item stealth backdoors caught by the structural channel within its signature set (0/64 on a held-out trigger family) with 13$\times$ fewer false alarms, although a plain static query over the same signature does as well at no higher false alarm, so the measured value lies in the signature rather than in the regeneration reference;
     \item each fault slice is decided by one expert, and removing it loses that slice; on this corpus the structural sub-channel and decomposition are redundant.

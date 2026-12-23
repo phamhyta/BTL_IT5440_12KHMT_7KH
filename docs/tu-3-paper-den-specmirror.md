@@ -112,7 +112,7 @@ Lý do chọn I6 **không dựa vào tổng điểm** (bảng điểm trong `bra
 
 - **Các LLM sai giống nhau** (kim2025correlated): khi hai mô hình cùng sai thì **60% trường hợp chúng chọn cùng đáp án sai**, và mô hình càng lớn, càng chính xác thì càng sai giống nhau.
 - **LLM review mã hay báo nhầm** (jin2026overcorrection): LLM thường đánh giá mã đúng thành sai, và **prompt càng chi tiết thì càng sai nhiều hơn**.
-- **Nhóm tự đo lại**: 4 LLM judge báo nhầm **39–66% hàm sạch**; **không cấu hình nào trong 6** đạt ngân sách cảnh báo.
+- **Nhóm tự đo lại**: trên mã giữ định dạng gốc, 4 LLM judge báo nhầm **39–66% hàm sạch** (khi in lại mã theo một định dạng thống nhất: 7–32%, judge mạnh nhất chỉ 3 trên 41 hàm); **không cấu hình nào trong 6** đạt ngân sách cảnh báo.
 
 ### 3.4 Giải pháp đã có không dùng được cho trường hợp phổ biến nhất
 
@@ -182,7 +182,7 @@ So với ba bài: SpecMirror có **kiểm định thống kê và khoảng tin c
 
 | RQ | Câu hỏi | Kết quả |
 |---|---|---|
-| **RQ1** | Phán quyết bằng chạy kiểm tra có phát hiện hàm sai tốt hơn LLM judge không? | **Một phần.** F1 mức hàm cao nhất trong cả 5 lần tái dựng (cao hơn 11–18%), báo nhầm ít hơn 1,4–2,8 lần; cảnh báo nhầm mức hàm 0,17 so với 0,39–0,66 của judge. Trên MBPP+, khoảng tin cậy tách hẳn khỏi mọi judge. Nhưng khoảng cách với baseline mạnh nhất không có ý nghĩa thống kê, và mất ý nghĩa khi bỏ docstring. Kiểm tra kiến trúc **đúng tuyệt đối** trên 3 kho thật, judge chỉ 0,58–0,72. |
+| **RQ1** | Phán quyết bằng chạy kiểm tra có phát hiện hàm sai tốt hơn LLM judge không? | **Một phần.** F1 mức hàm cao nhất trong cả 5 lần tái dựng (cao hơn 11–18%), báo nhầm ít hơn 1,4–2,8 lần; cảnh báo nhầm mức hàm 0,17 so với 0,39–0,66 của judge. Các số này đo trên mã giữ định dạng gốc; khi in lại mã, B3 báo nhầm 3 trên 41 hàm đúng, SpecMirror 4, ba judge còn lại khoảng 30%. Trên MBPP+, khoảng tin cậy tách hẳn khỏi mọi judge. Nhưng khoảng cách với baseline mạnh nhất không có ý nghĩa thống kê, và mất ý nghĩa khi bỏ docstring. Kiểm tra kiến trúc **đúng tuyệt đối** trên 3 kho thật, judge chỉ 0,58–0,72. |
 | **RQ2** | Từ chối kết luận đúng chỗ có giảm rủi ro không? | **Có.** Giảm rủi ro 13–18% theo nhãn mức hàm, 39–57% theo nhãn mức mệnh đề. |
 | **RQ3** | Sinh lại có bắt được cửa sau mà forward checker bỏ sót không? | **Một phần.** Trong tập mẫu: recall 1,00, cảnh báo nhầm thấp hơn 13 lần so với replay; bình luận đánh lừa qua mặt panel ít hơn 6 lần so với LLM tự kiểm tra. Nhưng một truy vấn tĩnh kiểu CodeQL/Semgrep làm được tương đương. |
 | **RQ4** | Mỗi expert đóng góp bao nhiêu? | Thực thi, bất biến đồ thị và sinh lại hành vi mỗi phần khoảng 1/3; kênh cấu trúc 8%; expert phân rã 0 (không quyết định mệnh đề nào trên bộ dữ liệu này). |

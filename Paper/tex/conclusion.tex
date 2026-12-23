@@ -3,10 +3,14 @@
 
 Auditing generated code has been treated as a resemblance problem: one language model asks whether
 another's output looks like the intended code. Our results give a rule of thumb for when to do otherwise.
-\emph{Use an LLM judge for local, single-shot checks; ground the audit when verdicts are aggregated to
-functions or the property is non-local.} A judge's false alarms compound under aggregation, and it degrades
-where a graph check stays exact; on local clauses it is competitive, and much of its apparent advantage
-there comes from giving every clause its function's label. For behaviour absent from intent, what weakens
+It has two parts of unequal strength. \emph{Ground the audit when the property is non-local:} a judge
+degrades where a graph check stays exact, and this is our firmest evidence. \emph{When verdicts are
+aggregated to functions, measure the checker's clause false-alarm rate at a fixed source layout and compare
+it with the alarm budget:} false alarms compound as the grain law states, but how far depends on the
+checker and on the layout of the code. On code as written the judges flagged $39$--$66\%$ of conforming
+functions; on the same functions re-printed, the strongest judge flagged fewer than execution grounding
+did. On local clauses a judge is competitive, and much of its apparent advantage there comes from giving
+every clause its function's label. For behaviour absent from intent, what weakens
 one channel strengthened the other under the attack we measured, but a static query already matches our
 structural check on known signatures.
 

@@ -174,7 +174,7 @@ Bảng tóm tắt:
 
 ## V12 — Chốt cách trình bày
 
-- **RQ1 thu hẹp:** qua 5 mẫu tái dựng, SpecMirror có F1 mức hàm cao nhất ở từng mẫu, cao hơn trung bình của các judge 11–18%, ít cảnh báo sai hơn 1,4–2,8 lần. Khẳng định ý nghĩa thống kê theo cặp bị gỡ bỏ. Thứ hạng chỉ đúng với mã gốc: in lại mã bằng ast.unparse thì B3 đạt F1 0,931, cao hơn SpecMirror 0,877 (supp_results.tex, mục "Source formatting and docstrings").
+- **RQ1 thu hẹp:** qua 5 mẫu tái dựng, SpecMirror có F1 mức hàm cao nhất ở từng mẫu, cao hơn trung bình của các judge 11–18%, ít cảnh báo sai hơn 1,4–2,8 lần (trên mã giữ định dạng gốc). Khẳng định ý nghĩa thống kê theo cặp bị gỡ bỏ. Thứ hạng chỉ đúng với mã gốc: in lại mã bằng ast.unparse thì B3 đạt F1 0,931, cao hơn SpecMirror 0,877 (supp_results.tex, mục "Source formatting and docstrings").
 - δ̂ được diễn giải lại là tỷ lệ tái tạo hành vi *có chủ đích* (0,620 → 0,662).
 - Câu trả lời RQ2 đổi từ "có, nhưng ít" thành **"Có"** (rủi ro chọn lọc thấp hơn 57% / 44% với nhãn mệnh đề).
 - Các kết quả âm (docstring, ý nghĩa thống kê theo từng mẫu) được đưa vào phụ lục của bài báo (supplement) thay vì bỏ đi.

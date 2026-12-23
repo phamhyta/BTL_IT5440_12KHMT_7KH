@@ -11,10 +11,10 @@ reads well, so an ungrounded judge is competitive. A \emph{non-local} property, 
 path bypasses the repository, requires a global traversal a judge cannot do reliably at scale. And a
 property defined by \emph{absence} from intent, such as a backdoor the prompt never asked for, cannot be decided reliably by reading text an attacker controls, and benefits from the generator-independent counterfactual of regeneration.
 The second property is \emph{aggregation}: even a per-clause-readable property, once a verdict
-aggregates over a function's $\approx5$ clauses, favours the precise checker, because alarms compound as $1-(1-f)^k$ while a
-judge's clause recall does not. The rule of thumb: \emph{use an LLM judge for local, single-shot,
-in-distribution checks; ground the audit when the property is non-local, aggregated, or defined by
-absence from intent.}
+aggregates over a function's $\approx5$ clauses, favours the checker with the lower clause false-alarm rate, because alarms compound as $1-(1-f)^k$ while
+clause recall does not. Which checker that is must be measured: on code as written it was execution grounding, on the same code re-printed the strongest judge matched it (\autoref{tab:formatfafull}). The rule of thumb: \emph{use an LLM judge for local, single-shot,
+in-distribution checks; ground the audit when the property is non-local or defined by
+absence from intent; when verdicts are aggregated, compare the clause false-alarm rate, measured at a fixed layout, with the alarm budget.}
 \input{../tables/tab_domain}
 
 

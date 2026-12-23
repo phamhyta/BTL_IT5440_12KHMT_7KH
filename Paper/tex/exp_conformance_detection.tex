@@ -19,26 +19,44 @@ moves.
 \input{../tables/tab_clausegt}
 
 \sstitle{Unit level}
-Aggregating the \emph{same} verdicts per function inverts the ranking (\autoref{tab:unit}): the judges'
-false positives compound over $\approx\!5$ clauses into a unit false alarm of $0.39$--$0.66$ and an F1 of
+Aggregating the \emph{same} verdicts per function inverts the ranking (\autoref{tab:unit}): on the code
+as written, the judges' false positives compound over $\approx\!5$ clauses into a unit false alarm of $0.39$--$0.66$ and an F1 of
 $0.66$--$0.76$, while \toolname{} holds $0.17$ for an F1 of $0.83$. Differential testing against the
 regenerations lifts its unit recall to $0.93$--$0.96$ at a $0.18$--$0.23$ false alarm. Across five
 reconstruction samples \toolname{} keeps the highest unit F1 in each, $11$--$18\%$ above the judges' means,
-with $1.4$--$2.8\times$ fewer false alarms.
-
-This lead has limits. On the reported sample the gap to B3 is not significant once paired
-($p_{\mathrm{adj}}{=}0.19$, exact McNemar). All five samples audit the code as written; re-printing it
-through \texttt{ast.unparse} lifts B3 from $0.761$ to $0.931$, ahead of \toolname{}'s $0.877$ but not
-significantly, and on all $168$ units re-run that way the order is the same ($0.925$ against $0.872$,
-$p{=}0.077$). Judges are known to shift with renamed variables, comments and dead
-code~\cite{moon2026cover}; layout, which that study leaves untested, moves them here.
+with $1.4$--$2.8\times$ fewer false alarms on code in its original layout ($7$--$15\%$ and
+$1.3$--$2.8\times$ on all $81$ units the samples share). On the reported sample the gap to B3 is not
+significant once paired ($p_{\mathrm{adj}}{=}0.19$, exact McNemar).
 \input{../tables/tab_unit}
+
+\sstitle{The same functions, re-printed}
+\label{sec:exp-reprint}
+Every figure above audits code in the layout it was written in. Re-printing the same $69$ functions through
+\texttt{ast.unparse} changes layout only: docstrings, labels and injected faults are kept. The faults found
+do not move ($25$--$27$ of $28$ for every method, before and after); the false alarms do
+(\autoref{tab:formatfa}). On the $41$ conforming functions B3's unit false alarm falls from $0.39$ ($16$
+functions) to $0.07$ ($3$), below \toolname{}'s $0.10$ ($4$, down from $7$), while B1, B2 and B4 fall from
+$0.54$--$0.66$ to $0.29$--$0.32$, still three times \toolname{}'s. B3's F1 rises from $0.761$ to $0.931$,
+ahead of \toolname{}'s $0.877$ but not significantly, and on all $168$ units re-run this way the order is
+the same ($0.925$ against $0.872$, $p{=}0.077$; $8$ against $13$ of $97$ conforming functions flagged).
+\input{../tables/tab_formatfa}
+
+Two readings fit. Judges may be sensitive to layout: they are known to shift with renamed variables,
+comments and dead code~\cite{moon2026cover}, and layout is an axis that study leaves untested. Or
+reconstruction, which runs on the re-printed text, yields a different and smaller clause set
+($\bar k$ falls from $4.93$ to $3.68$). The logs allow one exploratory contrast. Within a condition all
+methods score the same clauses, and \toolname{} does not read layout, so the fall of its clause rate
+($0.045\to0.033$) reflects the changed clause set; B3's falls far more ($0.153\to0.046$). This is one
+sample and one re-printer and does not separate the two causes. The range $0.39$--$0.66$ therefore
+describes these judges on code as written, not judges in general. What carries over is the law: it states
+the clause rate a checker must reach, at whatever layout it is measured.
 
 \sstitle{Test of the grain law}
 \autoref{thm:grain} is evaluated, not fitted. With each method's measured clause false-positive rate $f$
 and $\bar k{=}4.9$, the predicted unit false alarm exceeds the measured value for every method, by $9\%$
 (B1) to $43\%$ (B3) of it (\autoref{fig:aggregation}), and regrouping verdicts into pseudo-units of
-$k\in\{2,3,4,5\}$ clauses keeps the measurement at or below the law in all $20$ cells. A judge
+$k\in\{2,3,4,5\}$ clauses keeps the measurement at or below the law in all $20$ cells; it also stays below the law for all five
+methods once the code is re-printed or its docstrings are stripped (supplement). On code as written a judge
 ($f\approx0.23$) is already past its half-life of $k^{\star}\approx3$ clauses; \toolname{} ($f{=}0.045$,
 $k^{\star}\approx15$) is not.
 \input{../figures/fig_aggregation}
@@ -66,5 +84,5 @@ while the judge reaches $0.58$--$0.72$.
 \input{../figures/fig_scalepair}
 
 \begin{rqbox}{Summary of RQ1}
-Partly. Judges' false alarms compound per function as the grain law predicts, on two corpora, and graph invariants stay exact where a judge degrades. Execution grounding raises $1.4$--$2.8\times$ fewer false alarms and has the highest per-function F1 on the code as written, but the gap to B3 is not significant, and on the same $69$ units no advantage stays significant once the source is re-printed or docstrings are stripped (supplement).
+Partly. Judges' false alarms compound per function as the grain law predicts, on two corpora, and graph invariants stay exact where a judge degrades. On code in its original layout execution grounding raises $1.4$--$2.8\times$ fewer false alarms and has the highest per-function F1, but the gap to B3 is not significant. Once the same $69$ units are re-printed, B3 flags fewer conforming functions than \toolname{} ($3$ against $4$ of $41$), the other judges still flag about $30\%$, and no advantage stays significant, nor does any when docstrings are stripped (supplement).
 \end{rqbox}

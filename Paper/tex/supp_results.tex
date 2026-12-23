@@ -53,7 +53,7 @@ five share (the other $7$ failed to reconstruct in at least one seed). \toolname
 $0.872\pm0.011$ and has the highest F1 in every seed; the judges average $0.739$--$0.786$
 (per-seed s.d.\ $0.017$--$0.032$), so the mean gap is $+0.086$ to B3 and $+0.11$--$0.13$ to the
 others, and \toolname{}'s mean unit false alarm, $0.133$, is $1.4$--$2.8\times$ lower than theirs
-($0.183$--$0.378$). These are the figures the main paper quotes. Two points qualify them. The
+($0.183$--$0.378$). These are the figures the main paper quotes; all five samples audit the code in its original layout (\autoref{sec:supp-nodoc} gives the re-printed condition). Two points qualify them. The
 judges gain far more from resampling than \toolname{} does (B1: F1 $0.620\to0.741$, unit false alarm
 $0.667\to0.378$), so the temperature-$0$ sample shows the judges near their worst and overstates the
 gap. And the paired significance is not stable: with the exact test and Holm adjustment, \toolname{}
@@ -79,6 +79,21 @@ $4$ for \toolname{} (exact McNemar $p{=}0.077$, unadjusted), while \toolname{} s
 ($0.798$--$0.812$), significantly only of B1 after Holm adjustment over the four judges
 ($p_{\mathrm{adj}}{=}0.045$, against $0.088$ for the other two). On all $145$ units without docstrings, \toolname{} has the lowest F1 of the five ($0.667$ against
 $0.679$--$0.709$) and no pair differs ($p\ge0.18$).
+
+\autoref{tab:formatfafull} gives the false alarms behind these F1 values, on conforming units only. Unit
+recall on the matched $69$ is the same as written and re-printed ($25$, $27$, $27$, $27$ and $26$ of $28$
+for \toolname{} and B1--B4), so the F1 changes come from false alarms alone. Re-printed, B3 flags $3$ of
+the $41$ conforming units ($0.07$, interval $[0.00,0.17]$) against $16$ as written, and \toolname{} $4$
+against $7$; B1, B2 and B4 flag $12$--$13$ against $22$--$27$. On all $97$ conforming units re-run that way
+the counts are $8$ for B3, $13$ for \toolname{} and $29$--$33$ for the others. The intervals of B3 and
+\toolname{} overlap in every re-printed row, so the table does not rank the two. The clause sets differ by
+condition, since reconstruction runs on each version of the source: $\bar k$ is $4.93$ as written and
+$3.68$ re-printed on the same units. \toolname{}'s clause rate, which cannot depend on layout except
+through the clauses reconstructed, moves from $0.045$ to $0.033$; B3's moves from $0.153$ to $0.046$ and
+the other judges' by $22$--$39\%$. That contrast is exploratory, on one sample and one re-printer, and does not
+separate layout sensitivity from the change of clause set. In all $25$ rows the measured unit false alarm
+is at or below the law.
+\input{../tables/tab_formatfa_full}
 
 \subsection{The grain law, cell by cell}
 \label{sec:supp-grain}
