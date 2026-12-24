@@ -152,7 +152,8 @@ Slide 14 có sẵn ảnh kết quả của hai lệnh, chạy lúc 23:58 ngày 2
 
 - [ ] Chép `Code/data/runs/` và `Code/data/labels/` vào máy trình chiếu; chạy thử hai lệnh ở mục 4 khi tắt mạng.
 - [ ] Mang một bản gói log và nhãn (file zip và hướng dẫn một trang) cho thầy.
-- [x] Kiểm lại bảng nhỏ từ log (Bảng 5): ngày 23/12 nhóm trưởng đã kiểm bảng tính có sẵn công thức và đối chiếu lại một số trường hợp; đã ghi vào `AI_USAGE.md`. Bảng tính do trợ lý AI tạo; nếu thầy hỏi thì nói rõ đây chưa phải lượt đếm tay độc lập.
+- [x] Kiểm lại bảng nhỏ từ log (Bảng 5): ngày 23/12 nhóm trưởng đã kiểm bảng tính có sẵn công thức và đối chiếu lại một số trường hợp; ngày 24/12 nhóm trưởng báo đã đếm lại, ra đúng bốn số của bài (7 và 4 hàm với SpecMirror, 16 và 3 hàm với B3). Đã ghi vào `AI_USAGE.md`. Bảng tính do trợ lý AI tạo; nếu thầy hỏi thì nói rõ điều này.
 - [ ] Mỗi người đọc lại mục của mình ở bảng trên và tập nói mục 1 trong hai phút.
-- [ ] Năm bạn trình bày slide đọc [ghi chú thuyết trình](../Presentation/ghi-chu-thuyet-trinh.md), sửa lời cho hợp cách nói của mình, rồi tập và bấm giờ phần của mình.
+- [x] Năm bạn trình bày slide đọc [ghi chú thuyết trình](../Presentation/ghi-chu-thuyet-trinh.md) và slide phần mình: nhóm trưởng báo ngày 24/12 là đã đọc, đều ổn.
+- [ ] Năm bạn trình bày sửa lời cho hợp cách nói của mình, rồi tập và bấm giờ phần của mình.
 - [x] Cập nhật câu 4 theo kết quả chạy lại nhân chứng (F6): đã cập nhật tối 23/12.

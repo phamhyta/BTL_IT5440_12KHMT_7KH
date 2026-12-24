@@ -1357,3 +1357,15 @@ Viết lại ghi chú (Notes) của cả 20 slide trong file pptx: dòng đầu 
 *Chưa làm:* Năm bạn trình bày chưa đọc ghi chú và chưa tập; thời gian chưa được bấm giờ. Chưa thử hai lệnh trên máy trình chiếu khi tắt mạng. Các chỗ sửa trên slide và ghi chú được làm sau lượt đọc lại mà nhóm trưởng báo ngày 23/12, nên chưa có người đọc lại; `AI_USAGE.md` có một dòng riêng ghi điều này.
 
 *File:* Presentation/SpecMirror-HUST-VI.pptx, Presentation/SpecMirror-HUST-VI.pdf, Presentation/ghi-chu-thuyet-trinh.md, README.md, AI_USAGE.md, REVIEW_RESPONSE.md, docs/ke-hoach-ban-cuoi.md, docs/chuan-bi-bao-ve.md
+
+### 163. Nhóm trưởng báo kết quả đếm lại Bảng 5 và việc kiểm của các thành viên; chạy lại các phép kiểm trên máy
+
+*Yêu cầu:* Tối 24/12, nhóm trưởng báo đã vừa kiểm bảng tính vừa đếm lại Bảng 5, và hỏi lại về năm ô "người kiểm" còn trống trong `AI_USAGE.md`. Nhóm trưởng yêu cầu commit và push, chưa đặt tag.
+
+*Việc đã làm:* Trợ lý AI kiểm lịch sử git: năm ô đó trống từ lúc bảng được tạo tối 23/12; lời nhóm trưởng báo ngày 23/12 đã được ghi ở dòng về câu chữ của đợt sửa 23–24/12. Trợ lý AI hỏi nhóm trưởng nội dung cần ghi vào từng ô; nhóm trưởng chọn câu trả lời. Các ô được ghi đúng theo đó, kèm ngày báo. (1) Bảng 5: nhóm trưởng đếm lại, khớp cả bốn số. (2) Số liệu, bảng sinh từ log, mã nguồn và test, mệnh đề và chứng minh: nhóm trưởng và các thành viên, mỗi người kiểm phần của mình theo bảng phân công. (3) Các chỗ sửa trên slide đêm 23/12 và ghi chú thuyết trình: nhóm trưởng và các bạn trình bày đã đọc lại phần mình. Dòng "ai đã kiểm phần nào; đếm tay một bảng nhỏ" trong bảng giải trình chuyển từ "làm một phần" sang "xong". Sửa các dòng tương ứng trong kế hoạch bản cuối, tài liệu chuẩn bị bảo vệ và phần của nhóm trưởng trong `CONTRIBUTIONS.md`. Trước khi sửa, chạy lại bốn phép kiểm trên máy macOS tại commit `7436857`.
+
+*Kết quả:* Nhóm trưởng báo đếm lại Bảng 5 ra 7 và 4 hàm (SpecMirror), 16 và 3 hàm (B3), trùng với bài. Bốn phép kiểm bằng máy tại `7436857`: toàn bộ test, 349 đạt, 1 bỏ qua, 0 hỏng; `verify_claims --hashes`: mã băm không đổi, 22 nhóm số, 0 chỗ lệch; `emit_all --check`: chạy 23 script, bỏ qua 2 vì thiếu log, mọi bảng dựng lại đều khớp bài; `verify_witnesses`: 159/159 nhân chứng ghi sẵn cho lại đúng kết quả.
+
+*Chưa làm:* Chưa đặt tag bản cuối. Chưa ghi nhận việc tập và bấm giờ phần trình bày. Ba điều ở mục Việc đã làm được ghi theo lời nhóm trưởng báo; trợ lý AI không tự kiểm được.
+
+*File:* AI_USAGE.md, REVIEW_RESPONSE.md, CONTRIBUTIONS.md, docs/ke-hoach-ban-cuoi.md, docs/chuan-bi-bao-ve.md
