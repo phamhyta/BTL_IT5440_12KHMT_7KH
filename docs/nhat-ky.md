@@ -1369,3 +1369,15 @@ Viết lại ghi chú (Notes) của cả 20 slide trong file pptx: dòng đầu 
 *Chưa làm:* Chưa đặt tag bản cuối. Chưa ghi nhận việc tập và bấm giờ phần trình bày. Ba điều ở mục Việc đã làm được ghi theo lời nhóm trưởng báo; trợ lý AI không tự kiểm được.
 
 *File:* AI_USAGE.md, REVIEW_RESPONSE.md, CONTRIBUTIONS.md, docs/ke-hoach-ban-cuoi.md, docs/chuan-bi-bao-ve.md
+
+### 164. Kiểm tra cuối và tag bản cuối
+
+*Yêu cầu:* Tối 24/12, nhóm trưởng yêu cầu chốt bản cuối và đặt tag.
+
+*Việc đã làm:* Chạy lần kiểm cuối tại commit `1ef6f63`, theo danh sách tự kiểm ở mục 7 của góp ý. Trên macOS: toàn bộ test, `verify_claims --hashes`, `emit_all --check`, `verify_witnesses`; kiểm liên kết giữa các file tài liệu; quét mẫu khóa API trong các file văn bản; so PDF trong repo với bản dựng trên máy và với nguồn LaTeX. Trên Linux: lấy bản clone mới từ GitHub, cài theo `Code/INSTALL.md` trong container `python:3.12-slim`, chạy toàn bộ test. Rà điều kiện mã gốc ở slide và ghi chú thuyết trình viết đêm 23/12. Đối chiếu với các việc mà thông báo của học phần yêu cầu nhóm trưởng làm ở mỗi lần nộp. Cập nhật mục tự kiểm trong kế hoạch bản cuối và bảng giải trình; thêm hai dòng vào bảng kết quả test của `Code/INSTALL.md`. Tên tag là `IT5440-FINAL-20261224`, theo mục 11 của kế hoạch; tag được đặt sau commit ghi mục này.
+
+*Kết quả:* macOS: 349 test đạt, 1 bỏ qua, 0 hỏng; mã băm không đổi, 22 nhóm số, 0 chỗ lệch; 23 script dựng bảng đều khớp bài, 2 bỏ qua vì thiếu log; 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Linux, bản clone mới: 349 test đạt, 1 bỏ qua, 0 hỏng. 122 liên kết giữa các file tài liệu, 0 hỏng. 363 file văn bản, không thấy mẫu khóa API. PDF bài, phụ lục và báo cáo trong repo trùng bản dựng trên máy; nguồn LaTeX không đổi từ lần dựng tối 23/12. Bài 12 trang, phụ lục 19 trang, báo cáo 107 trang, slide 20 trang.
+
+*Chưa làm:* Thầy chưa xác nhận tên tag; nhóm trưởng hỏi trong thư nộp bài. Gói log và nhãn được đóng lại theo tag và gửi riêng cho thầy cùng thư; việc này nằm ngoài repo. Chưa chạy trên Windows. Các việc để sau học phần ghi ở `Research/blueprint.md`.
+
+*File:* docs/ke-hoach-ban-cuoi.md, REVIEW_RESPONSE.md, Code/INSTALL.md

@@ -6,25 +6,25 @@ File này thay cho mục 9.4 của [kế hoạch trước](ke-hoach-hoan-thien-t
 
 ## 0. Tình trạng lúc 21h45 ngày 23/12
 
-Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23/12 và ngày 24/12. Chưa có tag mới.
+Các phần ghi "Xong" đã được commit và push lên nhánh `main` tối 23/12 và ngày 24/12. Bản cuối mang tag `IT5440-FINAL-20261224`, đặt tối 24/12 sau lần kiểm cuối ở mục 12.
 
 | Việc | Tình trạng | Còn lại |
 |---|---|---|
 | 1. Bảng báo nhầm ở hai định dạng | Xong | |
 | 2. Điều kiện định dạng ở mọi câu kết luận | Xong. Tối 23/12 rà thêm theo danh sách tự kiểm: chú thích Bảng 4, đoạn MBPP+, mục hạn chế của bài và báo cáo | |
 | 3. Log và nhãn | Gói zip và hướng dẫn một trang đã có ngoài repo; đóng lại và thử trên bản clone mới tại `15a6c91`: mã băm không đổi, 22 nhóm số, 0 chỗ lệch; `emit_all --check` chạy 22 script, bỏ qua 3 (lý do ở `Code/REPRODUCE.md`) | Đóng lại lần cuối sau khi đặt tag. Nhóm trưởng gửi thầy cùng thư nộp bài |
-| 4. Test trên Linux | Xong: 349 đạt, 1 bỏ qua, 0 hỏng, trên bản clone mới tại `15a6c91` | Windows chưa chạy |
+| 4. Test trên Linux | Xong: 349 đạt, 1 bỏ qua, 0 hỏng, trên bản clone mới tại `15a6c91`; chạy lại ngày 24/12 tại `1ef6f63`, kết quả như cũ | Windows chưa chạy |
 | 5. `emit_all --check` | Xong | |
 | 6. `CONTRIBUTIONS.md` | Đầu việc và file chính của từng người đã ghi; cả bảy người đã xác nhận (nhóm trưởng ghi nhận 23/12) | Phần AI viết và cách kiểm mới ghi chung ở `AI_USAGE.md`, chưa ghi riêng từng người |
 | 7. Tài liệu về judge nhạy với bề ngoài | Đã trích | Một thành viên xác nhận đã đọc toàn văn bài của Moon |
 | 8. PDF trong repo công khai | Xong | |
 | 9. Đề xuất nghiên cứu | Xong | Thống nhất với thầy khi có dịp |
-| 10. Hạn và tag | Hạn đã sửa | Đặt tag; gửi mã commit. Nhóm trưởng hỏi thầy về tên tag ngay trong thư nộp bài |
+| 10. Hạn và tag | Hạn đã sửa. Tag `IT5440-FINAL-20261224` đặt tối 24/12 sau lần kiểm cuối | Nhóm trưởng gửi mã commit và hỏi thầy về tên tag ngay trong thư nộp bài |
 | Giải trình | Mục 5 của `REVIEW_RESPONSE.md`; file góp ý đã vào `Reference/` | |
 | Mục 6: mười chỗ câu chữ và số liệu | Xong cả mười | |
 | Mục 7: bài báo | Tóm tắt 248 từ; đoạn riêng có bảng; bài 12 trang, phụ lục 19 trang (thêm một trang sau khi ghi kết quả F6) | |
 | Mục 8: chạy lại nhân chứng (F6) | Đã chạy bằng máy tối 23/12 (script `verify_witnesses`, nhóm số C23): 159/159 nhân chứng ghi sẵn cho lại đúng kết quả. Luật hẹp: 79/87 nhãn "violated" xác nhận được, 0 không xác nhận, 8 không chạy được bằng máy. Luật rộng: 97/112, 0 và 15. Kết quả đã ghi cạnh Bảng 3, ở phụ lục S5.1, báo cáo 5.2.2, Evidence và bảng giải trình. Đạt đã đọc lại kết quả (nhóm trưởng báo ngày 23/12) | 8 và 15 nhãn máy không chạy được vẫn cần người đọc; chưa có người gán nhãn độc lập |
-| Mục 8: nhật ký | Xong tới mục 163 | |
+| Mục 8: nhật ký | Xong tới mục 164 | |
 | Mục 8: ai đã kiểm phần nào; đếm tay | Xong. Bảng trong `AI_USAGE.md` đã ghi đủ người kiểm, theo lời nhóm trưởng báo ngày 23 và 24/12: mỗi người kiểm phần của mình (số liệu, bảng, mã và test, mệnh đề) và đọc lại phần của mình trong đợt sửa 23–24/12, kể cả slide và ghi chú thuyết trình. Bảng 5: nhóm trưởng kiểm bảng tính (công thức, đối chiếu lại một số trường hợp) rồi đếm lại, ra đúng bốn số của bài | |
 | Mục 8: chuẩn bị trả lời | Bản nháp ở [chuan-bi-bao-ve.md](chuan-bi-bao-ve.md). Lời nói từng slide và tên người nói ở [ghi-chu-thuyet-trinh.md](../Presentation/ghi-chu-thuyet-trinh.md). Các bạn trình bày đã đọc slide và ghi chú phần mình (nhóm trưởng báo ngày 24/12) | Tập và bấm giờ |
 | Mục 9: sau học phần | Đã ghi vào `Research/blueprint.md` | |
@@ -204,19 +204,19 @@ Làm theo thứ tự ưu tiên dưới đây, và ghi rõ việc nào chưa xong
 4. Việc 6, 8, 9, 7.
 5. Mục 7 (rút tóm tắt, đoạn riêng) và mục 8.
 
-Nếu thầy chưa trả lời về tên tag trước 20h30 ngày 24/12, dùng `IT5440-FINAL-20261224` và nêu rõ trong thông báo.
+Nếu thầy chưa trả lời về tên tag trước 20h30 ngày 24/12, dùng `IT5440-FINAL-20261224` và nêu rõ trong thông báo. Tối 24/12 nhóm dùng tên này; thư nộp bài nêu rõ và hỏi lại thầy.
 
 ## 12. Tự kiểm trước khi nộp (mục 7 của góp ý)
 
-Kết quả kiểm tối 23/12, tại commit `15a6c91`, sau khi thêm phần chạy lại nhân chứng (F6). Các dòng ☑ cần kiểm lại nếu còn sửa sau thời điểm này.
+Kết quả kiểm tối 24/12, tại commit `1ef6f63`. Đây là lần kiểm cuối trước khi đặt tag; sau commit đó chỉ còn một commit tài liệu ghi lại chính kết quả này. Lần kiểm trước, tối 23/12, làm tại `15a6c91`.
 
 - ☑ Bảng tỷ lệ báo nhầm ở hai định dạng có trong bài báo, báo cáo và Evidence, số trùng nhau. `verify_claims --hashes`: 22 nhóm số, 0 chỗ lệch. `emit_all --check`: 23 script chạy, mọi bảng khớp.
-- ☑ Tìm "39–66", "39--66", "0.39", "1.4–2.8" trong toàn repo: chỗ nào cũng kèm điều kiện mã gốc. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file.
-- ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `15a6c91`: 349 đạt, 1 bỏ qua, 0 hỏng. Chạy lại nếu còn commit thêm về mã.
+- ☑ Tìm "39–66", "39--66", "0.39", "1.4–2.8" trong toàn repo: chỗ nào cũng kèm điều kiện mã gốc. Các mục nhật ký cũ giữ nguyên chữ, có lưu ý ở đầu file. Ngày 24/12 rà thêm slide và ghi chú thuyết trình viết đêm 23/12: cũng kèm điều kiện.
+- ☑ Toàn bộ test đạt trên Linux từ bản clone mới; số đạt và số bỏ qua đã ghi trong `INSTALL.md`. Clone mới từ GitHub tại `1ef6f63`: 349 đạt, 1 bỏ qua, 0 hỏng, giống lần chạy tại `15a6c91`. Từ `15a6c91`, thư mục `Code/` chỉ đổi hai file hướng dẫn.
 - ☑ `emit_all --check` không báo "ok" cho script bị bỏ qua, thử trên bản sao không có log: 1 script chạy, 24 ghi là bỏ qua.
-- ☐ Thầy đã nhận log và nhãn; mã SHA-256 khớp.
+- ☐ Thầy đã nhận log và nhãn; mã SHA-256 khớp. Gói được đóng lại theo tag và gửi cùng thư nộp bài.
 - ☑ `CONTRIBUTIONS.md` được cả bảy người xác nhận. Nhóm trưởng ghi nhận ngày 23/12.
-- ◐ PDF bài báo, phụ lục, báo cáo và slide được dựng lại sau lần sửa cuối; bài báo trong 10–12 trang. Đã dựng lại tối 23/12 sau phần F6 (bài 12 trang, phụ lục 19 trang, báo cáo 107 trang, slide 20 trang); dựng lại nếu còn sửa.
-- ☑ Không còn PDF thiếu quyền phân phối; không link hỏng (115 liên kết); không lộ khóa API (quét 362 file văn bản).
+- ☑ PDF bài báo, phụ lục, báo cáo và slide được dựng lại sau lần sửa cuối; bài báo trong 10–12 trang. Bài, phụ lục và báo cáo dựng lại tối 23/12 sau phần F6 (12, 19 và 107 trang); từ đó nguồn LaTeX không đổi. Slide dựng lại đêm 23/12 sau lần sửa slide cuối (20 trang).
+- ☑ Không còn PDF thiếu quyền phân phối; không link hỏng (122 liên kết); không lộ khóa API (quét 363 file văn bản).
 - ☑ `REVIEW_RESPONSE.md` có dòng giải trình cho từng việc.
-- ☐ Đã đặt tag và gửi mã commit cho thầy trước 23h00 ngày 24/12.
+- ◐ Đã đặt tag và gửi mã commit cho thầy trước 23h00 ngày 24/12. Tag `IT5440-FINAL-20261224` đặt tối 24/12 sau lần kiểm này; nhóm trưởng gửi mã commit trong thư nộp bài.
